@@ -22,6 +22,7 @@
 '''Storage''' <br />
 ☐  WESTPA simulations, depending on the stochastic engine and parameters you are using, can generate a lot of data. Make sure you have enough space before starting the simulation! <br />
 ☐  It's also a good practice to have a plan for backing up the simulation. Consider using tar to compress past iterations for easier backup for the future. Keep file sizes =<300GB at a maximum. <br />
+☐  For all-atom explicit water simulations, it's a good idea to save a separate copy of your trajectories without waters for easier analysis in the future, large simulations with explicit waters can get very hard to deal with later on in the simulation. <br />
 
 '''Log of simulation progress ("west.h5")''' <br />
 ☐ Check that the first iteration has been initialized, i.e. typing 
