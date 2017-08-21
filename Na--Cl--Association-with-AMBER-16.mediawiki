@@ -61,7 +61,7 @@ For this system we use 22 bins as defined by Zwier, Kaus, and Chong<ref>M. C. Zw
 
 == Preparing for dynamics propagation ==
 
-The job of WESTPA is to ''orchestrate'' the weighted ensemble simulation: WESTPA decides which trajectories need to be propagated, keeps track of the weight of each segment, keeps track of the relationships between segments, and stores auxiliary data.  Calculations such as the propagation of dynamics and the calculation of progress coordinates is handled by the user. In this tutorial, we use the ''executable'' simulation manager, which enables users to perform these calculations through user-defined scripts. Working example scripts are provided in the example directory, but before delving into the specifics of the scripts, it is helpful to have an overview of how WESTPA uses the scripts.
+The job of WESTPA is to ''orchestrate'' the weighted ensemble simulation: WESTPA decides which trajectories need to be propagated, keeps track of the weight of each segment, keeps track of the relationships between segments, and stores auxiliary data.  Calculations such as the propagation of dynamics and the calculation of progress coordinates is handled by the user. In this tutorial, we use the ''executable'' simulation manager, which enables users to perform these calculations through user-defined scripts. Working example scripts are provided in the example directory. Before delving into the specifics of the scripts, it is helpful to have an overview of how WESTPA uses the scripts. Following this overview, it is suggested to read through the individual scripts; additional comments are provided in the scripts.
 
 During each weighted ensemble iteration, WESTPA produces a number of trajectory segments, each of which is a short simulation.  Each trajectory segment can be either a new trajectory, or a continuation of a prior trajectory segment.  For example, at the start of a WESTPA simulation, all trajectory segments are new.  New trajectory segments may also arise after ''recylcing'' events, in which a trajectory reaching the target state is terminated and a new trajectory is started from the initial state.  Usually, the majority of trajectory segments after the start of a WESTPA simulation will be continuations of prior segments.
 
@@ -214,11 +214,11 @@ Analysis schemes are defined in the WESTPA configuration file <code>west.cfg</co
          bins:
            - type: RectilinearBinMapper
              boundaries: 
-               - [0.0,2.8,15.9,'inf']
+               - [0.0,2.8,14.98,'inf']
          states:
            - label: unbound
              coords: 
-               - [15.9] 
+               - [15] 
            - label: bound
              coords: 
                - [0]
