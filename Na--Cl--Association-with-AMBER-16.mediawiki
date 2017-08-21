@@ -38,60 +38,75 @@ The final step in preparing the system is a 1 ns NPT equilibration to allow the 
 
 At this point, the system is equilibrated and ready for simulation with WESTPA.  The necessary input files will be copied over from the <code>prep</code> directory when you call <code>init.sh</code>, which will be detailed below.
 
-== Preparing the Amber files ==
-Next, we will prepare input files for Amber, which WESTPA to propagate the dynamics during the weighted ensemble simulation.  The configuration files are found in <code>amber_config</code>.
+== Preparing the Amber input file ==
 
-{|
-! Input File
-! Description
-|-
-| md-genvel.in
-| configuration for initial segments
-|-
-| md-continue.in
-| configuration for continuations
-|}
+Next, we will prepare input file for the Amber dynamics program (<code>pmemd</code> or <code>sander</code>, which WESTPA will use to propagate the dynamics during the weighted ensemble simulation.  The configuration file, <code>md.in</code>, is found in <code>amber_config</code>.
 
-The above files are included in the <code>amber_config</code> subfolder of the example directory, and should be familiar to Amber users. Note that two configuration files are present. <code>md-genvel.in</code> is used for initial segments, in which it is necessary to generate initial velocities, and <code>md-continue.in</code> is used for continuations, in which velocities are inherited from the parent segment.
+Several settings in this configuration file are important to WESTPA. First is the segment duration, τ, which is equal to the timestep times the number of steps. The appropriate τ depends on the system and progress coordinate, and for this system we have chosen 5.0 ps. For information on choosing τ, see the [[Guide to Choosing WE Parameters]] and the publication on which this tutorial is based.<ref>M. C. Zwier, J. W. Kaus, and L. T. Chong. Efficient Explicit-Solvent Molecular Dynamics Simulations of Molecular Association Kinetics: Methane/Methane, Na+/Cl-, Methane/Benzene, and K+/18-Crown-6 Ether. JCTC, 2011. 7, 1189-1197</ref> The second setting of particular importance to WESTPA is the use of a stochastic thermostat; here we use the Langevin thermostat. WESTPA requires a stochastic element such that trajectories branched from a common point diverge. In order to ensure that this occurs, it is also necessary to set the random seed to a different value for each segment. Setting the random seed based on the time, as is common for brute-force simulations, may cause problems as simulations started simultaneously from the same parent will not diverge. For an explanation of other settings, please see the annotated version of the file, <code>md.in.annoted</code>.
 
-=== md-continue.in ===
+== Preparing the WESTPA Configuration ==
 
-<pre>0.5 ps NVT production with Langevin thermostat and GB implicit solvent
-################################### CONTROL ###################################
-&cntrl
-#################################### INPUT ####################################
-  ntx       = 5,        # Read input coordinates and velocities
-  irest     = 1,        # Restart calculation from input file
-  ig        = RAND,     # Use random seed from WESTPA
-################################# INTEGRATOR ##################################
-  dt        = 0.002,    # Timestep (ps)
-  nstlim    = 250,      # Simulation duration (timesteps)
-################################## ENSEMBLE ###################################
-  ntt       = 3,        # Langevin thermostat
-  temp0     = 300.0,    # System temperature (K)
-  gamma_ln  = 0.5,      # Langevin collision frequency (1 / tau)
-  (ps-1)
-########################### NONBONDED INTERACTIONS ############################
-  cut       = 999.0,    # Nonbonded cutoff (A)
-  rgbmax    = 999.0,    # Cutoff for effective Born radii
-  calculation (A)
-############################## IMPLICIT SOLVENT ###############################
-  igb       = 1,        # Generalized Born implicit solvent
-################################### OUTPUT ####################################
-  ntpr      = 50,       # Log output interval (timesteps)
-  ntxo      = 2,        # Output restart file in NetCDF binary format
-  ntwr      = 250,      # Restart file output interval (timesteps)
-  ioutfm    = 1,        # Output trajectory in NetCDF binary format
-  ntwx      = 50,       # Trajectory output interval (timesteps)
-  &end</pre>
-Note that the comments in this input file must be removed prior to use with Amber; uncommented versions are provided in the example directory.
+Weighted ensemble parameters are specified in the configuration file <code>west.cfg</code>.
 
-Several settings in this configuration file are important to WESTPA. First is the segment duration, τ, which is equal to the timestep times the number of steps. The appropriate τ depends on the system and progress coordinate, and for this system we have chosen 5.0 ps. For information on choosing τ, see the [[Guide to Choosing WE Parameters]] and the publication on which this tutorial is based.<ref M. C. Zwier, J. W. Kaus, and L. T. Chong. Efficient Explicit-Solvent Molecular Dynamics Simulations of Molecular Association Kinetics: Methane/Methane, Na+/Cl-, Methane/Benzene, and K+/18-Crown-6 Ether. JCTC, 2011. 7, 1189-1197</ref> Second setting of particular importance to WESTPA is the use of a stochastic thermostat; here we use the Langevin thermostate.  WESTPA requires a stochastic element such that trajectories branched from a common point diverge. In order to ensure that this occurs, it is also necessary to set the random seed to a different value for each segment. Setting the random seed based on the time, as is common for brute-force simulations, may cause problems as simulations started simultaneously from the same parent will not diverge.
+Begin by examining the file <code>west.cfg</code>, which is found in <code>nacl_amb</code> directory.
 
-The analogous <code>md-genvel.in</code> differs only in that it does not load velocities from the input file, instead generating them from a Maxwellian distribution.
+This file defines the WESTPA configuration, including:
+* the number of dimensions of the progress coordinate
+* the number of data points per trajectory segment
+* the binning scheme and number of walkers per bin
+* the number of weighted ensemble iterations to run
+* the locations of various scripts that WESTPA needs to execute the simulation
 
-== Preparing the WESTPA files ==
+For this system we use 22 bins as defined by Zwier, Kaus, and Chong<ref>M. C. Zwier, J. W. Kaus, and L. T. Chong. Efficient Explicit-Solvent Molecular Dynamics Simulations of Molecular Association Kinetics: Methane/Methane, Na+/Cl-, Methane/Benzene, and K+/18-Crown-6 Ether. JCTC, 2011. 7, 1189-1197</ref> and 5 walkers per bin.  
 
+== Preparing for dynamics propagation ==
+
+The job of WESTPA is to ''orchestrate'' the weighted ensemble simulation: WESTPA decides which trajectories need to be propagated, keeps track of the weight of each segment, keeps track of the relationships between segments, and stores auxiliary data.  Calculations such as the propagation of dynamics and the calculation of progress coordinates is handled by the user. In this tutorial, we use the ''executable'' simulation manager, which enables users to perform these calculations through user-defined scripts. Working example scripts are provided in the example directory, but before delving into the specifics of the scripts, it is helpful to have an overview of how WESTPA uses the scripts.
+
+During each weighted ensemble iteration, WESTPA produces a number of trajectory segments, each of which is a short simulation.  Each trajectory segment can be either a new trajectory, or a continuation of a prior trajectory segment.  For example, at the start of a WESTPA simulation, all trajectory segments are new.  New trajectory segments may also arise after ''recylcing'' events, in which a trajectory reaching the target state is terminated and a new trajectory is started from the initial state.  Usually, the majority of trajectory segments after the start of a WESTPA simulation will be continuations of prior segments.
+
+To run a trajectory segment of either type, WESTPA launches a user-specified script.  Via environment variables, it supplies to the script information such as the location of a restart file representing the initial coordinates for that segment.  The user-specified script must process this information, run the dynamics for the simulation segment, and return data to WESTPA (via environment variables). In this tutorial, the script that performs these functions is <code>runseg.sh</code>, found in <code>westpa_scripts</code>.
+
+In the case of a new trajectory segments, three scripts are involved. To generate a new segment, WESTPA starts with a ''basis state''.  Before using this configuration as the starting point for a new trajectory segment, the user has the option to modify the configuration, forming an ''initial state'' from the ''basis state''.  For example, in a simulation of protein-protein association, one might consider starting with coordinates for the two binding partners (the ''basis state''). An initial state could then be generated by randomly orienting the binding partners, solvating the system, and equilibrating; this would be performed by a script such as <code>gen_istate.sh</code>.  In this tutorial--in order to make things simpler--we generate initial states from the basis state by simply symlinking the restart file. Given an initial state, WESTPA next runs a script to calculate the progress coordinate for that initial state.  This task is performed by <code>get_pcoord.sh</code>.  Note that this script is only called for newly-generated iniitial states; progress coordinates for trajectory segments should be calculated in <code>runseg.sh</code>.  Finally, after calculating the progress coordinate for the initial state, <code>runseg.sh</code> is called to propagate the trajectory. 
+
+In the case that trajectory segment is continued from a prior trajectory segment, only <code>runseg.sh</code> is called.
+
+
+In addition to <code>gen_istate.sh</code>, <code>get_pcoord.sh</code>, and <code>runseg.sh,</code>, a few helper scripts are used:
+
+
+=== aux_functions.py ===
+
+When progress coordinates and other data is sent to WESTPA, we pipe the information to a temporary file, which WESTPA will load.  By default, WESTPA calls <code>numpy.loadtxt</code> on these files, but other methods can be defined by the user.  In <code>aux_functions.py</code>, one such method is defined; it is used to load the atomic coordinates of Na<sup>+</sup> and Cl<sup>-</sup>.
+
+These atomic coordinates are not needed by WESTPA, and are therefore an example of auxiliary data.  WESTPA includes the ability to calculate and store such auxiliary data as the simulation is run, which is often easier than looping over iterations and segments afterwards. The choice of what auxiliary data to store is up to the user and will depend on the goals of the project and the constraints of the system.  For example, while storing atomic coordinates in the westpa data file <code>west.h5</code> is convenient, it may not be feasible for large systems.
+
+The location (module and function name) of the function for loading atomic coordinates is specified to WESTPA in <code>west.cfg</code>.
+
+=== env.sh ===
+
+This script sets environment variables that may be used across the simulation. These include the root directory for WESTPA, the root directory for the simulation, the name for the simulation, and the python executable to use. It also sets the executables for Amber; using an environment variable for this purpose makes it easier to transition code to different hardware or test different builds or flags of an MD code without editing multiple files.
+
+Make sure that your <code>$AMBERHOME</code> environment variable is correctly set and that <code>$AMBERHOME/lib</code> is in <code>$LD_LIBRARY_PATH</code>. This should be the case if you have sourced <code>amber.sh</code> from your Amber installation directory.
+
+=== init.sh ===
+
+This script initializes the WESTPA system. It copies the restart file from the end of the equilibration to <code>bstates</code>, and it copies the topology file to <code>amber_config</code>.  It removes files from previous runs and uses <code>gen_istates.sh</code> and <code>get_pcoord.sh</code> to generate initial states. This is also where the basis states and target states are defined. For this system we define the bound target state as 1.8 Å separation. Once walkers reach the bin containing this values (i.e. our first bins), they are recycled. The file <code>init.sh</code> is also where we specify the number of initial states to initialize per bin, as <code>--segs-per-state</code>.
+
+=== post_iter.sh ===
+
+This script cleans up after each iteration. WESTPA simulations can generate large numbers of files, potentially conflicting with filesystem restrictions. After each iteration, <code>post_iter.sh</code> packages the segment logs as a <code>tar</code> file.
+
+=== run.sh ===
+
+This script is used to run WESTPA.
+
+=== tar_segs.sh ===
+
+This script is used to tar segments after the WESTPA simulation has been run, in order to reduce the number of files produced. In order to allow extension of the simulation, the last segment is not tarred. Typically, it is advisable not to tar segments after each iteration (i.e. in <code>post_iter.sh</code>), while the main WESTPA process is tarring, other cores are idle, potentially wasting CPU time.
+
+
+A summary of the scripts is as follows:
 {|
 ! Input File
 ! Description
@@ -104,9 +119,6 @@ The analogous <code>md-genvel.in</code> differs only in that it does not load ve
 |-
 | get_pcoord.sh
 | calculate progress coordinate for initial states
-|-
-| west.cfg
-| WESTPA configuration
 |-
 | aux_functions.py
 | functions for loading auxilliary data
@@ -129,58 +141,6 @@ The analogous <code>md-genvel.in</code> differs only in that it does not load ve
 
 The above files are listed roughly in the order in which it is appropriate to configure them. <code>gen_istate.sh</code>, <code>get_pcoord.sh</code>, <code>runseg.sh</code>, and <code>post_iter.sh</code> are located in the <code>westpa_scripts</code> subfolder.
 
-Typically when setting up a WESTPA simulation, you will need to write these files yourself or modify the files provided in an example, such as this tutorial.
-
-=== env.sh ===
-
-This script sets environment variables that may be used across the simulation. These include the root directory for WESTPA, the root directory for the simulation, the name for the simulation, and the python executable to use. It also sets the executables for Amber; using an environment variable for this purpose makes it easier to transition code to different hardware or test different builds or flags of an MD code without editing multiple files.
-
-Make sure that your <code>$AMBERHOME</code> environment variable is correctly set and that <code>$AMBERHOME/lib</code> is in <code>$LD_LIBRARY_PATH</code>. This should be the case if you have sourced <code>amber.sh</code> from your Amber installation directory.
-
-=== gen_istates.sh ===
-
-This script generates initial states (configurations) for the simulation from the basis state stored in the <code>bstates</code> subfolder. Our system uses a single basis state containing the two ions with a separation of 9.90 Å; this script generates slight variations of this distance in order to obtain a greater variety of starting configurations.
-
-=== get_pcoord.sh ===
-
-This script calculates the progress coordinate for each of the initial states. Our progress coordinate is the distance between the Na<sup>+</sup> and Cl <sup>-</sup> ions, which we calculate using AmberTools' <code>cpptraj</code>. Note that this script is used only during initial state generation; throughout the remainder of the weighted ensemble simulation, <code>runseg.sh</code> calculates the progress coordinate.
-
-=== west.cfg ===
-
-This file defines the WESTPA configuration, including:
-* the number of dimensions of the progress coordinate
-* the number of data points per trajectory segment
-* the binning scheme and number of walkers per bin
-* the number of weighted ensemble iterations to run
-* the locations of various scripts
-
-For this system we use 22 bins as defined by [http://pubs.acs.org/doi/abs/10.1021/ct100626x Zwier, Kaus, and Chong], and 24 walkers per bin.
-
-=== aux_functions.py ===
-
-In addition to the progress coordinate, WESTPA includes the ability to calculate and store auxiliary data as the simulation is run. This is often easier than looping over iterations and segments afterwards. Since our system contains only two atoms, it is reasonable for us to store all coordinate information in the same hdf5 file as the progress coordinate. We will also store the log information including time, energy, and temperature.
-
-This file contains Python functions for loading the coordinates and other auxilliary information. The location (module and function name) of these functions is specified to WESTPA in <code>west.cfg</code>.
-
-=== runseg.sh ===
-
-This script runs individual segments, calculates and outputs their progress coordinates, and outputs auxiliary data. For each iteration and segment it generates a folder, linking to the files necessary for running Amber. For the Amber configuration file, it uses <code>sed</code> to input a random seed generated by WESTPA. It then runs Amber, calculates and outputs the progress coordinate and auxiliary data, and removes files that are no longer needed. As in <code>get_pcoord.sh</code>, the progress coordinate is calculated using AmberTools' <code>cpptraj</code>. The auxiliary coordinate dataset is also prepared using <code>cpptraj</code>, which is used to convert to trajectory to pdb format, which is processed using shell commands and output to a temporary file, from which it is read by the <code>coord_loader</code> function in <code>aux_functions.py</code>. The auxiliary log data is similarly processed using shell commands and output to a temporary file, from which it is further processed and stored by the <code>log_loader</code> function in <code>aux_functions.py</code>.
-
-=== post_iter.sh ===
-
-This script cleans up after each iteration. WESTPA simulations can generate large numbers of files, potentially conflicting with filesystem restrictions. After each iteration, <code>post_iter.sh</code> packages the segment logs as a <code>tar</code> file.
-
-=== init.sh ===
-
-This script initializes the WESTPA system. It removes files from previous runs and uses <code>gen_istates.sh</code> and <code>get_pcoord.sh</code> to generate initial states. This is also where the basis states and target states are defined. For this system we define the bound target state as 1.8 Å separation, and the unbound target state as 16.9 Å separation. Once walkers reach the bins containing these values (i.e. our first and final bins), they are recycled. <code>init.sh</code> is also one of two places where we specify the number of walkers per bin, as <code>--segs-per-state</code>.
-
-=== run.sh ===
-
-This script is used to run WESTPA.
-
-=== tar_segs.sh ===
-
-This script is used to tar segments after the WESTPA simulation has been run, in order to reduce the number of files produced. In order to allow extension of the simulation, the last segment is not tarred. Typically, it is advisable not to tar segments after each iteration (i.e. in <code>post_iter.sh</code>), while the main WESTPA process is tarring, other cores are idle, potentially wasting CPU time.
 
 == Running the simulation ==
 
@@ -217,11 +177,11 @@ and run using the command:
 
 ==== traj_segs ====
 
-This folder stores the results of the WESTPA simulation, organized by iteration and segment. This includes all files generated by <code>runseg.sh</code>, including those generated by Amber. For this system, the only files saved are <code>seg.crd</code>, <code>seg.rst</code>, and <code>seg.log</code> corresponding to the coordinates, final restart, and log. After the simulation has been run, <code>tar_segs.sh</code> may be used to reduce each iteration to a single tar file.
+This folder stores the results of the WESTPA simulation, organized by iteration and segment. This includes all files generated by <code>runseg.sh</code>, including those generated by Gromacs. For this system, the only files saved are <code>seg.trr</code>, <code>seg.edr</code>, and <code>seg.log</code> corresponding to the coordinates and velocities, energy, and log. After the simulation has been run, <code>tar_segs.sh</code> may be used to reduce each iteration to a single tar file.
 
 ==== seg_logs ====
 
-This folder stores logs from each iteration and segment. After each weighted ensemble iteration, <code>post_iter.sh</code> combines the log files from all of that iteration's segments into a single tar file.
+This folder stores logs from each iteration and segment. <code>post_iter.sh</code> has been used to combine each segment into a single tar file.
 
 ==== west.h5 ====
 
@@ -234,106 +194,188 @@ This file contains a brief log of simulation progress. As WESTPA runs, it output
 Since only 10 iterations have been run, we do not yet have enough data to analyze. Edit <code>west.cfg</code> and change <code>max_total_iterations</code> to 100. Extend using the command:
 
 <pre>./run.sh</pre>
-The simulation will automatically continue from where it left off.
 
 === Computing the association rate ===
 
-WESTPA includes several tools for analysis located in <code>$WEST_ROOT/bin</code>. In <code>init.sh</code> we specified the bin containing an Na<sup>+</sup>/Cl<sup>-</sup> distance of 1.8 Å as the bound state, and that containing a distance of 16.9 Å as the unbound state. Using <code>w_fluxanl</code>, we can calculate the flux into these target states, and from that calculate the association rate of Na<sup>+</sup>/Cl
-<sup>-</sup>. <code>w_fluxanl</code> may be run with the following commands:
+WESTPA includes a variety of tools for analysis, all of which are parallellized and may be run on a single thread, multiple processors, or across multiple nodes on a computing cluster.  WESTPA offers two modalities for analysis: (i) a set of command line tools, each designed for a specific task, and (ii) an automated, all-in-one analysis tool supporting multiple analysis schemes and interactive analyses via an "ipython"-like interface.  In this tutorial, we will use the later option, called <code>w_ipa</code>.
 
-<pre>source env.sh
-$WEST_ROOT/bin/w_fluxanl</pre>
-The script will output the flux into the target states including confidence intervals calculated using the block bootstrap method:
-
-<pre>Calculating mean flux and confidence intervals for iterations [1,101)
-target 'unbound':
-  correlation length = a tau
-  mean flux and CI   = b (c, d) tau^(-1)
-target 'bound':
-  correlation length = w tau
-  mean flux and CI   = x (y, z) tau^(-1)</pre>
-More information on how to use <code>w_fluxanl</code> can be viewed using the <code>--help</code> flag. <code>w_fluxanl</code> also stores this information in an hdf5 file, <code>fluxanl.h5</code>. Using the python libraries <code>h5py</code> and <code>pylab</code>, we can visualize this data. Open a python interpreter and run the following commands:
-
-<pre>import h5py, numpy, pylab
-fluxanl              = h5py.File('fluxanl.h5')
-flux                 = numpy.zeros(100)
-first_binding        = 100 - fluxanl['target_flux']['target_1']['flux'].shape[0]
-flux[first_binding:] = numpy.array(fluxanl['target_flux']['target_1']['flux'])
-pylab.plot(flux)
-pylab.xlabel("Iteration")
-pylab.ylabel(u"Instantaneous Flux (1/\u03c4)")
-pylab.show()</pre>
-[[_static/nacl_amber_flux_instantaneous.png]]
-
-The x-axis represents the iteration number, and the y-axis the flux into the bound state in units of τ<sup>-1</sup> during that iteration. In the above simulation, the first transition to the unbound state occurred in iteration 2, and the first transition to the bound state occurred in iteration 3. The instantaneous flux is noisy and difficult to interpret, and it is clearer to view the time evolution of the flux. Run <code>w_fluxanl</code> again, this time with the <code>--evol</code> flag:
-
-<pre>$WEST_ROOT/bin/w_fluxanl --evol</pre>
-We may plot the time evolution of flux using the following commands at a python interpreter:
-
-<pre>import h5py, numpy, pylab
-fluxanl   = h5py.File('fluxanl.h5')
-mean_flux = numpy.zeros(100)
-ci_ub     = numpy.zeros(100)
-ci_lb     = numpy.zeros(100)
-first_binding             = 100 - fluxanl['target_flux']['target_1']['flux_evolution']['expected'].shape[0]
-mean_flux[first_binding:] = numpy.array(fluxanl['target_flux']['target_1']['flux_evolution']['expected'])
-ci_lb[first_binding:]     = numpy.array(fluxanl['target_flux']['target_1']['flux_evolution']['ci_lbound'])
-ci_ub[first_binding:]     = numpy.array(fluxanl['target_flux']['target_1']['flux_evolution']['ci_ubound'])
-pylab.plot(mean_flux, 'b', ci_lb, 'g', ci_ub, 'r')
-pylab.xlabel("Iteration")
-pylab.ylabel("Mean Flux (1/\u03c4)")
-pylab.show()</pre>
-[[_static/nacl_amber_flux_evolution.png]]
-
-We can see that the flux has plateaued, indicating that the simulation has reached steady-state conditions. When calculating the rate, we discard the portion of data during which the system is equilibrating, using only portion over which the rates are steady and converging. We may calculate the rate using only the last 50 iterations:
+Analysis schemes are defined in the WESTPA configuration file <code>west.cfg</code>.  At the bottom of <code>west.cfg</code>, you should see a section similar to the following:
 
 <pre>
-$WEST_ROOT/bin/w_fluxanl --first-iter 50
+  analysis:
+     directory: ANALYSIS                
+     kinetics:                          
+       step_iter: 10
+       evolution: cumulative
+       extra: [ 'disable-correl' ]
+     analysis_schemes:                  
+       TEST:
+         enabled: True
+         bins:
+           - type: RectilinearBinMapper
+             boundaries: 
+               - [0.0,2.8,15.9,'inf']
+         states:
+           - label: unbound
+             coords: 
+               - [15.9] 
+           - label: bound
+             coords: 
+               - [0]
+</pre>
 
-Calculating mean flux and confidence intervals for iterations [50,101)
-target 'unbound':
-  correlation length = 0 tau
-  mean flux and CI   = 1.149779e-01 (1.094747e-01,1.209451e-01) tau^(-1)
-target 'bound':
-  correlation length = 0 tau
-  mean flux and CI   = 3.054023e-03 (2.378604e-03,3.863012e-03) tau^(-1)</pre>
-Your output should be within an order of magnitude. Since τ for our simulation was 0.5 ps, in order to determine the association rate in units of ps
-<sup>-1</sup>, the flux should be multiplied by 2, giving an association rate of 6.1 x 10<sup>-3</sup> ps<sup>-1</sup> with a 95% CI of 4.7 x10<sup>-3</sup> to 7.7 x10<sup>-3</sup>. In order to obtain a more precise association rate, we would need to run more iterations of the simulation, which may be done by editing <code>west.cfg</code>.
+The <code>w_ipa</code> tool will analyze the simulation by figuring out which bin each trajectory segment exists in, at each time point. Then the tool will calculate fluxes and estimate rate constants between the states. Options regarding this analysis should be specified in the WESTPA configuration file <code>west.cfg</code>, as exemplified above.  
+
+{|
+! Option
+! Description
+|-
+| <code>directory</code>
+| Specifies the directory where analysis files are stored  
+|-
+| <code>analysis_schemes</code>
+| Under this subheading, one or more "analysis schemes" may be specified; each analysis scheme comprises a set of analysis parameters. Using multiple analysis schemes is a convenient way to test out the effect of different parameters on your results.
+|-
+| <code>bins</code>
+| Here we specify binning parameters for analysis of the simulation, which may be the same or different from binning parameters used during the course of the weighted ensemble simulation.  Both the type of bin mapper and bin boundaries should be specified.   
+|-
+| <code>states</code>
+| Here we specify states, which are defined as collections of one or more bins.  During the analysis, rate constants and fluxes will be calculated from each state to every other state.  Often times, you may want the states to correpond to a physically meaningful partition of the state space, such as bound and unbound states.  Each state should have a label.  Boundaries of the state are specified using a list of coordinates; each of these coordinates is assigned to a bin, as defined in the <code>bins</code> section of the yaml file, under <code>analysis_schemes</code>.  Each bin to which a coordinate is assigned is then a member of the state being defined.  For example, <code>- [0,1]</code> would specify that all bins including progress coordinates 0 or 1 would be included in the corresponding state.
+|-
+| <code>kinetics</code>
+| Options specific to analyzing the kinetics
+|-
+| <code>step_iter</code>
+| When analyzing and averaging kinetic data, skip ahead in blocks of the specified number of WE iterations.
+|-
+| <code>evolution</code>
+| Specify how to average kinetic data.  Here, we cumulatively average.
+|}
+
+Parameters may be specified globally or for each analysis scheme individually.  In the example at hand, the options under the keyword <code>kinetics</code> are applied to every analysis scheme (though here we only have one analysis scheme).  Alternatively, the same options could be specified under each analysis scheme.
+
+To run the analysis, simply run <code>w_ipa</code> from the simulation directory.  <code>w_ipa</code> will automatically perform analyses that need to be performed or load up the analysis files if they have already been completed.  After running the analyses, <code>w_ipa</code> will drop you to an <code>ipython</code>-like interactive python interpreter.  From here, you have access to WESTPA datasets and a variety of analysis routines through the <code>w</code> object.
+
+We can plot the cumulatively averaged flux into the bound state using the built-in terminal-based plotter of <code>w_ipa</code>.  First, we will check what state index should be passed to the plotting function.  To check the state labels and their corresponding indices, type the following command:
+
+<pre>
+In [1]: w.state_labels
+
+Out [1]:
+State labels and definitions!
+0: bound
+1: unbound
+2: Unknown
+</pre>
+
+We can see that the bound state corresponds to index 0.  Therefore, to plot the flux into the bound state, type:
+
+<pre>
+w.current.direct.target_flux_evolution.plot(0)
+</pre>
+
+[[_static/nacl_amber_flux_evolution_terminal.png]]
+
+The x-axis represents the iteration number, and the y-axis represents the flux into the bound state in units of τ<sup>-1</sup>.  
+
+Alternatively, we can plot the flux into the bound state using <code>pyplot</code>:
+
+<pre>
+import matplotlib.pyplot as pyplot
+pyplot.plot(w.direct['target_flux_evolution']['expected'][:,0], color='black')
+pyplot.plot(w.direct['target_flux_evolution']['ci_lbound'][:,0], color='gray')
+pyplot.plot(w.direct['target_flux_evolution']['ci_ubound'][:,0], color='gray')
+pyplot.xlabel('Iteration')
+pyplot.ylabel(u'Mean Flux (1/\u03c4)')
+pyplot.show()
+</pre>
+
+[[_static/nacl_amber_flux_evolution_pyplot.png]]
+
+We can see that the flux has plateaued, indicating that the simulation has reached steady-state conditions.  When calculating the rate, we discard the portion of data during which the system is equilibrating, using only the portion over which the rates are steady and converging.  We may calculate the rate using only the last 50 iterations. To do so, exit <code>w_ipa</code> and add another line to <code>west.cfg</code>, under the <code>kinetics</code> section of <code>analysis</code>:
+
+<pre>
+     kinetics:                          
+       step_iter: 10
+       first_iter: 50 ##<<< add this to start the analysis at iteration 50. 
+       evolution: cumulative
+       extra: [ 'disable-correl' ]
+</pre>
+
+Then run <code>w_ipa</code> again.  To see the final flux into the bound state, type the following from the <code>w_ipa</code> interactive interpreter:
+
+<pre>
+In [1]: w.current.direct.target_flux_evolution
+
+Out [1]:
+target_flux_evolution data:
+bound: mean=1.466026797833245e-02 CI=(1.286366529600176e-02, 1.656786609100170e-02) * tau^-1
+unbound  : mean=1.291222773983755e-01 CI=(1.224936915710897e-01, 1.350780659287130e-01) * tau^-1
+To access data, index via the following names:
+['ci_lbound', 'ci_ubound', 'corr_len', 'error', 'expected', 'iter_start', 'iter_stop', 'name', 'plot', 'raw', 'sterr']
+</pre>
+
+Your output should be within an order of magnitude.  Since τ for our simulation was 0.5ps, in order to determine the association rate in units of ps<sup>-1</sup>, the flux should be multiplied by 2, giving an association rate of 2.9×10<sup>-2</sup> ps<sup>-1</sup> with a 95% CI of 2.6×10<sup>-2</sup> ps<sup>-1</sup> to 3.3×10<sup>-2</sup> ps<sup>-1</sup>. In order to obtain a more precise association rate constant, we could try running more iterations of the simulation, which may be done by editing west.cfg.
+
 
 === Visualizing a selected pathway ===
 
-Westpa includes the tools <code>w_succ</code> and <code>w_trace</code> to make concatenating the segments for one of your completed pathways straightforward. Both <code>w_succ</code> and <code>w_trace</code> are located in <code>$WEST_ROOT/bin</code>.
+The tool <code>w_ipa</code> also includes methods to make concatenating segments for one of your completed pathways straightforward.  If it is not already open, run <code>w_ipa</code>. From the prompt, type the following:
 
-First use <code>w_succ</code> by entering into the command line from your simulation root directory:
+<pre>
+s = w.current.successful_trajectories
+s[(2,0)]
+</pre>.
 
-<pre>source env.sh
-$WEST_ROOT/bin/w_succ</pre>
-<code>w_succ</code> will output a list of every completed pathway, listed by its iteration and segment ids. The target state each pathway has reached may be determined from the final value of the progress coordinate. Pick any set of completed iteration and segment ids and use them with the <code>w_trace</code> tool. For example, if iteration 17 segment 2 is a completed pathway, run:
+This will return a list of the segment indices for each segment that successfully transitioned from the initial state to the bound state.  You can check the state labels by typing <code>w.state_labels</code> from the <code>w_ipa</code> prompt.  Here, the initial state is 'Unknown' because we did not give it a state label in the file <code>west.cfg</code>.
 
-<pre>$WEST_ROOT/bin/w_trace 17:2</pre>
-<code>w_trace</code> will output a text file named <code>traj_17_2_trace.txt</code> listing the iteration and segment ids for the chain of continuing segments leading up to the successful completion of your simulation. This file includes the iteration, seg_id, weight, wallclock time, CPU time, and final progress coordinate value for each segment comprising the trajectory. The first line, listed as iteration 0, includes the initial state ID. The same information is stored in hdf5 format in the outfile <code>trajs.h5</code>.
+Next, trace the trajectory's history using the method <code>w.trace</code>. For example, if segment 476 was successful, type <code>t = w.trace(476)</code>.
 
-By combining the information in this file with the coordinates stored in <code>west.h5</code>, we can generate a complete trajectory viewable using [http://www.ks.uiuc.edu/Research/vmd Visual Molecular Dynamics] using the script <code>cat_trajectory.py</code>, included in the <code>westpa_scripts</code> subfolder:
+Using atomic coordinates stored in <code>west.h5</code>, we can generate a complete trajectory viewable using [http://www.ks.uiuc.edu/Research/vmd Visual Molecular Dynamics]. To do so, we may use the module <code>utils.py</code>, included in the example simulation directory:
 
-<pre>import h5py, numpy, sys
+<pre>#!/usr/bin/env python
+import numpy
 
-infile = numpy.loadtxt(sys.argv[1], usecols = (0, 1))
-west   = h5py.File('west.h5')
-coords = []
-for iteration, seg_id in infile[1:]:
-    iter_key = "iter_{0:08d}".format(int(iteration))
-    SOD      = west['iterations'][iter_key]['auxdata']['coord'][seg_id,1:,0,:]
-    CLA      = west['iterations'][iter_key]['auxdata']['coord'][seg_id,1:,1,:]
-    coords  += [numpy.column_stack((SOD, CLA))]
-with open(sys.argv[1][:-4] + ".xyz", 'w') as outfile:
-    for i, frame in enumerate(numpy.concatenate(coords)):
-        outfile.write("2\n")
-        outfile.write("{0}\n".format(i))
-        outfile.write("SOD {0:9.5f} {1:9.5f} {2:9.5f}\n".format(
-          float(frame[0]), float(frame[1]), float(frame[2])))
-        outfile.write("CLA {0:9.5f} {1:9.5f} {2:9.5f}\n".format(
-          float(frame[3]), float(frame[4]), float(frame[5])))</pre>
-This script takes <code>w_trace</code> output as a command line argument, loads the iteration and segment IDs, loads the coordinates for each segment from west.h5, and saves the results into an xyz file viewable using VMD http://www.ks.uiuc.edu/Research/vmd.
+class TrajWriter(object):
+    '''
+    A class for writing out trajectory traces as an xyz file, for subsequent
+    visualization.
+    '''
+    def __init__(self, trace, w, filename='trace.xyz'):
+        self.trace = trace
+        self.w = w
+        self.filename = filename
+        self._write()
+
+    def _get_coords(self, iteration, seg_id):
+        self.w.iteration = iteration
+        coords = self.w.current.auxdata['coord'][seg_id]
+        return coords
+
+    def _write(self):
+        all_coords = []
+        starting_iteration = self.w.iteration 
+        for i, iteration in enumerate(self.trace.iteration):
+            seg_id = self.trace.seg_id[i]
+            coords = self._get_coords(iteration, seg_id)
+            # The last timepoint of one iteration is the same as the first
+            # timepoint of the last, so skip the last timepoint of each 
+            # iteration
+            coords = coords[:-1]
+            all_coords.append(coords)
+        self.w.iteration = starting_iteration
+        all_coords = numpy.concatenate(all_coords)
+        with open(self.filename, 'w') as outfile:
+            for i, frame in enumerate(all_coords):
+                outfile.write("2\n")
+                outfile.write("{0}\n".format(i))
+                outfile.write("SOD {0:9.5f} {1:9.5f} {2:9.5f}\n".format(
+                  float(frame[0,0]), float(frame[0,1]), float(frame[0,2])))
+                outfile.write("CLA {0:9.5f} {1:9.5f} {2:9.5f}\n".format(
+                  float(frame[1,0]), float(frame[1,1]), float(frame[1,2])))
+</pre>
+
+Load this module into <code>w_ipa</code> by typing <code>from utils import TrajWriter</code> at the interactive prompt. Then type <code>TrajWriter(t,w)</code> to write the trajectory to a file named <code>trace.xyz</code>.
 ------------
 == Useful links ==
 
