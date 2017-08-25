@@ -6,35 +6,65 @@ Updated with WESTPA version 1.0 beta and Amber 14
 
 == Overview ==
 
-Requirements: ~1 hr wallclock time on an 8-core Intel Westmere node (one walker per core); ~1.2 GB disk space
+Requirements: ~36 hr wallclock time on a 4-core, 3.0 GHz Intel Xeon node (one walker per core); ~18 GB disk space
 
 In this introductory tutorial we will use the weighted ensemble strategy to simulate Na<sup>+</sup>/Cl<sup>-</sup> association in TIP3P explicit solvent. The system consists of single Na<sup>+</sup> and Cl<sup>-</sup> ions modeled with the Joung and Cheatham ion parameters<ref>I. S. Joung and T. E. Cheatham. "Determination of alkali and Halide Monovalent Ion Parameters for Use in Explicitly Solvated Biomolecular Simulations" J.Phys. Chem. 2008. 112, 9020-9041.</ref>, using the distance between the two ions as the progress coordinate. [http://ambermd.org Amber] will be used to run the molecular dynamics, and familiarity with it is a prerequisite (see [http://ambermd.org/tutorials tutorials]). Basic knowledge of python and bash scripting is also necessary.
 
-The first step is to set up a directory containing the necessary Amber and WESTPA files. A working example directory can be found at <code>westpa/lib/examples/nacl_amb</code>. Copy that directory to a new location outside of your WESTPA installation.
+== Choosing Weighted Ensemble Parameters ==
+
+Running a successful weighted ensemble (WE) simulations involves the choice of a number of parameters.  In addition to usual simulation concerns, such as what force field to use, WE simulations depend on one or more progress coordinates, the resampling interval, the binning scheme, and the number of trajectories per bin.
+
+* Progress coordinate: A coordinate that tracks the progress of the system toward on or more target states. Examples could include the distance between two binding partners, an RMSD from a reference structure, the radius of gyration, or a backbone dihedral angle.  More than one progress coordinate may be combined, if desired.
+* Resampling interval: Commonly denoted τ, the resampling interval indicates the time between combination/replication events.
+* Binning scheme: The binning scheme defines a partition of the progress coordinate(s).  The WE alogorithm performs combination/replication events to achieve some target number of trajectories per bin, and trajectores that are in the same bin may be combined. Commonly, bins are spaced more finely on steep energetic barriers, in order to give the system more chances to climb over the barrier.
+* Number of trajectories per bin:  The WE algorithm performs replication/combination events to maintain this number of trajectories.
+
+Thus, a common question when setting up a WE simulation is: what parameters should I choose?  While automated procedures are under development, good parameters can often be chosen by using one's chemical untuition.  For example, since we wish to simulate the association of Na<sup>+</sup> and Cl<sup>-</sup>, a natural choice of progress coordinate is the distance between the ions. One might imagine that the energetic barriers to association become steepest as the ions displace water molecules of the first and second hydration shells, so we will use a binning scheme that becomes finer as the ions approach each other.  Given the size of the ions, we also have an idea of the distance (in progress-coordinate space) the ions can move per unit time, giving us a starting place for the choice of the resampling interval (e.g., something on the order of ps); ideally, most trajectories will not move through more than one or two bins per iteration.
+
+Since we are only concerned with the association of Na<sup>+</sup> and Cl<sup>-</sup>, we will perform a ''steady-state'' simulation, in which trajectories are ''recycled'' after reaching the bound state.  That is, trajectories that reach the bound state will be restarted from our initial (unbound) state, enabling us to focus computational power on the direction of interest.  To recycle simulations at the bound state, we need to define the bound state before starting the WE simulation.
+
+== Defining the bound state ==
+
+For some systems, the definition of a target state may be straightforward.  For example, if a crystal structure is available for the bound state of a protein complex, we might say that any conformations within reasonable deviation of that crystal structure are bound. In our case, the position of the bound free energy basin may be sensitive to the choice of ion parameters, so we will perform a quick standard simulation in order to determine the position.
+
+In your WESTPA installation directory, referred to from hereon as <code>$WEST_ROOT</code>, find the directory <code>nacl_amb</code> in <code>lib/examples</code>.  This directory contains all the files needed for this tutorial. Make a copy of <code>nacl_amb</code> somewhere outside of your WESTPA installation, in order to keep the installation clean.  Inside <code>nacl_amb</code>, you will find a subdirectory named <code>bound_state_definition</code>.  This directory contains the scripts and files for a fairly typical simulation procedure:  
+
+*<code>1_leap</code>: Here, we prepare initial coordinates for the system.  As a guess of the location of the bound state, we start with the Na<sup>+</sup> and Cl<sup>-</sup> ions positioned at bottom of the well of the Lennard-Jones potential between the ions, which can be deduced from the ion parameters specified by Joung and Cheatham.<ref>I. S. Joung and T. E. Cheatham. "Determination of alkali and Halide Monovalent Ion Parameters for Use in Explicitly Solvated Biomolecular Simulations" J.Phys. Chem. 2008. 112, 9020-9041.</ref> If you haven't already, change directories to <code>1_leap</code>, and after making sure that Amber is in your <code>$PATH</code>, run the script <code>run.sh</code> to build a topology file and solvate the system.
+
+*<code>2_min</code>: Next we minimize the system. Change directories to <code>2_min</code> and run <code>run.sh</code> to perform an energy minimization.
+
+*<code>3_eq1</code>: Now perform a 20 ps NVT equilibration, with restraints on the ions.  Change directories to <code>3_eq1</code> and run <code>run.sh</code>.
+
+*<code>4_eq2</code>: Next, obtain the desired density and relax the water molecules using a 1 ns NPT equilibration, again with restraints on the ions. Change directories to <code>4_eq2</code> and run <code>run.sh</code>. If you have pmemd.cuda installed on your system, you can dramatically reduce the time to complete this equilibration by modifying <code>run.sh</code> to use that executable.
+
+*<code>5_run</code>: Finally we are ready to take the restraints off the ions and allow them to relax within the bound state.  Change directories to <code>5_run</code> and call <code>run.sh</code> to perform an unrestrained NVT simulation for 1 ns.  After the simulation completes, call <code>analyze.sh</code>.  This script uses cpptraj to calculate the distance between the ions, and then the script produces an estimate of the probability density as a function of the inter-ionic distance. You will need Python libraries such as matplotlib and numpy to run the script; these are available through anaconda, which should already be installed along with WESTPA. Examine the output from the script, <code>probability_distribution.pdf</code>, and determine the location of the minimum.  There is a chance that the ions unbound during the simulation; if this occured for you, you will need to rerun the simulation until the ions stay bound.
+
+== Preparing the WESTPA Configuration ==
+
+Now we are ready to decide upon the weighted ensemble parameters, which are specified in the configuration file <code>west.cfg</code>.
+
+Begin by examining the file <code>west.cfg</code>, which is found in <code>nacl_amb</code> directory.
+
+This file defines the WESTPA configuration, including:
+* the number of dimensions of the progress coordinate
+* the number of data points per trajectory segment
+* the binning scheme and number of trajectories per bin
+* the number of weighted ensemble iterations to run
+* the locations of various scripts that WESTPA needs to execute the simulation
+
+For this system, the progress coordinate will be the distance between the Na<sup>+</sup> and Cl<sup>-</sup> ions, so the progress coordinate is one-dimensional. For the binning scheme, we will place bin boundaries between the position of bound probability maximum, at which trajectories will be recycled, and the unbound state.  Here, we define the unbound state as >10 Å separation, which is (somewhat arbitrarily) taken to be the point at which the ions no longer interact to an appreciable extent.  We space bin boundaries more finely near the bound state to help the system climb the energetic barriers imposed by the hydration shells. We will start by using 5 trajectories per bin; this gives the system a few chances to progress to a new bin during each iteration, while not requiring an undue amount of computational power. While we do not need to set the resampling interval τ--it is determined by the input files passed to the dynamics engine--it is helpful to consider now what this interval will be.  For this tutorial, we choose 5 ps, which is long enough for some but usually not all trajectories to progress to a new bin. During each iteration we will collect 51 datapoints (50 datapoints plus the initial point, which should be the same as the final timepoint from the previous iteration), giving our data 100 fs time resolution.
+
+Note that our bins are based loosely on those defined by Zwier, Kaus, and Chong<ref>M. C. Zwier, J. W. Kaus, and L. T. Chong. Efficient Explicit-Solvent Molecular Dynamics Simulations of Molecular Association Kinetics: Methane/Methane, Na+/Cl-, Methane/Benzene, and K+/18-Crown-6 Ether. JCTC, 2011. 7, 1189-1197</ref>; see this paper for more information on choosing weighted ensemble parameters.
 
 == Preparing the system for simulation ==
-Before starting the weighted ensemble simulation, we will prepare a system that includes Na<sup>+</sup>, Cl<sup>-</sup>, and TIP3P waters. Following minimization and equilibration, this system will become a "basis state" for the WESTPA simulation, i.e., the system will be used to start new trajectories.  If you wish to skip the minimization and equilibration, you may proceed directly to the next section; completed output files are provided in the example directory.
+Before starting the weighted ensemble simulation, we will prepare a system that includes Na<sup>+</sup>, Cl<sup>-</sup>, and TIP3P waters, with the ions in the "unbound" state. Following minimization and equilibration, this system will become a "basis state" for the WESTPA simulation, i.e., the system will be used to start new trajectories.  If you wish to skip the minimization and equilibration, you may proceed directly to the next section; completed output files are provided in the example directory.
 
-Scripts and input files for each step of preparing the system are provided in <code>nacl_amb/prep</code>. Begin by examining the files in <code>1_leap</code>. The file <code>nacl_no_solvent.pdb</code> contains the initial atomic coordinates for the Na<sup>+</sup> and Cl<sup>-</sup>; such a file can be generated by hand or using a variety of modeling utilities.  The file <code>tleap.in</code> is an input file for the amber utility <code>tleap</code>:
+Scripts and input files for each step of preparing the system are provided in <code>nacl_amb/prep</code>: 
 
-<pre>
-source leaprc.water.tip3p
-loadAmberParams frcmod.ionsjc_tip3p
-system = loadpdb ./nacl_no_solvent.pdb
-SolvateOct system TIP3PBOX 12.0
-
-SaveAmberParm   system nacl.parm7 nacl.rst
-SavePDB         system nacl_solvated.pdb
-quit
-</pre>
-
-These commands instruct <code>tleap</code> to use TIP3P waters with the Joung and Cheatham ion parameters, to solvate the system in a trunacated octahedral box with 12 Å minimum clearance between the solute and the box boundaries, and to save topology (<code>.parm7</code>), restart (<code>.rst</code>), and PDB files for the complete system.  The PDB file is not necessary, but may be useful for visualizing the system.  To run <code>tleap</code>, execute the following code from inside the <code>1_leap</code> directory: <code>tleap -f tleap.in</code>.
-
-Now that you have atomic coordinates generated for the molecular system, change directories to <code>../2_min</code>, where we will minimize the energy of the system.  In this directory, you will find <code>2_min.in</code>, which is an input file for <code>sander</code>. This file instructs <code>sander</code> to minimize the system.  To restrain the Na<sup>+</sup> and Cl<sup>-</sup> ions to their initial positions, we apply harmonic restraints with a very steep potential (100 kcal mol<sup>-1</sup> Å<sup>-1</sup>); here, minimization of the solute is not a concern, as each ion comprises a single atom. Run the minimization by calling the script <code>minimize.sh</code>.
-
-After minimizing the system, the next step is to heat the system and equilibrate in the NVT ensemble.  Change directories to <code>../3_eq1</code>, where scripts and input files for this process are found.  The file <code>3_eq1.in</code> is an input file for <code>pmemd</code> (or <code>sander</code>).  We apply a Langevin thermostat, which is the same as we will apply for the main weighted ensemble simulation.  Also note the inclusion of harmonic restraints to hold the solute at the desired initial separation. Open the file <code>run_eq.sh</code> and edit the Amber binary to suit your preference; <code>pmemd</code> is specified by default. Run the equilibration by calling <code>run_eq.sh</code>.
-
-The final step in preparing the system is a 1 ns NPT equilibration to allow the waters to relax and to bring the system to the desired pressure; for other systems, you will likely need to equilibrate the solvent (without restraints) in an additional round of equilibration, but here the solute only consists of single atoms.  As in the previous equilibration, we apply a Langevin thermostat and include harmonic restraints on the solute positions.  In addition, we now include a Berendsen barostat to bring the system pressure to 1 bar. Change directories to <code>../4_eq2</code>, where scripts and input file for the final round of equilibration are found. Open the file <code>run_eq.sh</code> and edit the Amber binary to suit your preference. As before, <code>pmemd</code> is specified by default; if you have the CUDA version of pmemd installed, you may wish to instead specify that executable, in order to more quickly finish the 1 ns run.
+*<code>1_leap</code> Begin by examining the files in <code>1_leap</code>. The file <code>nacl_no_solvent.pdb</code> contains the initial atomic coordinates for the Na<sup>+</sup> and Cl<sup>-</sup>, which are separated by 10 Å; such a file can be generated by hand or using a variety of modeling utilities. Call <code>run.sh</code> from the command line, which will use tleap to solvate the system and make a topology file. 
+*<code>2_min</code> Next we perform an energy minimization to prepare for equilibration.  Change directories to <code>2_min</code> and call <code>run.sh</code> to perform the minimization.  Note that very stiff restraints are applied to hold the Na<sup>+</sup> and Cl<sup>-</sup> ions at the desired distance, which should be fine given that the ions have no internal degrees of freedom.
+*<code>3_eq1</code> Now that we have a minimized system, we heat the system in a 20 ps NVT equilibration.  Change directories to <code>3_eq1</code> and call <code>run.sh</code> to perform the equilibration. We apply a Langevin thermostat, which is the same as we will apply for the main weighted ensemble simulation.
+*<code>4_eq2</code> Next we perform to 1 ns NPT equilibration to bring the system to the desired pressure and relax the water molecules.  Change directories to <code>4_eq2</code> and call <code>run.sh</code> to perform the equilibration. While the kinetic energy of the ions may be artificially low due to the high restraint potentials, this should quickly equilibrate during the production run, given the small size of the ions. Therefore, we will not perform an additional, unrestrained equilibration.
 
 At this point, the system is equilibrated and ready for simulation with WESTPA.  The necessary input files will be copied over from the <code>prep</code> directory when you call <code>init.sh</code>, which will be detailed below.
 
@@ -44,20 +74,6 @@ Next, we will prepare input file for the Amber dynamics program (<code>pmemd</co
 
 Several settings in this configuration file are important to WESTPA. First is the segment duration, τ, which is equal to the timestep times the number of steps. The appropriate τ depends on the system and progress coordinate, and for this system we have chosen 5.0 ps. For information on choosing τ, see the [[Guide to Choosing WE Parameters]] and the publication on which this tutorial is based.<ref>M. C. Zwier, J. W. Kaus, and L. T. Chong. Efficient Explicit-Solvent Molecular Dynamics Simulations of Molecular Association Kinetics: Methane/Methane, Na+/Cl-, Methane/Benzene, and K+/18-Crown-6 Ether. JCTC, 2011. 7, 1189-1197</ref> The second setting of particular importance to WESTPA is the use of a stochastic thermostat; here we use the Langevin thermostat. WESTPA requires a stochastic element such that trajectories branched from a common point diverge. In order to ensure that this occurs, it is also necessary to set the random seed to a different value for each segment. Setting the random seed based on the time, as is common for brute-force simulations, may cause problems as simulations started simultaneously from the same parent will not diverge. For an explanation of other settings, please see the annotated version of the file, <code>md.in.annoted</code>.
 
-== Preparing the WESTPA Configuration ==
-
-Weighted ensemble parameters are specified in the configuration file <code>west.cfg</code>.
-
-Begin by examining the file <code>west.cfg</code>, which is found in <code>nacl_amb</code> directory.
-
-This file defines the WESTPA configuration, including:
-* the number of dimensions of the progress coordinate
-* the number of data points per trajectory segment
-* the binning scheme and number of walkers per bin
-* the number of weighted ensemble iterations to run
-* the locations of various scripts that WESTPA needs to execute the simulation
-
-For this system we use 22 bins as defined by Zwier, Kaus, and Chong<ref>M. C. Zwier, J. W. Kaus, and L. T. Chong. Efficient Explicit-Solvent Molecular Dynamics Simulations of Molecular Association Kinetics: Methane/Methane, Na+/Cl-, Methane/Benzene, and K+/18-Crown-6 Ether. JCTC, 2011. 7, 1189-1197</ref> and 5 walkers per bin.  
 
 == Preparing for dynamics propagation ==
 
