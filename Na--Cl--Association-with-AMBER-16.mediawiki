@@ -229,11 +229,11 @@ Analysis schemes are defined in the WESTPA configuration file <code>west.cfg</co
          bins:
            - type: RectilinearBinMapper
              boundaries: 
-               - [0.0,2.8,14.98,'inf']
+               - [0.0,2.6,10.0,'inf']
          states:
            - label: unbound
              coords: 
-               - [15] 
+               - [10.1] 
            - label: bound
              coords: 
                - [0]

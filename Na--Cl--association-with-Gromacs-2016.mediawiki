@@ -6,74 +6,122 @@ Updated with WESTPA version 1.0 beta and Gromacs 2016.3
 
 == Overview ==
 
-Requirements: ~1 hr wallclock time on an 8-core Intel Westmere node (one walker per core); ~1.2 GB disk space
+Requirements: ~36 hr wallclock time on a 4-core, 3.0 GHz Intel Xeon node (one walker per core); ~18 GB disk space
 
-In this tutorial we will use the steady-state weighted ensemble approach to simulate Na<sup>+</sup>/Cl<sup>-</sup> association in Generalized Born implicit solvent. The system consists of single Na<sup>+</sup> and Cl<sup>-</sup> ions modeled with the [http://mackerell.umaryland.edu/charmm_ff.shtml CHARMM force field], using the distance between the two ions as the progress coordinate. [http://www.gromacs.org Gromacs] will be used to run the molecular dynamics, and familiarity with it is a prerequisite (see [http://www.gromacs.org/Documentation/Tutorials tutorials]). Basic knowledge of python and bash scripting is also necessary.
+In this introductory tutorial we will use the weighted ensemble strategy to simulate Na<sup>+</sup>/Cl<sup>-</sup> association in TIP3P explicit solvent. The system consists of single Na<sup>+</sup> and Cl<sup>-</sup> ions modeled with the Joung and Cheatham ion parameters<ref>I. S. Joung and T. E. Cheatham. "Determination of alkali and Halide Monovalent Ion Parameters for Use in Explicitly Solvated Biomolecular Simulations" J.Phys. Chem. 2008. 112, 9020-9041.</ref>, using the distance between the two ions as the progress coordinate. [http://www.gromacs.org Gromacs] will be used to run the molecular dynamics, and familiarity with it is a prerequisite. Basic knowledge of python and bash scripting is also necessary.
 
-The first step is to set up a directory containing the necessary Gromacs and WESTPA files. A working example directory can be found at <code>westpa/lib/examples/nacl_gmx</code>.
+== Choosing Weighted Ensemble Parameters ==
 
-== Preparing the Gromacs files ==
+Running a successful weighted ensemble (WE) simulations involves the choice of a number of parameters.  In addition to usual simulation concerns, such as what force field to use, WE simulations depend on one or more progress coordinates, the resampling interval, the binning scheme, and the number of trajectories per bin.
 
-{|
-! Input File
-! Description
-|-
-| nacl.top
-| topology
-|-
-| nacl.tpr
-| binary topology
-|-
-| md-genvel.mdp
-| configuration for initial segments
-|-
-| md-continue.mdp
-| configuration for continuations
-|}
+* Progress coordinate: A coordinate that tracks the progress of the system toward on or more target states. Examples could include the distance between two binding partners, an RMSD from a reference structure, the radius of gyration, or a backbone dihedral angle.  More than one progress coordinate may be combined, if desired.
+* Resampling interval: Commonly denoted τ, the resampling interval indicates the time between combination/replication events.
+* Binning scheme: The binning scheme defines a partition of the progress coordinate(s).  The WE alogorithm performs combination/replication events to achieve some target number of trajectories per bin, and trajectores that are in the same bin may be combined. Commonly, bins are spaced more finely on steep energetic barriers, in order to give the system more chances to climb over the barrier.
+* Number of trajectories per bin:  The WE algorithm performs replication/combination events to maintain this number of trajectories.
 
-The above files are included in the <code>gromacs_config</code> subfolder of the example directory, and should be familiar to Gromacs users. Note that two configuration files are present. <code>md-genvel.mdp</code> is used for initial segments, in which it is necessary to generate initial velocities, and <code>md-continue.mdp</code> is used for continuations, in which velocities are inherited from the parent segment.
+Thus, a common question when setting up a WE simulation is: what parameters should I choose?  While automated procedures are under development, good parameters can often be chosen by using one's chemical untuition.  For example, since we wish to simulate the association of Na<sup>+</sup> and Cl<sup>-</sup>, a natural choice of progress coordinate is the distance between the ions. One might imagine that the energetic barriers to association become steepest as the ions displace water molecules of the first and second hydration shells, so we will use a binning scheme that becomes finer as the ions approach each other.  Given the size of the ions, we also have an idea of the distance (in progress-coordinate space) the ions can move per unit time, giving us a starting place for the choice of the resampling interval (e.g., something on the order of ps); ideally, most trajectories will not move through more than one or two bins per iteration.
 
-=== md-continue.mdp ===
+Since we are only concerned with the association of Na<sup>+</sup> and Cl<sup>-</sup>, we will perform a ''steady-state'' simulation, in which trajectories are ''recycled'' after reaching the bound state.  That is, trajectories that reach the bound state will be restarted from our initial (unbound) state, enabling us to focus computational power on the direction of interest.  To recycle simulations at the bound state, we need to define the bound state before starting the WE simulation.
 
-<pre>;   0.5 ps NVT production with Langevin thermostat and GB implicit solvent
-#################################### INPUT ####################################
-ld_seed     = RAND      ; Use random seed from WESTPA
-################################# INTEGRATOR ##################################
-integrator  = sd        ; Langevin thermostat
-dt          = 0.002     ; Timestep (ps)
-nsteps      = 250       ; Simulation duration (timesteps)
-nstcomm     = 250       ; Center of mass motion removal interval
-comm_mode   = linear    ; Center of mass motion removal mode
-################################## ENSEMBLE ###################################
-ref_t       = 300       ; System temperature (K)
-tau_t       = 2.0       ; Thermostat time constant (ps)
-tc_grps     = system    ; Apply thermostat to complete system
-############################## IMPLICIT SOLVENT ###############################
-implicit_solvent = GBSA ; Generalized Born implicit solvent
-gb_algorithm     = HCT  ; Hawkins-Cramer-Truhlar radii calculation
-rgbradii         = 0.0  ; Cutoff for Born radii calculation (A)
-########################### NONBONDED INTERACTIONS ############################
-cutoff_scheme = group   ; Method of managing neighbor lists
-pbc           = no      ; Periodic boundary conditions disabled
-coulombtype   = cut-off ; Calculate coulomb interactions using cutoff
-rcoulomb      = 0.0     ; Coulomb cutoff of infinity
-vdw_type      = cut-off ; Calculate van der Waals interactions using cutoff
-rvdw          = 0.0     ; Van der Waals cutoff of infinity
-rlist         = 0.0     ; Neighbor list cutoff
-nstlist       = 0       ; Do not update neighbor list
-################################### OUTPUT ####################################
-nstlog        = 50      ; Log output interval (timesteps)
-nstenergy     = 50      ; Energy output interval (timesteps)
-nstcalcenergy = 50      ; Energy calculation interval (timesteps)
-nstxout       = 50      ; Trajectory output interval (timesteps)
-nstvout       = 50      ; Velocity outout interval (timesteps)
-nstfout       = 50      ; Force output interval (timesteps)</pre>
-Several settings in this configuration file are important to WESTPA. First is the the segment duration, τ, which is equal to the timestep times the number of steps. The appropriate τ depends on the system and progress coordinate, and for this system we have chosen 0.5 ps. Second is the use of the stochastic Langevin thermostat; WESTPA requires a stochastic element such that trajectories branched from a common point diverge. In order to ensure that this occurs, it is also necessary to set the random seed to a different value for each segment. Setting the random seed based on the time, as is common for brute-force simulations, may cause problems as simulations started simultaneously from the same parent will not diverge.
+== Defining the bound state ==
 
-The analogous <code>md-genvel.mdp</code> differs only in that it does not load velocities from the input file, instead generating them from a Maxwellian distribution.
+For some systems, the definition of a target state may be straightforward.  For example, if a crystal structure is available for the bound state of a protein complex, we might say that any conformations within reasonable deviation of that crystal structure are bound. In our case, the position of the bound free energy basin may be sensitive to the choice of ion parameters, so we will determine the position of the basin using a method that takes the specific ion parameters into account.  After the weighted ensemble simulation, the definition of the target state may be updated, as long as the new definition is a superset of the target state used for recycling (i.e., the new definition must encompass all of the definition used for recycling, and may be larger).  Therefore, it is a good rule of thumb to go with the ''most stringent'' definition of the target state.  In our case, we will estimate the position of the target state by minimizing the energy of Na<sup>+</sup> and Cl<sup>-</sup> ions placed next to each other; following the minimization, the attraction of the electrostatic interaction should balance out repulsion from the van der Waals term. 
 
-== Preparing the WESTPA files ==
+In your WESTPA installation directory, referred to from hereon as <code>$WEST_ROOT</code>, find the directory <code>nacl_gmx</code> in <code>lib/examples</code>.  This directory contains all the files needed for this tutorial. Make a copy of <code>nacl_gmx</code> somewhere outside of your WESTPA installation, in order to keep the installation clean.  Inside <code>nacl_gmx</code>, you will find a subdirectory named <code>bound_state_definition</code>.  This directory contains the scripts and files for our minimization:  
 
+*<code>1_pdb2gmx</code>: Here, we prepare initial coordinates for the system.  As a guess of the location of the bound state, we start with the Na<sup>+</sup> and Cl<sup>-</sup> ions positioned at bottom of the well of the Lennard-Jones potential between the ions, which can be deduced from the ion parameters specified by Joung and Cheatham.<ref>I. S. Joung and T. E. Cheatham. "Determination of alkali and Halide Monovalent Ion Parameters for Use in Explicitly Solvated Biomolecular Simulations" J.Phys. Chem. 2008. 112, 9020-9041.</ref> If you haven't already, change directories to <code>1_pdb2gmx</code>, and after making sure that Gromacs is in your <code>$PATH</code>, run the script <code>run.sh</code> to build a topology file.
+
+*<code>2_solvate</code>: Next we build a box and solvate the system. Change directories to <code>2_solvate</code> and call <code>run.sh</code> to build a box and solvate the system.  The topology in <code>../1_pdb2gmx</code> will also be updated.
+
+*<code>3_min</code>: Now we minimize the system. Change directories to <code>3_min</code> and run <code>run.sh</code> to perform an energy minimization. To find the distance between the two ions, call <code>analyze.sh</code>. The script uses <code>gmx distance</code> to calculate the distance between the centers of the ions (in nm), and prints it to the terminal. Take note of this value, as you will need it when preparing the weighted ensemble configuration.
+
+== Preparing the WESTPA Configuration ==
+
+Now we are ready to decide upon the weighted ensemble parameters, which are specified in the configuration file <code>west.cfg</code>.
+
+Begin by examining the file <code>west.cfg</code>, which is found in the <code>nacl_gmx</code> directory.
+
+This file defines the WESTPA configuration, including:
+* the number of dimensions of the progress coordinate
+* the number of data points per trajectory segment
+* the binning scheme and number of trajectories per bin
+* the number of weighted ensemble iterations to run
+* the locations of various scripts that WESTPA needs to execute the simulation
+
+For this system, the progress coordinate will be the distance between the Na<sup>+</sup> and Cl<sup>-</sup> ions, so the progress coordinate is one-dimensional. For the binning scheme, we will place bin boundaries between the position of bound (target) state, at which trajectories will be recycled, and the unbound state.  Here, we define the unbound state as >10 Å separation, which is (somewhat arbitrarily) taken to be the point at which the ions no longer interact to an appreciable extent.  We space bin boundaries more finely near the bound state to help the system climb the energetic barriers imposed by the hydration shells. We will start by using 5 trajectories per bin; this gives the system a few chances to progress to a new bin during each iteration, while not requiring an undue amount of computational power. While we do not need to set the resampling interval τ--it is determined by the input files passed to the dynamics engine--it is helpful to consider now what this interval will be.  For this tutorial, we choose 5 ps, which is long enough for some but usually not all trajectories to progress to a new bin. During each iteration we will collect 51 datapoints (50 datapoints plus the initial point, which should be the same as the final timepoint from the previous iteration), giving our data 100 fs time resolution.
+
+The file <code>west.cfg</code> already contains an example set of bin boundaries.  Update the boundaries to reflect the value you recorded after minimizing the system in the previous section of the tutorial. Note that the progress coordinate is specified in Ångströms, while the value output by <code>analyze.sh</code> in the previous section is in nanometers. After unit conversion, your value should be similar to the value already in <code>west.cfg</code>.
+
+[[_static/nacl_amb_bins.png|The binning scheme used for the weighted ensemble simulation.  Na<sup>+</sup> is depicted in red, and Cl<sup>-</sup> is depicted in blue.]]
+
+Note that our bins are based loosely on those defined by Zwier, Kaus, and Chong<ref>M. C. Zwier, J. W. Kaus, and L. T. Chong. Efficient Explicit-Solvent Molecular Dynamics Simulations of Molecular Association Kinetics: Methane/Methane, Na+/Cl-, Methane/Benzene, and K+/18-Crown-6 Ether. JCTC, 2011. 7, 1189-1197</ref>; for more information on choosing weighted ensemble parameters, you may find it helpful to read this paper.
+
+== Preparing the system for simulation ==
+Before starting the weighted ensemble simulation, we will prepare a system that includes Na<sup>+</sup>, Cl<sup>-</sup>, and TIP3P waters, with the ions in the "unbound" state. Following minimization and equilibration, this system will become a "basis state" for the WESTPA simulation, i.e., the system will be used to start new trajectories.  If you wish to skip the minimization and equilibration, you may proceed directly to the next section; completed output files are provided in the example directory.
+
+Scripts and input files for each step of preparing the system are provided in <code>nacl_gmx/prep</code>: 
+
+*<code>1_pdb2gmx</code>: Begin by examining the files in <code>1_leap</code>. The file <code>nacl_no_solvent.pdb</code> contains the initial atomic coordinates for the Na<sup>+</sup> and Cl<sup>-</sup>, which are separated by 12 Å; such a file can be generated by hand or using a variety of modeling utilities. Call <code>run.sh</code> from the command line, which will use pdb2gmx to build a topology.
+*<code>2_solvate</code>: Next build a box, solvate the system, and update the topology file. Change directories to <code>2_solvate</code> and call <code>run.sh</code> to do so.
+*<code>3_min</code>: Next we perform an energy minimization to prepare for equilibration.  Change directories to <code>3_min</code> and call <code>run.sh</code> to perform the minimization.  Note that restraints are applied to hold the Na<sup>+</sup> and Cl<sup>-</sup> ions near the desired distance.
+*<code>4_eq1</code>: Now that we have a minimized system, we heat the system in a 20 ps NVT equilibration.  Change directories to <code>4_eq1</code> and call <code>run.sh</code> to perform the equilibration. We apply a Langevin thermostat, which is the same as we will apply for the main weighted ensemble simulation.
+*<code>5_eq2</code>: Next we perform a 1 ns NPT equilibration to bring the system to the desired pressure and relax the water molecules.  Change directories to <code>4_eq2</code> and call <code>run.sh</code> to perform the equilibration. Given that the ions have no internal degrees of freedom, we will not perform an additional, unrestrained equilibration. 
+
+At this point, the system is equilibrated and ready for simulation with WESTPA.  The necessary input files will be copied over from the <code>prep</code> directory when you call <code>init.sh</code>, which will be detailed below.
+
+== Preparing the Gromacs input file ==
+
+Next, we will prepare input file for the Gromacs dynamics program (<code>gmx mdrun</code>), which WESTPA will use to propagate the dynamics during the weighted ensemble simulation.  The configuration file, <code>md.mdp</code>, is found in <code>gromacs_config</code>.
+
+Several settings in this configuration file are important to WESTPA. First is the segment duration, τ, which is equal to the timestep times the number of steps. The appropriate τ depends on the system and progress coordinate, and for this system we have chosen 5.0 ps. For information on choosing τ, see the [[Guide to Choosing WE Parameters]] and the publication on which this tutorial is based.<ref>M. C. Zwier, J. W. Kaus, and L. T. Chong. Efficient Explicit-Solvent Molecular Dynamics Simulations of Molecular Association Kinetics: Methane/Methane, Na+/Cl-, Methane/Benzene, and K+/18-Crown-6 Ether. JCTC, 2011. 7, 1189-1197</ref> The second setting of particular importance to WESTPA is the use of a stochastic thermostat; here we use the Langevin thermostat. WESTPA requires a stochastic element such that trajectories branched from a common point diverge. In order to ensure that this occurs, it is also necessary to set the random seed to a different value for each segment. Setting the random seed based on the time, as is common for brute-force simulations, may cause problems as simulations started simultaneously from the same parent will not diverge. For an explanation of other settings, please see the annotations in the file. 
+
+
+== Preparing for dynamics propagation ==
+
+The job of WESTPA is to ''orchestrate'' the weighted ensemble simulation: WESTPA decides which trajectories need to be propagated, keeps track of the weight of each segment, keeps track of the relationships between segments, and stores auxiliary data.  Calculations such as the propagation of dynamics and the calculation of progress coordinates is handled by the user. In this tutorial, we use the ''executable'' simulation manager, which enables users to perform these calculations through user-defined scripts. Working example scripts are provided in the example directory. Before delving into the specifics of the scripts, it is helpful to have an overview of how WESTPA uses the scripts. Following this overview, it is suggested to read through the individual scripts; additional comments are provided in the scripts.
+
+During each weighted ensemble iteration, WESTPA produces a number of trajectory segments, each of which is a short simulation.  Each trajectory segment can be either a new trajectory, or a continuation of a prior trajectory segment.  For example, at the start of a WESTPA simulation, all trajectory segments are new.  New trajectory segments may also arise after ''recycling'' events, in which a trajectory reaching the target state is terminated and a new trajectory is started from the initial state.  Usually, the majority of trajectory segments after the start of a WESTPA simulation will be continuations of prior segments.
+
+To run a trajectory segment of either type, WESTPA launches a user-specified script.  Via environment variables, it supplies to the script information such as the location of a restart file representing the initial coordinates for that segment.  The user-specified script must process this information, run the dynamics for the simulation segment, and return data to WESTPA (via environment variables). In this tutorial, the script that performs these functions is <code>runseg.sh</code>, found in <code>westpa_scripts</code>.
+
+In the case of a new trajectory segments, three scripts are involved. To generate a new segment, WESTPA starts with a ''basis state''.  Before using this configuration as the starting point for a new trajectory segment, the user has the option to modify the configuration, forming an ''initial state'' from the ''basis state''.  For example, in a simulation of protein-protein association, one might consider starting with coordinates for the two binding partners (the ''basis state''). An initial state could then be generated by randomly orienting the binding partners, solvating the system, and equilibrating; this would be performed by a script such as <code>gen_istate.sh</code>.  In this tutorial--in order to make things simpler--we generate initial states from the basis state by simply symlinking the restart file. Given an initial state, WESTPA next runs a script to calculate the progress coordinate for that initial state.  This task is performed by <code>get_pcoord.sh</code>.  Note that this script is only called for newly-generated iniitial states; progress coordinates for trajectory segments should be calculated in <code>runseg.sh</code>.  Finally, after calculating the progress coordinate for the initial state, <code>runseg.sh</code> is called to propagate the trajectory. 
+
+In the case that trajectory segment is continued from a prior trajectory segment, only <code>runseg.sh</code> is called.
+
+
+In addition to <code>gen_istate.sh</code>, <code>get_pcoord.sh</code>, and <code>runseg.sh,</code>, a few helper scripts are used:
+
+
+=== aux_functions.py ===
+
+When progress coordinates and other data is sent to WESTPA, we pipe the information to a temporary file, which WESTPA will load.  By default, WESTPA calls <code>numpy.loadtxt</code> on these files, but other methods can be defined by the user.  In <code>aux_functions.py</code>, one such method is defined; it is used to load the atomic coordinates of Na<sup>+</sup> and Cl<sup>-</sup>.
+
+These atomic coordinates are not needed by WESTPA, and are therefore an example of auxiliary data.  WESTPA includes the ability to calculate and store such auxiliary data as the simulation is run, which is often easier than looping over iterations and segments afterwards. The choice of what auxiliary data to store is up to the user and will depend on the goals of the project and the constraints of the system.  For example, while storing atomic coordinates in the westpa data file <code>west.h5</code> is convenient, it may not be feasible for large systems.
+
+The location (module and function name) of the function for loading atomic coordinates is specified to WESTPA in <code>west.cfg</code>.
+
+=== env.sh ===
+
+This script sets environment variables that may be used across the simulation. These include the root directory for WESTPA, the root directory for the simulation, the name for the simulation, and the python executable to use. It also sets the executables for Gromacs; using an environment variable for this purpose makes it easier to transition code to different hardware or test different builds or flags of an MD code without editing multiple files.
+
+=== init.sh ===
+
+This script initializes the WESTPA system. It copies the restart file from the end of the equilibration to <code>bstates</code>, and it copies the topology file to <code>gromacs_config</code>.  It removes files from previous runs and uses <code>gen_istates.sh</code> and <code>get_pcoord.sh</code> to generate initial states. This is also where the basis states and target states are defined. For this system we define the bound target state as 1.6 Å separation; by specifying <code>--tstate bound,1.0"</code> we indicate that the target state (named "bound") comprises the bin that contains progress coordinate value 0. Once walkers reach the bin containing this values (i.e. our first bin), they are recycled. The file <code>init.sh</code> is also where we specify the number of initial states to initialize per bin, as <code>--segs-per-state</code>.
+
+=== post_iter.sh ===
+
+This script cleans up after each iteration. WESTPA simulations can generate large numbers of files, potentially conflicting with filesystem restrictions. After each iteration, <code>post_iter.sh</code> packages the segment logs as a <code>tar</code> file.
+
+=== run.sh ===
+
+This script is used to run WESTPA.
+
+=== tar_segs.sh ===
+
+This script is used to tar segments after the WESTPA simulation has been run, in order to reduce the number of files produced. In order to allow extension of the simulation, the last segment is not tarred. Typically, it is advisable not to tar segments after each iteration (i.e. in <code>post_iter.sh</code>), while the main WESTPA process is tarring, other cores are idle, potentially wasting CPU time.
+
+
+A summary of the scripts is as follows:
 {|
 ! Input File
 ! Description
@@ -87,11 +135,8 @@ The analogous <code>md-genvel.mdp</code> differs only in that it does not load v
 | get_pcoord.sh
 | calculate progress coordinate for initial states
 |-
-| west.cfg
-| WESTPA configuration
-|-
 | aux_functions.py
-| auxiliary functions for loading atomic coordinates and log files
+| functions for loading auxilliary data
 |-
 | runseg.sh
 | segment implementation
@@ -111,57 +156,10 @@ The analogous <code>md-genvel.mdp</code> differs only in that it does not load v
 
 The above files are listed roughly in the order in which it is appropriate to configure them. <code>gen_istate.sh</code>, <code>get_pcoord.sh</code>, <code>runseg.sh</code>, and <code>post_iter.sh</code> are located in the <code>westpa_scripts</code> subfolder.
 
-=== env.sh ===
-
-This script sets environment variables that may be used across the simulation. These include the root directory for WESTPA, the root directory for the simulation, the name for the simulation, and the python executable to use. It also sets the executables for Gromacs; using an environment variable for this purpose makes it easier to transition code to different hardware or test different builds or flags of an MD code without editing multiple files. Finally, it checks whether Gromacs version 4 or 5 is being used, as the names of some commands have changed in version 5.
-
-=== gen_istates.sh ===
-
-This script generates initial states (structures) for the simulation from the basis states (structures) stored in the <code>bstates</code> subfolder. Our system contains a single basis state containing the two ions with a separation of 9.90 Å; this script generates slight variations of this distance in order to obtain a greater variety of starting configurations.
-
-=== get_pcoord.sh ===
-
-This script calculates the progress coordinate from the initial states. Our progress coordinate is the distance between the Na<sup>+</sup> and Cl<sup>-</sup> ions, which we calculate using <code>gmx distance</code>. Note that this script is used only during initial state generation; during production <code>runseg.sh</code> calculates the progress coordinate.
-
-=== west.cfg ===
-
-This file contains the WESTPA configuration, including:
-* the binning scheme
-* the bin boundaries
-* the number fo walkers per bin
-* the number of frames to be output per segment
-* the number of iterations to run
-* the maximum wallclock time
-* the locations of various scripts
-* the nature of the anticipated output
-For this system we use 22 bins as defined by [http://pubs.acs.org/doi/abs/10.1021/ct100626x Zwier, Kaus, and Chong], and 24 walkers per bin. Some optional functions, such as the ability to run a designated script before each iteration, are listed but unused in this tutorial.
-
-=== aux_functions.py ===
-
-This file contains Python functions that will be used by WESTPA to load atomic coordinates, which will then be saved in the main WESTPA data file (west.h5). These coordinates are an example of an auxiliary dataset. Though not necessary to run a WESTPA simulation, auxiliary datasets are often useful for storing data that will later be used during analysis. This is often easier than looping over iterations and segments afterwards. Since our system contains only two atoms, it is reasonable for us to store all coordinate information in the same hdf5 file as the progress coordinate. 
-
-=== runseg.sh ===
-
-This script runs individual segments, calculates and outputs their progress coordinates, and outputs auxiliary data. For each iteration and segment it generates a folder, linking to the files necessary for running Gromacs. For the Gromacs configuration file, it uses <code>sed</code> to input a random seed generated by WESTPA. It then runs Gromacs, calculates and outputs the progress coordinate and auxiliary data, and removes files that are no longer needed. As in <code>get_pcoord.sh</code>, the progress coordinate is calculated using <code>gmx distance</code>. The auxiliary coordinate dataset is prepared by using <code>gmx trjconv</code> to convert the trajectory to pdb format, which is processed using shell commands and output to a temporary file, from which it is read by the <code>coord_loader</code> function in <code>aux_functions.py</code>.
-
-=== post_iter.sh ===
-
-This script cleans up after each iteration. WESTPA simulations can generate large numbers of files, potentially conflicting with filesystem restrictions. After each iteration, <code>post_iter.sh</code> moves the segment logs and the associated segment logs to a tar file.
-
-
-=== init.sh ===
-
-This script initializes the WESTPA system. It removes files from previous runs and uses <code>gen_istates.sh</code> and <code>get_pcoord.sh</code> to generate initial states. This is also where the basis states and target states are defined. For this system we define a single target state: the bound state, defined as <1.8 Å separation between Na<sup>+</sup> and Cl<sup>-</sup> ions. Once trajectory walkers reach the bin containing this value (i.e., the first bin), they are recycled. In <code>init.sh</code>, we also specify the number of trajectory walkers to be initialized from each basis state, via the flag <code>--segs-per-state</code>.
-
-=== run.sh ===
-
-This script is used to run WESTPA.
-
-=== tar_segs.sh ===
-
-This script is used to tar segments after the WESTPA simulation has been run, in order to reduce the number of files produced. In order to allow extension of the simulation, the last segment is not tarred. Typically, it is advisable not to tar segments after each iteration (i.e. in <code>post_iter.sh</code>), while the main WESTPA process is tarring, other cores are idle, potentially wasting CPU time.
 
 == Running the simulation ==
+
+Make sure that the environment variable <code>$WEST_ROOT</code> is set and points your WESTPA installation. To set this variable, enter <code>export WEST_ROOT=/path/to/your/westpa/installation</code> at the terminal, modifying the command with the appropriate path. You can check if <code>$WEST_ROOT</code> is set by typing <code>echo $WEST_ROOT</code> at the terminal.
 
 From the simulation root directory (<code>$WEST_SIM_ROOT</code>), the simulation may be initialized using the command:
 
@@ -169,7 +167,7 @@ From the simulation root directory (<code>$WEST_SIM_ROOT</code>), the simulation
 and run using the command:
 
 <pre>./run.sh</pre>
-<code>init.sh</code> and <code>run.sh</code> call <code>w_init</code> and <code>w_run</code> from WESTPA. By default WESTPA will use as many cores as are available on the host machine. If the simulation is run on a computing cluster, <code>w_run</code> may be executed from a batch script.
+<code>init.sh</code> and <code>run.sh</code> call <code>w_init</code> and <code>w_run</code> from WESTPA. By default WESTPA will use as many cores as are available on the host machine. If the simulation is run on a computing cluster, <code>w_run</code> may be executed from a batch script. See the running page for more information on how to submit jobs to specific clusters.
 
 == Analyzing the data ==
 
@@ -231,11 +229,11 @@ Analysis schemes are defined in the WESTPA configuration file <code>west.cfg</co
          bins:
            - type: RectilinearBinMapper
              boundaries: 
-               - [0.0,2.8,15.9,'inf']
+               - [0.0,2.6,10.0,'inf']
          states:
            - label: unbound
              coords: 
-               - [15.9] 
+               - [10.1] 
            - label: bound
              coords: 
                - [0]
@@ -309,30 +307,34 @@ pyplot.show()
 
 [[_static/nacl_gromacs_flux_evolution_pyplot.png]]
 
-We can see that the flux has plateaued, indicating that the simulation has reached steady-state conditions.  When calculating the rate, we discard the portion of data during which the system is equilibrating, using only the portion over which the rates are steady and converging.  We may calculate the rate using only the last 50 iterations. To do so, exit <code>w_ipa</code> and add another line to <code>west.cfg</code>, under the <code>kinetics</code> section of <code>analysis</code>:
+We can see that the flux has plateaued, indicating that the simulation has reached steady-state conditions.  When calculating the rate, we discard the portion of data prior to reaching a steady-state.  In the above example, we might say that a steady-state has been achieved by 20 iterations. We will therefore calculate the association using only the last 80 iterations (the final 80% of the simulation). To do so, exit <code>w_ipa</code> and add another line to <code>west.cfg</code>, under the <code>kinetics</code> section of <code>analysis</code>:
 
 <pre>
      kinetics:                          
-       step_iter: 10
-       first_iter: 50 ##<<< add this to start the analysis at iteration 50. 
+       step_iter: 1
+       first_iter: 20 ##<<< add this to start the analysis at iteration 20. 
        evolution: cumulative
        extra: [ 'disable-correl' ]
 </pre>
 
-Then run <code>w_ipa</code> again.  To see the final flux into the bound state, type the following from the <code>w_ipa</code> interactive interpreter:
+Then run <code>w_ipa</code> again.  While we could again examine <code>target_flux_evolution</code>, this time we will look at a different dataset.  Type the following from the <code>w_ipa</code> interactive interpreter: 
 
 <pre>
-In [1]: w.current.direct.target_flux_evolution
+In [1]: w.current.direct.rate_evolution
 
 Out [1]:
-target_flux_evolution data:
-bound: mean=1.466026797833245e-02 CI=(1.286366529600176e-02, 1.656786609100170e-02) * tau^-1
-unbound  : mean=1.291222773983755e-01 CI=(1.224936915710897e-01, 1.350780659287130e-01) * tau^-1
-To access data, index via the following names:
+rate_evolution data:                                
+bound   -> unbound: mean=4.986332950426400e-02 CI=(1.880728819138737e-02, 8.701677126259222e-02) * tau^-1                                                                                                       
+unbound -> bound  : mean=6.865117023515006e-04 CI=(3.586815972209720e-04, 1.060736136259851e-03) * tau^-1                                                                                                       
+To access data, index via the following names:      
 ['ci_lbound', 'ci_ubound', 'corr_len', 'error', 'expected', 'iter_start', 'iter_stop', 'name', 'plot', 'raw', 'sterr']
 </pre>
 
-Your output should be within an order of magnitude.  Since τ for our simulation was 0.5ps, in order to determine the association rate in units of ps<sup>-1</sup>, the flux should be multiplied by 2, giving an association rate of 2.9×10<sup>-2</sup> ps<sup>-1</sup> with a 95% CI of 2.6×10<sup>-2</sup> ps<sup>-1</sup> to 3.3×10<sup>-2</sup> ps<sup>-1</sup>. In order to obtain a more precise association rate constant, we could try running more iterations of the simulation, which may be done by editing west.cfg.
+Unlike the <code>target_flux_evolution</code>, the <code>rate_evolution</code> takes into account the amount of probability in the bound and unbound states. Since we have performed a steady state simulation in which all trajectories begin in the unbound state, the unbound → bound rate should be the same as the flux into the bound state. In other words, for this simulation, it doesn't matter if we look at the <code>target_flux_evolution</code> or <code>rate_evolution</code> dataset.  Still, in other cases the <code>rate_evolution</code> dataset is useful.  In particular, this is the case for equilibrium WE simulations.
+
+The association rate in your simulation should be within an order of magnitude of the results shown above.  Since τ for our simulation was 5.0 ps, in order to determine the association rate in units of μs<sup>-1</sup>, the flux should be multiplied by 2×10<sup>5</sup>, giving an association rate of 137 μs<sup>-1</sup>, with a 95% confidence interval of 72 μs<sup>-1</sup> to 212 μs<sup>-1</sup>. We can then convert the association rate to units of M<sup>-1</sup>s<sup>-1</sup>, taking into account the box's volume (in this example, it was 40716 Å<sup>3</sup>):
+
+(137 × 10<sup>6</sup> s<sup>-1</sup>) × (40716 Å<sup>3</sup>) × (1 liter/10<sup>27</sup> Å<sup>3</sup>) x (6.02 x 10<sup>23</sup> ions/ 1 mol) = 3.4 × 10<sup>9</sup> M<sup>-1</sup>s<sup>-1</sup>
 
 
 === Visualizing a selected pathway ===
@@ -341,12 +343,12 @@ The tool <code>w_ipa</code> also includes methods to make concatenating segments
 
 <pre>
 s = w.current.successful_trajectories
-s[(2,0)]
+s[(1,0)]
 </pre>.
 
-This will return a list of the segment indices for each segment that successfully transitioned from the initial state to the bound state.  You can check the state labels by typing <code>w.state_labels</code> from the <code>w_ipa</code> prompt.  Here, the initial state is 'Unknown' because we did not give it a state label in the file <code>west.cfg</code>.
+This will return a list of the segment indices for each segment that successfully transitioned from the unbound state to the bound state.  You can check the state labels by typing <code>w.state_labels</code> from the <code>w_ipa</code> prompt.
 
-Next, trace the trajectory's history using the method <code>w.trace</code>. For example, if segment 476 was successful, type <code>t = w.trace(476)</code>.
+Next, trace the trajectory's history using the method <code>w.trace</code>. For example, if segment 10 was successful, type <code>t = w.trace(10)</code>.
 
 Using atomic coordinates stored in <code>west.h5</code>, we can generate a complete trajectory viewable using [http://www.ks.uiuc.edu/Research/vmd Visual Molecular Dynamics]. To do so, we may use the module <code>utils.py</code>, included in the example simulation directory:
 
