@@ -323,18 +323,17 @@ Then run <code>w_ipa</code> again.  While we could again examine <code>target_fl
 In [1]: w.current.direct.rate_evolution
 
 Out [1]:
-rate_evolution data:                                
-bound   -> unbound: mean=4.986332950426400e-02 CI=(1.880728819138737e-02, 8.701677126259222e-02) * tau^-1                                                                                                       
-unbound -> bound  : mean=6.865117023515006e-04 CI=(3.586815972209720e-04, 1.060736136259851e-03) * tau^-1                                                                                                       
-To access data, index via the following names:      
+bound   -> unbound: mean=4.638310781512073e-02 CI=(3.538629627980484e-03, 1.030715116783986e-01) * tau^-1
+unbound -> bound  : mean=9.517979521927374e-04 CI=(5.597811605601605e-04, 1.397105714426551e-03) * tau^-1
+To access data, index via the following names:
 ['ci_lbound', 'ci_ubound', 'corr_len', 'error', 'expected', 'iter_start', 'iter_stop', 'name', 'plot', 'raw', 'sterr']
 </pre>
 
 Unlike the <code>target_flux_evolution</code>, the <code>rate_evolution</code> takes into account the amount of probability in the bound and unbound states. Since we have performed a steady state simulation in which all trajectories begin in the unbound state, the unbound → bound rate should be the same as the flux into the bound state. In other words, for this simulation, it doesn't matter if we look at the <code>target_flux_evolution</code> or <code>rate_evolution</code> dataset.  Still, in other cases the <code>rate_evolution</code> dataset is useful.  In particular, this is the case for equilibrium WE simulations.
 
-The association rate in your simulation should be within an order of magnitude of the results shown above.  Since τ for our simulation was 5.0 ps, in order to determine the association rate in units of μs<sup>-1</sup>, the flux should be multiplied by 2×10<sup>5</sup>, giving an association rate of 137 μs<sup>-1</sup>, with a 95% confidence interval of 72 μs<sup>-1</sup> to 212 μs<sup>-1</sup>. We can then convert the association rate to units of M<sup>-1</sup>s<sup>-1</sup>, taking into account the box's volume (in this example, it was 40716 Å<sup>3</sup>):
+The association rate in your simulation should be within an order of magnitude of the results shown above.  Since τ for our simulation was 5.0 ps, in order to determine the association rate in units of μs<sup>-1</sup>, the flux should be multiplied by 2×10<sup>5</sup>, giving an association rate of 190 μs<sup>-1</sup>, with a 95% confidence interval of 112 μs<sup>-1</sup> to 279 μs<sup>-1</sup>. We can then convert the association rate to units of M<sup>-1</sup>s<sup>-1</sup>, taking into account the box's volume (in this example, it was 30256 Å<sup>3</sup>):
 
-(137 × 10<sup>6</sup> s<sup>-1</sup>) × (40716 Å<sup>3</sup>) × (1 liter/10<sup>27</sup> Å<sup>3</sup>) x (6.02 x 10<sup>23</sup> ions/ 1 mol) = 3.4 × 10<sup>9</sup> M<sup>-1</sup>s<sup>-1</sup>
+(190 × 10<sup>6</sup> s<sup>-1</sup>) × (30256 Å<sup>3</sup>) × (1 liter/10<sup>27</sup> Å<sup>3</sup>) x (6.02 x 10<sup>23</sup> ions/ 1 mol) = 3.5 × 10<sup>9</sup> M<sup>-1</sup>s<sup>-1</sup>
 
 
 === Visualizing a selected pathway ===
