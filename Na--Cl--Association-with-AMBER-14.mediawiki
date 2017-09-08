@@ -10,7 +10,7 @@ Requirements: ~1 hr wallclock time on an 8-core Intel Westmere node (one walker 
 
 In this introductory tutorial we will use the weighted ensemble strategy to simulate Na<sup>+</sup>/Cl<sup>-</sup> association in Generalized Born implicit solvent. The system consists of single Na<sup>+</sup> and Cl<sup>-</sup> ions modeled with the [http://ambermd.org/#ff Amber force field], using the distance between the two ions as the progress coordinate. [http://ambermd.org Amber] will be used to run the molecular dynamics, and familiarity with it is a prerequisite (see [http://ambermd.org/tutorials tutorials]). Basic knowledge of python and bash scripting is also necessary.
 
-The first step is to set up a directory containing the necessary Amber and WESTPA files. A working example directory can be found at <code>westpa/lib/examples/nacl_amb</code>.
+The first step is to set up a directory containing the necessary Amber and WESTPA files. A working example directory can be found at <code>westpa/lib/examples/nacl_amb_gb</code>.
 
 == Preparing the Amber files ==
 
