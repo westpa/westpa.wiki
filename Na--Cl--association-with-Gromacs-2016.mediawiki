@@ -295,7 +295,7 @@ We can see that the bound state corresponds to index 0.  Therefore, to plot the 
 w.current.direct.target_flux_evolution.plot(0)
 </pre>
 
-[[_static/nacl_gromacs_flux_evolution_terminal.png]]
+[[_static/nacl_gmx_tip3p_flux_evolution_terminal.png]]
 
 The x-axis represents the iteration number, and the y-axis represents the flux into the bound state in units of τ<sup>-1</sup>.  
 
@@ -311,7 +311,7 @@ pyplot.ylabel(u'Mean Flux (1/\u03c4)')
 pyplot.show()
 </pre>
 
-[[_static/nacl_gromacs_flux_evolution_pyplot.png]]
+[[_static/nacl_gmx_tip3p_flux_evolution_pyplot.png]]
 
 We can see that the flux has plateaued, indicating that the simulation has reached steady-state conditions.  When calculating the rate, we discard the portion of data prior to reaching a steady-state.  In the above example, we might say that a steady-state has been achieved by 20 iterations. We will therefore calculate the association using only the last 80 iterations (the final 80% of the simulation). To do so, exit <code>w_ipa</code> and add another line to <code>west.cfg</code>, under the <code>kinetics</code> section of <code>analysis</code>:
 
