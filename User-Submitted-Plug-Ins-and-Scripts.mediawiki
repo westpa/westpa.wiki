@@ -36,7 +36,7 @@ Contact: [mailto:ajp105@pitt.edu?Subject=SamplePredicateFunction ajp105@pitt.edu
 
 Description: A sample function, as used in w_select. Pulls in the progress coordinate information for an N dimensional system and checks to see if the final timepoint of each segment is larger than 5. If so, it adds it to the collection of seg_ids to be returned.
 
-== Example WESTPA simulations for different clusters ==
+== Example WESTPA simulations for clusters ==
 
 ==== [[Unfolding of Protein A using Amber16 on H2P cluster GPUs, with slurm|https://github.com/ajd98/proteinAUnfoldWE]] ====
 
