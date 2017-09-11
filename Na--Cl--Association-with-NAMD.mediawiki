@@ -342,17 +342,50 @@ The association rate in your simulation should be within an order of magnitude o
 
 (137 × 10<sup>6</sup> s<sup>-1</sup>) × (40716 Å<sup>3</sup>) × (1 liter/10<sup>27</sup> Å<sup>3</sup>) x (6.02 x 10<sup>23</sup> ions/ 1 mol) = 3.4 × 10<sup>9</sup> M<sup>-1</sup>s<sup>-1</sup>
 
+Finally, we can repeat the calculation using a different averaging method.  The above examples all employ a cumulative average, in which the rate estimate for a given iteration employs all of the data starting from the beginning of the simulation (or the iteration specified by <code>first-iter</code>), up to and including the given iteration.  Now we will try using a block averaging method, in which an estimate is obtained for consecutive windows of a given size.  For example, we can obtain an estimate for the period between 0 and 10 iterations, then the period between 11 and 20 iterations, then the period between 21 and 30 iterations, and so on.  Open <code>west.cfg</code> and add an additional analysis scheme, as follows: 
+
+<pre>
+       BLOCKED:
+         enabled: True
+         kinetics:                  
+           step_iter: 10
+           first_iter: 1
+           evolution: blocked
+           extra: [ 'disable-correl' ]
+         bins:
+           - type: RectilinearBinMapper
+             boundaries:
+               - [0.0,2.6,10.0,'inf']
+         states:
+           - label: bound
+             coords:
+               - [0]
+           - label: unbound
+             coords:
+               - [10.1]
+</pre>
+
+You should now have two analysis schemes: <code>TEST</code> (the original scheme), and <code>BLOCKED</code>, the new scheme. While kinetics options are set globally, in the section of <code>west.cfg</code> above the <code>TEST</code> scheme, the kinetics options for the <code>BLOCKED</code> scheme supercede the global kinetics options.  Since the <code>bins</code> and <code>states</code> are the same for both analysis schemes, they could also be specified in the area for global parameters.
+
+When you open <code>w_ipa</code> again, the tool will run the additional analysis.  At the command prompt, type <code>w.scheme</code> to see what scheme you are currently using.  If the scheme is not <code>BLOCKED</code>, change the scheme by entering <code>w.scheme = 'BLOCKED'</code> at the iteractive prompt.  To see the results of the rate analysis, type <code>w.current.rate_evolution.direct</code> at the interactive prompt.  Now switch the scheme to <code>TEST</code> by typing <code>w.scheme = 'TEST'</code>, and look at the results of the corresponding rate analysis by typing <code>w.current.rate_evolution.direct</code> at the prompt.  You should see that the results are different for the two analysis methods. You can also compare the results of the analysis at different points in the simulation using the <code>iteration</code> property of of the <code>w</code> object; type <code>w.iteration</code> to display the current iteration, and change the iteration by typing (for example) <code>w.iteration = 50</code> to change the iteration to <code>50</code>.
+
 
 === Visualizing a selected pathway ===
 
 The tool <code>w_ipa</code> also includes methods to make concatenating segments for one of your completed pathways straightforward.  If it is not already open, run <code>w_ipa</code>. From the prompt, type the following:
 
 <pre>
-s = w.current.successful_trajectories
-s[(1,0)]
+w.current.successful_trajectories
 </pre>.
 
-This will return a list of the segment indices for each segment that successfully transitioned from the unbound state to the bound state.  You can check the state labels by typing <code>w.state_labels</code> from the <code>w_ipa</code> prompt.
+This will return a list of pairs of state indices indicating the observed types of transitions (e.g., [(1,0)] indicates that a transition was observed from the unbound state <code>1</code> to the bound state <code>0</code>).  As a reminder, you can check the state labels by typing <code>w.state_labels</code> from the <code>w_ipa</code> prompt.
+
+It may be the case that no successful trajectories where observed during the current iteration. If that is the case, try searching for an iteration that includes successful trajectories by setting the iteration to a different value (e.g., <code>w.iteration = 99</code>), and again examining <code>w.current.successful_trajectories</code>. Once you find an iteration with one or more successful trajectories, type the following to return a list of the corresponding segment indices:
+
+<pre>
+s = w.current.successful_trajectories
+s[(1,0)]
+<pre>
 
 Next, trace the trajectory's history using the method <code>w.trace</code>. For example, if segment 10 was successful, type <code>t = w.trace(10)</code>.
 
@@ -400,7 +433,7 @@ class TrajWriter(object):
                   float(frame[1,0]), float(frame[1,1]), float(frame[1,2])))
 </pre>
 
-Load this module into <code>w_ipa</code> by typing <code>from utils import TrajWriter</code> at the interactive prompt. Then type <code>TrajWriter(t,w)</code> to write the trajectory to a file named <code>trace.xyz</code>. Open the trajectory file in <code>vmd</code> (or another molecular graphics tool) and watch the movie. If you are using <code>vmd</code>, you will need to change the representation (e.g., to van der Waals representation) in order to see the ions.  Based on how we have imaged the trajectory, the Na<sup>+</sup> will appear to stay fixed in the center of the box.  The Cl<sup>-</sup> ion may appear to jump around as it crosses the periodic boundaries.  At the end of the trajectory, you should see that the ions have associated!
+Load this module into <code>w_ipa</code> by typing <code>from utils import TrajWriter</code> at the interactive prompt. Then type <code>TrajWriter(t,w)</code> to write the trajectory to a file named <code>trace.xyz</code>. Open the trajectory file in <code>vmd</code> (or another molecular graphics tool) and watch the movie. If you are using <code>vmd</code>, you will need to change the representation (e.g., to van der Waals representation) in order to see the ions.  Since we have not imaged the trajectory, the Na<sup>+</sup> and Cl<sup>-</sup> ions may appear to jump around as they cross the periodic boundaries.  At the end of the trajectory, you should see that the ions have associated!
 ------------
 == Useful links ==
 
