@@ -6,7 +6,7 @@ Updated with WESTPA version 1.0 beta and NAMD 2.12
 
 == Overview ==
 
-Requirements: ~36 hr wallclock time on a 4-core, 3.0 GHz Intel Xeon node (one walker per core); ~18 GB disk space
+Requirements: ~36 hr wallclock time on a 4-core, 3.0 GHz Intel Xeon node (one walker per core); ~25 GB disk space
 
 In this introductory tutorial we will use the weighted ensemble strategy to simulate Na<sup>+</sup>/Cl<sup>-</sup> association in mTIP3P explicit solvent. The system consists of single Na<sup>+</sup> and Cl<sup>-</sup> ions modeled with the CHARMM36 force field, using the distance between the two ions as the progress coordinate. [http://www.ks.uiuc.edu/Research/namd/ NAMD] will be used to run the molecular dynamics, and familiarity with it is a prerequisite (see [http://www.ks.uiuc.edu/Training/Tutorials/namd-index.html tutorials]). Basic knowledge of python and bash scripting is also necessary.
 
