@@ -1,6 +1,4 @@
-== Example WESTPA simulations for slurm clusters ==
-
-==== [[Unfolding of Protein A using Amber16 on H2P cluster GPUs|https://github.com/ajd98/proteinAUnfoldWE]] ====
+==== [[Unfolding of Protein A using Amber16 on H2P cluster GPUs, with slurm|https://github.com/ajd98/proteinAUnfoldWE]] ====
 
 Author: Alex DeGrave
 
