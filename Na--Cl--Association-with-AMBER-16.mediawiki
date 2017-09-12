@@ -161,13 +161,15 @@ The above files are listed roughly in the order in which it is appropriate to co
 
 Make sure that the environment variable <code>$WEST_ROOT</code> is set and points your WESTPA installation. To set this variable, enter <code>export WEST_ROOT=/path/to/your/westpa/installation</code> at the terminal, modifying the command with the appropriate path. You can check if <code>$WEST_ROOT</code> is set by typing <code>echo $WEST_ROOT</code> at the terminal.
 
-From the simulation root directory (<code>$WEST_SIM_ROOT</code>), the simulation may be initialized using the command:
+From the simulation root directory (<code>$WEST_SIM_ROOT</code>), initialize the simulation using the command:
 
 <pre>./init.sh</pre>
-and run using the command:
 
-<pre>./run.sh</pre>
-<code>init.sh</code> and <code>run.sh</code> call <code>w_init</code> and <code>w_run</code> from WESTPA. By default WESTPA will use as many cores as are available on the host machine. If the simulation is run on a computing cluster, <code>w_run</code> may be executed from a batch script. See the running page for more information on how to submit jobs to specific clusters.
+The main job of this script is to call <code>w_init</code>, which creates the main WESTPA data file <code>west.h5</code>.  In addition, it moves around a few files, creates directories, and clears out data from previous runs.
+
+After <code>init.sh</code> has completed, call <code>./run.sh</code> to start the WESTPA simulation. This will run the simulation using as many cores as are available on the host machine. If you wish to run a WESTPA simulation on a cluster, a script similar to run.sh can be executed from a batch script; see [https://github.com/westpa/westpa/wiki/Shell-Scripts-for-Running-WESTPA-in-Various-Computing-Environments the WESTPA wiki] for examples.
+
+Note that this simulation will take some time to run! Currently, the simulation is set to run for 10 iterations, which will take a couple hours.  Later in the tutorial, we will extend the simulation to 100 iterations, which could take a few days on typical hardware.  If you do not wish to run the whole simulation, a complete WESTPA data file (<code>west.h5</code>) can be downloaded [https://pitt.box.com/s/zkanf2rdaybvtkxaf16pedp6ej1or8wm here]; this file is sufficient to complete the rest of the tutorial.
 
 == Analyzing the data ==
 
