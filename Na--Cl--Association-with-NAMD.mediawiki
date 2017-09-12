@@ -39,7 +39,7 @@ Inside <code>nacl_namd</code>, you will find a subdirectory named <code>bound_st
 
 *<code>1_psf</code>: Here, we prepare initial coordinates for the system.  As a guess of the location of the bound state, we start with the Na<sup>+</sup> and Cl<sup>-</sup> ions positioned at bottom of the well of the Lennard-Jones potential between the ions, which can be deduced from the ion parameters specified in the CHARMM 36 force field. If you haven't already, change directories to <code>1_psf</code>, and after making sure that VMD is in your <code>$PATH</code>, run the script <code>run.sh</code> to build a psf file and solvate the system.
 
-*<code>2_min</code>: Now we minimize the system. Change directories to <code>2_min</code> and run <code>run.sh</code> to perform an energy minimization. To find the distance between the two ions, call <code>analyze.py</code>. The script uses MDAnalysis to calculate the distance between the centers of the ions (in Å), and prints it to the terminal. Take note of this value, as you will need it when preparing the weighted ensemble configuration.
+*<code>2_min</code>: Now we minimize the system. Change directories to <code>2_min</code> and run <code>run.sh</code> to perform an energy minimization. To find the distance between the two ions, call <code>analyze.py</code> using python. The script uses MDAnalysis to calculate the distance between the centers of the ions (in Å), and prints it to the terminal. Take note of this value, as you will need it when preparing the weighted ensemble configuration.
 
 == Preparing the WESTPA Configuration ==
 
