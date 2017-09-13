@@ -4,12 +4,14 @@ This is a repository for community development of the weighted ensemble path sam
 
 [[WESTPA Tutorials]]
 
+[[Shell Scripts for Running WESTPA in Various Computing Environments]]
+
 [[Checklist for Setting Up a WESTPA Simulation]]
 
 [[Frequently Asked Questions (FAQ)]]
 
 [[User-Submitted Plug-Ins and Scripts]]
 
-[[How to Edit the Wiki]]
-
 [[ Guide to Choosing WE Parameters ]]
+
+[[How to Edit the Wiki]]
