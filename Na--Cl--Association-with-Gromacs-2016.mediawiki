@@ -317,7 +317,7 @@ pyplot.show()
 
 [[_static/nacl_gmx_tip3p_flux_evolution_pyplot.png]]
 
-We can see that the flux has plateaued, indicating that the simulation has reached steady-state conditions.  When calculating the rate, we discard the portion of data prior to reaching a steady-state.  In the above example, we might say that a steady-state has been achieved by 20 iterations. We will therefore calculate the association using only the last 80 iterations (the final 80% of the simulation). To do so, exit <code>w_ipa</code> and add another line to <code>west.cfg</code>, under the <code>kinetics</code> section of <code>analysis</code>:
+We can see that the flux has plateaued, indicating that the simulation has reached steady-state conditions.  When calculating the rate, we discard the portion of data prior to reaching a steady-state.  In the above example, we might say that a steady-state has been achieved by 20 iterations (though this would be quite generous, and for a publication we should use a higher standard). We will therefore calculate the association using only the last 80 iterations (the final 80% of the simulation). To do so, exit <code>w_ipa</code> and add another line to <code>west.cfg</code>, under the <code>kinetics</code> section of <code>analysis</code>:
 
 <pre>
      kinetics:                          
