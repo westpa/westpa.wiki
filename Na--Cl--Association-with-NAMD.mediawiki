@@ -45,7 +45,7 @@ Inside <code>nacl_namd</code>, you will find a subdirectory named <code>bound_st
 
 Now we are ready to decide upon the weighted ensemble parameters, which are specified in the configuration file <code>west.cfg</code>.
 
-Begin by examining the file <code>west.cfg</code>, which is found in the <code>nacl_amb</code> directory.
+Begin by examining the file <code>west.cfg</code>, which is found in the <code>nacl_namd</code> directory.
 
 This file defines the WESTPA configuration, including:
 * the number of dimensions of the progress coordinate
