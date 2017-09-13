@@ -59,7 +59,7 @@ For this system, the progress coordinate will be the distance between the Na<sup
 The file <code>west.cfg</code> already contains an example set of bin boundaries.  Update the boundaries to reflect the value you recorded after minimizing the system in the previous section of the tutorial. Note that the progress coordinate is specified in Ångströms, while the value output by <code>analyze.sh</code> in the previous section is in nanometers. After unit conversion, your value should be similar to the value already in <code>west.cfg</code>.
 
 [[_static/nacl_amb_bins.png|The binning scheme used for the weighted ensemble simulation.  Na<sup>+</sup> is depicted in red, and Cl<sup>-</sup> is depicted in blue.]]
-'The binning scheme used for the weighted ensemble simulation.  Na<sup>+</sup> is depicted in red, and Cl<sup>-</sup> is depicted in blue.'
+'''The binning scheme used for the weighted ensemble simulation.  Na<sup>+</sup> is depicted in red, and Cl<sup>-</sup> is depicted in blue.'''
 
 Note that our bins are based loosely on those defined by Zwier, Kaus, and Chong<ref>M. C. Zwier, J. W. Kaus, and L. T. Chong. Efficient Explicit-Solvent Molecular Dynamics Simulations of Molecular Association Kinetics: Methane/Methane, Na+/Cl-, Methane/Benzene, and K+/18-Crown-6 Ether. JCTC, 2011. 7, 1189-1197</ref>; for more information on choosing weighted ensemble parameters, you may find it helpful to read this paper.
 
