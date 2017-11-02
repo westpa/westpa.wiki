@@ -14,4 +14,6 @@ This is a repository for community development of the weighted ensemble path sam
 
 [[ Guide to Choosing WE Parameters ]]
 
+[[Best Practices for WESTPA Simulations]]
+
 [[How to Edit the Wiki]]
