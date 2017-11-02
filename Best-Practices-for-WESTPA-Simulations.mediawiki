@@ -26,3 +26,5 @@ Large weighted ensemble simulations running over multiple compute nodes may cons
 *Consider the impact of short values of τ (the replication/combination interval) on efficiency of resource usage. Short values of τ may result in reading and writing excessive numbers of restart files, and excessive calls to the file system to read simulation executables.
 
 *Benchmark your weighed ensemble simulation relative to standard simulation, to determine overhead due to I/O and network usage. Overhead will vary with system architecture and simulation requirements, but it is not uncommon for overhead to be < 10%.
+
+*For highly I/O intensive simulations, consider performing the simulation in volatile memory via <code>tmpfs</code>, and carefully assess whether there is benefit to running over multiple compute nodes. 
