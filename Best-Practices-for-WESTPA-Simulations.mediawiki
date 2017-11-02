@@ -7,8 +7,11 @@ Comparisons of weighted ensemble simulations to analogous standard simulations e
 
 =Data Management=
 A single weighted ensemble simulation may generate multiple terabytes of data, presenting difficulties for storage and retrieval of data. Moreover, short trajectory segments in weighted ensemble simulations commonly result in large numbers of small files, which are managed more slowly on some filesystems than a smaller number of large files with the same overall disk size. To alleviate these potential issues, we recommend the following:
+
  - Delete unneccesary files as each trajectory segment is simulated. Unnecessary files may include input files, log files from analysis tools, and raw text output files from analysis tools. Often, useful datafrom log files (e.g., temperature from a molecular dynamics simulation) may be extracted from log files and saved as auxilliary data to the WESTPA data file (<code>west.h5</code>), which stores data more efficiently than raw text.
+
 - Tar and optionally compress data from each weighted ensemble iteration. This strikes a balance between excessive file count and excessive file size, either of which is typically sub-optimal for long term storage, especially on tape systems that may not guarantee the integrity of large files. 
+
 - For molecular dyanamics simulations, consider saving atomic coordinates for solute atoms to an HDF5 file, for each weighted ensemble iteration.  
 
 
