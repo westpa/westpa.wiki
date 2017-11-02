@@ -1,17 +1,17 @@
-=Comparison to standard simulations=
+== Comparison to standard simulations ==
 We recommend comparing the evolution of observables in weighted ensemble simulations to the evolution of the same observables in short standard simulations. 
 
 Since weighted ensemble simulation typically involves running short simulation segments, each of which is provided with its own random seed, there exists potential that the weighted ensemble simulation could be statistically different from standard simulations. Weighted ensemble is an unbiased method, so a "correctly" performed weighted ensemble simulation should not statistically differ from an analogous standard simulation. Nonetheless, simulation engines may perform unexpectedly when repeatedly started and stopped to run short trajectory segments, or there may be peculiarities in how the random seed must be specified, either of which could result in incorrect results that are not exposed when using the simulation engine in more typical ways.
 
 Comparisons of weighted ensemble simulations to analogous standard simulations enables assessment of the aforementioned potential issue. To allow direct comparison of weighted ensemble and standard simulations, the standard simulations should be performed for the same ''molecular time'', i.e., the maximum path length of the weighted ensemble trajectories should be the same as the length of the standard simulations. Moreover, the standard simulation should start from the same distribution of initial structures. To differentiate between statistical noise and true differences, multiple weighted ensemble simulations should be performed and averaged to calculate error bars, and similarly multiple standard simulations should be performed and averaged to calculate error bars.
 
-=Data Management=
-A single weighted ensemble simulation may generate multiple terabytes of data, presenting difficulties for storage and retrieval of data. Moreover, short trajectory segments in weighted ensemble simulations commonly result in large numbers of small files, which are managed more slowly on some filesystems than a smaller number of large files with the same overall disk size. To alleviate these potential issues, we recommend the following:
+== Data Management ==
+A single weighted ensemble simulation may generate multiple terabytes of data, presenting difficulties for storage and retrieval of data. Moreover, short trajectory segments in weighted ensemble simulations commonly result in large numbers of small files, which are managed more slowly on some file systems than a smaller number of large files with the same overall disk size. To alleviate these potential issues, we recommend the following:
 
- - Delete unneccesary files as each trajectory segment is simulated. Unnecessary files may include input files, log files from analysis tools, and raw text output files from analysis tools. Often, useful datafrom log files (e.g., temperature from a molecular dynamics simulation) may be extracted from log files and saved as auxilliary data to the WESTPA data file (<code>west.h5</code>), which stores data more efficiently than raw text.
+*Delete unnecessary files as each trajectory segment is simulated. Unnecessary files may include input files, log files from analysis tools, and raw text output files from analysis tools. Often, useful data from log files (e.g., temperature from a molecular dynamics simulation) may be extracted from log files and saved as auxiliary data to the WESTPA data file (<code>west.h5</code>), which stores data more efficiently than raw text.
 
-- Tar and optionally compress data from each weighted ensemble iteration. This strikes a balance between excessive file count and excessive file size, either of which is typically sub-optimal for long term storage, especially on tape systems that may not guarantee the integrity of large files. 
+*Tar and optionally compress data from each weighted ensemble iteration. This strikes a balance between excessive file count and excessive file size, either of which is typically sub-optimal for long term storage, especially on tape systems that may not guarantee the integrity of large files. 
 
-- For molecular dyanamics simulations, consider saving atomic coordinates for solute atoms to an HDF5 file, for each weighted ensemble iteration.  
+*For molecular dyanamics simulations, consider saving atomic coordinates for solute atoms to an HDF5 file, for each weighted ensemble iteration.  
 
 
