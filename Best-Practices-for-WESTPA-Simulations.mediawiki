@@ -23,7 +23,7 @@ Large weighted ensemble simulations running over multiple compute nodes may cons
 
 *To avoid repeatedly searching the file tree for repeatedly used programs, set environment variables to the absolute paths of those programs before starting a WESTPA client (e.g., via the ZMQ work manager), and ensure that each child process inherits these environment variables.
 
-*Consider the impact of short values of τ (the replication/combination interval) on efficiency of resource usage. Short values of τ may result in reading and writing excessive numbers of restart files, and excessive calls to the file system to read simulation executables.
+*Consider the impact of short values of τ (the replication/combination interval) on efficiency of resource usage. Short values of τ may result in excessive calls to the file system to read restart files and simulation executables.
 
 *Benchmark your weighed ensemble simulation relative to standard simulation, to determine overhead due to I/O and network usage. Overhead will vary with system architecture and simulation requirements, but it is not uncommon for overhead to be < 10%.
 
