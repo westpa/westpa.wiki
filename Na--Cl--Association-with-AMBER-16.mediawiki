@@ -1,6 +1,6 @@
 = AMBER Tutorial: Molecular Dynamics of Na<sup>+</sup>/Cl<sup>-</sup> Association =
 
-by Karl Debiec, Daniel Hatfield and Alex DeGrave
+by Alex DeGrabe, Karl Debiec, Daniel Hatfield
 
 Updated with WESTPA version 1.0 beta and Amber 16
 
