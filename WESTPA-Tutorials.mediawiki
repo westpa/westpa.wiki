@@ -7,6 +7,7 @@ We currently provide support for only the latest versions of WESTPA and the dyna
 * [[Na+/Cl- Association with AMBER 16]]
 * [[Na+/Cl- Association with GROMACS 2016]] 
 * [[Na+/Cl- Association with NAMD]] 
+* [[Protein Folding (Chignolin) with AMBER 16]]
 * [[Protein Folding (Chignolin) with NAMD]]
 
 Archive of Tutorials with Older Dynamics Engines:
