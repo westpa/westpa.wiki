@@ -1,6 +1,6 @@
 = NAMD example: Molecular dynamics simulation of Chignolin =
 
-by Ernesto Suarez
+by Ernesto Suarez and Alex DeGrave
 
 updated with WESTPA version 0.9.1, changeset 3afe1b17a43f
 
