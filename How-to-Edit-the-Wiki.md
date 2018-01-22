@@ -20,7 +20,7 @@ To familiarize yourself with the MediaWiki markup language, you can do so by loo
 1. Once the wiki repo is cloned, change your directory to "westpa.wiki" with `cd westpa.wiki`.
 You will notice a folder in the wiki called "_static", this is where the attachments will be located. 
 1. Copy your attachment to this folder and use `git add FILENAME` command to add your file to the repository. 
-1. Similar to other Git repositories you will need to do `git commit -a` followed by a `git push` to push your file (don't forget to add a clear comment describing your change please!) to the wiki. Git push will ask your Github username and password. 
+1. Similar to other Git repositories you will need to use `git commit -a` followed by a `git push` to push your file (don't forget to add a clear comment describing your change please!) to the wiki. Git push will ask for your Github username and password. 
 ## To create/edit the wiki page
 1. Click on the white "Edit" button at the top of the page and select "Markup" from the pull-down menu for the "Edit mode:"
 1. To upload a file, you can link to the file directly from the wiki page using the following format:
