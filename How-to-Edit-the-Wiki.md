@@ -12,15 +12,13 @@ Once you learn how, editing a Wiki page takes seconds! We encourage you to get y
 
 To familiarize yourself with the MediaWiki markup language, you can do so by looking at the [Formatting MediaWiki Formatting Help Page](http://www.mediawiki.org/wiki/Help). Another way is to learn by example: when you see formatted text on a page, click on the Edit button to see how it's done.
 
-# If You Need to Upload a File to Your Tutorial
-Unfortunately it's currently not possible to add links to a files in MediaWiki markup language on GitHub wikis. To get around that you can use Markdown (learn more [here](https://guides.github.com/features/mastering-markdown/)) instead of MediaWiki and internally link to your file in the following way: 
-* There is no web interface to add attachments to the wiki and the linking only works in Markdown mode (you will see the modes once you start editing, on top of the page and by default it will be `Edit mode: MediaWiki`)
-* Attachments are only possible through the command line or Git repository software. 
-* First you will need to clone the wiki repository, you can do so by clicking "Clone in Desktop" or doing a git clone operation on the following link: https://github.com/westpa/westpa.wiki.git using `git clone https://github.com/westpa/westpa.wiki.git`
-* Once the wiki repo is cloned in change your directory to "westpa.wiki" with `cd westpa.wiki`
-you will notice a folder in the wiki called "_static", this is where the attachments will be located. 
-* Copy your attachment to this folder and use `git add FILENAME` command to add your file to the repository. 
-* Similar to other Git repositories you will need to do `git commit -a` followed by a `git push` to push your file (don't forget to add a clear comment describing your change please!) to the wiki. Git push will ask your Github username and password. 
-* Once the file is attached you can link to the file directly from wiki pages using the following format:
+# Directions for Creating a Wiki Page with Uploaded Files
+* If you need to upload any files, you will need to select "Markdown" instead of "Mediawiki" for the markup language. 
+1. Clone the wiki repository by clicking "Clone in Desktop" or doing a git clone operation on the following link: https://github.com/westpa/westpa.wiki.git using `git clone https://github.com/westpa/westpa.wiki.git`
+1. Once the wiki repo is cloned, change your directory to "westpa.wiki" with `cd westpa.wiki`.
+You will notice a folder in the wiki called "_static", this is where the attachments will be located. 
+1. Copy your attachment to this folder and use `git add FILENAME` command to add your file to the repository. 
+1. Similar to other Git repositories you will need to do `git commit -a` followed by a `git push` to push your file (don't forget to add a clear comment describing your change please!) to the wiki. Git push will ask your Github username and password. 
+1. Once the file is attached you can link to the file directly from wiki pages using the following format:
 `[link text](_static/filename)`
 * As an example, "EXAMPLE.txt" is attached as mentioned and you can download this file from [here](_static/EXAMPLE.txt)
