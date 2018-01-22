@@ -1,4 +1,4 @@
-To edit a Wiki page, you will first need to log into your GitHub account. If you do not have an account, you can sign up for one at https://github.com. If you do not have any files to upload to the wiki page, follow the directions for editing using the MediaWiki markup language. Otherwise, please follow the directions for using the Markup language.
+To edit a Wiki page, you will first need to log into your GitHub account. If you do not have an account, you can sign up for one at https://github.com. If you do not have any files to upload to the wiki page, follow the directions for using the MediaWiki markup language. Otherwise, please follow the directions for using the Markup language.
 
 # Creating/Editing a Wiki Page using MediaWiki
 1. Click on the white "Edit" button at the top of the page and select "MediaWiki" from the pull-down menu for the "Edit mode:"
