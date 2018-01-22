@@ -8,6 +8,8 @@ If you do not have files to upload, please follow the directions for using the M
 1. Click on the "Preview" tab above the text box to see how your newly-edited page will look before committing the changes. 
 1. Click on the green "Save Page" button at the bottom of the page.
 Once you learn how, editing a Wiki page takes seconds! We encourage you to get your feet wet with the following easy edits:
+
+## Tips:
 * If you see a typo, fix it!
 * If an instruction can be more clear, clarify it!
 * If information is outdated, you can update it if you have time, but if not, at least leave a note (like "-NEEDS UPDATING-") for your fellow Wiki users!
