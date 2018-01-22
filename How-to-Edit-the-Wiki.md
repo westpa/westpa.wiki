@@ -2,7 +2,7 @@ To edit a Wiki page, you will first need to log into your GitHub account. If you
 
 If you do not have files to upload, please follow the directions for using the MediaWiki markup language. Otherwise, follow the directions for using the Markup language.
 
-Please, to help us maintain the documentation and tutorials:
+To help us maintain the documentation and tutorials, please do the following:
 
 * If you see a typo, fix it!
 * If an instruction can be more clear, clarify it!
