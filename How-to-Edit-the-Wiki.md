@@ -23,9 +23,8 @@ You will notice a folder in the wiki called "_static", this is where the attachm
 1. Similar to other Git repositories you will need to use `git commit -a` followed by a `git push` to push your file (don't forget to add a clear comment describing your change please!) to the wiki. Git push will ask for your Github username and password. 
 ## To create/edit the wiki page
 1. Click on the white "Edit" button at the top of the page and select "Markup" from the pull-down menu for the "Edit mode:"
-1. To upload a file, you can link to the file directly from the wiki page using the following format:
-`[link text](_static/filename)`. As an example, "EXAMPLE.txt" is attached as mentioned and you can download this file from [here](_static/EXAMPLE.txt)
-1. Make changes in the text box and leave a short message in the "Edit Message" field at the bottom of the page. 
+1. Make changes in the text box. To upload a file, you can link to the file directly from the wiki page using the following format: `[link text](_static/filename)`. As an example, "EXAMPLE.txt" is attached as mentioned and you can download this file from [here](_static/EXAMPLE.txt)
+1. Leave a short message in the "Edit Message" field at the bottom of the page describing your edits.
 1. Click on the "Preview" tab above the text box to see how your newly-edited page will look before committing the changes. 
 1. Click on the green "Save Page" button at the bottom of the page.
 
