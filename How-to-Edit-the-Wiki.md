@@ -12,7 +12,7 @@ Once you learn how, editing a Wiki page takes seconds! We encourage you to get y
 
 To familiarize yourself with the MediaWiki markup language, you can do so by looking at the [Formatting MediaWiki Formatting Help Page](http://www.mediawiki.org/wiki/Help). Another way is to learn by example: when you see formatted text on a page, click on the Edit button to see how it's done.
 
-# If You Need to Add a File to Your Tutorial
+# If You Need to Upload a File to Your Tutorial
 Unfortunately it's currently not possible to add links to a files in MediaWiki markup language on GitHub wikis. To get around that you can use Markdown (learn more [here](https://guides.github.com/features/mastering-markdown/)) instead of MediaWiki and internally link to your file in the following way: 
 * There is no web interface to add attachments to the wiki and the linking only works in Markdown mode (you will see the modes once you start editing, on top of the page and by default it will be `Edit mode: MediaWiki`)
 * Attachments are only possible through the command line or Git repository software. 
