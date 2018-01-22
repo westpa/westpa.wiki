@@ -1,6 +1,6 @@
-To edit a Wiki page, you will first need to log into your GitHub account. If you do not have an account, you can sign up for one at https://github.com.
+To edit a Wiki page, you will first need to log into your GitHub account. If you do not have an account, you can sign up for one at https://github.com. If you do not have any files to upload to the wiki page, follow the directions for editing using the MediaWiki markup language. Otherwise, please follow the directions for using the Markup language.
 
-# Four Steps to Editing a Wiki Page
+# Four Steps to Creating/Editing a Wiki Page using MediaWiki
 1. Click on the white "Edit" button at the top of the page and select "MediaWiki" from the pull-down menu for the "Edit mode:"
 1. Make changes in the text box and leave a short message in the "Edit Message" field at the bottom of the page. 
 1. Click on the "Preview" tab above the text box to see how your newly-edited page will look before committing the changes. 
@@ -12,8 +12,7 @@ Once you learn how, editing a Wiki page takes seconds! We encourage you to get y
 
 To familiarize yourself with the MediaWiki markup language, you can do so by looking at the [Formatting MediaWiki Formatting Help Page](http://www.mediawiki.org/wiki/Help). Another way is to learn by example: when you see formatted text on a page, click on the Edit button to see how it's done.
 
-# Directions for Creating a Wiki Page with Uploaded Files
-* If you need to upload any files, you will need to select "Markdown" instead of "Mediawiki" for the markup language. 
+# Creating/Editing a Wiki Page using Markup
 1. Clone the wiki repository by clicking "Clone in Desktop" or doing a git clone operation on the following link: https://github.com/westpa/westpa.wiki.git using `git clone https://github.com/westpa/westpa.wiki.git`
 1. Once the wiki repo is cloned, change your directory to "westpa.wiki" with `cd westpa.wiki`.
 You will notice a folder in the wiki called "_static", this is where the attachments will be located. 
