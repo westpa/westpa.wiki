@@ -73,7 +73,7 @@ _./init.sh_<br />
 _qsub run-we.qsub_<br />
 (The submission script might have to be adjusted.)
 
-The mean flux (probability per unit time reaching the target state) is the rate of interest here - it is exactly the inverse MFPT.  The user can run the WESTPA analysis tool to extract this value in the following way:<br />
+The mean flux (probability per unit time reaching the target state) is the rate of interest here - [it is exactly the inverse MFPT](http://statisticalbiophysicsblog.org/?p=8).  The user can run the WESTPA analysis tool to extract this value in the following way:<br />
 _$WEST_ROOT/bin/w_fluxanl --evol_<br />
 _python mean_rate.py 20e-12_<br />
 The first command yields the file fluxanl.h5, which contains the probability flux reaching the unfolded target state averaged up to the given simulation time.  Running the script mean_rate.py converts this to a rate (the inverse of the flux).  The given command-line argument (20e-12) is the WESTPA segment simulation length (τ) in seconds.  In order to reduce the impact of the initial unfolding events, we want to average the rate at any time over the previous 50% of iterations, e.g. the average rate at molecular times of 5-10 ns to be shown at 10 ns.  The user can get this rate with the following commands:<br />
