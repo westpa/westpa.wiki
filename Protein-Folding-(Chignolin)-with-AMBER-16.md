@@ -86,13 +86,13 @@ The weights used in WESTPA enable estimation of the exact rate, which should mat
 Figure 2 shows the evolution of the chignolin unfolding rate as a function of molecular simulation time during a WESTPA run.  Independent runs converge after ~20 ns at an unfolding rate (0.6 - 0.8 x108 s-1) comparable to that derived from brute force simulations.  The above-mentioned difference in rate calculation between the brute force and the WESTPA simulations may be responsible for the slightly different results obtained: note that a 1.5-fold difference in rate constants amounts to only ~0.22 kcal/mol difference in the effective free energy barrier to unfolding.
 
 <br /><br />
-**_<Figure 2>_**<br />
+![Figure 2](_static/chignolin_fig2.png) <br />
 Figure 2: Estimating the unfolding rate of chignolin.  The average unfolding rate of the previous 50% of the given molecular time is shown in a semi-logarithmic plot for three independent WESTPA simulations (black, red, and green profiles) with the same folded starting structure (see lower left).  The corresponding rate from the brute force simulation is indicated by the horizontal blue line and its confidence interval by the shaded region.  The molecular time corresponds to the simulation time of a continuous trace of simulation segments and is different from the total aggregate time of all simulation segments, ~1300 ns on average for each simulation.
 
 <br /><br />
 Figure 3 shows similar results obtained from independent WESTPA folding simulations started from the same unfolded structure.  Interestingly, although the folding rate (0.3 - 0.8 x 107 s-1) is of the same order as the unfolding rate, significantly longer simulation times (>10 times in aggregate time per independent WESTPA simulation) were required to reach converged folding rates compared to the unfolding rates (see Figure 2).  This indicates the more complicated nature of the folding relative to the unfolding process.  During the beta-hairpin folding distinct hydrogen bonds must be formed between the neighboring anti-parallel strands, and possibly in a specific order, so that the peptide assumes an RMSD value of <0.5 Å.  Unfolding, in contrast, does not have to be achieved in a systematic way, probably by simultaneous hydrogen bond breaking, in order to reach RMSD > 4 Å.  This difference is captured by the faster convergence of unfolding rates than those of the folding process.
 
 <br /><br />
-**_<Figure 3>_**<br />
+![Figure 3](_static/chignolin_fig3.png) <br />
 Figure 3: Estimating the folding rate of chignolin.  The average unfolding rate of the previous 50% of the given molecular time is shown in a semi-logarithmic plot for three independent WESTPA simulations (black, red, and green profiles) with the same unfolded starting structure (see lower left).  Note the significantly longer molecular and aggregate simulation times for each simulation to obtain converged rates of folding compared to unfolding (see Figure 2).  The corresponding rate from the brute-force simulation is indicated by the horizontal blue line and its confidence interval by the shaded region.       
 
