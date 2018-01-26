@@ -63,7 +63,7 @@ _ptraj ptraj_rmsd_bf.in_<br />
 Figure 1 shows the RMSD over simulation time for the brute-force simulation starting with the folded beta-hairpin.  This informs us that several unfolding and re-folding events take place within 2000 ns and that the peptide can assume RMSD values >4 Å when unfolding and <0.5 Å upon re-folding.  As indicated in Figure 1, we choose these threshold values to define folded and unfolded structures, respectively (and this pair of values is also used to define target states in WESTPA simulations, as mentioned above).  The rate of unfolding can be derived from this simulation simply by tracking the unfolding events during the given simulation time.  More specifically we quantify the rate as the inverse of the mean first-passage time (MFPT), where the FPT for unfolding is the time required to reach the unfolded threshold (RMSD > 4 Å) after first folding, i.e. reaching RMSD < 0.5 Å.  The opposite holds for the derivation of folding rates.  The rate of unfolding is estimated to be 0.87 x 108 s-1 (confidence interval: 0.67 x 108 s-1 - 1.21 x 108 s-1) and the rate of folding is estimated to be 1.4 x 107 s-1 (confidence interval: 0.87 x 107 s-1 - 3.98 x 107 s-1).   
 
 <br /><br />
-**_<Figure 1>_**<br />
+![Figure 1](_static/chignolin_fig1.png) <br />
 Figure1: RMSD vs simulation time for the brute force simulation of chignolin.
 
 <br /><br />
