@@ -12,7 +12,7 @@ This tutorial assumes that the user has some basic knowledge of the AMBER simula
 
 **Required Files**<br />
 All required input files can be retrieved from **_here_**.<br/>
-These are two directories, _chignolin_folding_ and _chignolin_unfolding_, which contain the necessary files for for the folding and unfolding WESTPA simulations, respectively.
+These are three directories, _WE_folding_, _WE_unfolding_, and _bruteforce_, which contain the necessary files for the corresponding simulations.
 <br />
 
 The following files are AMBER-specific:
@@ -22,10 +22,13 @@ File | Description
 reference.pdb | coordinates of the chignolin starting structure	
 chignolin.rst7 |	restart file of the chignolin starting structure
 chignolin.prmtop	 | parameter and topology file of chignolin
-md-genvel.in | initial MD simulation config file, which is being used in the first WESTPA iteration (velocities are generated); all parameters are explained as comments in the file
-md-continue.in | initial MD simulation config file, which is being used in the first WESTPA iteration (velocities are generated); all parameters are explained as comments in the file
+md-genvel.in | initial MD simulation config file, which is being used in the first WESTPA iteration (velocities are generated)
+md-continue.in | MD simulation config file, which is being used in continuing WESTPA iterations (velocities are taken from parent restart files)
+md-bruteforce.in | MD simulation config file for a longer brute-force simulation
 ptraj_rmsd_init.in | analysis script for the RMSD calculation of the starting chignolin conformation with itself
 ptraj_rmsd.in | analysis script for the RMSD calculation of chignolin after each WESTPA segment simulation with respect to the starting structure 
+ptraj_rmsd_bf.in | analysis script for the RMSD of chignolin with its starting structure during the brute-force simulation 
+run_bf.qsub | brute-force AMBER simulation submission script (needs to be adjusted to the user's job scheduling system)
 <br />
 
 
@@ -65,7 +68,7 @@ Figure1: RMSD vs simulation time for the brute force simulation of chignolin.
 
 <br /><br />
 **WESTPA Simulations**<br />
-The user can run the WESTPA unfolding simulation with the following commands:<br />
+The user can run the WESTPA simulations with the following commands:<br />
 _./init.sh_<br />
 _qsub run-we.qsub_<br />
 (The submission script might have to be adjusted.)
