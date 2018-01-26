@@ -11,7 +11,7 @@ The decapeptide chignolin (sequence: GYDPETGTWG) forms a beta-hairpin structure.
 This tutorial assumes that the user has some basic knowledge of the AMBER simulation suite and has studied the WESTPA introductory tutorial.  In the following, we discuss the chignolin simulation files and the parameters set to perform brute-force and  WESTPA simulations of chignolin folding and unfolding.  Finally, we describe how to run the simulations and how to derive and interpret the rates of the simulated process.  We would like to note up front that significantly more computing time is required for converged folding simulations and hence we suggest the user should start with the unfolding simulations.<br /><br />    
 
 **Required Files**<br />
-All required input files can be retrieved from **_here_**.<br/>
+All required input files can be retrieved from [**_here_**](_static/chignolin_files.tar).<br/>
 These are three directories, _WE_folding_, _WE_unfolding_, and _bruteforce_, which contain the necessary files for the corresponding simulations.
 <br />
 
