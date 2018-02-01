@@ -2,6 +2,8 @@ Welcome to the WESTPA Wiki!
 
 This is a repository for community development of the weighted ensemble path sampling approach, and its implementation in the WESTPA software package.
 
+[[Installing WESTPA]]
+
 [[WESTPA Tutorials]]
 
 [[Shell Scripts for Running WESTPA in Various Computing Environments]]
