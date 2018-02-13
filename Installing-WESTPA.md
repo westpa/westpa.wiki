@@ -7,27 +7,30 @@ In this scenario, you can perform the WESTPA installation in one of two ways:
 1.  inside a virtual environment using
 
 <pre>
-    conda create --yes -n westpa-2017.10 westpa
+conda create --yes -n westpa-2017.10 westpa
 
-    source activate westpa-2017.10
-    export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
-    . $ENV_PREFIX/westpa-2017.10/westpa.sh
+source activate westpa-2017.10
+export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
+. $ENV_PREFIX/westpa-2017.10/westpa.sh
 
-    {Perform WESTPA simulations}
+{Perform WESTPA simulations}
    
-    source deactivate
+source deactivate
 </pre>
 
-2.  as a package within Miniconda or Anaconda using
+
+
+ 2.  as a package within Miniconda or Anaconda using
 
 <pre>
-    conda install westpa
+conda install westpa
 
-    export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
-    . $ENV_PREFIX/westpa-2017.10/westpa.sh
+export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
+. $ENV_PREFIX/westpa-2017.10/westpa.sh
 
-    {Perform WESTPA simulations}
+{Perform WESTPA simulations}
 </pre>
+
 
 # User does not have Miniconda or Anaconda installed
 
@@ -41,9 +44,9 @@ or
 
 Next, run the script using
 
-    source miniconda_install_westpa.sh <INSTALLATION PREFIX>
+    source miniconda_install_westpa.sh <INSTALLATION_PREFIX>
 
-where `<INSTALLATION PREFIX>` is the directory path where you want to install Miniconda.  For example, this can be `$HOME/my_packages/Miniconda2`.  The script then automatically installs WESTPA in a virtual environment using
+where `<INSTALLATION_PREFIX>` is the directory path where you want to install Miniconda.  For example, this can be `$HOME/my_packages/Miniconda2`.  The script will automatically installs WESTPA in a virtual environment using
 
     conda create --yes -n westpa-2017.10 westpa
 
