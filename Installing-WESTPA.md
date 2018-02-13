@@ -7,6 +7,7 @@ In this scenario, you can perform the WESTPA installation in one of two ways:
 1.  inside a virtual environment using
 
 <pre>
+conda config --add channels conda-forge
 conda create --yes -n westpa-2017.10 westpa
 
 source activate westpa-2017.10
@@ -18,11 +19,10 @@ export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
 source deactivate
 </pre>
 
-
-
  2.  as a package within Miniconda or Anaconda using
 
 <pre>
+conda config --add channels conda-forge
 conda install westpa
 
 export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
