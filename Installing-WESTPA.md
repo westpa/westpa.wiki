@@ -18,17 +18,12 @@ touch $ENV_PREFIX/envs/$conda_env/etc/conda/activate.d/env_vars.sh
 cat << EOC >> $ENV_PREFIX/envs/$conda_env/etc/conda/activate.d/env_vars.sh 
 . $(dirname $(dirname `which python2.7`))/envs/$conda_env/$conda_env/westpa.sh
 EOC
-
-echo ". $(dirname $(dirname `which python2.7`))/envs/$conda_env/$conda_env/westpa.sh" >>
-        $ENV_PREFIX/envs/$conda_env/etc/conda/activate.d/env_vars.sh
-
 touch $ENV_PREFIX/envs/$conda_env/etc/conda/deactivate.d/env_vars.sh
 
 source activate westpa-2017.10
 
 {Perform WESTPA simulations}
    
-a <<<< >>>> b
 source deactivate
 </pre>
 
