@@ -74,11 +74,11 @@ where `<INSTALLATION_PREFIX>` is the directory path where you want to install Mi
 
     conda create --yes -n westpa-2017.10 westpa
 
-Note that you don't need to execute the above command.  This is all taken care of inside the script.  To use the WESTPA environment, you will need to execute
+Note that you don't need to execute the above command.  This is all taken care of inside the provided script.  To use the WESTPA environment, you will need to execute
 
     source activate westpa-2017.10
 
-before doing any simulations.  To exit the WESTPA environment after finishing WESTPA simulations, you execute the standard `source deactivate`.
+before doing any simulations.  To exit the WESTPA environment after completing WESTPA simulations, you execute the standard `source deactivate`.
 
 
 
