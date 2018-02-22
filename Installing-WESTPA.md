@@ -15,7 +15,7 @@ export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
 mkdir -p $ENV_PREFIX/envs/$conda_env/etc/conda/activate.d
 mkdir -p $ENV_PREFIX/envs/$conda_env/etc/conda/deactivate.d
 touch $ENV_PREFIX/envs/$conda_env/etc/conda/activate.d/env_vars.sh
-cat \<<EOC \>> $ENV_PREFIX/envs/$conda_env/etc/conda/activate.d/env_vars.sh 
+cat << EOC >> $ENV_PREFIX/envs/$conda_env/etc/conda/activate.d/env_vars.sh 
 . $(dirname $(dirname `which python2.7`))/envs/$conda_env/$conda_env/westpa.sh
 EOC
 
@@ -28,6 +28,7 @@ source activate westpa-2017.10
 
 {Perform WESTPA simulations}
    
+a <<<< >>>> b
 source deactivate
 </pre>
 
