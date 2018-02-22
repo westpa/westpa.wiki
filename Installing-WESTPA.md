@@ -10,6 +10,7 @@ In this scenario, you can perform the WESTPA installation in one of two ways:
 conda config --add channels conda-forge
 conda create --yes -n westpa-2017.10 westpa
 
+source activate westpa-2017.10
 export conda_env=westpa-2017.10
 export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
 
