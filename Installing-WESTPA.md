@@ -7,6 +7,7 @@ In this scenario, you can perform the WESTPA installation in one of two ways:
 1.  inside a virtual environment by executing the following on a terminal commandline
 
 <pre>
+conda config --add channels conda-forge
 conda create --yes -n westpa-2017.10 westpa
 
 export conda_env=westpa-2017.10
@@ -37,6 +38,7 @@ where `{Perform WESTPA simulations}` is where you do your molecular dynamics sam
  2.  as a package within Miniconda or Anaconda using
 
 <pre>
+conda config --add channels conda-forge
 conda install westpa
 </pre>
 
