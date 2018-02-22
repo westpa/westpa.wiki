@@ -37,14 +37,17 @@ where `{Perform WESTPA simulations}` is where you do your molecular dynamics sam
  2.  as a package within Miniconda or Anaconda using
 
 <pre>
-conda config --add channels conda-forge
 conda install westpa
+</pre>
 
+To initialize the WESTPA environment prior to performing simulations, you need to execute the following commands
+
+<pre>
 export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
 . $ENV_PREFIX/westpa-2017.10/westpa.sh
-
-{Perform WESTPA simulations}
 </pre>
+
+These commands can be placed inside your `~/.bashrc` file.  The WESTPA environment then will automatically initialize every time you log in.
 
 
 # User does not have Miniconda or Anaconda installed
