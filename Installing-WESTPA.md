@@ -11,6 +11,7 @@ conda config --add channels conda-forge
 conda create --yes -n westpa-2017.10 westpa
 
 source activate westpa-2017.10
+
 export conda_env=westpa-2017.10
 export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
 
@@ -22,6 +23,8 @@ touch $ENV_PREFIX/etc/conda/deactivate.d/env_vars.sh
 cat << EOC >> $ENV_PREFIX/etc/conda/activate.d/env_vars.sh 
 . $(dirname $(dirname `which python2.7`))/$conda_env/westpa.sh
 EOC
+
+source deactivate
 </pre>
 
 The workflow for using WESTPA will consist of the following steps
