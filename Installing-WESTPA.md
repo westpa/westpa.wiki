@@ -4,15 +4,23 @@ We have streamlined the installation of WESTPA by leveraging conda-forge for the
 
 In this scenario, you can perform the WESTPA installation in one of two ways:
 
-1.  inside a virtual environment using
+1.  inside a virtual environment executing the following on a terminal commandline
 
 <pre>
-conda config --add channels conda-forge
 conda create --yes -n westpa-2017.10 westpa
 
-source activate westpa-2017.10
+export conda_env=westpa-2017.10
 export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
-. $ENV_PREFIX/westpa-2017.10/westpa.sh
+
+mkdir -p $ENV_PREFIX/envs/$conda_env/etc/conda/activate.d
+mkdir -p $ENV_PREFIX/envs/$conda_env/etc/conda/deactivate.d
+touch $ENV_PREFIX/envs/$conda_env/etc/conda/activate.d/env_vars.sh
+cat <<EOC >> $ENV_PREFIX/envs/$conda_env/etc/conda/activate.d/env_vars.sh
+. $(dirname $(dirname `which python2.7`))/envs/$conda_env/$conda_env/westpa.sh
+EOC
+touch $PREFIX/envs/$conda_env/etc/conda/deactivate.d/env_vars.sh
+
+source activate westpa-2017.10
 
 {Perform WESTPA simulations}
    
