@@ -4,7 +4,7 @@ We have streamlined the installation of WESTPA by leveraging conda-forge for the
 
 In this scenario, you can perform the WESTPA installation in one of two ways:
 
-1.  inside a virtual environment executing the following on a terminal commandline
+1.  inside a virtual environment by executing the following on a terminal commandline
 
 <pre>
 conda create --yes -n westpa-2017.10 westpa
@@ -22,6 +22,8 @@ cat << EOC >> $ENV_PREFIX/envs/$conda_env/etc/conda/activate.d/env_vars.sh
 EOC
 </pre>
 
+The workflow for using WESTPA will consist of the following steps
+
 <pre>
 source activate westpa-2017.10
 
@@ -29,6 +31,8 @@ source activate westpa-2017.10
    
 source deactivate
 </pre>
+
+where `{Perform WESTPA simulations}` is where you do your molecular dynamics sampling, for example, and the `source activate` and `source deactivate` are the standard commands for _powering up_ and for _powering down_ your virtual environment, respectively.
 
  2.  as a package within Miniconda or Anaconda using
 
