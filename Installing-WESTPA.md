@@ -6,7 +6,7 @@ In this scenario, you can perform the WESTPA installation in one of two ways:
 
 1.  inside a virtual environment executing the following on a terminal commandline
 
-<pre>
+
 conda create --yes -n westpa-2017.10 westpa
 
 export conda_env=westpa-2017.10
@@ -29,7 +29,7 @@ source activate westpa-2017.10
 {Perform WESTPA simulations}
    
 source deactivate
-</pre>
+
 
  2.  as a package within Miniconda or Anaconda using
 
