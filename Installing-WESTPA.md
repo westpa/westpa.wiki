@@ -74,7 +74,7 @@ Next, run the script using
 
     source miniconda_install_westpa.sh <INSTALLATION_PREFIX>
 
-where `<INSTALLATION_PREFIX>` is the directory path where you want to install Miniconda and where you have write permission.  For example, this can be `$HOME/my_packages/Miniconda2`.  The script will automatically install WESTPA in a virtual environment using
+where `<INSTALLATION_PREFIX>` is the directory path where you want to install Miniconda and where you have write permission.  For example, this can be `$HOME/my_packages/Miniconda2`.  The script will automatically install WESTPA into a virtual environment using
 
     conda create --yes -n westpa-2017.10 westpa
 
