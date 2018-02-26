@@ -6,7 +6,7 @@ In this scenario, you can perform the WESTPA installation in one of two ways:
 
 **1.  Inside a virtual environment**
 
-Installing packages into a conda environment is considered the best practice approach.  This method works even if the user does not have write permission within the Python installation prefix.  In this case, the environment will be installed within the user's `$HOME` directory.  WESTPA can be installed within a conda environment by executing the following commands on a terminal
+Installing packages into a conda environment is considered the best practice approach.  This method works even if the user does not have write permission within the Python installation prefix (for example, if you do not have `sudo` priviledge).  In this case, the environment will be installed within the user's `$HOME` directory.  WESTPA can be installed into a conda environment named `westpa-2017.10` by executing the following commands on a terminal
 
 <pre>
 conda config --add channels conda-forge
@@ -39,9 +39,11 @@ source activate westpa-2017.10
 source deactivate
 </pre>
 
-where `{Perform WESTPA simulations}` is where you do your molecular dynamics sampling, for example, and the `source activate westpa-2017.10` and `source deactivate` are the standard commands for _powering up_ and for _powering down_ your virtual environment, respectively.
+where `{Perform WESTPA simulations}` is where you perform your molecular dynamics sampling, for example, and the `source activate westpa-2017.10` and `source deactivate` are the standard commands for _powering up_ and for _powering down_ your virtual environment, respectively.
 
- **2.  As a package within Miniconda or Anaconda** using
+ **2.  As a package within Miniconda or Anaconda**
+
+This approach only works if you have write permission within the Python installation prefix (for example, if you have `sudo` privilege or if Python was installed within your `$HOME`.  WESTPA installation uses the standard `conda install <package>` syntax:
 
 <pre>
 conda config --add channels conda-forge
