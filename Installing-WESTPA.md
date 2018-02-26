@@ -74,7 +74,7 @@ Next, run the script using
 
     source miniconda_install_westpa.sh <INSTALLATION_PREFIX>
 
-where `<INSTALLATION_PREFIX>` is the directory path where you want to install Miniconda and where you have write permission.  For example, this can be `$HOME/my_packages/Miniconda2`.  Following installation of Miniconda, the script will automatically install WESTPA into a virtual environment using
+where `<INSTALLATION_PREFIX>` is the directory path where you want to install Miniconda and where you have write permission.  For example, this can be `$HOME/my_packages/Miniconda2`.  Following installation of Miniconda, the script will automatically install WESTPA into a virtual environment named `westpa-2017.10` using
 
     conda create --yes -n westpa-2017.10 westpa
 
@@ -82,7 +82,9 @@ Note that you don't need to execute the above command.  This is all taken care o
 
     source activate westpa-2017.10
 
-before doing any simulations.  To exit the WESTPA environment after completing WESTPA simulations, you execute the standard `source deactivate`.
+before doing any simulations.  To exit the WESTPA environment after completing WESTPA simulations, you execute the standard `source deactivate`.  
+
+The provided installation script is well documented internally with step-wise comments.  It is a good starting point if you are interested in understanding the installation workflow or in a Bash scripting example. 
 
 
 
