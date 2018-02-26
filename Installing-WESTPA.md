@@ -4,7 +4,9 @@ We have streamlined the installation of WESTPA by leveraging conda-forge for the
 
 In this scenario, you can perform the WESTPA installation in one of two ways:
 
-**1.  Inside a virtual environment** by executing the following on a terminal commandline
+**1.  Inside a virtual environment**
+
+Installing packages into a conda environment is considered the best practice approach.  This method works even if the user does not have write permission within the Python installation prefix.  In this case, the environment will be installed within the user's `$HOME` directory.  WESTPA can be installed within a conda environment by executing the following commands on a terminal
 
 <pre>
 conda config --add channels conda-forge
