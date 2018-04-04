@@ -64,11 +64,7 @@ These commands can be placed inside your `~/.bashrc` file.  The WESTPA environme
 
 In this case, we provide a script that will install Miniconda followed by WESTPA.  The script can be downloaded from the WESTPA git repo by executing the following on a terminal
 
-    git clone https://github.com/westpa/westpa/miniconda_install_westpa.sh
-
-or
-
-    wget https://github.com/westpa/westpa/miniconda_install_westpa.sh .
+    curl -LO https://raw.githubusercontent.com/westpa/westpa/master/miniconda_install_westpa.sh
 
 Next, run the script using
 
