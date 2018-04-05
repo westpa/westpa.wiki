@@ -46,8 +46,7 @@ where `{Perform WESTPA simulations}` is where you perform your molecular dynamic
 This approach only works if you have write permission within the Python installation prefix (for example, if you have `sudo` privilege or if Python was installed within your `$HOME`.  WESTPA installation uses the standard `conda install <package>` syntax:
 
 <pre>
-conda config --add channels conda-forge
-conda install westpa
+conda install -c conda-forge westpa
 </pre>
 
 To initialize the WESTPA environment prior to performing simulations, you need to execute the following commands
