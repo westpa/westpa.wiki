@@ -9,8 +9,7 @@ In this scenario, you can perform the WESTPA installation in one of two ways:
 Installing packages into a conda environment is considered the best practice approach.  This method works even if the user does not have write permission within the Python installation prefix (for example, if you do not have `sudo` priviledge).  In this case, the environment will be installed within the user's `$HOME` directory.  WESTPA can be installed into a conda environment named `westpa-2017.10` by executing the following commands on a terminal
 
 <pre>
-conda config --add channels conda-forge
-conda create --yes -n westpa-2017.10 westpa
+conda create --yes -c conda-forge -n westpa-2017.10 westpa
 
 source activate westpa-2017.10
 
