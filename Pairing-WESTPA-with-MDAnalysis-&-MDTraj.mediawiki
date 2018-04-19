@@ -125,7 +125,7 @@ def load_pcoord(fieldname, pcoord_return_filename, segment, single_point = False
 
 === pcoord_loader.py ===
 
-<syntaxhighlight lang=”python”>
+<syntaxhighlight lang="python">
 import mdtraj as md
 import numpy, westpa
 
