@@ -57,7 +57,7 @@ The rest of the tutorial is specific to the software package used. See below for
 
 Note: You will have to edit this file to change the path names in the python scripts from <code>/simulation_directory_path/</code> to your path to the tutorial directory. 
 
-<source lang=”python”>
+<source lang="python">
 
 import MDAnalysis as mda
 from MDAnalysis.analysis.rms import RMSD
@@ -125,7 +125,7 @@ def load_pcoord(fieldname, pcoord_return_filename, segment, single_point = False
 
 === pcoord_loader.py ===
 
-<source lang=”python”>
+<source lang="python">
 import mdtraj as md
 import numpy, westpa
 
