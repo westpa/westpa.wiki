@@ -49,9 +49,9 @@ The rest of the tutorial is specific to the software package used. See below for
 == MDAnalysis ==
 
 === Files in bstates Directory ===
-*<code>bstates.txt</code> - specify restart file <code>P53.rst</code>
 * <code>P53.rst</code> - used to start new trajectories in runsegs.sh
 * <code>P53.ncdf</code> - used by <code>pcoord_loader.py</code> as initial crystal structure of P53.
+*<code>bstates.txt</code> - specify restart file <code>P53.rst</code>
 
 === pcoord_loader.py ===
 
