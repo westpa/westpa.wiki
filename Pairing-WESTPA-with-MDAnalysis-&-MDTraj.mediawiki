@@ -125,7 +125,7 @@ def load_pcoord(fieldname, pcoord_return_filename, segment, single_point = False
 
 === pcoord_loader.py ===
 
-<pre> <syntaxhighlight lang="python">
+<pre> <source lang="python">
 import mdtraj as md
 import numpy, westpa
 
@@ -199,4 +199,4 @@ def pcoord_loader(fieldname, pcoord_return_filename, segment, single_point=False
     # Send the calculated rmsd array to the segment object
     segment.pcoord = rmsd
 
-</syntaxhighlight> </pre>
+</source> </pre>
