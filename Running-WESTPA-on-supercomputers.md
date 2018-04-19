@@ -8,7 +8,7 @@ For CPU-based simulations utilizing many nodes, file system manipulation can res
 
 For GPU-based simulations, the problems involved in CPU simulations still apply, with more dire consequences as the time necessary to run dynamics is typically orders of magnitude lower.  In addition, the chemical system must be copied to GPU memory before dynamics can be run; this step is very 'slow' compared to the time necessary to run dynamics.  A small number of timesteps means much of the GPU time consumed is simply copying the system to the GPU!
 
-Your choice of the iteration length tau and dynamics output frequency should be strongly influenced by the size of your system and what resources are available to you.  A system which was 'dynamics bound' on CPUs made in 2008 may run so quickly in 2018 that using the same iteration length and output frequency may result in an overburdened file system.
+Your choice of the iteration length tau and dynamics output frequency should be strongly influenced by the size of your system and what resources are available to you.  A system which was 'dynamics bound' on CPUs made in 2008 may run so quickly in 2018 that using the same iteration length and output frequency may result in an overburdened network, file system, or stressed GPU.
 
 While careful reading of the supercomputer's user guide and close cooperation with the system administrators is strongly recommended, it is also useful to benchmark how a particular chemical system performs on the resource available to you.  We recommend running the following tests:
 
