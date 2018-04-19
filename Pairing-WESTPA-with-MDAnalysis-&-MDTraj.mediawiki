@@ -16,13 +16,13 @@ Two scripts are responsible for calling <code>pcoord_loader.py</code> at differe
 # <code>get_pcoord.sh</code> calculates the initial progress coordinate during the initialization of the system. Because dynamics have not been run yet, WESTPA only needs a single point progress coordinate, rather than an array. This difference is controlled by the <code>single_point</code> argument, explained in the <code>pcoord_loader</code> script.
 # <code>runsegs.sh</code> calculates the progress coordinate during molecular dynamics. In this case, <code>single_point = False</code>. 
 
-<code> runseg.sh </code>has been changed to return the trajectory file to the location <code>$WEST_PCOORD_RETURN</code>. This trajectory file is then given as input to the custom progress coordinate loader, <code>pcoord_loader.py</code>
+<code>runseg.sh</code>has been changed to return the trajectory file to the location <code>$WEST_PCOORD_RETURN</code>. This trajectory file is then given as input to the custom progress coordinate loader, <code>pcoord_loader.py</code>.
 
-<code>west.cfg</code> specifies the custom progress coordinate loader, <code> pcoord_loader.py </code>, which calculates the RMSD of the trajectory in <code>$WEST_PCOORD_RETURN</code>.
+<code>west.cfg</code> specifies the custom progress coordinate loader, <code>pcoord_loader.py</code>, which calculates the RMSD of the trajectory in <code>$WEST_PCOORD_RETURN</code>.
 
 ==== Files in amber_config Directory ====
-* <code>P53.prmtop</code>: the topology file
-* <code>md.in</code>: the input file which describes conditions for the molecular dynamics simulations
+* <code>P53.prmtop</code> - the topology file
+* <code>md.in</code> - the input file which describes conditions for the molecular dynamics simulations
 
 The other files needed for the simulation are found in the bstates folder, and are explained in the MDAnalysis/MDTraj specific sections.
 
@@ -31,8 +31,8 @@ The other files needed for the simulation are found in the bstates folder, and a
 Before running the simulation, you may want to change the binning scheme, the number of iterations, or other simulation parameters, which can be found in <code>west.cfg</code>.
 
 To run the simulation, only two scripts must be executed:
-# <code>init.sh</code> initializes the system
-# <code>run.sh</code> begins the molecular dynamics simulations
+# <code>init.sh</code> - initialize the system
+# <code>run.sh</code> - begin the molecular dynamics simulations
 
 To initialize the system:
 <pre>./init.sh</pre>
@@ -44,21 +44,20 @@ To monitor the progress of the simulation, a tail can be called to west.log:
 <pre>tail -f west.log</pre>
 
 
-The rest of the tutorial is specific to the software package used. See below for info on [[MDAnalysis]] and [[MDTraj]].
+The rest of the tutorial is specific to the software package used. See below for info on MDAnalysis and MDTraj.
 
 == MDAnalysis ==
 
 === Files in bstates Directory ===
-*<code> bstates.txt </code> - specify restart file <code> P53.rst </code>
-* <code> P53.rst </code> - used to start new trajectories in runsegs.sh
-* <code> P53.ncdf </code> - used by <code> pcoord_loader.py </code> as initial crystal structure of P53.
+*<code>bstates.txt</code> - specify restart file <code>P53.rst</code>
+* <code>P53.rst</code> - used to start new trajectories in runsegs.sh
+* <code>P53.ncdf</code> - used by <code>pcoord_loader.py</code> as initial crystal structure of P53.
 
 === pcoord_loader.py ===
 
-Note: You will have to edit this file to change the path names in the python scripts from <code> your_directory_path/...</code> to the path to the tutorial directory. 
+Note: You will have to edit this file to change the path names in the python scripts from <code>/simulation_directory_path/</code> to your path to the tutorial directory. 
 
-<pre>  <syntaxhighlight lang=”python”>
-
+<source lang=”python”>
 
 import MDAnalysis as mda
 from MDAnalysis.analysis.rms import RMSD
@@ -85,8 +84,10 @@ def load_pcoord(fieldname, pcoord_return_filename, segment, single_point = False
         form = "RESTRT"
     else:
         form = "NCDF"
-    init_u = mda.Universe("/your_directory_path/P53/amber_config/P53.prmtop", "/your_directory_path/P53/bstates/P53.ncdf")
-    seg_u = mda.Universe("your_directory_path/P53/amber_config/P53.prmtop", pcoord_return_filename, format = form)
+
+# create two Universes, one to represent initial structure, one to represent segment structure
+    init_u = mda.Universe("/simulation_directory_path/P53/amber_config/P53.prmtop", "/your_directory_path/P53/bstates/P53.ncdf")
+    seg_u = mda.Universe("/simulation_directory_path/P53/amber_config/P53.prmtop", pcoord_return_filename, format = form)
     
     # create c-alpha AtomGroups
     init_cAlpha = init_u.select_atoms("name CA")
@@ -111,21 +112,20 @@ def load_pcoord(fieldname, pcoord_return_filename, segment, single_point = False
    
     segment.pcoord = pcoord 
 
-</syntaxhighlight>
-</pre>
+</source>
 
 == MDTraj ==
 
 === Files in bstates Directory ===
-* <code>P53.rst</code>: used to start new trajectories in <code>runsegs.sh</code>
-* <code>P53.nc</code>: because MDTraj does not support restart files, this file used in <code>get_pcoord.sh</code> to calculate the initial progress coordinate. It is also used by <code>pcoord_loader.py</code> as an initial crystal structure to compare to the trajectory when calculating the RMSD.
+* <code>P53.rst</code> - used to start new trajectories in <code>runsegs.sh</code>
+* <code>P53.nc</code> - because MDTraj does not support restart files, this file used in <code>get_pcoord.sh</code> to calculate the initial progress coordinate. It is also used by <code>pcoord_loader.py</code> as an initial crystal structure to compare to the trajectory when calculating the RMSD.
 
 <code>bstates.txt</code> sets the variable <code>$WEST_PARENT_DATA_REF</code> to <code>“P53”</code>, allowing both  <code>P53.rst</code> and <code>P53.nc</code> to be referenced in their respective scripts by appending the appropriate extension.
 
 
 === pcoord_loader.py ===
 
-<source lang="python">
+<source lang=”python”>
 import mdtraj as md
 import numpy, westpa
 
@@ -199,4 +199,4 @@ def pcoord_loader(fieldname, pcoord_return_filename, segment, single_point=False
     # Send the calculated rmsd array to the segment object
     segment.pcoord = rmsd
 
-</source> 
+</source>
