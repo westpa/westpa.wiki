@@ -20,7 +20,7 @@ Two scripts are responsible for calling <code>pcoord_loader.py</code> at differe
 
 <code>west.cfg</code> specifies the custom progress coordinate loader, <code> pcoord_loader.py </code>, which calculates the RMSD of the trajectory in <code>$WEST_PCOORD_RETURN</code>.
 
-==== Amber config ====
+==== Files in amber_config Directory ====
 * <code>P53.prmtop</code>: the topology file
 * <code>md.in</code>: the input file which describes conditions for the molecular dynamics simulations
 
