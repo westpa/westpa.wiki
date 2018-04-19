@@ -4,7 +4,7 @@ In this tutorial we will use MDAnalysis and MDTraj analysis packages with WESTPA
 
 You will also need to install either the MDAnalysis or MDTraj analysis package. The MDAnalysis package can be found [https://www.mdanalysis.org/pages/installation_quick_start/ here], and the MDTraj package can be found [http://mdtraj.org/1.9.0/installation.html here].
 
-Download required input files for:
+Below, you can download the required input files for:
 * MDAnalysis
 * MDTraj
 
