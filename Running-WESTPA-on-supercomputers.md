@@ -19,4 +19,4 @@ For CPU simulations, the 'walltime' and 'cputime' results reported in the output
 
 At this time, WESTPA is incapable of correctly estimating GPU use, and so the CPU time listed is not representative of the aggregate time spent on dynamics.  You should either use the 'time' command with your dynamics engine (i.e., for AMBER, 'time pmemd.cuda' instead of 'pmemd.cuda'), or check the log file from your dynamics engine, if available.
 
-We have successfully run large scale simulations for which dynamics took 20 to 60 minutes, utilizing an output frequency of ~100 frames.  We cannot give a target time for GPU resources, although the dynamics should probably not take under a minute.
+We have successfully run large scale simulations for which dynamics took 20 to 60 minutes, utilizing an output frequency of ~100 frames.  **We cannot give a target time for GPU resources, although the dynamics should probably not take under a minute.**
