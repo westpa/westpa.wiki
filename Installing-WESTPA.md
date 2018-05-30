@@ -46,7 +46,7 @@ conda activate westpa-2017.10
 conda deactivate
 </pre>
 
-where `{Perform WESTPA simulations}` is where you perform your molecular dynamics sampling, for example, and the `source activate westpa-2017.10` and `source deactivate` are the standard commands for _powering up_ and for _powering down_ your virtual environment, respectively.
+where `{Perform WESTPA simulations}` is where you perform your molecular dynamics sampling, for example, and the `conda activate westpa-2017.10` and `conda deactivate` are the standard commands for _powering up_ and for _powering down_ your virtual environment, respectively.
 
  **2.  As a package within Miniconda or Anaconda**
 
