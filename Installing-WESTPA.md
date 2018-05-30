@@ -5,13 +5,18 @@ We have streamlined the installation of WESTPA by leveraging conda-forge for the
 In this scenario, you can perform the WESTPA installation in one of two ways:
 
 **1.  Inside a virtual environment**
+**Important Note:** The syntax for activating a virtual environment changed for newer versions of Miniconda and Anaconda.  The steps below assume that you are using conda 4.4 or newer and that you have configured your shell appropriately by executing
+
+. $PREFIX/etc/profile.d/conda.sh
+
+where `$PREFIX` is the top installation directory for Miniconda or Anaconda.
 
 Installing packages into a conda environment is considered the best practice approach.  This method works even if the user does not have write permission within the Python installation prefix (for example, if you do not have `sudo` priviledge).  In this case, the environment will be installed within the user's `$HOME` directory.  WESTPA can be installed into a conda environment named `westpa-2017.10` by executing the following commands on a terminal
 
 <pre>
 conda create --yes -c conda-forge -n westpa-2017.10 westpa
 
-source activate westpa-2017.10
+conda activate westpa-2017.10
 
 export conda_env=westpa-2017.10
 export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
@@ -25,17 +30,17 @@ cat << EOC >> $ENV_PREFIX/etc/conda/activate.d/env_vars.sh
 . $(dirname $(dirname `which python2.7`))/$conda_env/westpa.sh
 EOC
 
-source deactivate
+conda deactivate
 </pre>
 
 The workflow for using WESTPA will consist of the following steps
 
 <pre>
-source activate westpa-2017.10
+conda activate westpa-2017.10
 
 {Perform WESTPA simulations}
    
-source deactivate
+conda deactivate
 </pre>
 
 where `{Perform WESTPA simulations}` is where you perform your molecular dynamics sampling, for example, and the `source activate westpa-2017.10` and `source deactivate` are the standard commands for _powering up_ and for _powering down_ your virtual environment, respectively.
