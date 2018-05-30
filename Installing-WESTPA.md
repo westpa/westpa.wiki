@@ -74,9 +74,9 @@ where `<INSTALLATION_PREFIX>` is the directory path where you want to install Mi
 
 Note that you don't need to execute the above command.  This is all taken care of inside the provided script and mirrors exactly the commands shown in the above section **1.  Inside a virtual environment**.  To use the WESTPA environment, you will need to execute
 
-    source activate westpa-2017.10
+    conda activate westpa-2017.10
 
-before doing any simulations.  To exit the WESTPA environment after completing WESTPA simulations, you execute the standard `source deactivate`.  
+before doing any simulations.  To exit the WESTPA environment after completing WESTPA simulations, you execute the standard `conda deactivate`.  
 
 The provided installation script is well documented internally with step-wise comments.  It is a good starting point if you are interested in understanding the installation workflow or in a Bash scripting example. 
 
