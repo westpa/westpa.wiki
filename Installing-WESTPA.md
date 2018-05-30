@@ -72,11 +72,11 @@ where `<INSTALLATION_PREFIX>` is the directory path where you want to install Mi
 
     conda create --yes -n westpa-2017.10 westpa
 
-Note that you don't need to execute the above command.  This is all taken care of inside the provided script and mirrors exactly the commands shown in the above section **1.  Inside a virtual environment**.  To use the WESTPA environment, you will need to execute
+Note that you don't need to execute the above command.  This is all taken care of inside the provided script and mirrors exactly the commands shown in the above section **1.  Inside a virtual environment**.  The syntax for activating a virtual environment changed for newer versions of Miniconda and Anaconda.  To configure your shell for the new syntax, be sure to execute the commands shown at the completion of the script.  One can added these commands to .bashrc so that the configuration is automatically taken care of upon login.  Assuming conda is configured correctly, 
 
     conda activate westpa-2017.10
 
-before doing any simulations.  To exit the WESTPA environment after completing WESTPA simulations, you execute the standard `conda deactivate`.  
+will make the WESTPA tools available on the command line.  To exit the WESTPA environment after completing WESTPA simulations, you execute the standard `conda deactivate`.  
 
 The provided installation script is well documented internally with step-wise comments.  It is a good starting point if you are interested in understanding the installation workflow or in a Bash scripting example. 
 
