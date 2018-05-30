@@ -72,7 +72,7 @@ where `<INSTALLATION_PREFIX>` is the directory path where you want to install Mi
 
     conda create --yes -n westpa-2017.10 westpa
 
-Note that you don't need to execute the above command.  This is all taken care of inside the provided script and mirrors exactly the commands shown in the above section **1.  Inside a virtual environment**.  The syntax for activating a virtual environment changed for newer versions of Miniconda and Anaconda.  To configure your shell for the new syntax, be sure to execute the commands shown at the completion of the script.  One can added these commands to .bashrc so that the configuration is automatically taken care of upon login.  Assuming conda is configured correctly, 
+Note that you don't need to execute the above command.  This is all taken care of inside the provided script and mirrors exactly the commands shown in the above section **1.  Inside a virtual environment**.  The syntax for activating a virtual environment changed for newer versions of Miniconda and Anaconda.  To configure your shell for the new syntax, be sure to execute the commands shown at the completion of the script.  One can added these commands to `~/.bashrc` so that the configuration is automatically taken care of upon login.  Assuming conda is configured correctly, 
 
     conda activate westpa-2017.10
 
