@@ -1,4 +1,4 @@
-### WESTPA on a Supercomputer
+# WESTPA on a Supercomputer
 ## Work Managers
 
 WESTPA is capable of highly efficient scaling across supercomputing resources, and has been previously shown to exhibit nearly perfect scaling on up to 8000 CPU cores.  Scaling a WESTPA simulation up from a simple, single-node test run to the maximum available cores requires the use of the ZeroMQ (ZMQ) work manager, a built-in task distribution system.  Work managers in WESTPA are responsible for 'farming out' calculations/tasks to as many resources as available.  For example, simulation segments ('walkers', 'trajectory walkers') in an iteration are able to run independently of each other, and given enough computing resources, could all be run at once.
