@@ -17,11 +17,11 @@ There are multiple work managers built in to WESTPA, including:
 
 Utilizing the serial or threads work manager is as simple as passing the work manager as an argument to the WESTPA program.  For example, to utilize w_run, the program responsible for running a WE simulation in serial mode, simply run:
 
-`w_run --serial`
+```w_run --serial```
 
 Likewise, for threads:
 
-`w_run --processes`
+```w_run --processes```
 
 ## ZeroMQ Usage
 
@@ -39,14 +39,14 @@ The following points are critical:
 
 The following example starts w_run with a ZMQ server, waits for the JSON file to appear, then utilizes tools given by SLURM to launch w_run on client nodes.  Here, we are utilizing 20 nodes, each with 28 CPUs available.
 
-`# create an environment variable for the JSON server file
+```# create an environment variable for the JSON server file
 SERVER_INFO=$WEST_SIM_ROOT/west_zmq_info-$SLURM_JOBID.json
 # start server
 $WEST_ROOT/bin/w_run --work-manager=zmq --n-workers=0 --zmq-mode=master --zmq-write-host-info=$SERVER_INFO --zmq-comm-mode=tcp &> west-$SLURM_JOBID.log &
-`
+```
 Note that we fork w_run, as otherwise we cannot move forward and start the clients.  We also start 0 workers on the server process.
 
-`# wait on host info file up to one minute
+```# wait on host info file up to one minute
 for ((n=0; n<60; n++)); do
     if [ -e $SERVER_INFO ] ; then
         echo "== server info file $SERVER_INFO =="
@@ -61,18 +61,18 @@ if ! [ -e $SERVER_INFO ] ; then
     echo 'server failed to start'
     exit 1
 fi
-`
+```
 Here, we wait for the JSON file for up to a minute.  Once the file appears, we move forward to the next block.  Otherwise, our job fails out.  Depending on the cluster, more than a minute may be required.
 
-`srun -N1 -n1 $WEST_SIM_ROOT/node.sh --work-manager=zmq --zmq-mode=client --n-workers=28 --zmq-read-host-info=$SERVER_INFO --zmq-comm-mode=tcp --debug &
+```srun -N1 -n1 $WEST_SIM_ROOT/node.sh --work-manager=zmq --zmq-mode=client --n-workers=28 --zmq-read-host-info=$SERVER_INFO --zmq-comm-mode=tcp --debug &
 
-wait`
+wait```
 
 srun is a SLURM-given binary which launches the given command on all of the nodes available during the job (depending on how many you have requested).  We are telling it to launch node.sh, a script which launches w_run with the arguments given in the above command.  The wait command simply waits until all processes have exited before ending the script; without it, all the processes would launch, and then the job would end.
 
 node.sh contains the following:
 
-`$WEST_ROOT/bin/w_run "$@"`
+```$WEST_ROOT/bin/w_run "$@"```
 
 which simply starts w_run with the arguments passed into the node.sh
 
