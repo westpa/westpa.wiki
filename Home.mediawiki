@@ -6,7 +6,7 @@ This is a repository for community development of the weighted ensemble path sam
 
 [[WESTPA Tutorials]]
 
-[[Running-WESTPA-in-a-multi-node-environment]]
+[[Running-WESTPA-in-a-multi-node-environment|Running WESTPA across multiple nodes]]
 
 [[Shell Scripts for Running WESTPA in Various Computing Environments]]
 
