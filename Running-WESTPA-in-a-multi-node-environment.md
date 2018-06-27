@@ -13,4 +13,69 @@ There are multiple work managers built in to WESTPA, including:
 * "Threads/Processes": work managers which utilize the OS threading model to run across multiple nodes on one machine.  Suitable for systems which are not suitable for multi-node computing, or analysis run locally.  1 to N threads can be spawned.
 * "ZMQ": spawns a ZeroMQ server and multiple clients, and runs N tasks on each client.  The number of clients, and the number of processes per client, can be specified at run time.
 
-Typically
+## Example Usage
+
+Utilizing the serial or threads work manager is as simple as passing the work manager as an argument to the WESTPA program.  For example, to utilize w_run, the program responsible for running a WE simulation in serial mode, simply run:
+
+`w_run --serial`
+
+Likewise, for threads:
+
+`w_run --processes`
+
+## ZeroMQ Usage
+
+The ZMQ work manager is slightly more complex, as it must spawn a master server and multiple clients.  The process to run a WESTPA binary with the ZMQ work manager is as follows:
+
+1. You will create a master server by running your binary in ZMQ master node.  This initializes sockets on the master node, and creates a JSON file containing this information.  The ZMQ server requires very little memory or CPU, and so this node is still capable of running dynamics.
+2. On each node you wish to run dynamics (including the node running the ZMQ server), you must spawn a ZMQ client, and it must know the location of the JSON file (so that each client is aware of both the node ID and sockets that the server is listening on).
+
+The following points are critical:
+
+* Depending on the cluster, step 1 may take some time.  Therefore, it is advisable to wait for the JSON file to appear before attempting to initiate client nodes (otherwise, they will fail out).  
+* Launching ZMQ clients requires a method to start an executable on each client node.  This is generally going to be depend on the supercomputing cluster, as well as the queue system they have setup, in order to properly launch scripts on each node available.  Consult the user guide or admins for your cluster in order to properly launch scripts on other nodes.
+
+## ZMQ Example on SLURM
+
+The following example starts w_run with a ZMQ server, waits for the JSON file to appear, then utilizes tools given by SLURM to launch w_run on client nodes.  Here, we are utilizing 20 nodes, each with 28 CPUs available.
+
+`# create an environment variable for the JSON server file
+SERVER_INFO=$WEST_SIM_ROOT/west_zmq_info-$SLURM_JOBID.json
+# start server
+$WEST_ROOT/bin/w_run --work-manager=zmq --n-workers=0 --zmq-mode=master --zmq-write-host-info=$SERVER_INFO --zmq-comm-mode=tcp &> west-$SLURM_JOBID.log &
+`
+Note that we fork w_run, as otherwise we cannot move forward and start the clients.  We also start 0 workers on the server process.
+
+`# wait on host info file up to one minute
+for ((n=0; n<60; n++)); do
+    if [ -e $SERVER_INFO ] ; then
+        echo "== server info file $SERVER_INFO =="
+        cat $SERVER_INFO
+        break
+    fi
+    sleep 1
+done
+
+# exit if host info file doesn't appear in one minute
+if ! [ -e $SERVER_INFO ] ; then
+    echo 'server failed to start'
+    exit 1
+fi
+`
+Here, we wait for the JSON file for up to a minute.  Once the file appears, we move forward to the next block.  Otherwise, our job fails out.  Depending on the cluster, more than a minute may be required.
+
+`srun -N1 -n1 $WEST_SIM_ROOT/node.sh --work-manager=zmq --zmq-mode=client --n-workers=28 --zmq-read-host-info=$SERVER_INFO --zmq-comm-mode=tcp --debug &
+
+wait`
+
+srun is a SLURM-given binary which launches the given command on all of the nodes available during the job (depending on how many you have requested).  We are telling it to launch node.sh, a script which launches w_run with the arguments given in the above command.  The wait command simply waits until all processes have exited before ending the script; without it, all the processes would launch, and then the job would end.
+
+node.sh contains the following:
+
+`$WEST_ROOT/bin/w_run "$@"`
+
+which simply starts w_run with the arguments passed into the node.sh
+
+### Troubleshooting
+
+Placeholder.
