@@ -64,9 +64,11 @@ fi
 ```
 Here, we wait for the JSON file for up to a minute.  Once the file appears, we move forward to the next block.  Otherwise, our job fails out.  Depending on the cluster, more than a minute may be required.
 
-```srun -N1 -n1 $WEST_SIM_ROOT/node.sh --work-manager=zmq --zmq-mode=client --n-workers=28 --zmq-read-host-info=$SERVER_INFO --zmq-comm-mode=tcp --debug &
+```
+srun -N1 -n1 $WEST_SIM_ROOT/node.sh --work-manager=zmq --zmq-mode=client --n-workers=28 --zmq-read-host-info=$SERVER_INFO --zmq-comm-mode=tcp --debug &
 
-wait```
+wait
+```
 
 srun is a SLURM-given binary which launches the given command on all of the nodes available during the job (depending on how many you have requested).  We are telling it to launch node.sh, a script which launches w_run with the arguments given in the above command.  The wait command simply waits until all processes have exited before ending the script; without it, all the processes would launch, and then the job would end.
 
