@@ -2,14 +2,12 @@ This tutorial is intended to get you started quickly in running a WESTPA simulat
 
 == Installing WESTPA ==
 
-To install WESTPA, refer to the WESTPA installation [[page
-|https://github.com/westpa/westpa/wiki/Installing-WESTPA]].
+To install WESTPA, refer to the WESTPA installation [[page|https://github.com/westpa/westpa/wiki/Installing-WESTPA]].
 
 For a quick installation procedure that should be sufficient 
 for most users, try the following.
 
-1. Begin by installing the most recent Python 2.7.x version of either [[Anaconda|https://www.anaconda.com/
-download/#linux]] or [[Miniconda|https://conda.io/miniconda.html]].
+1. Begin by installing the most recent Python 2.7.x version of either [[Anaconda|https://www.anaconda.com/download/#linux]] or [[Miniconda|https://conda.io/miniconda.html]].
 
 2. Open a command line terminal and type the following command.
 <pre>conda install -c conda-forge westpa</pre>
