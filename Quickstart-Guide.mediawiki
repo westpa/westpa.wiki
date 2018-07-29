@@ -2,25 +2,26 @@ This tutorial is intended to get you started quickly in running a WESTPA simulat
 
 == Installing WESTPA ==
 
-To install WESTPA, just follow the four steps below.
+To install WESTPA, refer to the WESTPA installation [[page
+|https://github.com/westpa/westpa/wiki/Installing-WESTPA]].
 
-1. Install the Python 2.7 version provided by the latest free [[Anaconda Python distribution|https://www.continuum.io/downloads]]. 
+For a quick installation procedure that should be sufficient 
+for most users, try the following.
 
-2. Either add the Python executable to your $PATH or set the environment variable WEST_PYTHON: 
-<pre>export WEST_PYTHON=/opt/anaconda/bin/python2.7</pre>
+1. Begin by installing the most recent Python 2.7.x version of either [[Anaconda|https://www.anaconda.com/
+download/#linux]] or [[Miniconda|https://conda.io/miniconda.html]].
 
-3. Install WESTPA by downloading the [[latest tar.gz file|https://github.com/westpa/westpa/releases]] and executing the following: 
-<pre>tar xvzf westpa-master.tar.gz
-cd westpa
-./setup.sh </pre>
+2. Open a command line terminal and type the following command.
+<pre>conda install -c conda-forge westpa</pre>
 
-4. Source the resulting westpa.sh script to set the key environment variables: 
-<pre>source westpa.sh</pre>
+3. Prior to running simulations or performing analysis, execute the following commands.
+<pre>export ENV_PREFIX="$(dirname $(dirname 'which python2.7'))"
+./ $ENV_PREFIX/westpa-2017.10/westpa.sh</pre>
 
-The following variables should now be set:
-<pre>WEST_ROOT
-WEST_BIN
-WEST_PYTHON</pre>
+4. To use WESTPA after the installation, execute the following command in a terminal. This will "power on" the WESTPA environment.
+<pre>conda activate westpa-2017.10</pre>
+After performing your WESTPA simulations, you can execute the following command in a terminal to "power down" the WESTPA environment.
+<pre>conda deactivate</pre>
 
 == Running a WESTPA simulation ==
 
@@ -62,4 +63,3 @@ simulation nacl_namd root is $HOME/westpa/lib/examples/nacl_namd</pre>
 Voila! Your simulation results can be found in the west.h5 file. 
 
 We recommend that you complete at least one of the [[WESTPA Tutorials|Introductory Tutorials]] before moving on to run WESTPA simulations of your own system. 
-
