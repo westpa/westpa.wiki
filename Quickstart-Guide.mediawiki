@@ -31,8 +31,8 @@ Now let's run a quick WESTPA simulation of Na+/Cl- association using the NAMD dy
 2. Head over to the example simulation directory <code>westpa/lib/examples/nacl_namd</code> and initialize the simulation
 
 <pre>#cd lib/examples/nacl_namd
-./init.sh
-simulation nacl_namd root is $HOME/westpa/lib/examples/nacl_namd
+./init.sh</pre>
+<pre>simulation nacl_namd root is $HOME/westpa/lib/examples/nacl_namd
 Creating HDF5 file '$HOME/westpa/lib/examples/nacl_namd/west.h5'
 2 target state(s) present
 Calculating progress coordinate values for basis states.
