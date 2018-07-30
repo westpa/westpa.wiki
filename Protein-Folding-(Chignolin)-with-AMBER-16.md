@@ -58,8 +58,8 @@ We first run a “brute force” (BF) simulation, meaning an ordinary MD run, of
 </p>
 <p>&nbsp;</p>
 </p>
-We perform a 4 μs long BF simulation of chignolin and write out coordinates every 20 ps.  The user can change these parameters in the MD config file 'md_bf.inp'.  The BF simulation can be submitted with the following command:
-
+We perform a 4 μs long BF simulation of chignolin and write out coordinates every 20 ps.  The user can change these parameters in the MD config file 'md_bf.inp'.  The BF simulation can be submitted with the following command:<br />
+<br />
 <i>./run_bf.sh</i><br />
 (This submission script may have to be adjusted to the user’s computing platform.)
 
