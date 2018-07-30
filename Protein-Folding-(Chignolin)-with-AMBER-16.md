@@ -156,19 +156,19 @@ Figure 3: Estimating the folding rate constant of chignolin.  The 20 ns window-a
 <p>
 The WE simulations contain multiple trajectories that may cover different regions of conformational space at any given time.  In the non-equilibrium chignolin (un-)folding simulations, those continuous trajectories that reach the target state may be of interest because they passed through the entire process.  WESTPA allows identification and reconstruction of all such trajectories with the following set of commands.<br />
 
-python &nbsp;&nbsp; get_target_trajs.py &nbsp;&nbsp; 1 &nbsp;&nbsp; 10000
+<i>python &nbsp;&nbsp; get_target_trajs.py &nbsp;&nbsp; 1 &nbsp;&nbsp; 10000</i><br />
 (The command-line arguments indicate the first and last iteration number to be considered.)<br />
 
 The output file 'target_trajs.dat' has two columns: one with the iteration number and one with the specific simulation (or segment) number that reached the target state at that iteration.  Thus, the number of rows indicates the total number of simulations that have reached the target state.  For instance, when this analysis is applied to the previously performed simulation ('WE_folding/sample_simulation'), the very first line of the output file indicates that the segment with the ID number 12 at iteration number 260 has reached the folding target state.  This means that, in this instance, the unfolded protein has been fully folded (i.e., C-alpha RMSD < 0.5 Å) after 260 x 20 ps = 5.2 ns.  Its full path can be constructed by tracing it back with the WESTPA analysis tool 'w_trace'.
 
-$WEST_ROOT/bin/w_trace &nbsp;&nbsp; 260:12 &nbsp;&nbsp; -o target_traj_260_12.h5<br />
+<i>$WEST_ROOT/bin/w_trace &nbsp;&nbsp; 260:12 &nbsp;&nbsp; -o target_traj_260_12.h5</i><br />
 (The command line arguments indicate the specific iteration and segment number to be traced back and the output h5 file. This operation takes longer the more iterations are specified to be traced back.)
 
 The output text file 'traj_260_12_trace.txt' provides the following details for this specific unfolding simulation process where each line corresponds to a certain iteration (column 1) starting with iteration number 0, i.e. the provided initial state:  the specific segment ID at that iteration (column 2), the weight this simulation segment carried (column 3), its simulation wallclock and CPU times (columns 4 and 5), and the progress coordinate at the end of that simulation segment (column 6).  Of course, the progress coordinate of the initial state is that of the starting structure (RMSD = 4.2 Å) and that of the final iteration number (260) falls within the target state bin (RMSD = 0.47 Å ∈ [0 Å, 0.6 Å]).
 
 The information provided by 'w_trace' can be used in a variety of ways to explore the underlying pathway of a continuous folding trajectory.  For a visual inspection, we can concatenate the given trajectory segments with the following script.<br />   
 
-python &nbsp;&nbsp; merge_trace_trajs.py &nbsp;&nbsp; 260:12<br />
+<i>python &nbsp;&nbsp; merge_trace_trajs.py &nbsp;&nbsp; 260:12</i><br />
 (This command makes use of the VMD plugin binary 'catdcd'.)
 
 The output dcd trajectory file can be visualized in a molecular viewing program such as vmd.  One realizes that initial folding events occur relatively fast within the first iterations but the final folding events require much longer to take place.  
