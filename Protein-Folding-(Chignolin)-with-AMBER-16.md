@@ -1,6 +1,6 @@
 [Under construction...]
 
-by Upendra Adhikari and Barmak Mostofian
+by Barmak Mostofian and Upendra Adhikari
 <br />
 <br />
 **Overview**<br />
