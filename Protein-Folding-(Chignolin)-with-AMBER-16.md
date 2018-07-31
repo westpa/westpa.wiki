@@ -6,7 +6,7 @@ by Barmak Mostofian and Upendra Adhikari
 **Overview**<br />
 In this tutorial, we use WESTPA to simulate the folding and unfolding of the small peptide chignolin and to calculate the corresponding rate constants.  The problem of protein folding has received considerable attention in molecular biology and the molecular dynamics (MD) simulation of this process is very challenging due to the relatively long time scales involved.  This challenge can be tackled with the weighted ensemble (WE) technique.  
 
-The decapeptide chignolin (sequence: GYDPETGTWG) forms a beta-hairpin structure.  Thus, it represents a very common protein structural motif and it is small enough to repeatedly fold and unfold during ordinary 'brute force' MD simulations, which provide a reference data set for comparison with WESTPA results.  We run weighted-ensemble non-equilibrium steady-state simulations of chignolin folding and unfolding separately and we are interested in comparing the folding/unfolding dynamics of chignolin estimated via WESTPA to data from brute force (BF) simulation methods, demonstrating the correctness and potential usefulness of the weighted ensemble approach.  (Note that WE simulations are not needed for chignolin, since this peptide exhibits sufficiently fast dynamics for good sampling by regular MD.  WE tends to offer more of a performance advantage over regular MD for slower, more complex systems.)  A key goal of this tutorial is to learn how to use the WESTPA flux analysis tools for the calculation of the rate constant of an event.
+The decapeptide chignolin (sequence: GYDPETGTWG) forms a beta-hairpin structure.  Thus, it represents a very common protein structural motif and it is small enough to repeatedly fold and unfold during ordinary "brute force" MD simulations, which provide a reference data set for comparison with WESTPA results.  We run weighted-ensemble non-equilibrium steady-state simulations of chignolin folding and unfolding separately and we are interested in comparing the folding/unfolding dynamics of chignolin estimated via WESTPA to data from brute force (BF) simulation methods, demonstrating the correctness and potential usefulness of the weighted ensemble approach.  (Note that WE simulations are not needed for chignolin, since this peptide exhibits sufficiently fast dynamics for good sampling by regular MD.  WE tends to offer more of a performance advantage over regular MD for slower, more complex systems.)  A key goal of this tutorial is to learn how to use the WESTPA flux analysis tools for the calculation of the rate constant of an event.
 
 This tutorial assumes that the user has some basic knowledge of the AMBER simulation suite and has studied the [**_WESTPA introductory tutorial_**](https://github.com/westpa/westpa/wiki/Na--Cl--Association-with-AMBER-16).  In the following, we discuss the chignolin simulation files and the parameters set to perform BF and WE simulations of chignolin folding and unfolding.  Furthermore, we describe how to run the simulations and how to derive and interpret the rate constants of the simulated process.  We would like to note up front that significantly more computing time is required for converged folding simulations and hence we suggest the user should start with the unfolding simulations.
 </p>
@@ -22,9 +22,9 @@ All required input files can be retrieved from [**_here_**](_static/chignolin_fi
 File | Description 
 ----- | ----------
 chignolin.prmtop | AMBER parameters and topology of chignolin	
-chignolin.pdb |	PDB-format coordinates of the folded chignolin crystal structure; needed for all RMSD calculations
-chignolin0.pdb	 | PDB-format coordinates of the unfolded chignolin structure used as the starting structure of WE folding simulations; needed for the initial state RMSD calculation of the WE folding simulation
-chignolin0.rst7 | input coordinates of the chignolin starting structure; this file is identical in the BF and WE unfolding simulations ('chignolin.pdb') but different in the WE folding simulation ('chignolin0.pdb'); needed for running MD simulations with AMBER
+chignolin.pdb |	PDB-format coordinates of the folded chignolin crystal structure; required for all RMSD calculations
+chignolin0.pdb	 | PDB-format coordinates of the unfolded chignolin structure used as the starting structure of WE folding simulations; required for the initial state RMSD calculation of the WE folding simulation
+chignolin0.rst7 | input coordinates of the chignolin starting structure; required for running MD simulations with AMBER; this file is identical in the BF and WE unfolding simulations ('chignolin.pdb') but different in the WE folding simulation ('chignolin0.pdb') 
 md_bf.inp | AMBER simulation config file used in the BF simulations; all parameters are explained as comments in the file
 md0.inp | AMBER simulation config file used only in the first iteration of the WE simulations (velocities are generated); all parameters are explained as comments in the file
 md.inp | AMBER simulation config file used in the WE simulations (velocities are taken from parent restart files); all parameters are explained as comments in the file
@@ -35,7 +35,7 @@ get_rmsd_init.tcl | VMD analysis script for the WE initial state chignolin C-alp
 get_rmsd0.tcl | VMD analysis script for the WE first iteration chignolin C-alpha RMSD calculation
 get_msd.tcl | VMD analysis script for the WE chignolin C-alpha RMSD calculation
 get_mfpt.py | Python analysis script for the mean first-passage times of chignolin folding and unfolding events in the BF simulation
-get_mean_rate.py | Python analysis script converting the probability flux reaching the target state in the WE simulations to block-averaged rate constants
+get_mean_rate.py | Python analysis script converting the probability flux reaching the target state in the WE simulations to window-averaged rate constants
 west.cfg | WE simulation config file (the maximum run time parameter, 'max_run_wallclock', needs to be adjusted to the user’s system)
 system.py | WE simulation driver file
 env.sh | WE simulation environment setting file
@@ -128,7 +128,7 @@ The mean flux (probability per unit time reaching the target state) of such a st
 The output is the file 'fluxanl.h5', which contains the instantaneous probability flux into the target state at any iteration.  We are interested in average values at any iteration and the following python script calculates, for any iteration, the mean rate constant based on the corresponding flux arriving in the target state over a preceding window of molecular simulation times (e.g., over 1 ns):
   
 <i>python &nbsp;&nbsp; get_mean_flux.py &nbsp;&nbsp; 20e-12 &nbsp;&nbsp; 1e-9</i><br />
-(The command-line arguments are the WESTPA segment simulation length, τ, and the time width for block-averaging.  Both arguments are in seconds as the time unit.)  
+(The command-line arguments are the WESTPA segment simulation length, τ, and the time width for window-averaging.  Both arguments are in seconds as the time unit.)  
 </p>
 <p>&nbsp;</p>
 <p>
