@@ -14,7 +14,7 @@ This tutorial assumes that the user has some basic knowledge of the AMBER simula
 <p>
 
 **Required Files**<br />
-All required input files can be retrieved from [**_here_**](https://drive.google.com/open?id=15NKwbMnt3TfBxZLgQ-VUtYK1gN-BUKC3).  These are three directories, 'WE_folding', 'WE_unfolding', and 'bruteforce', which contain the following necessary files for the corresponding simulations (these files can be AMBER-specific, WESTPA-specific, or VMD or Python analysis scripts).
+All required input files can be retrieved from [**_here_**](https://drive.google.com/open?id=1F2civR0euWD8IpISSgDjm9hWP3F9MJ8O).  These are three directories, 'WE_folding', 'WE_unfolding', and 'bruteforce', which contain the following necessary files for the corresponding simulations (these files can be AMBER-specific, WESTPA-specific, or VMD or Python analysis scripts).
 </p>
 <p>&nbsp;</p>
 <p>
