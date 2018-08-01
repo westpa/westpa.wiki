@@ -79,7 +79,7 @@ The output RMSD data file, 'rmsd.dat', is a single-column file of one RMSD value
 Figure 1 shows the C-alpha RMSD over simulation time for the brute-force simulation starting from the folded beta-hairpin.  This informs us that several unfolding and re-folding events take place within 4000 ns and that the peptide can assume RMSD values >4 Å when unfolding and <0.5 Å upon re-folding.  As indicated in Figure 1, we choose these threshold values to define folded and unfolded structures, respectively.  This choice is based on visual inspection of the RMSD plot and simulation structures, which show a fully formed β-sheet and native hydrogen bonds at RMSD < 0.5 Å and have a disturbed β-sheet with broken native hydrogen bonds at RMSD > 4 Å (this pair of RMSD values will also be used later to define target states in WESTPA simulations).  Note that the (un)folding rate constants will be sensitive to the state definitions, and defining states is a challenging process beyond the scope of this tutorial.  Our choices are indeed subjective and perhaps not optimal for some purposes.  Our state definitions are designed to avoid potential recrossing artifacts in rate calculations:  once a trajectory reaches a state it should tend to remain there, rather than immediately returning to the previous state.
 
 <br /><br />
-![Figure 1](_static/chignolin_fig1.pngXXX) <br />
+![Figure 1](https://github.com/barmakmostofian/mywestpa/blob/master/westpa.wiki/_static/chignolin_fig1.png)<br />
 Figure1: C-alpha RMSD vs simulation time for the brute force simulation of chignolin.
 
 </p>
@@ -139,7 +139,7 @@ The weights used in WESTPA enable estimation of the exact rate constant, which s
 Figure 2 shows the evolution of the average chignolin unfolding rate constant as a function of molecular simulation time during three independent WE simulations.  All individual runs settle down after a few ns to an unfolding rate constant of 10<sup>7</sup> to 10<sup>8</sup> s<sup>-1</sup> roughly comparable to that derived from BF simulations.  The above-mentioned difference in rate calculation between the BF and the WE simulations may be responsible for the slightly different results obtained: note that a 3-fold difference in rate constants amounts to only ~0.59 kcal/mol difference in the effective free energy barrier to unfolding (at the simulation temperature of 275 K). 
 
 <br /><br />
-![Figure 2](_static/chignolin_fig2.pngXXX) <br />
+![Figure 2](https://github.com/barmakmostofian/mywestpa/blob/master/westpa.wiki/_static/chignolin_fig2.png) <br />
 Figure 2: Estimating the unfolding rate constant of chignolin.  The 1 ns window-averaged unfolding rate constant is shown in a semi-logarithmic plot for three independent WESTPA simulations (black, red, and green profiles) with the same folded starting structure (see lower left).  The corresponding rate constant from the BF simulation is indicated by the horizontal blue line and its confidence interval by the shaded region.  The molecular time corresponds to the simulation time of a continuous trace of simulation segments and is different from the total aggregate time of all simulation segments, ~1300 ns on average for each simulation.
 </p>
 <p>&nbsp;</p>
@@ -149,7 +149,7 @@ WESTPA folding simulations and average flux analysis can be performed similar to
 Figure 3 shows the evolution of the average chignolin folding rate constant as a function of molecular simulation time during three independent WE simulations.  Compared with unfolding simulations, the traces exhibit significantly larger fluctuations, even after the apparent transient period of the first ~100 ns.  This indicates that the chosen bins are less ideally suited for the folding process, which arguably is more complicated and challenging to sample compared to unfolding.  During the beta-hairpin folding distinct hydrogen bonds must be formed between the neighboring anti-parallel strands, and possibly in a specific order, so that the peptide assumes an RMSD value of <0.5 Å.  Unfolding, in contrast, does not have to be achieved in a systematic way, probably by simultaneous hydrogen bond breaking, in order to reach RMSD > 4 Å.  This difference is captured by the faster convergence of unfolding rate constants than those of the folding process.  Once again, the agreement with brute-force simulation is rough, but note also that the average WESTPA behavior will be dominated by the largest flux (rate estimate).         
 
 <br /><br />
-![Figure 3](_static/chignolin_fig3.pngXXX) <br />
+![Figure 3](https://github.com/barmakmostofian/mywestpa/blob/master/westpa.wiki/_static/chignolin_fig3.png) <br />
 Figure 3: Estimating the folding rate constant of chignolin.  The 20 ns window-averaged folding rate constant is shown in a semi-logarithmic plot for three independent WESTPA simulations (black, red, and green profiles) with the same unfolded starting structure (see lower left).  Note the significantly longer molecular and aggregate simulation times for each simulation to obtain converged rates of folding compared to unfolding (see Figure 2).  The corresponding rate constant from the brute-force simulation is indicated by the horizontal blue line and its confidence interval by the shaded region.         
 </p>
 <p>&nbsp;</p>
