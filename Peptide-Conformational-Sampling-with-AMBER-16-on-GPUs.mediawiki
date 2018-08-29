@@ -117,7 +117,7 @@ The progress coordinate length will be determined by the options chosen here; in
 
 As this is an equilibrium simulation, no target state/bin is specified.  In addition, as there is no recycling and the simulation is started from a delta distribution, there is no reason to create more than one initial state per basis state.  We have specified to run this tool in serial mode, as it can be rude to other cluster users to use up a lot of cpu on a headnode.  The rest of the script cleans up efforts from prior runs.
 
-=== What is BASIS_STATES? ===
+=== What are BASIS_STATES? ===
 
 One of the files in the bstates directory is BASIS_STATES; this contains information about the basis states (in this case, there is only one), and it will be fed in to w_init with the --bstates-from-file flag during the initialization step of WESTPA to generate initial states.  It is formatted as follows:
 
