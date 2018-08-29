@@ -1,6 +1,6 @@
 ## Overview ## 
 
-In this tutorial we will use MDAnalysis and MDTraj analysis packages with WESTPA to simulate the folding of P53 in generalized Born implicit solvent. We will be using the RMSD of the C-alpha atoms as the progress coordinate. Familiarity with the WESTPA package, or at least with the introductory [[WESTPA Tutorials]] is a prerequisite.
+In this tutorial we will use MDAnalysis and MDTraj analysis packages with WESTPA for conformational sampling of the p53 peptide in generalized Born implicit solvent. The progress coordinate that we will be using is the RMSD of the C-alpha atoms from the MDM2-bound conformation of the p53 peptide. Familiarity with the WESTPA package, or at least with the introductory [[WESTPA Tutorials]] is a prerequisite.
 
 You will also need to install either the MDAnalysis or MDTraj analysis package. The MDAnalysis package can be found [https://www.mdanalysis.org/pages/installation_quick_start/ here], and the MDTraj package can be found [http://mdtraj.org/1.9.0/installation.html here].
 
