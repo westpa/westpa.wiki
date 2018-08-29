@@ -1,3 +1,5 @@
+By Page Harrison and Max Dudek
+
 To edit a Wiki page, you will first need to log into your GitHub account. If you do not have an account, you can sign up for one at https://github.com. 
 
 If you do not have files to upload, please follow the directions for using the **MediaWiki** markup language. Otherwise, follow the directions for using the **Markup** language.
