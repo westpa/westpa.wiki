@@ -1,10 +1,8 @@
 This tutorial is still UNDER DEVELOPMENT.
 
-by Parmila Kafley, Adam Pratt, and Elissa Fink
+by Elissa Fink, Parmila Kafley, and AJ Pratt
 
-Contact: [mailto:Adam.J.Pratt@pitt.edu Adam.J.Pratt@pitt.edu]
-
-Requirements: WESTPA 1.0 beta and Amber 16
+Contact: [mailto:ajoshpratt@gmail.com ajoshpratt@gmail.com]
 
 == Overview ==
 
@@ -117,7 +115,7 @@ The progress coordinate length will be determined by the options chosen here; in
 
 As this is an equilibrium simulation, no target state/bin is specified.  In addition, as there is no recycling and the simulation is started from a delta distribution, there is no reason to create more than one initial state per basis state.  We have specified to run this tool in serial mode, as it can be rude to other cluster users to use up a lot of cpu on a headnode.  The rest of the script cleans up efforts from prior runs.
 
-=== What are BASIS_STATES? ===
+=== What is the BASIS_STATES file? ===
 
 One of the files in the bstates directory is BASIS_STATES; this contains information about the basis states (in this case, there is only one), and it will be fed in to w_init with the --bstates-from-file flag during the initialization step of WESTPA to generate initial states.  It is formatted as follows:
 
@@ -194,7 +192,7 @@ Depending on your local cluster setup, you may wish to use the node storage for 
  57
 </pre>
 
- 1. Enter the simulation directory and set up simulation variables.  These are supposed to be inherited from env.sh, but Frank was being funny and so we had to set it up here #EDIT ME
+ 1. Enter the simulation directory and set up simulation variables.  These are supposed to be inherited from env.sh, but our shared computing cluster at Pitt has some special requirements so we had to set it up here #EDIT ME
  2. Create the directory that will hold the trajectory segment data.
  3. Change into that directory.
 
@@ -258,7 +256,7 @@ Once that's finished, pmemd.cuda is called with the appropriate arguments.
  96 # The "nofit" parameter ensures this is the case.
  97 # This is the uh, one magic sort from the P53 paper.  Lemme look that up.  Oh!  Right, the binding RMSD.
  98 # Now, let's get some extra stuff, such as the 'binding' RMSD of each individual residue
- 99 # S-Peptide Anchor residue after aligning on itself.  This is the "pre-organized anchor residue RMSD"
+ 99 # p53 peptide anchor residue after aligning on itself.  This is the "pre-organized anchor residue RMSD"
 100 # The lack of the nofit command should align it on itself.
 101
 102 # We also want the C-alpha RMSD.  This should be aligned on itself.
@@ -292,7 +290,7 @@ Once that's finished, pmemd.cuda is called with the appropriate arguments.
 130 paste <(cat dihedral_p53.dat | tail -n +2 | awk {'print $26'}) <(cat dihedral_p53.dat | tail -n +2 | awk {'print $27'}) > $WEST_DIHEDRAL_14_RETURN
 </pre>
 
-We build a list of commands to run into cpptraj which calculate various RMSD options and dihedral angles for P53.  The commands are piped into cpptraj, and awk and the paste commands are used to format and paste the various datasets into their appropriate returns, which are set in west.cfg.
+We build a list of commands to run into cpptraj which calculate various RMSD options and dihedral angles for the p53 peptide.  The commands are piped into cpptraj, and awk and the paste commands are used to format and paste the various datasets into their appropriate returns, which are set in west.cfg.
 
 === west.cfg ===
 <pre class="prettyprint">
@@ -589,7 +587,7 @@ Plothist help menu for analysis options
  ./dihedrals.sh
 This generates a dihedral_all.h5 file, dihedral_all.pdf (Ramachandran plot), and dihedral_all_psi.pdf. The Ramachandran plot and distribution of backbone psi angles can be compared to those of [http://pubs.acs.org/doi/abs/10.1021/jp112235d Xiong, Zwier, Myshakina, et al.] (Figures 3 and 4).
 
-===Visualizing p53 Conformations===
+===Visualizing p53 peptide conformations===
 
 The segment directories in the final iteration of <code>traj_segs</code> (directory for iteration 100) will hold the <code>.rst</code> files and the <code>.prmtop</code> files. All iteration directories have these files, but the final iteration is used because the most converged probability distribution is wanted. Convergence of the system to a progress coordinate metric can be observed in the average distribution plot. These p53 conformations will be used as starting, unbound structures in the p53-MDM2 binding simulation (tutorial in the works).
 
