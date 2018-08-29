@@ -6,7 +6,7 @@ To help you get started quickly, we have provided a [[Quickstart Guide]]. We als
 We currently provide support for only the latest versions of WESTPA and the dynamics engines in the following tutorials.
 * [[Na+/Cl- Association with AMBER 16]]
 * [[Na+/Cl- Association with GROMACS 2016.3]] 
-* [[Na+/Cl- Association with NAMD 2.3]] 
+* [[Na+/Cl- Association with NAMD 2.1]] 
 * [[Calculating Progress Coordinates with MDAnalysis and MDTraj]]
 
 Archive of Tutorials with Older Dynamics Engines:
