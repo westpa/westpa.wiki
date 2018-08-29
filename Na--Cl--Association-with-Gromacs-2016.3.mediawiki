@@ -2,8 +2,6 @@
 
 by Alex DeGrave and Karl Debiec
 
-Updated with WESTPA version 1.0 beta and Gromacs 2016.3
-
 == Overview ==
 
 Requirements: ~36 hr wallclock time on a 4-core, 3.0 GHz Intel Xeon node (one walker per core); ~18 GB disk space
