@@ -1,3 +1,5 @@
+by Page Harrison and Max Dudek
+
 ## Overview ## 
 
 In this tutorial we will use either the MDAnalysis and MDTraj analysis suites to calculate the progress coordinate for WESTPA simulations involving the conformational sampling of the p53 peptide in generalized Born implicit solvent. The progress coordinate that we will be using is the C-alpha RMSD of the p53 peptide from its MDM2-bound conformation. A prerequisite to this tutorial is the completion of an introductory [[WESTPA Tutorials]] involving the Na+/Cl- system.
