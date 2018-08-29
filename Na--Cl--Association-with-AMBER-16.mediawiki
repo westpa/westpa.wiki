@@ -2,8 +2,6 @@
 
 by Alex DeGrave, Karl Debiec, Daniel Hatfield
 
-Updated with WESTPA version 1.0 beta and Amber 16
-
 == Overview ==
 
 Requirements: ~36 hr wallclock time on a 4-core, 3.0 GHz Intel Xeon node (one walker per core); ~18 GB disk space
