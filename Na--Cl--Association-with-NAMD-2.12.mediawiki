@@ -175,7 +175,7 @@ The main job of this script is to call <code>w_init</code>, which creates the ma
 
 After <code>init.sh</code> has completed, call <code>./run.sh</code> to start the WESTPA simulation. This will run the simulation using as many cores as are available on the host machine. If you wish to run a WESTPA simulation on a cluster, a script similar to run.sh can be executed from a batch script; see [https://github.com/westpa/westpa/wiki/Shell-Scripts-for-Running-WESTPA-in-Various-Computing-Environments the WESTPA wiki] for examples.
 
-Note that this simulation will take some time to run! Currently, the simulation is set to run for 10 iterations, which will take a couple hours.  Later in the tutorial, we will extend the simulation to 100 iterations, which could take a few days on typical hardware.  If you do not wish to run the whole simulation, a complete WESTPA data file (<code>west.h5</code>) can be downloaded [https://pitt.box.com/s/0omagsvcyp3ic47h5vq4m9ck9lr29a0h here]; this file is sufficient to complete the rest of the tutorial.
+Note that this simulation will take some time to run! Currently, the simulation is set to run for 10 iterations, which will take a couple hours.  Later in the tutorial, we will extend the simulation to 100 iterations, which could take a few days on typical hardware.  If you do not wish to run the whole simulation, a complete WESTPA data file (<code>west.h5</code>) can be downloaded [https://pitt.box.com/s/dx0mypz8iktwxoc5z02g8sudhc7op6im here]; this file is sufficient to complete the rest of the tutorial.
 
 == Analyzing the data ==
 
