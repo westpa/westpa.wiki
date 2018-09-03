@@ -385,7 +385,8 @@ s[(1,0)]
 
 Next, trace the trajectory's history using the method <code>w.trace</code>. For example, if segment 10 was successful, type <code>t = w.trace(10)</code>.
 
-Using atomic coordinates stored in <code>west.h5</code>, we can generate a complete trajectory viewable using [http://www.ks.uiuc.edu/Research/vmd Visual Molecular Dynamics]. To do so, we may run the script amberTraj.sh included in the main simulation directory.  This script will take the successful trajectories from the completed simulation and stitch them together using cppTraj.  The resulting file (trace.nc) will be placed inside of a new directory that the script will create (trajAnalysis).
+Using atomic coordinates stored in <code>west.h5</code>, we can generate a complete trajectory viewable using [http://www.ks.uiuc.edu/Research/vmd Visual Molecular Dynamics]. To do so, we may run the script <code>amberTraj.sh<code> included in the main simulation directory.  This script will take the successful trajectories from the completed simulation and stitch them together using cppTraj.  The resulting file <code>trace.nc<code> will be placed inside of a new directory that the script will create <code>trajAnalysis<code>.
+
 Open the trajectory file in <code>vmd</code> (or another molecular graphics tool) and watch the movie. If you are using <code>vmd</code>, you will need to change the representation (e.g., to van der Waals representation) in order to see the ions.  Based on how we have imaged the trajectory, the Na<sup>+</sup> will appear to stay fixed in the center of the box.  The Cl<sup>-</sup> ion may appear to jump around as it crosses the periodic boundaries.  At the end of the trajectory, you should see that the ions have associated!
 ------------
 == Useful links ==
