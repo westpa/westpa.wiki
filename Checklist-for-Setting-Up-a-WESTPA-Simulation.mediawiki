@@ -15,15 +15,16 @@
 ☐ If your initialization ("init.sh") gives an error message indicating the "incorrect shape" of the progress coordinate, check that get_pcoord.sh is not writing to a single file. If this is the case, w_init will crash since multiple threads will be simultaneously writing to a single file. To fix this issue, add $$ to the file name (e.g. change "OUT=dist.xvg" to "OUT=dist_$$.xvg") in get_pcoord.sh. <br />
 
 '''Segment implementation ("runseg.sh")''' <br />
-☐ Ensure that the progress coordinate is being calculated correctly by manually running a single dynamics segment ("tau") for a single trajectory walker. Check that the input is correct for the analysis programs. <br />
-☐ Are you feeding the information (e.g., coordinates, velocities, etc.) that is required for restarting the trajectories? <br />
+☐ Ensure that the progress coordinate is being calculated correctly by manually running a single dynamics segment ("tau") for a single trajectory walker. Check that your analysis pipeline works using the output from the single dynamics segment. <br />
+☐ Are you feeding the information (e.g., coordinates, velocities, etc.) that is required for continuing the trajectories? <br />
 ☐ Check the seg_log file to ensure that the progress coordinate is being calculated as intended. <br />
+☐ Ensure you are saving everything you might need to restart your simulation later on, in particular random seeds if you are using them for your stochastic element. Best practice is to save the random seed as an auxiliary dataset in the h5file. <br />
 
 '''Storage''' <br />
 ☐  WESTPA simulations, depending on the stochastic engine and parameters you are using, can generate a lot of data. Make sure you have enough space before starting the simulation! <br />
 ☐  It's also a good practice to have a plan for backing up the simulation. Consider using tar to compress past iterations for easier backup for the future. Keep file sizes =<300GB at a maximum. <br />
 ☐  For all-atom explicit water simulations, it's a good idea to save a separate copy of your trajectories without waters for easier analysis in the future, large simulations with explicit waters can get very hard to deal with later on in the simulation. <br />
-
+☐
 '''Log of simulation progress ("west.h5")''' <br />
 ☐ Check that the first iteration has been initialized, i.e. typing 
 
