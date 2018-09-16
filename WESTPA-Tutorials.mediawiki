@@ -21,6 +21,10 @@ Archive of Tutorials with Older Dynamics Engines:
 * [[WESTPA with BioNetGen (systems biology software)|https://www.youtube.com/watch?v=rY-IJcLFiaM&amp;ab_channel=WESTPATutorials]] 
 * [[WESTPA analysis tools|https://www.youtube.com/watch?v=rMFvcHOOxZc&amp;ab_channel=WESTPATutorials]]
 
+=== Video Tutorials from 2018 WESTPA Workshop ===
+* [[WESTPA Tools|https://youtu.be/ZKP5aWDozmM]]
+* [[WExplore Plugin for WESTPA|https://youtu.be/0EVcvfPQosU]]
+
 == Advanced Tutorials ==
 The tutorials below are designed for users who have already completed at least one of the introductory tutorials above.
 * [[Protein Folding (Chignolin) with AMBER 16]]
