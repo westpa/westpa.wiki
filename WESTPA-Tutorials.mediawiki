@@ -25,6 +25,11 @@ Archive of Tutorials with Older Dynamics Engines:
 * [[WESTPA Tools|https://youtu.be/ZKP5aWDozmM]]
 * [[WExplore Plugin for WESTPA|https://youtu.be/0EVcvfPQosU]]
 
+=== Presentation Slides from 2018 WESTPA Workshop Talks ===
+* [[Alex Dickson from Michigan State University|https://pitt.box.com/s/85lhmzl3eaig3u83x4rdyiturm32mavd]]
+* [[Elizabeth Read from University of California Irvine|https://pitt.box.com/s/goox98j40w00m07ovngq8a54jqtyedo3]]
+* [[Daniel Zuckerman from Oregon Health and Science University|https://pitt.box.com/s/mra48jxe1pn1312zafl1as9iq3ogbdqn]]
+
 == Advanced Tutorials ==
 The tutorials below are designed for users who have already completed at least one of the introductory tutorials above.
 * [[Protein Folding (Chignolin) with AMBER 16]]
