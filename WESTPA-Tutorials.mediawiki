@@ -8,6 +8,7 @@ We currently provide support for only the latest versions of WESTPA and the dyna
 * [[Na+/Cl- Association with GROMACS 2018.2]] 
 * [[Na+/Cl- Association with NAMD 2.12]] 
 * [[Calculating Progress Coordinates with MDAnalysis and MDTraj]]
+* [[WCA Dimer with OpenMM]]
 
 Archive of Tutorials with Older Dynamics Engines:
 * [[Na+/Cl- Association with AMBER 14 (GB)]] 
