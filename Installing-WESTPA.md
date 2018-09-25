@@ -63,19 +63,7 @@ export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
 . $ENV_PREFIX/westpa-2017.10/westpa.sh
 </pre>
 
-These commands can be placed inside your `~/.bashrc` file.  The WESTPA environment then will automatically initialize every time you log in.
-
-The workflow for using WESTPA (as in install option 1) will consist of the following steps
-
-<pre>
-conda activate westpa-2017.10
-
-{Perform WESTPA simulations}
-   
-conda deactivate
-</pre>
-
-where `{Perform WESTPA simulations}` is where you perform your molecular dynamics sampling, for example, and the `conda activate westpa-2017.10` and `conda deactivate` are the standard commands for _powering up_ and for _powering down_ your virtual environment, respectively.
+These commands can be placed inside your `~/.bashrc` file.  The WESTPA environment then will automatically initialize every time you log in.  The WESTPA tools are now available for use.
 
 # User does not have Miniconda or Anaconda installed
 
