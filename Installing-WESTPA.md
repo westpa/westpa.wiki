@@ -63,7 +63,7 @@ export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
 . $ENV_PREFIX/westpa-2017.10/westpa.sh
 </pre>
 
-These commands can be placed inside your `~/.bashrc` file.  The WESTPA environment then will automatically initialize every time you log in.  The WESTPA tools are now available for use.
+These commands can be placed inside your `~/.bashrc` file.  The WESTPA environment then will automatically initialize every time you log in, and the tools will become available for use.
 
 # User does not have Miniconda or Anaconda installed
 
