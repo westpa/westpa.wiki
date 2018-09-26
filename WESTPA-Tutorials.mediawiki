@@ -4,7 +4,7 @@ To help you get started quickly, we have provided a [[Quickstart Guide]]. We als
 
 === Wiki Tutorials ===
 We currently provide support for only the latest versions of WESTPA and the dynamics engines in the following tutorials.
-* [[Executable version of the Over damped Langevin Dynamics]]
+* [[Executable version of the Over-damped Langevin Dynamics]]
 * [[Na+/Cl- Association with AMBER 16]]
 * [[Na+/Cl- Association with GROMACS 2018.2]] 
 * [[Na+/Cl- Association with NAMD 2.12]] 
