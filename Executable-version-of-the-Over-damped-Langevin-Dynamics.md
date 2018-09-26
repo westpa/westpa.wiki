@@ -18,11 +18,14 @@ The `runseg.sh` script stages the inputs, calls the external dynamics engine, an
 
 The external dynamics engine in this case is a Python program, `odld.py`, for integrating the one-dimensional over-damped Langevin equation. This executable is located within the upper-level `odld_exe` fold and is adapted directly from the `propagate` method defined within the `odld_system.py` custom propagator. In this folder is also `system.py` for defining the bins and implementing datasets methods reference in the `west.cfg` configuration file.
 
+With all inputs set up, the WESTPA execution proceeds identically to the custom propagator `odld` example:
 
+<pre>
+./init.sh
+./run.sh --work-manager=processes --n-workers=8
+</pre>
 
-
-The bin definition and datasets methods are implemented in `system.py` and correspondingly referenced within the `west.cfg` configuration file; both of 
-
+where we have requested the simultaneous execution of eight segments.
 
 
 
