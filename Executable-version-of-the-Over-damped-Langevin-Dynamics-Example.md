@@ -6,3 +6,18 @@ The custom propagator implemented within `odld_system.py` defines a class that i
 * `gen_istate(self, basis_state, initial_state)`: Generate a new initial state from the given basis state. This method is optional if `gen_istates` is set to `False` in the propagation section of the configuration file, which is the default setting.
 * `propagate(self, segments)`: Propagate one or more segments, including any necessary per-iteration setup and teardown for this propagator.
 
+In contrast, the `odld_exe` example provides the executable propagator analog for the over-damped Langevin dynamics simulation. This example serves as a prototype for constructing a WESTPA simulation that calls an external dynamics engine for computing the trajectory segment. By direct comparison of `odld` and `odld_exe`, a beginner user can arrive at a deeper understanding of the steps required for setting up a new WESTPA simulation. We contrast the two setups below.
+
+First, the `odld_exe/westpa_scripts` folder contains the analogs of the three required methods defined in the custom propagator:
+
+* `get_pcoord(self, state)` --> `get_pcoord.sh`
+* `gen_istate(self, basis_state, initial_state)` --> `gen_istate.sh`
+* `propagate(self, segments)` --> `runseg.sh`
+
+The `runseg.sh` script stages the inputs, calls the external dynamics engine, and returns the progress coordinate. The external dynamics engine in this case is a Python program for integrating the one-dimensional over-damped Langevin equation. This program was adapted directly from the `propagate` method defined within the `odld_system.py` custom propagator.  Two additional scripts, `post_iter.sh` and `tar_segs.sh`, are provided t
+
+
+
+
+
+
