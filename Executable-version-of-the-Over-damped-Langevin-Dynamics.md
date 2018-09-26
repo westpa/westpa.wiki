@@ -25,7 +25,7 @@ With all inputs set up, the WESTPA execution proceeds identically to the custom 
 ./run.sh --work-manager=processes --n-workers=8
 </pre>
 
-where we have requested the simultaneous execution of eight segments.
+where we have requested in the above the simultaneous execution of eight segments.  
 
 
 
