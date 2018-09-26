@@ -14,7 +14,14 @@ First, the `odld_exe/westpa_scripts` folder contains analogs of the three requir
 * `gen_istate(self, basis_state, initial_state)` --> `gen_istate.sh`
 * `propagate(self, segments)` --> `runseg.sh`
 
-The `runseg.sh` script stages the inputs, calls the external dynamics engine, and returns the progress coordinate. The external dynamics engine in this case is a Python program for integrating the one-dimensional over-damped Langevin equation. This program was adapted directly from the `propagate` method defined within the `odld_system.py` custom propagator.  Two additional scripts, `post_iter.sh` and `tar_segs.sh`, are provided for performing any necessary post-iteration cleanup, such as compression of files.
+The `runseg.sh` script stages the inputs, calls the external dynamics engine, and returns the progress coordinate. Two additional scripts, `post_iter.sh` and `tar_segs.sh`, are provided for performing any necessary post-iteration cleanup, such as compression of files. 
+
+The external dynamics engine in this case is a Python program, `odld.py`, for integrating the one-dimensional over-damped Langevin equation. This executable is located within the upper-level `odld_exe` fold and is adapted directly from the `propagate` method defined within the `odld_system.py` custom propagator. In this folder is also `system.py` for defining the bins and implementing datasets methods reference in the `west.cfg` configuration file.
+
+
+
+
+The bin definition and datasets methods are implemented in `system.py` and correspondingly referenced within the `west.cfg` configuration file; both of 
 
 
 
