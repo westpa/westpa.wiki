@@ -8,7 +8,7 @@ The custom propagator implemented within `odld_system.py` defines a class that i
 
 In contrast, the `odld_exe` example provides the executable propagator analog for the over-damped Langevin dynamics simulation. This example serves as a prototype for constructing a WESTPA simulation that calls an external dynamics engine for computing the trajectory segment. By direct comparison of `odld` and `odld_exe`, a beginner user can arrive at a deeper understanding of the steps required for setting up a new WESTPA simulation. We contrast the two setups below.
 
-First, the `odld_exe/westpa_scripts` folder contains the analogs of the three required methods defined in the custom propagator:
+First, the `odld_exe/westpa_scripts` folder contains analogs of the three required methods defined in the custom propagator:
 
 * `get_pcoord(self, state)` --> `get_pcoord.sh`
 * `gen_istate(self, basis_state, initial_state)` --> `gen_istate.sh`
