@@ -71,7 +71,9 @@ The table below describes the various keyword options.
 
 Parameters may be specified globally or for each analysis scheme individually.  In the example at hand, the options under the keyword `kinetics` are applied to every analysis scheme (though here we only have one analysis scheme).  Alternatively, the same options could be specified under each analysis scheme.
 
-Execute `w_jupyter` on the commandline to launch a Jupyter Notebook instance, from which one can open `analysis.ipynb` and interactively execute each section of the analysis by typing Shift-Enter within each cell.
+Execute `w_jupyter` on the commandline to launch a Jupyter Notebook instance, from which one can open `analysis.ipynb` and interactively execute each section of the analysis by typing Shift-Enter within each cell. One of the cells, for example, plots the progress coordinate of the heaviest walker per time point:
+
+
 
 
 
