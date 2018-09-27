@@ -1,4 +1,4 @@
-The `odld` example within the `$WEST_ROOT/lib/examples` folder provides a prototype weighted ensemble (WE) simulation of over-damped Langevin dynamics along a one-dimensional progress coordinate. This example utilizes a custom propagator (`odld_system.py`) that generates the sampling directly through the Python interface. This approach is especially efficient for simulating this simple system, where the overhead of starting up an external program is large compared to the actual cost of computing the trajectory segment.
+The `odld/` example within the `$WEST_ROOT/lib/examples` folder provides a prototype weighted ensemble (WE) simulation of over-damped Langevin dynamics along a one-dimensional progress coordinate. This example utilizes a custom propagator (`odld_system.py`) that generates the sampling directly through the Python interface. This approach is especially efficient for simulating this simple system, where the overhead of starting up an external program is large compared to the actual cost of computing the trajectory segment.
 
 The custom propagator implemented within `odld_system.py` defines a class that inherits from `WESTPropagator` and provides the following three required methods:
 
@@ -6,7 +6,7 @@ The custom propagator implemented within `odld_system.py` defines a class that i
 * `gen_istate(self, basis_state, initial_state)`: Generate a new initial state from the given basis state. This method is optional if `gen_istates` is set to `False` in the propagation section of the configuration file, which is the default setting.
 * `propagate(self, segments)`: Propagate one or more segments, including any necessary per-iteration setup and teardown for this propagator.
 
-In contrast, the `odld_exe` example provides the executable propagator analog for the over-damped Langevin dynamics simulation. This example serves as a prototype for constructing a WESTPA simulation that calls an external dynamics engine for computing the trajectory segment. By direct comparison of `odld` and `odld_exe`, a beginner user can arrive at a deeper understanding of the steps required for setting up a new WESTPA simulation. We contrast the two setups below.
+In contrast, the `odld_exe/` example provides the executable propagator analog for the over-damped Langevin dynamics simulation. This example serves as a prototype for constructing a WESTPA simulation that calls an external dynamics engine for computing the trajectory segment. By direct comparison of `odld/` and `odld_exe/`, a beginner user can arrive at a better understanding of the steps required for setting up a new WESTPA simulation. We contrast the two setups below.
 
 First, the `odld_exe/westpa_scripts` folder contains analogs of the three required methods defined in the custom propagator:
 
@@ -16,16 +16,16 @@ First, the `odld_exe/westpa_scripts` folder contains analogs of the three requir
 
 The `runseg.sh` script stages the inputs, calls the external dynamics engine, and returns the progress coordinate. Two additional scripts, `post_iter.sh` and `tar_segs.sh`, are provided for performing any necessary post-iteration cleanup, such as compression of files. 
 
-The external dynamics engine in this case is a Python program, `odld.py`, for integrating the one-dimensional over-damped Langevin equation. This executable is located within the upper-level `odld_exe` fold and is adapted directly from the `propagate` method defined within the `odld_system.py` custom propagator. In this folder is also `system.py` for defining the bins and implementing datasets methods reference in the `west.cfg` configuration file.
+The external dynamics engine in this case is a Python program, `odld.py`, for integrating the one-dimensional over-damped Langevin equation. This executable is located within the upper-level `odld_exe/` fold and is adapted directly from the `propagate` method defined within the `odld_system.py` custom propagator. In this folder is also `system.py` for defining the bins and implementing datasets methods reference in the `west.cfg` configuration file.
 
-With all inputs set up, the WESTPA execution proceeds identically to the custom propagator `odld` example:
+With all inputs set up, the WESTPA execution proceeds identically to the custom propagator `odld/` example:
 
 <pre>
 ./init.sh
 ./run.sh --work-manager=processes --n-workers=8
 </pre>
 
-where we have requested in the above the simultaneous execution of eight segments.  
+where in the above we have requested the simultaneous execution of eight segments. If you compare the performance of the custom propagator to the executable propagator for such a simple system, you will see that it takes about 20 seconds to complete 100 iterations in `odld/` compared to about 6 hours for `odld_exe/`.  The dramatic slower performance of the executable propagator is due to the much slower I/O overhead compared to the execution time of each segment. In the custom propagator
 
 
 
