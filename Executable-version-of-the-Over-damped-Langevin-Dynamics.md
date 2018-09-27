@@ -25,7 +25,36 @@ With all inputs set up, the WESTPA execution proceeds identically to the custom 
 ./run.sh --work-manager=processes --n-workers=8
 </pre>
 
-where in the above we have requested the simultaneous execution of eight segments. If you compare the performance of the custom propagator to the executable propagator for such a simple system, you will see that it takes about 20 seconds to complete 100 iterations in `odld/` compared to about 6 hours for `odld_exe/`.  The dramatic slower performance of the executable propagator is due to the much slower I/O overhead compared to the execution time of each segment. In the custom propagator
+where in the above we have requested the simultaneous execution of eight segments. If you compare the performance of the custom propagator to the executable propagator for such a simple system, you will see that it takes about 20 seconds to complete 100 iterations in `odld/` compared to about 6 hours for `odld_exe/`.  This dramatic slower performance of the executable propagator is due to the much slower I/O process overhead associated with launching an external dynamics engine compared to the execution time of each segment. In the custom propagator, data is exchanged directly in memory rather than having to go through the storage filesystem.  For more complex systems where the execution time of each trajectory segment is much longer than the overhead of launching the external program, the executable propagator provides a practical, generic, and extensible interface for calling any dynamics driver.
+
+After completing WESTPA sampling, a user can analyze the data using the provided `analysis.ipynb` Python notebook that leverages the `w_ipa` automated, all-in-one analysis tool. Analysis schemes are defined in the WESTPA configuration file `west.cfg`. Towards the bottom of `west.cfg`, you should see a section similar to the following:
+
+<pre>
+  analysis:
+     # Settings for w_ipa, an interactive analysis program that can also automate analysis.
+     directory: ANALYSIS                # specify the directory all analysis files should exist in.
+     postanalysis: True                 # should the routines for w_reweight be run?
+     kinetics:                          # general options for both kinetics routines.
+       # Command line arguments with values should be specified as key: value (see below)
+       # Command line arguments that are flags without values should be included as a list value
+       # in the extra key (extra: [ 'disable-correl', 'disable-bootstrap' ])
+       # These are global options for each scheme; individual schemes can have different values,
+       # set in their respective section.
+       step_iter: 10
+       evolution: cumulative
+       extra: [ 'disable-correl' ]
+     analysis_schemes:                  # Analysis schemes.  Required: name (TEST), states, and bins
+       TEST:
+         enabled: True
+         states:
+           - label: unbound
+             coords: [[8.0]]
+           - label: bound
+             coords: [[3.99]]
+         bins:
+           - type: RectilinearBinMapper
+             boundaries: [[0.0,4.0,8.00,100000]]
+</pre>
 
 
 
