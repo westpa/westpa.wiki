@@ -25,7 +25,7 @@ With all inputs set up, the WESTPA execution proceeds identically to the custom 
 ./run.sh --work-manager=processes --n-workers=8
 </pre>
 
-where in the above we have requested the simultaneous execution of eight segments. If you compare the performance of the custom propagator to the executable propagator for such a simple system, you will see that it takes about 20 seconds to complete 100 iterations in `odld/` compared to about 6 hours for `odld_exe/`.  This dramatic slower performance of the executable propagator is due to the much slower I/O process overhead associated with launching an external dynamics engine compared to the execution time of each segment. In the custom propagator, data is exchanged directly in memory rather than having to go through the storage filesystem.  For more complex systems where the execution time of each trajectory segment is much longer than the overhead of launching the external program, the executable propagator provides a practical, generic, and extensible interface for calling any dynamics driver.
+where in the above we have requested the simultaneous execution of eight segments. If you compare the performance of the custom propagator to the executable propagator for such a simple system, you will see that it takes about 20 seconds to complete 100 iterations in `odld/` compared to about 6 hours for `odld_exe/`.  This dramatic slower performance of the executable propagator is due to the much slower I/O process overhead associated with launching an external dynamics engine relative to the execution time of each segment. In the custom propagator, data is exchanged directly in memory rather than having to go through the storage filesystem.  For more complex systems where the execution time of each trajectory segment is much longer than the overhead of launching the external program, the executable propagator provides a practical, generic, and extensible interface for calling any dynamics driver.
 
 After completing WESTPA sampling, a user can analyze the data using the provided `analysis.ipynb` Python notebook that leverages the `w_ipa` automated, all-in-one analysis tool. The `w_ipa` tool will analyze the simulation by figuring out which bin each trajectory segment exists in, at each time point. Then the tool will calculate fluxes and estimate rate constants between the states. Options for this tool should be specified in the `analysis` section of the WESTPA configuration file `west.cfg`: 
 
@@ -75,7 +75,7 @@ Execute `w_jupyter` on the commandline to launch a Jupyter Notebook instance, fr
 
 [[_static/odld_hw.png]]
 
-
+Although the `odld/` and `odld_exe/` examples represent WESTPA prototypes, much value can be gleaned from direct comparison of the differences in the setup of the simulation structures.
 
 
 
