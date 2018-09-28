@@ -73,6 +73,7 @@ Parameters may be specified globally or for each analysis scheme individually.  
 
 Execute `w_jupyter` on the commandline to launch a Jupyter Notebook instance, from which one can open `analysis.ipynb` and interactively execute each section of the analysis by typing Shift-Enter within each cell. One of the cells, for example, plots the progress coordinate of the heaviest walker per time point:
 
+[[_static/odld_hw.png]]
 
 
 
