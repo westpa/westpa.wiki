@@ -40,6 +40,7 @@ The tutorials below are designed for users who have already completed at least o
 * [[Protein Folding (Chignolin) with NAMD]]
 * [[Peptide Conformational Sampling with AMBER 16 on GPUs]]
 * [[Weighted Ensemble-Based String Method|http://stringmethodexamples.readthedocs.io/en/latest/]]
+* [[Running WESTPA on supercomputers]]
 
 Archive of Tutorials with Older Dynamics Engines:
 * [[Peptide Conformational Sampling with GROMACS 4.6.5]]
