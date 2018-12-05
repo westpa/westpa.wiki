@@ -21,7 +21,6 @@ where the path to the westpa suite is modified accordingly.
 
 Use the following commands to initialize, configure, and run a weighted ensemble simulation. Command line arguments or environmental variables can be set to specify the work managers for running the simulation, where configuration data is read from, and the HDF5 file in which results are stored.
 
-A summary of the scripts is as follows:
 {|
 ! Command
 ! Function
@@ -43,7 +42,29 @@ A summary of the scripts is as follows:
 
 The following command line tools are provided for analysis after running a weighted ensemble simulation (and collecting the results in an HDF5 file).
 
-With the exception of the plotting tool plothist, all analysis tools read from and write to HDF5 type files.
+With the exception of the plotting tool <code>plothist</code>, all analysis tools read from and write to HDF5 type files.
+
+{|
+! Command
+! Function
+|-
+| [https://westpa.github.io/westpa/users_guide/command_line_tools/w_assign.html#w-assign; w_assign
+| Assign walkers to bins and macrostates (using simulation output as input). Must be done before some other analysis tools (e.g. [https://westpa.github.io/westpa/users_guide/command_line_tools/w_kinetics.html#w-kinetics; w_kinetics], [https://westpa.github.io/westpa/users_guide/command_line_tools/w_kinavg.html#w-kinavg; w_kinavg])
+|-
+| [https://westpa.github.io/westpa/users_guide/command_line_tools/w_trace.html#w-trace; w_trace]
+| Trace the path of a given walker segment over a user-specified number of simulation iterations.
+|-
+| [https://westpa.github.io/westpa/users_guide/command_line_tools/w_fluxanl.html#w-fluxanl; w_fluxanl]
+| Calculate average probability flux into user-defined ‘target’ state with relevant statistics.
+|-
+| [https://westpa.github.io/westpa/users_guide/command_line_tools/w_pdist.html#w-pdist; w_pdist]
+| Construct a probability distribution of results (e.g. progress coordinate membership) for subsequent plotting with [https://westpa.github.io/westpa/users_guide/command_line_tools/plothist.html#plothist; plothist].
+| [https://westpa.github.io/westpa/users_guide/command_line_tools/plothist.html#plothist; plothist]
+| Tool to plot output from other analysis tools (e.g. [https://westpa.github.io/westpa/users_guide/command_line_tools/w_pdist.html#w-pdist; w_pdist]).
+|}
+
+
+
 
 
 
