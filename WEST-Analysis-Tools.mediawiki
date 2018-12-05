@@ -17,6 +17,36 @@ export WEST_ROOT="$HOME/westpa"
 
 where the path to the westpa suite is modified accordingly.
 
+=== Tools for setting up and running a simulation ===
+
+Use the following commands to initialize, configure, and run a weighted ensemble simulation. Command line arguments or environmental variables can be set to specify the work managers for running the simulation, where configuration data is read from, and the HDF5 file in which results are stored.
+
+A summary of the scripts is as follows:
+{|
+! Command
+! Function
+|-
+| [https://westpa.github.io/westpa/users_guide/command_line_tools/w_init.html#w-init; w_init]
+| Initializes simulation configuration files and environment. Always run this command before starting a new simulation.
+|-
+| w_bins
+| Set up binning, progress coordinate
+|-
+| w_run
+| Launches a simulation. Command arguments/environmental variables can be included to specify the work managers and simulation parameters
+|-
+| w_truncate
+| Truncates the weighted ensemble simulation from a given iteration.
+|}
+
+=== Tools for analyzing simulation results ===
+
+The following command line tools are provided for analysis after running a weighted ensemble simulation (and collecting the results in an HDF5 file).
+
+With the exception of the plotting tool plothist, all analysis tools read from and write to HDF5 type files.
+
+
+
 
 
 
