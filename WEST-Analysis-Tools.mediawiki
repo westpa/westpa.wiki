@@ -4,5 +4,8 @@ Command function can be user defined and modified. The particular parameters of 
 * User specified command line arguments
 * User defined environmental variables
 * Package defaults
-This page focuses on outlining the general functionality of the command line tools and providing an overview of command line arguments that are shared by multiple tools. See the index of command-line tools for a more comprehensive overview of each tool.
+
+This page focuses on outlining the general functionality of the command line tools and providing an overview of command line arguments that are shared by multiple tools. See the [https://westpa.github.io/westpa/users_guide/command_line_tools.html#command-line-tool-index; index of command-line tools] for a more comprehensive overview of each tool.
+
+
 
