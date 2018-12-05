@@ -6,13 +6,15 @@ This is a repository for community development of the weighted ensemble path sam
 
 [[WESTPA Tutorials]]
 
+[[Checklist for Setting Up a WESTPA Simulation]]
+
+[[Frequently Asked Questions (FAQ)]]
+
 [[Running-WESTPA-in-a-multi-node-environment|Running WESTPA across multiple nodes]]
 
 [[Shell Scripts for Running WESTPA in Various Computing Environments]]
 
-[[Checklist for Setting Up a WESTPA Simulation]]
-
-[[Frequently Asked Questions (FAQ)]]
+[[WEST Analysis Tools]]
 
 [[User-Submitted Plug-Ins and Scripts]]
 
