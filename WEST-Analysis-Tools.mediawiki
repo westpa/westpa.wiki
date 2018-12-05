@@ -48,7 +48,7 @@ With the exception of the plotting tool <code>plothist</code>, all analysis tool
 ! Command
 ! Function
 |-
-| [https://westpa.github.io/westpa/users_guide/command_line_tools/w_assign.html#w-assign; w_assign
+| [https://westpa.github.io/westpa/users_guide/command_line_tools/w_assign.html#w-assign; w_assign]
 | Assign walkers to bins and macrostates (using simulation output as input). Must be done before some other analysis tools (e.g. [https://westpa.github.io/westpa/users_guide/command_line_tools/w_kinetics.html#w-kinetics; w_kinetics], [https://westpa.github.io/westpa/users_guide/command_line_tools/w_kinavg.html#w-kinavg; w_kinavg])
 |-
 | [https://westpa.github.io/westpa/users_guide/command_line_tools/w_trace.html#w-trace; w_trace]
