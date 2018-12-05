@@ -59,6 +59,7 @@ With the exception of the plotting tool <code>plothist</code>, all analysis tool
 |-
 | [https://westpa.github.io/westpa/users_guide/command_line_tools/w_pdist.html#w-pdist; w_pdist]
 | Construct a probability distribution of results (e.g. progress coordinate membership) for subsequent plotting with [https://westpa.github.io/westpa/users_guide/command_line_tools/plothist.html#plothist; plothist].
+|-
 | [https://westpa.github.io/westpa/users_guide/command_line_tools/plothist.html#plothist; plothist]
 | Tool to plot output from other analysis tools (e.g [https://westpa.github.io/westpa/users_guide/command_line_tools/w_pdist.html#w-pdist; w_pdist]).
 |}
