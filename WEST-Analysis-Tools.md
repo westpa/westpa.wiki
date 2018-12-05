@@ -1,6 +1,4 @@
-= WEST Analysis Tools =
-
-The command line tools included with the WESTPA software package are broadly separable into two categories: Tools for initializing a simulation and tools for analyzing results.
+The command line tools included with the WESTPA software package are broadly separable into two categories: '''Tools for initializing a simulation''' and '''tools for analyzing results'''.
 
 Command function can be user defined and modified. The particular parameters of different command line tools are specified, in order of precedence, by:
 * User specified command line arguments
