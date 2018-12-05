@@ -12,9 +12,9 @@ This is a repository for community development of the weighted ensemble path sam
 
 [[Running-WESTPA-in-a-multi-node-environment|Running WESTPA across multiple nodes]]
 
-[[Shell Scripts for Running WESTPA in Various Computing Environments]]
-
 [[WEST Analysis Tools]]
+
+[[Shell Scripts for Running WESTPA in Various Computing Environments]]
 
 [[User-Submitted Plug-Ins and Scripts]]
 
