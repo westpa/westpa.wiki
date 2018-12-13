@@ -28,3 +28,8 @@ Large weighted ensemble simulations running over multiple compute nodes may cons
 *Benchmark your weighed ensemble simulation relative to standard simulation, to determine overhead due to I/O and network usage. Overhead will vary with system architecture and simulation requirements, but it is not uncommon for overhead to be < 10%.
 
 *For highly I/O intensive simulations, consider performing the simulation in volatile memory via <code>tmpfs</code>, and carefully assess whether there is benefit to running over multiple compute nodes. 
+
+== Simulation Parameters, Trajectory Analysis, and Data Collection: pcoord and aux datasets ==
+Complicated analysis is a routine part of simulation work, particularly for the type of large, slow simulations that WE excels at.  The generation of numerous observables from the simulation trajectories required for more complicated analysis routines necessitates the creation of many large datasets; it is substantially easier to run this analysis on the fly (while the segments are being generated) rather than in post, where it is necessary to crawl through potentially millions of files to generate a single dataset.
+
+(insert link to FAQ here)
