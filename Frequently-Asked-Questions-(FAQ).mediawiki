@@ -15,6 +15,59 @@ One of the most error prone part during an iteration is the progress coordinate 
 It is possible that during a simulation, you may want to change the progress coordinate without losing data already collected. There are two methods. 
 <ol><li>The first may remove previously accumulated data.  This option is to use w_fork to effectively start a new simulation. You'd change your runseg.sh to return the appropriate progress coordinate then resume the simulation.  This is the only option if you have not saved trajectories along the way. </li><li>Another option is to change your analysis in runseg.sh to a different coordinate; this will not affect WESTPA in any way. You must be careful in analysis to separate data from the two respective data sets. In the case of switching from distance to RMSD at iteration 200, you will use the output from w_crawl for iterations 1 to 200, and beyond that use what we have in the h5. </li></ol>
 
+If you have yet to start the simulation, but believe you may wish to change the progress coordinate on the fly, there is a better solution that avoids the use of w_fork/w_crawl.  If you know exactly which datasets you may want to switch between, construct a multidimensional bin mapper for which each dataset is returned as a dimension of the progress coordinate.  For every progress coordinate you do not wish to sample, create a single bin encompassing all possible values (such as 0 to inf); this way, the data is already part of the pcoord dataset, and 'switching' is as easy as adjusting the bin boundaries during the simulation.
+
+For example, say there are 7 potential progress coordinates, but you only wish to begin sampling over the first one.  The first part of your west.cfg would look as follows:
+
+<pre>
+west:
+  system:
+    driver: west.WESTSystem
+    system_options:
+      # Dimensionality of your progress coordinate
+      pcoord_ndim: 7
+      # Number of data points per iteration
+      pcoord_len: 10
+      # Data type for your progress coordinate 
+      pcoord_dtype: !!python/name:numpy.float32
+      bins:
+        type: RectilinearBinMapper
+        # The edges of the bins 
+        boundaries:         
+          -  [[ 0.00, 2.60, 2.80, 3.00, 3.20, 3.40, 3.60, 3.80,
+               4.00, 4.50, 5.00, 5.50, 6.00, 7.00, 8.0, 9.0, 10.0,
+               11.0, 12.0, 13.0, 14.0, 15.0, 'inf'], 
+              [0.0, 'inf'],
+              [0.0, 'inf'],
+              [0.0, 'inf'],
+              [0.0, 'inf'],
+              [0.0, 'inf'],
+              [0.0, 'inf']]
+      # Number walkers per bin
+      bin_target_counts: 5
+</pre>
+
+If you are using the executable propagator (the most common scenario, typically with runseg.sh), you must ensure that the $WEST_PCOORD_RETURN file contains the appropriate number of columns and rows, with a space delimiter.  In the above example, there are 7 dimensions and 10 timepoints, so it should look like the following:
+
+<pre>
+A B C D E F G
+A B C D E F G
+A B C D E F G
+A B C D E F G
+A B C D E F G
+A B C D E F G
+A B C D E F G
+A B C D E F G
+A B C D E F G
+A B C D E F G
+</pre>
+
+where A, B, C..., are the individual pcoord values for each timepoint.  In bash, this can usually be accomplished with the use of the 'paste' tool:
+
+<pre>
+paste <(cat pcoord1.file) <(cat pcoord2.file) <(cat pcoord3.file) <(cat pcoord4.file) <(cat pcoord5.file) <(cat pcoord6.file) <(cat pcoord7.file) > $WEST_PCOORD_RETURN
+</pre>
+
 == How can I cleanly shutdown a simulation (without corrupting the h5 file)? ==
 
 It is generally safe to shutdown a WESTPA simulation by simply canceling the job through your queue management. However, to ensure data integrity in the h5 file, you should wait until the WESTPA log indicates that an iteration has begun or is occurring; canceling a job too quickly after submission can result in the absolute corruption of the h5 file and should be avoided.
