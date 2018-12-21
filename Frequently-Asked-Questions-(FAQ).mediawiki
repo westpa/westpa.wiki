@@ -12,7 +12,9 @@ One of the most error prone part during an iteration is the progress coordinate 
 
 == How do I change the progress coordinate 'on the fly'? ==
 
-It is possible that during a simulation, you may want to change the progress coordinate without losing data already collected. There are two methods. 
+One appealing feature of the weighted ensemble strategy is that the trajectory weights are independent of the bins such that the bins - and even the entire progress coordinate- can be adjusted 'on the fly' during a weighted ensemble simulation.
+
+There are two strategies for switching the entire progress coordinate during a simulation.
 <ol><li>The first may remove previously accumulated data.  This option is to use w_fork to effectively start a new simulation. You'd change your runseg.sh to return the appropriate progress coordinate then resume the simulation.  This is the only option if you have not saved trajectories along the way. </li><li>Another option is to change your analysis in runseg.sh to a different coordinate; this will not affect WESTPA in any way. You must be careful in analysis to separate data from the two respective data sets. In the case of switching from distance to RMSD at iteration 200, you will use the output from w_crawl for iterations 1 to 200, and beyond that use what we have in the h5. </li></ol>
 
 If you have yet to start the simulation, but believe you may wish to change the progress coordinate on the fly, there is a better solution that avoids the use of w_fork/w_crawl.  If you know exactly which datasets you may want to switch between, construct a multidimensional bin mapper for which each dataset is returned as a dimension of the progress coordinate.  For every progress coordinate you do not wish to sample, create a single bin encompassing all possible values (such as 0 to inf); this way, the data is already part of the pcoord dataset, and 'switching' is as easy as adjusting the bin boundaries during the simulation.
