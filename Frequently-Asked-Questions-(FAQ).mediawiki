@@ -74,7 +74,7 @@ If you would like to switch your progress coordinate to one in which the observa
 
 It is generally safe to shutdown a WESTPA simulation by simply canceling the job through your queue management. However, to ensure data integrity in the HDF5 file, you should wait until the WESTPA log indicates that an iteration has begun or is occurring; canceling a job too quickly after submission can result in the absolute corruption of the HDF5 file and should be avoided.
 
-== How can I run WESTPA on multiple nodes of a SLURM-queing supercomputer? ==
+== How can I run WESTPA on multiple nodes of a SLURM-queuing supercomputer? ==
 
 To run a single WESTPA job that uses multiple computing nodes, the <code>zeroMQ<\code> work manager (zmq) is the best option.  The basic idea is that your slurm submission script will start WESTPA as a master ZMQ server. Using <code>srun</code>, you will then launch a WESTPA process on each compute node; these WESTPA processes will be ZMQ clients (<code>--zmq-mode=node</code>) which do the actual processing for the trajectory segments.  WESTPA ZMQ internals will handle the allocation of trajectory segments among the nodes and handle data collection.  
 
@@ -88,27 +88,27 @@ In case that the WE iteration data got corrupted or you want to go back to a spe
 
 == How do you recommend storing the simulation data? ==
 
-A WESTPA simulation can generate tens of millions of trajectory files. To more conveniently store these files, we recommend tarring these files up into larger files in the 'offline' mode (e.g., one tarball per iteration). Consult with your sysadmin on how to handle large files to ensure file integrity and system performance. For example, files <300 GB are recommended on the TACC/sRanch long-term archival storage system at the Texas Advanced Computing Center (TACC). 
+A WESTPA simulation can generate tens of millions of trajectory files. To more conveniently store these files, we recommend tarring these files up into larger files in the 'offline' mode (e.g., one tarball per iteration). Consult with your sysadmin on how to handle large files to ensure file integrity and system performance. For example, files <300 GB are recommended on the Ranch long-term archival storage system at the Texas Advanced Computing Center (TACC). 
 
 = Analyzing a WESTPA simulation? =
 
 == What if I get the error message "H5py Inflate() Failed error"? ==
 
-While running or analyzing a simulation, you may run into an error such as IOError: Can't write data (Inflate() failed). These errors may be related to an open bug in H5py. However, the following tips may help you to find a workaround.
+While running or analyzing a simulation, you may run into an error such as IOError: Can't write data (Inflate() failed). These errors may be related to an open bug in <code>H5py<\code>. However, the following tips may help you to find a workaround.
 
 WESTPA may present you with such an error when unable to read or write a data set. In the case that a simulation gives this error when you attempt to run it, it may be helpful to check if a data set may be read or written to using an interactive Python session. Restarting the simulation may require deleting and remaking the data set. Also, this error may be related to compression and other storage options. Thus, it may be helpful to disable compression and chunked storage. Note that existing datasets will retain compression and other options given to them at the time of their creation, so it may be necessary to truncate an iteration (for example, using w_truncate) in order for changes to take effect.
 
-This error may also occur during repeated opening (e.g., 1000s of times) of an HDF5 data set. Thus, this error may occur while running analysis scripts. In this case, it may be helpful to cache data sets in physical memory (RAM) as numpy arrays when they are read, so that the script loads the dataset a minimal number of times.
+This error may also occur during repeated opening (e.g., 1000s of times) of an HDF5 file data set. Thus, this error may occur while running analysis scripts. In this case, it may be helpful to cache data sets in physical memory (RAM) as <code>numpy<\code> arrays when they are read, so that the script loads the dataset a minimal number of times.
 
 == How can I handle periodic boundary conditions? ==
 
 WESTPA was designed to work cleanly with any dynamics package available (using the executable propagator); however, many of the tips and tricks available on the web or the user manual for these packages make the (reasonable) assumption that you will be running a set of brute force trajectories. As such, some of their guidelines for handling periodic boundary conditions may not be applicable.
 
-For example, many of the GROMACS tools now handle periodic boundary conditions cleanly (such as g_dist) with relatively little user interaction, others, such as g_rms, do not. If your simulation analysis protocol requires you to run such a tool, you must correct for the periodic boundary conditions before running it. While there are guidelines available to help you correct for whatever conditions your system may have [http://www.gromacs.org/Documentation/Terminology/Periodic_Boundary_Conditions here], there is an implicit assumption that you have one long running trajectory.
+For example, many of the GROMACS tools now handle periodic boundary conditions cleanly (such as <code>g_dist</code>) with relatively little user interaction, others, such as <code>g_rms</code>, do not. If your simulation analysis protocol requires you to run such a tool, you must correct for the periodic boundary conditions before running it. While there are guidelines available to help you correct for whatever conditions your system may have [http://www.gromacs.org/Documentation/Terminology/Periodic_Boundary_Conditions here], there is an implicit assumption that you have one long running trajectory.
 
-It will be necessary, within your executable propagator (usually runseg.sh) to run trjconv (typically, two or three times, depending on your needs: once to remove the periodic boundary conditions, then to make molecules whole, then to remove any jumps). If no extra input is supplied (the -s flag in GROMACS 4.X), GROMACS uses the first frame of your segment trajectory as a reference state to remove jumps. If your segment's parent ended the previous iteration having jumped across the box barrier, trjconv will erroneously assume this is the correct state and 'correct' any jump back across the barrier. '''This can result in unusually high RMSD values for one segment for one or more iterations,''' and can show as discontinuities on the probability distribution. It is important to note that a lack of discontinuities does not imply a lack of imaging problems.
+It will be necessary, within your executable propagator (usually <code>runseg.sh</code>) to run <code>trjconv</code> (typically, two or three times, depending on your needs: once to remove the periodic boundary conditions, then to make molecules whole, then to remove any jumps). If no extra input is supplied (the -s flag in GROMACS 4.X), GROMACS uses the first frame of your segment trajectory as a reference state to remove jumps. If your segment's parent ended the previous iteration having jumped across the box barrier, <code>trjconv</code> will erroneously assume this is the correct state and 'correct' any jump back across the barrier. '''This can result in unusually high RMSD values for one segment for one or more iterations,''' and can show as discontinuities on the probability distribution. It is important to note that a lack of discontinuities does not imply a lack of imaging problems.
 
-To fix this, simply pass in the last frame of the imaged parent trajectory and use that as the reference structure for trjconv. This will ensure that trjconv is aware if your segment has crossed the barrier at time 0 and will make the appropriate corrections.
+To fix this, simply pass in the last frame of the imaged parent trajectory and use that as the reference structure for trjconv. This will ensure that <code>trjconv</code> is aware if your segment has crossed the barrier at time 0 and will make the appropriate corrections.
 
 = Developing scripts/plug-ins for WESTPA =
 
