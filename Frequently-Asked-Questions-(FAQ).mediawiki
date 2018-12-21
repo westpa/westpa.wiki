@@ -16,7 +16,7 @@ One appealing feature of the weighted ensemble strategy is that the trajectory w
 
 There are several approaches to switch an entire progress coordinate during a simulation. The easiest approach --and most highly recommended approach-- is to brainstorm all observables that would be potentially effective progress coordinates before running the simulation and to calculate all of these observables during a simulation. In particular, if you know exactly which observables you may want to switch between as the progress coordinate, construct a multidimensional bin mapper for which each observable's dataset is returned as a dimension of the progress coordinate.  For every progress coordinate you do not wish to sample, create a single bin encompassing all possible values (such as 0 to inf); this way, the data is already part of the pcoord dataset, and 'switching' is as easy as adjusting the bin boundaries during the simulation.
 
-For example, say there are 7 potential progress coordinates, but you only wish to begin sampling over the first one.  The first part of your west.cfg would look as follows:
+For example, say there are 7 potential progress coordinates, but you only wish to begin sampling over the first one.  The first part of your <code>west.cfg</code> would look as follows:
 
 <pre>
 west:
@@ -46,7 +46,7 @@ west:
       bin_target_counts: 5
 </pre>
 
-If you are using the executable propagator (the most common scenario, typically with runseg.sh), you must ensure that the $WEST_PCOORD_RETURN file contains the appropriate number of columns and rows, with a space delimiter.  In the above example, there are 7 dimensions and 10 timepoints, so it should look like the following:
+If you are using the executable propagator (the most common scenario, typically with <code>runseg.sh</code>), you must ensure that the $WEST_PCOORD_RETURN file contains the appropriate number of columns and rows, with a space delimiter.  In the above example, there are 7 dimensions and 10 timepoints, so it should look like the following:
 
 <pre>
 A B C D E F G
@@ -68,7 +68,7 @@ paste <(cat pcoord1.file) <(cat pcoord2.file) <(cat pcoord3.file) <(cat pcoord4.
 </pre>
 
 If you would like to switch your progress coordinate to one in which the observable(s) have not been calculated for your simulation, you can do so using one of the following two approaches.
-<ol><li>The first may remove previously accumulated data.  This option is to use w_fork to effectively start a new simulation. You'd change your runseg.sh to return the appropriate progress coordinate then resume the simulation.  This is the only option if you have not saved trajectories along the way. </li><li>Another option is to change your analysis in runseg.sh to a different coordinate; this will not affect WESTPA in any way. You must be careful in analysis to separate data from the two respective data sets. In the case of switching from distance to RMSD at iteration 200, you will use the output from w_crawl for iterations 1 to 200, and beyond that use what we have in the h5. </li></ol>
+<ol><li>The first may remove previously accumulated data.  This option is to use <code>w_fork</code> to effectively start a new simulation. You'd change your <code>runseg.sh</code> to return the appropriate progress coordinate, then resume the simulation.  This is the only option if you have not saved trajectories along the way. </li><li>Another option is to change your analysis in <code>runseg.sh</code> to a different coordinate; this will not affect WESTPA in any way. You must be careful in analysis to separate data from the two respective datasets. In the case of switching from a distance coordinate to an RMSD coordinate at WE iteration 200, you will use the output from <code>w_crawl</code> for WE iterations 1 to 200, and beyond that use what we have in the HDF5 file. </li></ol>
 
 == How can I cleanly shutdown a simulation (without corrupting the h5 file)? ==
 
