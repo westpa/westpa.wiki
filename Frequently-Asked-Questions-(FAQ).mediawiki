@@ -12,7 +12,7 @@ One of the most error prone part during an iteration is the progress coordinate 
 
 == How do I change the progress coordinate 'on the fly'? ==
 
-One appealing feature of the weighted ensemble strategy is that the trajectory weights are independent of the bins such that the bins {{mdash}} and even the entire progress coordinate-- can be adjusted 'on the fly' during a weighted ensemble simulation.
+One appealing feature of the weighted ensemble strategy is that the trajectory weights are independent of the bins such that the bins --and even the entire progress coordinate-- can be adjusted 'on the fly' during a weighted ensemble simulation.
 
 There are several approaches to switch an entire progress coordinate during a simulation. The easiest approach --and most highly recommended approach-- is to brainstorm all observables that would be potentially effective progress coordinates before running the simulation and to calculate all of these observables during a simulation. In particular, if you know exactly which observables you may want to switch between as the progress coordinate, construct a multidimensional bin mapper for which each observable's dataset is returned as a dimension of the progress coordinate.  For every progress coordinate you do not wish to sample, create a single bin encompassing all possible values (such as 0 to inf); this way, the data is already part of the pcoord dataset, and 'switching' is as easy as adjusting the bin boundaries during the simulation.
 
