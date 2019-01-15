@@ -91,7 +91,7 @@ Including the command line argument -r /path/to/westrcfile
 == Work Manager Options ==
 Note: See [https://westpa.github.io/westpa/users_guide/wwmgr.html#wwmgr; wwmgr overview] for a more detailed explanation of the work manager framework.
 
-Work managers a used by a number of command-line tools to process more complex tasks, especially in setting up and running simulations (i.e. <code>w_init</code> and <code>w_run</code>) - in general, work managers are involved in tasks that require multiprocessing and/or tasks distributed over multiple nodes in a cluster.
+Work managers a used by a number of command-line tools to process more complex tasks, especially in setting up and running simulations (i.e. [https://westpa.github.io/westpa/users_guide/command_line_tools/w_init.html#w-init; w_init] and [https://westpa.github.io/westpa/users_guide/command_line_tools/w_run.html#w-run; w_run]) - in general, work managers are involved in tasks that require multiprocessing and/or tasks distributed over multiple nodes in a cluster.
 
 === Overview ===
 The following command-line tools make use of work managers:
