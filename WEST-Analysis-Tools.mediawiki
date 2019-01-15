@@ -95,7 +95,7 @@ Work managers a used by a number of command-line tools to process more complex t
 
 === Overview ===
 The following command-line tools make use of work managers:
-* <code>w_init</code>
+* [https://westpa.github.io/westpa/users_guide/command_line_tools/w_init.html#w-init; w_init]
 * <code>w_run</code>
 
 === General Work Manager Options ===
