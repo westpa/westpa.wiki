@@ -77,9 +77,9 @@ The following arguments are shared by all command line tools:
   Output the help information for this command line tool and exit
 
 === A note on specifying a configuration file ===
-A configuration file, which should be stored in your simulation root directory, is read by all command line tools. The configuration file specifies parameters for general simulation setup, as well as the hdf5 file name where simulation data is stored and read by analysis tools.
+A configuration file, which should be stored in your simulation root directory, is read by all command line tools. The configuration file specifies parameters for general simulation setup, as well as the <code>hdf5</code> file name where simulation data is stored and read by analysis tools.
 
-If not specified, the default configuration file is assumed to be named west.cfg.
+If not specified, the default configuration file is assumed to be named <code>west.cfg</code>.
 
 You can override this to use configuration file file by either:
 
@@ -91,13 +91,13 @@ Including the command line argument -r /path/to/westrcfile
 == Work Manager Options ==
 Note: See wwmgr overview for a more detailed explanation of the work manager framework.
 
-Work managers a used by a number of command-line tools to process more complex tasks, especially in setting up and running simulations (i.e. w_init and w_run) - in general, work managers are involved in tasks that require multiprocessing and/or tasks distributed over multiple nodes in a cluster.
+Work managers a used by a number of command-line tools to process more complex tasks, especially in setting up and running simulations (i.e. <code>w_init</code> and <code>w_run</code>) - in general, work managers are involved in tasks that require multiprocessing and/or tasks distributed over multiple nodes in a cluster.
 
 === Overview ===
 The following command-line tools make use of work managers:
 
-w_init
-w_run
+<code>w_init</code>
+<code>w_run</code>
 
 === General Work Manager Options ===
 The following are general options used for specifying the type of work manager and number of cores:
@@ -112,9 +112,10 @@ The following are general options used for specifying the type of work manager a
   selected supports this option (work managers that do not will ignore this
   option). If using an gcmpi or zmq work manager, specify gc--wm-n-workers=0
   for a dedicated server (Default: Number of cores available on machine)
-The mpi work manager is generally sufficient for most tasks that make use of multiple nodes on a cluster. The zmq work manager is preferable if the mpi work manager does not work properly on your cluster or if you prefer to have more explicit control over the distribution of communication tasks on your cluster.
 
-=== ZeroMQ (‘zmq’) work manager ===
+The <code>mpi</code> work manager is generally sufficient for most tasks that make use of multiple nodes on a cluster. The <code>zmq</code> work manager is preferable if the <code>mpi</code> work manager does not work properly on your cluster or if you prefer to have more explicit control over the distribution of communication tasks on your cluster.
+
+=== ZeroMQ (‘<code>zmq</code>’) work manager ===
 The ZeroMQ work manager offers a number of additional options (all of which are optional and have default values). All of these options focus on whether the zmq work manager is set up as a server (i.e. task distributor/ventilator) or client (task processor):
 
 --wm-zmq-mode mode
