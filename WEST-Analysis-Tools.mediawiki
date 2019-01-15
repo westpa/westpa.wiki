@@ -95,9 +95,8 @@ Work managers a used by a number of command-line tools to process more complex t
 
 === Overview ===
 The following command-line tools make use of work managers:
-
-<code>w_init</code>
-<code>w_run</code>
+* <code>w_init</code>
+* <code>w_run</code>
 
 === General Work Manager Options ===
 The following are general options used for specifying the type of work manager and number of cores:
