@@ -13,7 +13,7 @@ All tools are located in the <code>$WEST_ROOT/bin</code> directory, where the sh
 
 You may wish to set this variable automatically by adding the following to your <code>~/.bashrc</code> or <code>~/.profile</code> file:
 
-export WEST_ROOT="$HOME/westpa"
+  export WEST_ROOT="$HOME/westpa"
 
 where the path to the westpa suite is modified accordingly.
 
@@ -82,11 +82,9 @@ A ''configuration file'', which should be stored in your simulation root directo
 If not specified, the '''default configuration file''' is assumed to be named <code>west.cfg</code>.
 
 You can override this to use the ''configuration file'' by either:
-
-Setting the environmental variable WESTRC equal to file:
-
-export WESTRC=/path/to/westrcfile
-Including the command line argument -r /path/to/westrcfile
+* Setting the environmental variable WESTRC equal to file:
+  export WESTRC=/path/to/westrcfile
+* Including the command line argument -r /path/to/westrcfile
 
 == Work Manager Options ==
 Note: See [https://westpa.github.io/westpa/users_guide/wwmgr.html#wwmgr; wwmgr overview] for a more detailed explanation of the work manager framework.
@@ -101,60 +99,59 @@ The following command-line tools make use of work managers:
 === General Work Manager Options ===
 The following are general options used for specifying the type of work manager and number of cores:
 
---wm-work-manager work_manager
-  Specify which type of work manager to use, where the possible choices for
-  work_manager are: {processes, gcserial, threads, mpi, or zmq}. See the
-  wwmgr overview page <wwmgr>_ for more information on the different types of
-  work managers (Default: gcprocesses)
---wm-n-workers n_workers
-  Specify the number of cores to use as gcn_workers, if the work manager you
-  selected supports this option (work managers that do not will ignore this
-  option). If using an gcmpi or zmq work manager, specify gc--wm-n-workers=0
-  for a dedicated server (Default: Number of cores available on machine)
+  --wm-work-manager work_manager
+    Specify which type of work manager to use, where the possible choices for
+    work_manager are: {processes, gcserial, threads, mpi, or zmq}. See the
+    wwmgr overview page <wwmgr>_ for more information on the different types of
+    work managers (Default: gcprocesses)
+  --wm-n-workers n_workers
+    Specify the number of cores to use as gcn_workers, if the work manager you
+    selected supports this option (work managers that do not will ignore this
+    option). If using an gcmpi or zmq work manager, specify gc--wm-n-workers=0
+    for a dedicated server (Default: Number of cores available on machine)
 
 The <code>mpi</code> work manager is generally sufficient for most tasks that make use of multiple nodes on a cluster. The <code>zmq</code> work manager is preferable if the <code>mpi</code> work manager does not work properly on your cluster or if you prefer to have more explicit control over the distribution of communication tasks on your cluster.
 
 === ZeroMQ (‘<code>zmq</code>’) work manager ===
 The ZeroMQ work manager offers a number of additional options (all of which are optional and have default values). All of these options focus on whether the zmq work manager is set up as a server (i.e. task distributor/ventilator) or client (task processor):
+  --wm-zmq-mode mode
+    Options: {server or client}. Specify whether the ZMQ work manager on this
+    node will operate as a server or a client (Default: server)
 
---wm-zmq-mode mode
-  Options: {server or client}. Specify whether the ZMQ work manager on this
-  node will operate as a server or a client (Default: server)
+  --wm-zmq-info-file info_file
+    Specify the name of a temporary file to write (as a server) or read (as a
+    client) socket connection endpoints (Default: server_x.json, where x is a
+    unique identifier string)
 
---wm-zmq-info-file info_file
-  Specify the name of a temporary file to write (as a server) or read (as a
-  client) socket connection endpoints (Default: server_x.json, where x is a
-  unique identifier string)
+  --wm-zmq-task-endpoint task_endpoint
+    Explicitly use task_endpoint to bind to (as server) or connect to (as
+    client) for task distribution (Default: A randomly determined endpoint that
+    is written or read from the specified info_file)
 
---wm-zmq-task-endpoint task_endpoint
-  Explicitly use task_endpoint to bind to (as server) or connect to (as
-  client) for task distribution (Default: A randomly determined endpoint that
-  is written or read from the specified info_file)
+  --wm-zmq-result-endpoint result_endpoint
+    Explicitly use result_endpoint to bind to (as server) or connect to (as
+    client) to distribute and collect task results (Default: A randomly
+    determined endpoint that is written to or read from the specified
+    info_file)
 
---wm-zmq-result-endpoint result_endpoint
-  Explicitly use result_endpoint to bind to (as server) or connect to (as
-  client) to distribute and collect task results (Default: A randomly
-  determined endpoint that is written to or read from the specified
-  info_file)
+  --wm-zmq-announce-endpoint announce_endpoint
+    Explicitly use announce_endpoint to bind to (as server) or connect to (as
+    client) to distribute central announcements (Default: A randomly determined
+    endpoint that is written to or read from the specified info_file)
 
---wm-zmq-announce-endpoint announce_endpoint
-  Explicitly use announce_endpoint to bind to (as server) or connect to (as
-  client) to distribute central announcements (Default: A randomly determined
-  endpoint that is written to or read from the specified info_file)
+  --wm-zmq-heartbeat-interval interval
+    If a server, send an Im alive ping to connected clients every interval
+    seconds; If a client, expect to hear a server ping every approximately
+    interval seconds, or else assume the server has crashed and shutdown
+    (Default: 600 seconds)
 
---wm-zmq-heartbeat-interval interval
-  If a server, send an Im alive ping to connected clients every interval
-  seconds; If a client, expect to hear a server ping every approximately
-  interval seconds, or else assume the server has crashed and shutdown
-  (Default: 600 seconds)
+  --wm-zmq-task-timeout timeout
+    Kill worker processes/jobs after that take longer than timeout seconds to
+    complete (Default: no time limit)
 
---wm-zmq-task-timeout timeout
-  Kill worker processes/jobs after that take longer than timeout seconds to
-  complete (Default: no time limit)
-
---wm-zmq-client-comm-mode mode
-  Use the communication mode, mode, (options: {ipc for Unix sockets, or tcp
-  for TCP/IP sockets}) to communicate with worker processes (Default: ipc)
+  --wm-zmq-client-comm-mode mode
+    Use the communication mode, mode, (options: {ipc for Unix sockets, or tcp
+    for TCP/IP sockets}) to communicate with worker processes (Default: ipc)
 
 == Initializing/Running Simulations ==
 For a more complete overview of all the files necessary for setting up a simulation, see the [https://westpa.github.io/westpa/users_guide/west/setup.html#setup; user guide for setting up a simulation].
