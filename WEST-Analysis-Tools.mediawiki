@@ -67,14 +67,14 @@ With the exception of the plotting tool <code>plothist</code>, all analysis tool
 == General Command Line Options ==
 The following arguments are shared by all command line tools:
 
--r config file, --rcfile config file
-  Use config file as the configuration file (Default: File named west.cfg)
---quiet, --verbose, --debug
-  Specify command tool output verbosity (Default: 'quiet' mode)
---version
-  Print WESTPA version number and exit
--h, --help
-  Output the help information for this command line tool and exit
+  -r config file, --rcfile config file
+    Use config file as the configuration file (Default: File named west.cfg)
+  --quiet, --verbose, --debug
+    Specify command tool output verbosity (Default: 'quiet' mode)
+  --version
+    Print WESTPA version number and exit
+  -h, --help
+    Output the help information for this command line tool and exit
 
 === A note on specifying a configuration file ===
 A ''configuration file'', which should be stored in your simulation root directory, is read by all command line tools. The configuration file specifies parameters for general simulation setup, as well as the <code>hdf5</code> file name where simulation data is stored and read by analysis tools.
