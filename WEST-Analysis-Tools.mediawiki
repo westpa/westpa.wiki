@@ -157,7 +157,7 @@ The ZeroMQ work manager offers a number of additional options (all of which are 
   for TCP/IP sockets}) to communicate with worker processes (Default: ipc)
 
 == Initializing/Running Simulations ==
-For a more complete overview of all the files necessary for setting up a simulation, see the user guide for setting up a simulation.
+For a more complete overview of all the files necessary for setting up a simulation, see the [https://westpa.github.io/westpa/users_guide/west/setup.html#setup; user guide for setting up a simulation].
 
 
 
