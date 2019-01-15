@@ -77,11 +77,11 @@ The following arguments are shared by all command line tools:
   Output the help information for this command line tool and exit
 
 === A note on specifying a configuration file ===
-A configuration file, which should be stored in your simulation root directory, is read by all command line tools. The configuration file specifies parameters for general simulation setup, as well as the <code>hdf5</code> file name where simulation data is stored and read by analysis tools.
+A ''configuration file'', which should be stored in your simulation root directory, is read by all command line tools. The configuration file specifies parameters for general simulation setup, as well as the <code>hdf5</code> file name where simulation data is stored and read by analysis tools.
 
-If not specified, the default configuration file is assumed to be named <code>west.cfg</code>.
+If not specified, the '''default configuration file''' is assumed to be named <code>west.cfg</code>.
 
-You can override this to use configuration file file by either:
+You can override this to use the ''configuration file'' by either:
 
 Setting the environmental variable WESTRC equal to file:
 
