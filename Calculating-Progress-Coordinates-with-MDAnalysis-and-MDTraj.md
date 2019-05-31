@@ -14,9 +14,9 @@ Below, you can download the required input files for:
 
 The script <code>pcoord_loader.py</code> is responsible for using MDTraj or MDAnalysis to calculate the RMSD values during the simulation.
 
-Two scripts are responsible for calling <code>pcoord_loader.py</code> at different points in the simulation (both found in <code>westpa_scripts/</code>:
-<code>get_pcoord.sh</code> calculates the initial progress coordinate during the initialization of the system. Because dynamics have not been run yet, WESTPA only needs a single point progress coordinate, rather than an array. This difference is controlled by the <code>FORM</code> argument, explained in the <code>pcoord_loader</code> script.
-<code>runseg.sh</code> calculates the progress coordinate during molecular dynamics.
+Two scripts are responsible for calling <code>pcoord_loader.py</code> at different points in the simulation (both found in <code>westpa_scripts/</code>):
+* <code>get_pcoord.sh</code> calculates the initial progress coordinate during the initialization of the system. Because dynamics have not been run yet, WESTPA only needs a single point progress coordinate, rather than an array. This difference is controlled by the <code>FORM</code> argument, explained in the <code>pcoord_loader</code> script.
+* <code>runseg.sh</code> calculates the progress coordinate during molecular dynamics.
 
 <code>runseg.sh</code>has been changed to return the trajectory file to the location <code>$WEST_PCOORD_RETURN</code>. This trajectory file is then given as input to the custom progress coordinate loader, <code>pcoord_loader.py</code>.
 
