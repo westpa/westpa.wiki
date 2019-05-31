@@ -2,7 +2,7 @@ by Page Harrison and Max Dudek
 
 ## Overview ## 
 
-In this tutorial we will use either the MDAnalysis and MDTraj analysis suites to calculate the progress coordinate for WESTPA simulations involving the conformational sampling of the p53 peptide in explicit solvent. The progress coordinate that we will be using is the C-alpha RMSD of the p53 peptide from its MDM2-bound conformation. A prerequisite to this tutorial is the completion of an introductory [[WESTPA Tutorials]] involving the Na+/Cl- system.
+In this tutorial we will use either the MDAnalysis and MDTraj analysis suites to calculate the progress coordinate for WESTPA simulations sampling p53 peptide conformation in explicit solvent. We will use the C-alpha RMSD of the p53 peptide from its MDM2-bound conformation as our progress coordinate. A prerequisite to this tutorial is the completion of one of the introductory [WESTPA Tutorials]] involving the Na+/Cl- system.
 
 You will also need to install either the MDAnalysis or MDTraj analysis package. The MDAnalysis package can be found [here](https://www.mdanalysis.org/pages/installation_quick_start), and the MDTraj package can be found [here](http://mdtraj.org/1.9.0/installation.html).
 
@@ -15,8 +15,8 @@ Below, you can download the required input files for:
 The script <code>pcoord_loader.py</code> is responsible for using MDTraj or MDAnalysis to calculate the RMSD values during the simulation.
 
 Two scripts are responsible for calling <code>pcoord_loader.py</code> at different points in the simulation (both found in <code>westpa_scripts/</code>:
-<code>get_pcoord.sh</code> calculates the initial progress coordinate during the initialization of the system. Because dynamics have not been run yet, WESTPA only needs a single point progress coordinate, rather than an array. This difference is controlled by the <code>single_point</code> argument, explained in the <code>pcoord_loader</code> script.
-<code>runseg.sh</code> calculates the progress coordinate during molecular dynamics. In this case, <code>single_point = False</code>. 
+<code>get_pcoord.sh</code> calculates the initial progress coordinate during the initialization of the system. Because dynamics have not been run yet, WESTPA only needs a single point progress coordinate, rather than an array. This difference is controlled by the <code>FORM</code> argument, explained in the <code>pcoord_loader</code> script.
+<code>runseg.sh</code> calculates the progress coordinate during molecular dynamics.
 
 <code>runseg.sh</code>has been changed to return the trajectory file to the location <code>$WEST_PCOORD_RETURN</code>. This trajectory file is then given as input to the custom progress coordinate loader, <code>pcoord_loader.py</code>.
 
