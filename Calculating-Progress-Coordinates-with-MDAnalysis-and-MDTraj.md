@@ -23,8 +23,8 @@ Two scripts are responsible for calling <code>pcoord_loader.py</code> at differe
 <code>west.cfg</code> specifies the custom progress coordinate loader, <code>pcoord_loader.py</code>, which calculates the RMSD of the trajectory in <code>$WEST_PCOORD_RETURN</code>.
 
 #### Files in amber_config Directory ####
-* <code>P53.prmtop</code> - the topology file
-* <code>md.in</code> - the input file which describes conditions for the molecular dynamics simulations
+* <code>P53.MDM2.prmtop</code> - The topology file.
+* <code>md.in</code> - The input file which describes conditions for the molecular dynamics simulations.
 
 The other files needed for the simulation are found in the bstates folder, and are explained in the MDAnalysis/MDTraj specific sections.
 
@@ -51,9 +51,8 @@ The rest of the tutorial is specific to the software package used. See below for
 ## MDAnalysis ##
 
 ### Files in bstates Directory ###
- <code>P53.rst</code> - used to start new trajectories in runsegs.sh
- <code>P53.ncdf</code> - used by <code>pcoord_loader.py</code> as initial crystal structure of P53.
-<code>bstates.txt</code> - specify restart file <code>P53.rst</code>
+* <code>P53.MDM2.rst</code> - Used as initial crystal structure to compare to the trajectory when calculating the RMSD and to start new trajectories in <code>runseg.sh</code>.
+* <code>bstates.txt</code> - specify restart file <code>P53.rst</code>.
 
 ### pcoord_loader.py ###
 
@@ -121,10 +120,9 @@ def load_pcoord(fieldname, pcoord_return_filename, segment, single_point = False
 ## MDTraj ##
 
 ### Files in bstates Directory ###
-* <code>P53.rst</code> - used to start new trajectories in <code>runsegs.sh</code>
-* <code>P53.nc</code> - because MDTraj does not support restart files, this file used in <code>get_pcoord.sh</code> to calculate the initial progress coordinate. It is also used by <code>pcoord_loader.py</code> as an initial crystal structure to compare to the trajectory when calculating the RMSD.
-* <code>bstates.txt</code> sets the variable <code>$WEST_PARENT_DATA_REF</code> to <code>“P53”</code>, allowing both  <code>P53.rst</code> and <code>P53.nc</code> to be referenced in their respective scripts by appending the appropriate extension.
-
+* <code>P53.MDM2.nc</code> -  because MDTraj does not support restart files, this file is used in <code>get_pcoord.sh</code> to calculate the initial progress coordinate. It is also used by <code>runseg.sh</code> as an initial crystal structure to compare to the trajectory when calculating the RMSD.
+* <code>P53.MDM2.rst</code> - Used to start new trajectories in <code>runseg.sh</code>.
+* <code>bstates.txt</code> - specify restart file <code>P53.MDM2.rst</code>.
 
 ### pcoord_loader.py ###
 
