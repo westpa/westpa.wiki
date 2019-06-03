@@ -7,9 +7,9 @@ In this tutorial we will use either the MDAnalysis and MDTraj analysis suites to
 You will also need to install either the MDAnalysis or MDTraj analysis package. The MDAnalysis package can be found [here](https://www.mdanalysis.org/pages/installation_quick_start), and the MDTraj package can be found [here](http://mdtraj.org/1.9.0/installation.html).
 
 Below, you can download the required input files for:
-* MDAnalysis
-* MDTraj
-
+* [MDAnalysis](https://github.com/westpa/westpa_tutorials/tree/master/pcoord_mdanalysis)
+* [MDTraj
+](https://github.com/westpa/westpa_tutorials/tree/master/pcoord_mdtraj)
 ### Explanation of Files and Scripts ### 
 
 The master configuration file for the simulation, <code>west.cfg</code> specifies the dimension of the progress coordinate (pcoord_ndim), as well as how many progress coordinate data points should be returned from each segment (pcoord_len). (It specifies many other things but these are of primary interest for this tutorial as they specify the shape of the progress coordinate.)
