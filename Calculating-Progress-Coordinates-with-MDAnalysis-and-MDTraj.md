@@ -14,7 +14,7 @@ Below, you can download the required input files for:
 
 The master configuration file for the simulation, <code>west.cfg</code> specifies the dimension of the progress coordinate (pcoord_ndim), as well as how many progress coordinate data points should be returned from each segment (pcoord_len). (It specifies many other things but these are of primary interest for this tutorial as they specify the shape of the progress coordinate.)
 
-The script <code>rmsd.py</code> is responsible for using MDTraj or MDAnalysis to calculate the RMSD values during the simulation. Read the comments in the script (there is a unique version for both) to understand its setup for each package.
+The script <code>rmsd.py</code> is responsible for using MDTraj or MDAnalysis to calculate the RMSD values during the simulation. Read the comments in the script to understand its setup for each package (there is a unique version for both).
 
 Two scripts are responsible for calling <code>rmsd.py</code> at different points in the simulation (both found in <code>westpa_scripts/</code>):
 * <code>get_pcoord.sh</code> calculates the progress coordinate during the initialization of the system. Because dynamics have not been run yet, WESTPA only needs a single point progress coordinate, rather than an array. This difference is controlled by the <code>FORM</code> argument, explained in the <code>rmsd.py</code> script.
