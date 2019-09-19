@@ -22,7 +22,7 @@ Archive of Tutorials with Older Dynamics Engines:
 * [[Daniel Zuckerman from Oregon Health and Science University|https://www.dropbox.com/s/64w132dhdqzdgxs/Zuckerman.pdf?dl=0]]
 
 === Video Tutorials from 2018 WESTPA Workshop ===
-* [[WESTPA Tools|https://youtu.be/ZKP5aWDozmM]]
+* [[WESTPA w_ipa Tools|https://youtu.be/ZKP5aWDozmM]]
 * [[WExplore Plugin for WESTPA|https://youtu.be/0EVcvfPQosU]]
 
 === Video Tutorials from 2015 WESTPA Workshop ===
