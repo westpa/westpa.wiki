@@ -14,7 +14,7 @@ Archive of Tutorials with Older Dynamics Engines:
 * [[Na+/Cl- Association with OpenMM 5.1]]
 * [[WCA Dimer with OpenMM 6.1]]
 
-=== Presentation Slides from 2018 WESTPA Workshop Talks ===
+=== Presentation Slides from 2018 WESTPA Workshop ===
 * [[Lillian Chong Introduction|https://www.dropbox.com/s/1nzah6q7b74mvzq/Chong.pdf?dl=0]]
 * [[Ali Saglam and AJ Pratt WESTPA Updates|https://www.dropbox.com/s/2ku1t0ktbw7m62b/wshop%281%29.pdf?dl=0]]
 * [[Alex Dickson from Michigan State University|https://www.dropbox.com/s/d0qd2h1iwlf77in/Dickson.pdf?dl=0]]
