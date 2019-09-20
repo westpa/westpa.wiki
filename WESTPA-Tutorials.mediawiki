@@ -27,7 +27,7 @@ Archive of Tutorials with Older Dynamics Engines:
 
 === Video Tutorials from 2015 WESTPA Workshop ===
 * [[Introduction to the WESTPA software package|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
-* [[WESTPA with BioNetGen (systems biology software)|https://www.youtube.com/watch?v=rY-IJcLFiaM&amp;ab_channel=WESTPATutorials]]. Also, see the [[GitHub repo| https://github.com/ASinanSaglam/WESTPA_Workshop_2018_Saglam]] for this tutorial. 
+* [[WESTPA with BioNetGen (systems biology software)|https://www.youtube.com/watch?v=rY-IJcLFiaM&amp;ab_channel=WESTPATutorials]]. Also, see the [[GitHub repo| https://github.com/ASinanSaglam/WESTPA_Workshop_2018_Saglam]]. 
 * [[WESTPA analysis tools|https://www.youtube.com/watch?v=rMFvcHOOxZc&amp;ab_channel=WESTPATutorials]]
 
 == Advanced Tutorials ==
