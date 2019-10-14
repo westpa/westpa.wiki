@@ -111,5 +111,5 @@ If a user wishes to utilize a Python package such as OpenMM or MDTraj while runn
 
 Where <code>westpa-openmm</code> is the name given to this unique environment.  The user will now be able to use OpenMM and MDTraj within WESTPA by activating that environment with <code>conda activate westpa-openmm</code>.  Similarly, the environment can be deactivated with <code>conda deactivate</code>.
 
-Creating such an environment is necessary for completing the [[Basic NaCl tutorial|]] found in our suite of tutorials.
+Creating such an environment is necessary for completing the [[Basic NaCl tutorial|https://github.com/westpa/westpa_tutorials]] found in our suite of tutorials.
 
