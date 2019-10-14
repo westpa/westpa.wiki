@@ -20,7 +20,7 @@ The following tutorials are archived and no longer maintained.  However, they ca
 * [[Weighted Ensemble-Based String Method|http://stringmethodexamples.readthedocs.io/en/latest/]]
 * [[Running WESTPA on supercomputers]]
 
-==Workshop Tutorials==
+==Workshop Materials==
 The following are taken from the 2015 and 2018 WESTPA workshop.  These video walkthroughs and slides can provide a helpful supplement to the tutorials above.
 
 === Video Tutorials from 2018 WESTPA Workshop ===
