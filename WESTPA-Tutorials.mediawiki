@@ -2,24 +2,26 @@
 
 To help you get started quickly, we have provided a [[Quickstart Guide]]. We also recommend going through one of the introductory tutorials that makes use of your desired dynamics engine and completing the [[Checklist for Setting Up a WESTPA Simulation|Checklist]] each time you set up a WESTPA simulation. Finally, our [[manuscript|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]] consisting of a suite of five WESTPA tutorials is now available in the ''Living Journal for Computational Molecular Sciences''.
 
-=== Wiki Tutorials ===
-We currently provide support for only the latest versions of WESTPA and the dynamics engines in the following tutorials.
+=== LiveCoMS Tutorials ===
+Please start with these tutorials.  All the files you will need can be found [[here|https://github.com/westpa/westpa_tutorials]].  
+
+== Specialized Tutorials ==
+The following tutorials are archived and no longer maintained.  However, they can be useful if one is interested in some special cases of using WESTPA.  They may be worth a look if the user desires a more detailed simulation setup than shown in the LiveCoMS tutorials.
+
 * [[Executable version of the Over-damped Langevin Dynamics]]
 * [[Na+/Cl- Association with AMBER 16]]
 * [[Na+/Cl- Association with GROMACS 2018.2]] 
 * [[Na+/Cl- Association with NAMD 2.12]] 
 * [[Calculating Progress Coordinates with MDAnalysis and MDTraj]]
-
-Archive of Tutorials with Older Dynamics Engines:
 * [[Na+/Cl- Association with OpenMM 5.1]]
 * [[WCA Dimer with OpenMM 6.1]]
+* [[Protein Folding (Chignolin) with AMBER 16]]
+* [[Protein Folding (Chignolin) with NAMD]]
+* [[Weighted Ensemble-Based String Method|http://stringmethodexamples.readthedocs.io/en/latest/]]
+* [[Running WESTPA on supercomputers]]
 
-=== Presentation Slides from 2018 WESTPA Workshop ===
-* [[Lillian Chong Introduction|https://www.dropbox.com/s/1nzah6q7b74mvzq/Chong.pdf?dl=0]]
-* [[Ali Saglam and AJ Pratt WESTPA Updates|https://www.dropbox.com/s/2ku1t0ktbw7m62b/wshop%281%29.pdf?dl=0]]
-* [[Alex Dickson from Michigan State University|https://www.dropbox.com/s/d0qd2h1iwlf77in/Dickson.pdf?dl=0]]
-* [[Elizabeth Read from University of California Irvine|https://www.dropbox.com/s/feb40o1kmyihmra/Read.pdf?dl=0]]
-* [[Daniel Zuckerman from Oregon Health and Science University|https://www.dropbox.com/s/64w132dhdqzdgxs/Zuckerman.pdf?dl=0]]
+==Workshop Tutorials==
+The following are taken from the 2015 and 2018 WESTPA workshop.  These video walkthroughs and slides can provide a helpful supplement to the tutorials above.
 
 === Video Tutorials from 2018 WESTPA Workshop ===
 * [[The WESTPA w_ipa analysis tool|https://youtu.be/ZKP5aWDozmM]]
@@ -30,11 +32,10 @@ Archive of Tutorials with Older Dynamics Engines:
 * [[WESTPA with BioNetGen (systems biology software)|https://www.youtube.com/watch?v=rY-IJcLFiaM&amp;ab_channel=WESTPATutorials]]. Also, see the [[GitHub repo| https://github.com/ASinanSaglam/WESTPA_Workshop_2018_Saglam]]. 
 * [[WESTPA analysis tools|https://www.youtube.com/watch?v=rMFvcHOOxZc&amp;ab_channel=WESTPATutorials]]
 
-== Advanced Tutorials ==
-The tutorials below are designed for users who have already completed at least one of the introductory tutorials above.
-* [[Protein Folding (Chignolin) with AMBER 16]]
-* [[Protein Folding (Chignolin) with NAMD]]
-* [[Weighted Ensemble-Based String Method|http://stringmethodexamples.readthedocs.io/en/latest/]]
-* [[Running WESTPA on supercomputers]]
-
+=== Presentation Slides from 2018 WESTPA Workshop ===
+* [[Lillian Chong Introduction|https://www.dropbox.com/s/1nzah6q7b74mvzq/Chong.pdf?dl=0]]
+* [[Ali Saglam and AJ Pratt WESTPA Updates|https://www.dropbox.com/s/2ku1t0ktbw7m62b/wshop%281%29.pdf?dl=0]]
+* [[Alex Dickson from Michigan State University|https://www.dropbox.com/s/d0qd2h1iwlf77in/Dickson.pdf?dl=0]]
+* [[Elizabeth Read from University of California Irvine|https://www.dropbox.com/s/feb40o1kmyihmra/Read.pdf?dl=0]]
+* [[Daniel Zuckerman from Oregon Health and Science University|https://www.dropbox.com/s/64w132dhdqzdgxs/Zuckerman.pdf?dl=0]]
 
