@@ -14,7 +14,13 @@ In this scenario, you can perform the WESTPA installation in one of two ways:
 
 where `$INSTALLATION_PREFIX` is the top installation directory for Miniconda or Anaconda.  For older versions of conda, you can follow the same instructions below but replacing `conda activate` with `source activate` and `conda deactivate` with `source deactivate`.
 
-Installing packages into a conda environment is considered the best practice approach.  This method works even if the user does not have write permission within the Python installation prefix (for example, if you do not have `sudo` priviledge).  In this case, the environment will be installed within the user's `$HOME` directory.  WESTPA can be installed into a conda environment named `westpa-2017.10` by executing the following commands on a terminal
+Installing packages into a conda environment is considered the best practice approach.  This method works even if the user does not have write permission within the Python installation prefix (for example, if you do not have `sudo` priviledge).  In this case, the environment will be installed within the user's `$HOME` directory.  You may need to update conda and the base environment first using
+<pre>
+conda update conda
+conda update --all
+</pre>
+
+WESTPA can be installed into a conda environment named `westpa-2017.10` by executing the following commands on a terminal
 
 <pre>
 conda create --yes -c conda-forge -n westpa-2017.10 westpa
@@ -50,7 +56,13 @@ where `{Perform WESTPA simulations}` is where you perform your molecular dynamic
 
  **2.  As a package within Miniconda or Anaconda**
 
-This approach only works if you have write permission within the Python installation prefix (for example, if you have `sudo` privilege or if Python was installed within your `$HOME`.  WESTPA installation uses the standard `conda install <package>` syntax:
+This approach only works if you have write permission within the Python installation prefix (for example, if you have `sudo` privilege or if Python was installed within your `$HOME`.  You may need to update conda and the base environment first using
+<pre>
+conda update conda
+conda update --all
+</pre>
+
+WESTPA installation uses the standard `conda install <package>` syntax:
 
 <pre>
 conda install -c conda-forge westpa
