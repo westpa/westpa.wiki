@@ -4,6 +4,7 @@ This page is a work in progress.  The goal is to have a single location for all 
 * [[Introduction to Weighted Ensemble]]
 ==Setup==
 * [[Defining and Calculating Progress Coordinates]]
+* [[Binning]]
 ==Running==
 
 ==WEST Tools==
