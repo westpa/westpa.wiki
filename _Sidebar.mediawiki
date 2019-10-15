@@ -1,8 +1,0 @@
-[[Installing WESTPA]]
-
-[[Getting Started]]
-
-[[WESTPA Tutorials]] ''New!''
-
-[[Documentation]] ''In progress...''
-
