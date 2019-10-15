@@ -1,6 +1,8 @@
-[[WESTPA Tutorials|WESTPA Tutorials]]
+[[Installing WESTPA]]
 
-[[Useful Scripts|Useful Scripts]]
+[[Getting Started]]
 
-[[Running-WESTPA-in-a-multi-node-environment|Multi-Node Jobs]]
+[[WESTPA Tutorials]] ''New!''
+
+[[Documentation]] ''In progress...''
 
