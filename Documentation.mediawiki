@@ -5,6 +5,7 @@ This page is a work in progress.  The goal is to have a single location for all 
 ==Setup==
 * [[Defining and Calculating Progress Coordinates]]
 * [[Binning]]
+* [[Basis/Initial States]]
 ==Running==
 
 ==WEST Tools==
