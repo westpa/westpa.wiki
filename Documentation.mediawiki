@@ -1,4 +1,4 @@
-This page is a work in progress.  The goal is to have a single location for all written documentation pertaining to the use and inner-workings of WESTPA.  Users wanting an introduction to the method and software are encouraged to read our [[LiveCoMS tutorials manuscript|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]].  This documentation serves as a more in depth explanation of everything pertaining to WESTPA.
+This page is a work in progress.  The goal is to have a single location for all written documentation pertaining to the use and inner-workings of weighted ensemble and WESTPA.  Users wanting an introduction to the method and software are encouraged to read our [[LiveCoMS tutorials manuscript|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]].  This documentation serves as a more in depth explanation of everything pertaining to WESTPA.
 
 ==General Introduction==
 * [[Introduction to Weighted Ensemble]]
