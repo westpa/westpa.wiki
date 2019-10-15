@@ -6,6 +6,8 @@ This is a repository for community development of the weighted ensemble path sam
 
 [[WESTPA Tutorials]]
 
+[[Documentation]]
+
 [[Best Practices for WESTPA Simulations]]
 
 [[ Guide to Choosing WE Parameters ]]
