@@ -6,6 +6,8 @@
 
 * [[KBbox|https://kbbox.h-its.org/toolbox/]]
 
+* [[VMD|https://www.ks.uiuc.edu/Research/vmd/]]
+
 * [[Amber|http://ambermd.org/]]
 
 * [[GROMACS|http://www.gromacs.org/]]
@@ -18,4 +20,5 @@
 
 * [[wepy|https://github.com/ADicksonLab/wepy]]
 
-* [[VMD|https://www.ks.uiuc.edu/Research/vmd/]]
+* [[WE String Method|https://stringmethodexamples.readthedocs.io/en/latest/]]
+
