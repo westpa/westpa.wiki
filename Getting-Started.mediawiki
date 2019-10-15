@@ -1,0 +1,18 @@
+Here is a collection of pages that should help you set up a simulation and troubleshoot any issues you may face while doing so.
+
+==Setting Up==
+* [[Best Practices for WESTPA Simulations]]
+* [[Guide to Choosing WE Parameters]]
+* [[Checklist for Setting Up a WESTPA Simulation]]
+* [[WEST Analysis Tools]]
+
+==Troubleshooting==
+* [[Frequently Asked Questions (FAQ)]]
+
+==Hardware Considerations==
+* [[Running-WESTPA-in-a-multi-node-environment|Running WESTPA across multiple nodes]]
+* [[Shell Scripts for Running WESTPA in Various Computing Environments]]
+* [[User-Submitted Plug-Ins and Scripts]]
+
+==Miscellaneous==
+* [[How to Edit the Wiki]]
