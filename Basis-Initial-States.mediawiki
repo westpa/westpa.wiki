@@ -15,6 +15,8 @@ or:
 
 Basis states can also be supplied at the command line using one or more <code>--bstate</code> flags, where the argument matches the format used in the state file above. The total probability summed over all basis states should equal unity, however WESTPA will renormalize the distribution if this condition is not met.
 
+Multiple basis states can be used without gen_istates.  If multiple basis states are specified in the <code>bstates.txt</code> file, WESTPA will, upon initialization, place all of them in your configurational space.  Each will keep the corresponding weight from the <code>bstates.txt</code> file.  Then, all basis states will be merged to satisfy the segments/bin requirement.  For example, if I am running a simulation with 50 possible basis states, all with an equal weight, with 5 segments per bin, and bins placed at 0, 1, 2 and 3 along my progress coordinate, WESTPA will dump all 50 into the three bins.  Ten might fall into the bin from 0 to 1, thirty might fall into the bin from 1 to 2 etc.  Then, they will be merged depending on their probabilities until only five remain in each bin, giving 15 starting segments for the WE simulation.
+
 ==Using Initial States==
 
 ''Note: Make sure that <code>gen_istates</code> is set to <code>true</code> in your <code>west.cfg</code> file if you wish to use this feature.''
