@@ -1,4 +1,4 @@
-<code.style.backgroundColor = "red">
+
 ==Installing WESTPA==
 
 We have streamlined the installation of WESTPA by leveraging conda-forge for the package distribution.  Described below are several scenarios that may be pertinent to your compute environment.
@@ -29,12 +29,15 @@ conda update --all
 </code>
 <br>
 WESTPA can be installed into a conda environment named <code>westpa-2017.10</code> by executing the following commands on a terminal
-
-<pre>
+<br>
+<code>
 conda create --yes -c conda-forge -n westpa-2017.10 westpa
-
+</code>
+<br>
+<code>
 conda activate westpa-2017.10
-
+</code>
+<br>
 export conda_env=westpa-2017.10
 export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
 
