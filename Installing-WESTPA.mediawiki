@@ -62,23 +62,38 @@ touch $ENV_PREFIX/etc/conda/activate.d/env_vars.sh
 touch $ENV_PREFIX/etc/conda/deactivate.d/env_vars.sh
 </code>
 <br>
-
+<code>
 cat << EOC >> $ENV_PREFIX/etc/conda/activate.d/env_vars.sh 
+</code>
+<br>
+<code>
 . $(dirname $(dirname `which python2.7`))/$conda_env/westpa.sh
+</code>
+<br>
+<code>
 EOC
-
+</code>
+<br>
+<code>
 conda deactivate
-</pre>
+</code>
+<br>
 
 The workflow for using WESTPA will consist of the following steps
 
-<pre>
+<br>
+<code>
 conda activate westpa-2017.10
-
+</code>
+<br>
+<code>
 {Perform WESTPA simulations}
-   
+</code>
+<br>
+<code>
 conda deactivate
-</pre>
+</code>
+<br>
 
 where <code>{Perform WESTPA simulations}</code> is where you perform your molecular dynamics sampling, for example, and the <code>conda activate westpa-2017.10</code> and <code>conda deactivate</code> are the standard commands for ''powering up'' and for ''powering down'' your virtual environment, respectively.
 
