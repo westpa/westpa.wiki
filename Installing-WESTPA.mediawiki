@@ -11,7 +11,7 @@ In this scenario, you can perform the WESTPA installation in one of two ways:
 
 ''Important Note:'' The recommended syntax for activating a virtual environment changed for newer versions of Miniconda and Anaconda.  The steps below assume that you are using conda 4.4 or newer and that you have configured your shell appropriately by executing
 
-<code style="color:white;">
+<code>
 . $INSTALLATION_PREFIX/etc/profile.d/conda.sh
 </code>
 <br>
