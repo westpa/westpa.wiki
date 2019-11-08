@@ -21,9 +21,12 @@ where <code>$INSTALLATION_PREFIX</code> is the top installation directory for Mi
 Installing packages into a conda environment is considered the best practice approach.  This method works even if the user does not have write permission within the Python installation prefix (for example, if you do not have <code>sudo</code> priviledge).  In this case, the environment will be installed within the user's <code>$HOME</code> directory.  You may need to update conda and the base environment first using
 <code>
 conda update conda
+</code>
+<br>
+<code>
 conda update --all
 </code>
-
+<br>
 WESTPA can be installed into a conda environment named <code>westpa-2017.10</code> by executing the following commands on a terminal
 
 <pre>
