@@ -117,32 +117,50 @@ conda install -c conda-forge westpa
 </code>
 <br>
 To initialize the WESTPA environment prior to performing simulations, you need to execute the following commands
-
-<pre>
+<br>
+<code>
 export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
+</code>
+<br>
+<code>
 . $ENV_PREFIX/westpa-2017.10/westpa.sh
-</pre>
+</code>
+<br>
 
 These commands can be placed inside your <code>~/.bashrc</code> file.  The WESTPA environment then will automatically initialize every time you log in, and the tools will become available for use.
 
 ===User does not have Miniconda or Anaconda installed===
 
 In this case, we provide a script that will install Miniconda followed by WESTPA.  The script can be downloaded from the WESTPA github repository by executing the following on a terminal
-
+<br>
+<code>
     curl -LO https://raw.githubusercontent.com/westpa/westpa/master/miniconda_install_westpa.sh
-
+</code>
+<br>
 Next, change the script to be executable and run it using
-
+<br>
+<code>
     chmod +x miniconda_install_westpa.sh
+</code>
+<br>
+<code>
     ./miniconda_install_westpa.sh <INSTALLATION_PREFIX>
+</code>
+<br>
 
 where <code><INSTALLATION_PREFIX></code> is the directory path where you want to install Miniconda and where you have write permission.  For example, this can be <code>$HOME/my_packages/Miniconda2</code>.  Following installation of Miniconda, the script will automatically install WESTPA into a virtual environment named <code>westpa-2017.10</code> using
-
+<br>
+<code>
     conda create --yes -n westpa-2017.10 westpa
+</code>
+<br>
 
 Note that you don't need to execute the above command.  This is all taken care of inside the provided script and mirrors exactly the commands shown in the above section '''Inside a virtual environment'''.  The syntax for activating a virtual environment changed for newer versions of Miniconda and Anaconda.  To configure your shell for the new syntax, be sure to execute the commands shown at the completion of the script.  One can add these commands to <code>~/.bashrc</code> so that the configuration is automatically taken care of upon login.  Assuming conda is configured correctly, 
-
+<br>
+<code>
     conda activate westpa-2017.10
+</code>
+<br>
 
 will make the WESTPA tools available on the command line.  To exit the WESTPA environment after completing WESTPA simulations, you execute the standard <code>conda deactivate</code>.  
 
@@ -151,9 +169,11 @@ The provided installation script is well documented internally with step-wise co
 ==Using external Python packages with WESTPA==
 
 If a user wishes to utilize a Python package such as OpenMM or MDTraj while running WESTPA, a separate conda environment can be created with WESTPA and the desired packages.  An example of how this can be done is shown below.
-
+<br>
+<code>
     conda create -n westpa-openmm -c conda-forge -c omnia westpa=2017.10 openmm mdtraj
-
+</code>
+<br>
 Where <code>westpa-openmm</code> is the name given to this unique environment.  The user will now be able to use OpenMM and MDTraj within WESTPA by activating that environment with <code>conda activate westpa-openmm</code>.  Similarly, the environment can be deactivated with <code>conda deactivate</code>.
 
 Creating such an environment is necessary for completing the [[Basic NaCl tutorial|https://github.com/westpa/westpa_tutorials]] found in our suite of tutorials.
