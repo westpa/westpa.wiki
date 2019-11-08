@@ -1,4 +1,4 @@
-
+<code.style.backgroundColor = "red">
 ==Installing WESTPA==
 
 We have streamlined the installation of WESTPA by leveraging conda-forge for the package distribution.  Described below are several scenarios that may be pertinent to your compute environment.
