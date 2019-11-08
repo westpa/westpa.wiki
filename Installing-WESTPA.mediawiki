@@ -19,6 +19,7 @@ In this scenario, you can perform the WESTPA installation in one of two ways:
 where <code>$INSTALLATION_PREFIX</code> is the top installation directory for Miniconda or Anaconda.  For older versions of conda, you can follow the same instructions below but replacing <code>conda activate</code> with <code>source activate</code> and <code>conda deactivate</code> with <code>source deactivate</code>.
 
 Installing packages into a conda environment is considered the best practice approach.  This method works even if the user does not have write permission within the Python installation prefix (for example, if you do not have <code>sudo</code> priviledge).  In this case, the environment will be installed within the user's <code>$HOME</code> directory.  You may need to update conda and the base environment first using
+<br>
 <code>
 conda update conda
 </code>
