@@ -100,17 +100,22 @@ where <code>{Perform WESTPA simulations}</code> is where you perform your molecu
 ====As a package within Miniconda or Anaconda====
 
 This approach only works if you have write permission within the Python installation prefix (for example, if you have <code>sudo</code> privilege or if Python was installed within your <code>$HOME</code>.  You may need to update conda and the base environment first using
-<pre>
+<br>
+<code>
 conda update conda
+</code>
+<br>
+<code>
 conda update --all
-</pre>
+</code>
+<br>
 
 WESTPA installation uses the standard <code>conda install <package></code> syntax:
-
+<br>
 <code>
 conda install -c conda-forge westpa
 </code>
-
+<br>
 To initialize the WESTPA environment prior to performing simulations, you need to execute the following commands
 
 <pre>
