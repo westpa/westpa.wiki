@@ -14,6 +14,7 @@ In this scenario, you can perform the WESTPA installation in one of two ways:
 <code>
 . $INSTALLATION_PREFIX/etc/profile.d/conda.sh
 </code>
+<br>
 
 where <code>$INSTALLATION_PREFIX</code> is the top installation directory for Miniconda or Anaconda.  For older versions of conda, you can follow the same instructions below but replacing <code>conda activate</code> with <code>source activate</code> and <code>conda deactivate</code> with <code>source deactivate</code>.
 
