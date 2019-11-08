@@ -70,7 +70,7 @@ WESTPA installation uses the standard <code>conda install <package></code> synta
 <code>
 conda install -c conda-forge westpa
 </code>
-<br>
+
 To initialize the WESTPA environment prior to performing simulations, you need to execute the following commands
 
 <pre>
