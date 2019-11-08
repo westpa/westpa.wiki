@@ -11,17 +11,17 @@ In this scenario, you can perform the WESTPA installation in one of two ways:
 
 ''Important Note:'' The recommended syntax for activating a virtual environment changed for newer versions of Miniconda and Anaconda.  The steps below assume that you are using conda 4.4 or newer and that you have configured your shell appropriately by executing
 
-<pre>
+<code>
 . $INSTALLATION_PREFIX/etc/profile.d/conda.sh
-</pre>
+</code>
 
 where <code>$INSTALLATION_PREFIX</code> is the top installation directory for Miniconda or Anaconda.  For older versions of conda, you can follow the same instructions below but replacing <code>conda activate</code> with <code>source activate</code> and <code>conda deactivate</code> with <code>source deactivate</code>.
 
 Installing packages into a conda environment is considered the best practice approach.  This method works even if the user does not have write permission within the Python installation prefix (for example, if you do not have <code>sudo</code> priviledge).  In this case, the environment will be installed within the user's <code>$HOME</code> directory.  You may need to update conda and the base environment first using
-<pre>
+<code>
 conda update conda
 conda update --all
-</pre>
+</code>
 
 WESTPA can be installed into a conda environment named <code>westpa-2017.10</code> by executing the following commands on a terminal
 
