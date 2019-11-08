@@ -67,10 +67,10 @@ conda update --all
 
 WESTPA installation uses the standard <code>conda install <package></code> syntax:
 
-<pre>
+<code>
 conda install -c conda-forge westpa
-</pre>
-
+</code>
+<br>
 To initialize the WESTPA environment prior to performing simulations, you need to execute the following commands
 
 <pre>
