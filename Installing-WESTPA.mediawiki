@@ -50,9 +50,18 @@ export ENV_PREFIX="$(dirname $(dirname `which python2.7`))"
 mkdir -p $ENV_PREFIX/etc/conda/activate.d
 </code>
 <br>
+<code>
 mkdir -p $ENV_PREFIX/etc/conda/deactivate.d
+</code>
+<br>
+<code>
 touch $ENV_PREFIX/etc/conda/activate.d/env_vars.sh
+</code>
+<br>
+<code>
 touch $ENV_PREFIX/etc/conda/deactivate.d/env_vars.sh
+</code>
+<br>
 
 cat << EOC >> $ENV_PREFIX/etc/conda/activate.d/env_vars.sh 
 . $(dirname $(dirname `which python2.7`))/$conda_env/westpa.sh
