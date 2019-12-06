@@ -12,7 +12,7 @@ Instructions for use are detailed below, provided by Audrey Pratt.
   ./setup.sh
   source westpa.sh
 
-"Let's assume you have five simulations, and your directory is set up such that you have five directories named numerically with leading zeroes, and in each one there is a west.h5.  If you ran <code>ls</code>, you'd see:
+"Let's assume you have five simulations, and your directory is set up such that you have five directories named numerically with leading zeroes, and in each one there is a <code>west.h5</code>.  If you ran <code>ls</code>, you'd see:
 
   01 02 03 04 05 
 
