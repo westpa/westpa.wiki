@@ -10,7 +10,7 @@ This page is a work in progress.  The goal is to have a single location for all 
 ==Running==
 
 ==WEST Tools==
-
+* [[West MultiTool (Beta)]]
 ==WEST Work Manager==
 
 ==WEST Extensions==
