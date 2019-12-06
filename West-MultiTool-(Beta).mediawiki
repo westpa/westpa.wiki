@@ -1,4 +1,4 @@
-==West Multi-tool==
+==West MultiTool==
 
 This tool gives users a way to combine multiple simulations into one, giving the opportunity for better variation analysis between runs.  It essentially creates a new west.h5 file and dumps all of the contents of the individual west.h5 files into it, as if it were all run as one conglomerate simulation.
 
