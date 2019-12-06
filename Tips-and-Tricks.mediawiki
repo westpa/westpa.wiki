@@ -1,0 +1,21 @@
+==Tips and Tricks==
+
+Cheers! :)
+
+===Faster deleting files===
+
+Removing the <code>traj_segs</code> directory can be very time consuming.  To speed this process up, you can use <code>rsync</code> as an alternative to <code>rm</code>.
+
+Let's say you want to delete the folder <code>junk</code>.  Enter the following commands.
+
+  mkdir empty
+  rsync -a --delete empty/ junk/
+
+You can replace the use of <code>rm</code> in the <code>init.sh</code> file with the <code>rsync</code> code above to speed up simulation initialization if you are overwriting a bunch of <code>traj_segs</code> files.
+
+===Copying all files except===
+
+If you want to copy a WESTPA simulation directory, you may want to exclude the <code>traj_segs</code> folder if you aren't interested in using those files in your copied simulation setup.  To do this, you can once again use <code>rsync</code>/
+
+  rsync -avP --exclude=/traj_segs $SOURCE $DESTINATION
+
