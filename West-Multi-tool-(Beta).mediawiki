@@ -1,0 +1,25 @@
+==West Multi-tool==
+
+This tool gives users a way to combine multiple simulations into one, giving the opportunity for better variation analysis between runs.  It essentially creates a new west.h5 file and dumps all of the contents of the individual west.h5 files into it, as if it were all run as one conglomerate simulation.
+
+Instructions for use are detailed below, provided by Audrey Pratt.
+
+"The branch you need is new_multitool.  To get it, do the following.
+
+  git clone https://github.com/westpa/westpa.git westpa-multitool
+  cd westpa-multitool
+  git checkout new_multitool
+  ./setup.sh
+  source westpa.sh
+
+"Let's assume you have five simulations, and your directory is set up such that you have five directories named numerically with leading zeroes, and in each one there is a west.h5.  If you ran <code>ls</code>, you'd see:
+
+  01 02 03 04 05 
+
+"To run the tool, do the following:
+
+  west $WEST_ROOT_DIR/lib/west_tools/w_multi_west.py -m . -n 5
+
+Where <code>$WEST_ROOT_DIR</code> is the path to the multi-tool branch of WESTPA.
+
+That will output a file called multi.h5.  You can rename it to west.h5."
