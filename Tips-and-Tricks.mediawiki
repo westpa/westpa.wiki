@@ -19,3 +19,21 @@ If you want to copy a WESTPA simulation directory, you may want to exclude the <
 
   rsync -avP --exclude=/traj_segs $SOURCE $DESTINATION
 
+===Installing AmberTools, GROMACS or OpenMM alongside WESTPA===
+
+The MD packages AmberTools, GROMACS and OpenMM can be installed through Conda alongside WESTPA for ease of use.  To do so, you can create separate environments for each of the following if you so desire.
+
+  conda create -n westpa-amber -c conda-forge -c ambermd ambertools
+
+This gives you a working version of Amber's <code>sander</code> MD engine and it's trajectory analysis suite <code>cpptraj</code>, as well as a host of other programs free of charge.  This is great way to use Amber with WESTPA, as the required environment variables are sorted automatically by conda when installed.
+
+  conda create -n westpa-gromacs -c conda-forge -c bioconda gromacs
+
+This appears to be a complete working version of GROMACS' <code>gmx</code> MD engine.  I have not tested this yet or seen the extent of the analysis tools included herein, but this should at least be a place to start.
+
+  conda create -n westpa-gromacs -c conda-forge -c omnia openmm
+
+This gives you OpenMM's MD engine in full.  Those wishing for a completely integrated WESTPA-python ecosystem, OpenMM may be the most convenient option, as no environment variables are required to be defined and sorted out.
+
+You can always install other conda packages alongside these MD engines, such as MDAnalysis or MDtraj If you want to use those for analysis instead of <code>cpptraj</code> or another analysis program.  You can also just use these tools to get coordinates and then write your own analysis tools in python, anything works.
+
