@@ -35,5 +35,5 @@ This appears to be a complete working version of GROMACS' <code>gmx</code> MD en
 
 This gives you OpenMM's MD engine in full.  Those wishing for a completely integrated WESTPA-python ecosystem, OpenMM may be the most convenient option, as no environment variables are required to be defined and sorted out.
 
-You can always install other conda packages alongside these MD engines, such as MDAnalysis or MDtraj If you want to use those for analysis instead of <code>cpptraj</code> or another analysis program.  You can also just use these tools to get coordinates and then write your own analysis tools in python, anything works.
+You can always install other conda packages alongside these MD engines, such as MDAnalysis or MDTraj If you want to use those for analysis instead of <code>cpptraj</code> or another analysis program.  You can also just use these tools to get coordinates and then write your own analysis tools in python, anything works.
 
