@@ -2,7 +2,7 @@
 
 To help you get started quickly, we have provided a [[Quickstart Guide]]. We also recommend starting with our suite of five WESTPA tutorials in [[LiveCoMS|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]]; all the files you will need can be found [[here|https://github.com/westpa/westpa_tutorials]]. We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Simulation|Checklist]] each time you set up a WESTPA simulation. Additional tutorials/presentations are provided below. 
 
-==Workshop Materials==
+==WESTPA Workshop Materials==
 The following are taken from the 2015 and 2018 WESTPA workshops.  These video walkthroughs and slides can provide a helpful supplement to the tutorials above.
 
 === Video Tutorials from 2018 WESTPA Workshop ===
