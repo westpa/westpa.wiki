@@ -1,6 +1,6 @@
 == Introductory Tutorials ==
 
-To help you get started quickly, we have provided a [[Quickstart Guide]]. We also recommend going through one of the introductory tutorials that makes use of your desired dynamics engine and completing the [[Checklist for Setting Up a WESTPA Simulation|Checklist]] each time you set up a WESTPA simulation. Finally, we have published a suite of five WESTPA tutorials along with best practices for carrying out weighted ensemble simulations in the [[''Living Journal for Computational Sciences''|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]].
+To help you get started quickly, we have provided a [[Quickstart Guide]]. We also recommend going through one of the introductory tutorials that makes use of your desired dynamics engine and completing the [[Checklist for Setting Up a WESTPA Simulation|Checklist]] each time you set up a WESTPA simulation. Finally, we have published a suite of five WESTPA tutorials along with best practices for carrying out weighted ensemble simulations in the [[''Living Journal of Computational Molecular Science''|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]].
 
 === LiveCoMS Tutorials ===
 Please start with these tutorials.  All the files you will need can be found [[here|https://github.com/westpa/westpa_tutorials]].  
