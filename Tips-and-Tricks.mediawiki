@@ -37,3 +37,19 @@ This gives you OpenMM's MD engine in full.  Those wishing for a completely integ
 
 You can always install other conda packages alongside these MD engines, such as MDAnalysis or MDTraj If you want to use those for analysis instead of <code>cpptraj</code> or another analysis program.  You can also just use these tools to get coordinates and then write your own analysis tools in python, anything works.
 
+===The "gentle" way to stop a WESTPA simulation===
+If you ever want to stop a WESTPA simulation before either 1) the max number of iterations (as specified in the west.cfg file) has been reached or 2) the max wallclock time (specified in west.cfg), you may run into issues if you force quit or abruptly terminate the simulation. These issues may relate to not being able to properly continue your simulation, or in rarer cases corruption of your west.h5 file. Therefore, you should "gently" halt your WESTPA simulation.
+
+To do this, rename your runseg.sh file and wait for the simulation to naturally stop. Once it does, do what you want to do and rename the file back to runseg.sh, and resubmit the WESTPA simulation. This process may take a bit longer but will make sure you can continue your simulation without any corruptions.
+
+===How to change the binning scheme "on the fly"===
+First, gently bring your WESTPA simulation to a halt as described above. Then, simply resubmit the WESTPA simulation and it will continue as normal. The new bins will not be applied until the current iteration has ended (this is not instant).
+
+Just be careful whenever doing this. Don't combine too many bins or you may have trajectories falling back into energy wells and getting merged with much more probable trajectories. Perform this bin changing very conservatively.
+
+===How to "turn back the clock" to a previous simulation state===
+If you somehow make a mistake or you just want to take the simulation back to a previous state, you can do so with the w_truncate command. For instance, perhaps you gently stopped your WESTPA simulation at iteration 20 and did something that you came to regret at iteration 25. No worries. You can recover your simulation as it was at iteration 20 by entering the following command.
+
+  w_truncate -n 20
+
+This will remove all data from the west.h5 file after iteration 19.  You must also (manually, unfortunately) delete all traj_segs and seg_logs associated with those iterations you threw away with w_truncate.
