@@ -1,6 +1,6 @@
 Before installing WESTPA, you must have either [[Anaconda|https://www.anaconda.com/distribution/]] or [[Miniconda|https://docs.conda.io/en/latest/miniconda.html]] installed and activated:
 
-<code>conda update conda</code><br>
+<code>conda update conda</code>
 <code>conda update --all</code><br>
 <code>conda init $(basename $SHELL)</code><br>
 
@@ -16,7 +16,6 @@ To use WESTPA, first activate your conda environment (<code>conda activate westp
 . $(dirname $(dirname `which python3`))/westpa-2020.01/westpa.sh
 </code>
 
-<br>
 You can add the above commands to your <code>.bashrc</code> file so that WESTPA will be initialized any time you open a new terminal session.
 
 If you are having trouble installing WESTPA or want more detailed instructions, see the [[Installing WESTPA]] page.
