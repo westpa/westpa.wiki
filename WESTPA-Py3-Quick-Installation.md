@@ -12,8 +12,6 @@ If you need other packages in your environment, such as [[OpenMM|http://openmm.o
 
 To use WESTPA, first activate your conda environment and then run the following command:
 
-<code>. $(dirname $(dirname `which python2.7`))/$conda_env/westpa-2017.10/westpa.sh</code>
-
 <code>
 . $(dirname $(dirname `which python3`))/westpa-2020.01/westpa.sh
 </code>
