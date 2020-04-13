@@ -14,7 +14,8 @@ To use WESTPA, first activate your conda environment (<code>conda activate westp
 
 <code>
 . $(dirname $(dirname `which python3`))/westpa-2020.01/westpa.sh
-</code><br>
+</code>
+<br>
 
 You can add the above commands to your <code>.bashrc</code> file so that WESTPA will be initialized any time you open a new terminal session.
 
