@@ -1,4 +1,8 @@
-Before installing WESTPA, you must have either [[Anaconda|https://www.anaconda.com/distribution/]] or [[Miniconda|https://docs.conda.io/en/latest/miniconda.html]] installed and activated.
+Before installing WESTPA, you must have either [[Anaconda|https://www.anaconda.com/distribution/]] or [[Miniconda|https://docs.conda.io/en/latest/miniconda.html]] installed and activated:
+
+`conda update conda`
+`conda update --all`
+`conda init $SHELL`
 
 For most users, WESTPA can be installed by entering the following command: 
 
