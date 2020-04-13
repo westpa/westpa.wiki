@@ -2,7 +2,7 @@ Before installing WESTPA, you must have either [[Anaconda|https://www.anaconda.c
 
 <code>conda update conda</code><br>
 <code>conda update --all</code><br>
-<code>conda init $SHELL</code><br>
+<code>conda init $(basename $SHELL)</code><br>
 
 For most users, WESTPA can be installed by entering the following command: 
 
