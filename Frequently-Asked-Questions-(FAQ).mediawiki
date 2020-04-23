@@ -110,6 +110,10 @@ It will be necessary, within your executable propagator (usually <code>runseg.sh
 
 To fix this, simply pass in the last frame of the imaged parent trajectory and use that as the reference structure for trjconv. This will ensure that <code>trjconv</code> is aware if your segment has crossed the barrier at time 0 and will make the appropriate corrections.
 
+== How can I analyze any auxiliary data I have collected during my simulation? ==
+
+Auxiliary data can be accessed in the main hdf5 file just as pcoord data would be. Perhaps the fastest way to check the distribution of data for your auxiliary coordinates would be to use <code>w_pdist</code>. There is a command line flag and python script that you will need to generate distributions of this data, see full instructions [https://github.com/westpa/westpa/wiki/w_pdist here].
+
 = Developing scripts/plug-ins for WESTPA =
 
 == I'm trying to profile a parallel script using the --profile option of bin/west. I get a PicklingError. What gives? ==
