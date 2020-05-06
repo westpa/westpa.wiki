@@ -1,6 +1,7 @@
 Here is a collection of pages that should help you set up a simulation and troubleshoot any issues you may face while doing so.
 
 ==Setting Up==
+* [[Installing WESTPA Py3]]
 * [[Best Practices for WESTPA Simulations]]
 * [[Guide to Choosing WE Parameters]]
 * [[Checklist for Setting Up a WESTPA Simulation]]
