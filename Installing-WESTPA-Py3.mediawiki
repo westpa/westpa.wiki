@@ -10,21 +10,13 @@ In this scenario, you can perform the WESTPA installation in one of two ways:
 ====Inside a virtual environment====
 
 Installing packages within a conda environment is considered the best practice approach.  This method works even if the user does not have write permission to the Python installation prefix (for example, if you do not have <code>sudo</code> priviledge).  In this case, the environment will be installed in the user's <code>$HOME</code> directory.  You may need to update conda and the base environment first using
-<br>
-<code>
-conda update conda
-</code>
-<br>
-<code>
-conda update --all
-</code>
-<br>
+
+<code>conda update conda</code><br>
+<code>conda update --all</code><br>
+
 WESTPA can be installed into a conda environment named <code>westpa-2020.01</code> by executing the following commands on a terminal
-<br>
-<code>
-conda create --yes -n westpa-2020.01 -c conda-forge westpa
-</code>
-<br>
+
+<code>conda create --yes -n westpa-2020.01 -c conda-forge westpa</code><br>
 
 The workflow for using WESTPA will consist of the following steps
 
