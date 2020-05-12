@@ -12,7 +12,7 @@ If you need other packages in your environment, such as [[OpenMM|http://openmm.o
 
 To use WESTPA, activate your conda environment using:
 
-<code>conda activate westpa-2020.01</code><br>
+<code>conda activate westpa-2020.02</code><br>
 
 This will set up the required WESTPA environment variables, such as WEST_ROOT, WEST_BIN, and WEST_PYTHON.
 
