@@ -14,7 +14,7 @@ Description: See site for description &amp; download.
 
 ==== [[Report CPU/Wallclock Time|https://gist.github.com/ajoshpratt/aba3ecb5d77bca9d3420]] ====
 
-Author: Adam Pratt
+Author: AJ Pratt
 
 Contact: [mailto:ajp105@pitt.edu?Subject=WallclockScript ajp105@pitt.edu]
 
@@ -30,7 +30,7 @@ Description: Generates a movie of the time evolution of a free energy surface fr
 
 ==== [[Sample Predicate Function for w_select|https://gist.github.com/ajoshpratt/e751b38c869f477ee637]] ====
 
-Author: Adam Pratt
+Author: AJ Pratt
 
 Contact: [mailto:ajp105@pitt.edu?Subject=SamplePredicateFunction ajp105@pitt.edu]
 
