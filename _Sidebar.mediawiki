@@ -10,7 +10,7 @@
 
 * [[BioSimSpace|https://biosimspace.org/]]
 
-* [[LOOS|http://grossfieldlab.github.io/loos/]]
+* [[LOOS tutorial|https://www.youtube.com/watch?v=JFyuJiBRIUk&feature=youtu.be]]
 
 * [[MDAnalysis|https://www.mdanalysis.org]]
 
