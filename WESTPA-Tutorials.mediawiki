@@ -21,7 +21,7 @@ The following are taken from our 2018 and 2015 WESTPA workshops.  These video wa
 * [[Elizabeth Read from University of California Irvine|https://www.dropbox.com/s/feb40o1kmyihmra/Read.pdf?dl=0]]
 * [[Daniel Zuckerman from Oregon Health and Science University|https://www.dropbox.com/s/64w132dhdqzdgxs/Zuckerman.pdf?dl=0]]
 
-== Specialized Tutorials ==
+== Other Tutorials ==
 The following tutorials are archived and no longer maintained.  However, they can be useful if one is interested in certain special cases of using WESTPA and/or further details about the setup of simulations after completing the LiveCoMS tutorials.
 
 * [[Executable version of the Over-damped Langevin Dynamics]]
