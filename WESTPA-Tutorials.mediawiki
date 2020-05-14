@@ -2,6 +2,21 @@
 
 To help you get started quickly, we have provided a [[Quickstart Guide]]. We also recommend starting with our suite of five WESTPA tutorials in [[LiveCoMS|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]]; all the files you will need can be found [[here|https://github.com/westpa/westpa_tutorials]]. We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Simulation|Checklist]] each time you set up a WESTPA simulation. Additional tutorials/presentations are provided below. 
 
+== Other Tutorials ==
+The following tutorials are archived and no longer maintained.  However, they can be useful if one is interested in certain special cases of using WESTPA and/or further details about the setup of simulations after completing the LiveCoMS tutorials.
+
+* [[Executable version of the Over-damped Langevin Dynamics]]
+* [[Na+/Cl- Association with AMBER 16]]
+* [[Na+/Cl- Association with GROMACS 2018.2]] 
+* [[Na+/Cl- Association with NAMD 2.12]] 
+* [[Calculating Progress Coordinates with MDAnalysis and MDTraj]]
+* [[Na+/Cl- Association with OpenMM 5.1]]
+* [[WCA Dimer with OpenMM 6.1]]
+* [[Protein Folding (Chignolin) with AMBER 16]]
+* [[Protein Folding (Chignolin) with NAMD]]
+* [[Weighted Ensemble-Based String Method|http://stringmethodexamples.readthedocs.io/en/latest/]]
+* [[Running WESTPA on supercomputers]]
+
 ==WESTPA Workshops==
 The following are taken from our 2018 and 2015 WESTPA workshops.  These video walkthroughs and slides can provide a helpful supplement to the LiveCoMS tutorials.
 
@@ -20,19 +35,4 @@ The following are taken from our 2018 and 2015 WESTPA workshops.  These video wa
 * [[Alex Dickson from Michigan State University|https://www.dropbox.com/s/d0qd2h1iwlf77in/Dickson.pdf?dl=0]]
 * [[Elizabeth Read from University of California Irvine|https://www.dropbox.com/s/feb40o1kmyihmra/Read.pdf?dl=0]]
 * [[Daniel Zuckerman from Oregon Health and Science University|https://www.dropbox.com/s/64w132dhdqzdgxs/Zuckerman.pdf?dl=0]]
-
-== Other Tutorials ==
-The following tutorials are archived and no longer maintained.  However, they can be useful if one is interested in certain special cases of using WESTPA and/or further details about the setup of simulations after completing the LiveCoMS tutorials.
-
-* [[Executable version of the Over-damped Langevin Dynamics]]
-* [[Na+/Cl- Association with AMBER 16]]
-* [[Na+/Cl- Association with GROMACS 2018.2]] 
-* [[Na+/Cl- Association with NAMD 2.12]] 
-* [[Calculating Progress Coordinates with MDAnalysis and MDTraj]]
-* [[Na+/Cl- Association with OpenMM 5.1]]
-* [[WCA Dimer with OpenMM 6.1]]
-* [[Protein Folding (Chignolin) with AMBER 16]]
-* [[Protein Folding (Chignolin) with NAMD]]
-* [[Weighted Ensemble-Based String Method|http://stringmethodexamples.readthedocs.io/en/latest/]]
-* [[Running WESTPA on supercomputers]]
 
