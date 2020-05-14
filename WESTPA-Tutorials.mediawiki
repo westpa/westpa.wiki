@@ -30,7 +30,7 @@ The following are taken from our 2015 and 2018 WESTPA workshops.  These video wa
 * [[Sinan Saglam and AJ Pratt: New features in WESTPA |https://www.dropbox.com/s/2ku1t0ktbw7m62b/wshop%281%29.pdf?dl=0]]. Also, see the [[GitHub repo| https://github.com/ASinanSaglam/WESTPA_Workshop_2018_Saglam]] for WESTPA and BioNetGen (systems biology software).
 * [[Alex Dickson: The WExplore hierarchical weighted ensemble strategy|https://www.dropbox.com/s/d0qd2h1iwlf77in/Dickson.pdf?dl=0]]
 * [[Elizabeth Read: Sampling rare events in cell fate decisions (systems biology) |https://www.dropbox.com/s/feb40o1kmyihmra/Read.pdf?dl=0]]
-* [[Daniel Zuckerman: |https://www.dropbox.com/s/64w132dhdqzdgxs/Zuckerman.pdf?dl=0]]
+* [[Daniel Zuckerman: How far can we push WE today?|https://www.dropbox.com/s/64w132dhdqzdgxs/Zuckerman.pdf?dl=0]]
 
 === Video Tutorials from 2018 WESTPA Workshop ===
 * [[The WESTPA w_ipa analysis tool|https://youtu.be/ZKP5aWDozmM]]
