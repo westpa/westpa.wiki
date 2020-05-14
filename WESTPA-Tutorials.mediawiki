@@ -22,7 +22,7 @@ The following are taken from our 2015 and 2018 WESTPA workshops.  These video wa
 
 === Video Tutorials from 2015 WESTPA Workshop ===
 * [[Matthew Zwier: The WESTPA software package|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
-* [[Rory Donovan: WESTPA and BioNetGen (systems biology software)|https://www.youtube.com/watch?v=rY-IJcLFiaM&amp;ab_channel=WESTPATutorials]].  
+* [[Rory Donovan: WESTPA and MCell (non-spatial simulations)|https://www.youtube.com/watch?v=rY-IJcLFiaM&amp;ab_channel=WESTPATutorials]].  
 * [[Sinan Saglam: WESTPA analysis tools|https://www.youtube.com/watch?v=rMFvcHOOxZc&amp;ab_channel=WESTPATutorials]]
 
 === Presentation Slides from 2018 WESTPA Workshop ===
