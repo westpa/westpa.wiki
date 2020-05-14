@@ -26,13 +26,13 @@ The following are taken from our 2018 and 2015 WESTPA workshops.  These video wa
 
 === Video Tutorials from 2015 WESTPA Workshop ===
 * [[Matthew Zwier: The WESTPA software package|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
-* [[Ali Saglam: WESTPA and BioNetGen (systems biology software)|https://www.youtube.com/watch?v=rY-IJcLFiaM&amp;ab_channel=WESTPATutorials]]. Also, see the [[GitHub repo| https://github.com/ASinanSaglam/WESTPA_Workshop_2018_Saglam]]. 
-* [[AJ Pratt: WESTPA analysis tools|https://www.youtube.com/watch?v=rMFvcHOOxZc&amp;ab_channel=WESTPATutorials]]
+* [[Sinan Saglam: WESTPA and BioNetGen (systems biology software)|https://www.youtube.com/watch?v=rY-IJcLFiaM&amp;ab_channel=WESTPATutorials]]. Also, see the [[GitHub repo| https://github.com/ASinanSaglam/WESTPA_Workshop_2018_Saglam]]. 
+* [[Sinan Saglam: WESTPA analysis tools|https://www.youtube.com/watch?v=rMFvcHOOxZc&amp;ab_channel=WESTPATutorials]]
 
 === Presentation Slides from 2018 WESTPA Workshop ===
-* [[Lillian Chong Introduction|https://www.dropbox.com/s/1nzah6q7b74mvzq/Chong.pdf?dl=0]]
-* [[Ali Saglam and AJ Pratt WESTPA Updates|https://www.dropbox.com/s/2ku1t0ktbw7m62b/wshop%281%29.pdf?dl=0]]
-* [[Alex Dickson from Michigan State University|https://www.dropbox.com/s/d0qd2h1iwlf77in/Dickson.pdf?dl=0]]
-* [[Elizabeth Read from University of California Irvine|https://www.dropbox.com/s/feb40o1kmyihmra/Read.pdf?dl=0]]
-* [[Daniel Zuckerman from Oregon Health and Science University|https://www.dropbox.com/s/64w132dhdqzdgxs/Zuckerman.pdf?dl=0]]
+* [[Lillian Chong: Introduction to WE/WESTPA|https://www.dropbox.com/s/1nzah6q7b74mvzq/Chong.pdf?dl=0]]
+* [[Sinan Saglam and AJ Pratt: WESTPA Updates|https://www.dropbox.com/s/2ku1t0ktbw7m62b/wshop%281%29.pdf?dl=0]]
+* [[Alex Dickson: WExplore|https://www.dropbox.com/s/d0qd2h1iwlf77in/Dickson.pdf?dl=0]]
+* [[Elizabeth Read: |https://www.dropbox.com/s/feb40o1kmyihmra/Read.pdf?dl=0]]
+* [[Daniel Zuckerman: |https://www.dropbox.com/s/64w132dhdqzdgxs/Zuckerman.pdf?dl=0]]
 
