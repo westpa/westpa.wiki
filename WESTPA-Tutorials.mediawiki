@@ -18,11 +18,7 @@ The following tutorials are archived and no longer maintained.  However, they ca
 * [[Running WESTPA on supercomputers]]
 
 ==WESTPA Workshops==
-The following are taken from our 2018 and 2015 WESTPA workshops.  These video walkthroughs and slides can provide a helpful supplement to the LiveCoMS tutorials.
-
-=== Video Tutorials from 2018 WESTPA Workshop ===
-* [[The WESTPA w_ipa analysis tool|https://youtu.be/ZKP5aWDozmM]]
-* [[WExplore Plugin for WESTPA|https://youtu.be/0EVcvfPQosU]]
+The following are taken from our 2015 and 2018 WESTPA workshops.  These video walkthroughs and slides can provide a helpful supplement to the LiveCoMS tutorials.
 
 === Video Tutorials from 2015 WESTPA Workshop ===
 * [[Matthew Zwier: The WESTPA software package|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
@@ -36,4 +32,8 @@ The following are taken from our 2018 and 2015 WESTPA workshops.  These video wa
 * [[Sinan Saglam: WESTPA/BioNetGen]] |??]]. Also, see the [[GitHub repo| https://github.com/ASinanSaglam/WESTPA_Workshop_2018_Saglam]].
 * [[Elizabeth Read: |https://www.dropbox.com/s/feb40o1kmyihmra/Read.pdf?dl=0]]
 * [[Daniel Zuckerman: |https://www.dropbox.com/s/64w132dhdqzdgxs/Zuckerman.pdf?dl=0]]
+
+=== Video Tutorials from 2018 WESTPA Workshop ===
+* [[The WESTPA w_ipa analysis tool|https://youtu.be/ZKP5aWDozmM]]
+* [[WExplore Plugin for WESTPA|https://youtu.be/0EVcvfPQosU]]
 
