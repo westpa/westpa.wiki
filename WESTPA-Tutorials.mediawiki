@@ -28,7 +28,7 @@ The following are taken from our 2015 and 2018 WESTPA workshops.  These video wa
 === Presentation Slides from 2018 WESTPA Workshop ===
 * [[Lillian Chong: Introduction to WE/WESTPA|https://www.dropbox.com/s/1nzah6q7b74mvzq/Chong.pdf?dl=0]]
 * [[Sinan Saglam and AJ Pratt: New features in WESTPA |https://www.dropbox.com/s/2ku1t0ktbw7m62b/wshop%281%29.pdf?dl=0]]. Also, see the [[GitHub repo| https://github.com/ASinanSaglam/WESTPA_Workshop_2018_Saglam]] for WESTPA and BioNetGen (systems biology software).
-* [[Alex Dickson: WExplore|https://www.dropbox.com/s/d0qd2h1iwlf77in/Dickson.pdf?dl=0]]
+* [[Alex Dickson: The WExplore hierarchical weighted ensemble strategy|https://www.dropbox.com/s/d0qd2h1iwlf77in/Dickson.pdf?dl=0]]
 * [[Elizabeth Read: |https://www.dropbox.com/s/feb40o1kmyihmra/Read.pdf?dl=0]]
 * [[Daniel Zuckerman: |https://www.dropbox.com/s/64w132dhdqzdgxs/Zuckerman.pdf?dl=0]]
 
