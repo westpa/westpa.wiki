@@ -25,9 +25,9 @@ The following are taken from our 2018 and 2015 WESTPA workshops.  These video wa
 * [[WExplore Plugin for WESTPA|https://youtu.be/0EVcvfPQosU]]
 
 === Video Tutorials from 2015 WESTPA Workshop ===
-* [[Introduction to the WESTPA software package|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
-* [[WESTPA with BioNetGen (systems biology software)|https://www.youtube.com/watch?v=rY-IJcLFiaM&amp;ab_channel=WESTPATutorials]]. Also, see the [[GitHub repo| https://github.com/ASinanSaglam/WESTPA_Workshop_2018_Saglam]]. 
-* [[WESTPA analysis tools|https://www.youtube.com/watch?v=rMFvcHOOxZc&amp;ab_channel=WESTPATutorials]]
+* [[Matthew Zwier: The WESTPA software package|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
+* [[Ali Saglam: WESTPA and BioNetGen (systems biology software)|https://www.youtube.com/watch?v=rY-IJcLFiaM&amp;ab_channel=WESTPATutorials]]. Also, see the [[GitHub repo| https://github.com/ASinanSaglam/WESTPA_Workshop_2018_Saglam]]. 
+* [[AJ Pratt: WESTPA analysis tools|https://www.youtube.com/watch?v=rMFvcHOOxZc&amp;ab_channel=WESTPATutorials]]
 
 === Presentation Slides from 2018 WESTPA Workshop ===
 * [[Lillian Chong Introduction|https://www.dropbox.com/s/1nzah6q7b74mvzq/Chong.pdf?dl=0]]
