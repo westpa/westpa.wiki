@@ -6,7 +6,7 @@
 
 * [[WESTPA-WExplore plug-in|https://github.com/ADicksonLab/WESTPA-WExplore]]
 
-* [[WE String Method|https://stringmethodexamples.readthedocs.io/en/latest/]]
+* [[WE-based String Method|https://stringmethodexamples.readthedocs.io/en/latest/]]
 
 * [[BioSimSpace|https://biosimspace.org/]]
 
