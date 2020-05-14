@@ -12,7 +12,7 @@
 
 * [[LOOS tutorial|https://www.youtube.com/watch?v=JFyuJiBRIUk&feature=youtu.be]]
 
-* [[MDAnalysis|https://www.mdanalysis.org]]
+* [[Learning MDAnalysis|https://www.mdanalysis.org/pages/learning_MDAnalysis/]]
 
 * [[MDTraj|http://mdtraj.org/1.6.2/api/generated/mdtraj.rmsd.html]]
 
