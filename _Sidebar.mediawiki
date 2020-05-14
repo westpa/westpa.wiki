@@ -4,7 +4,7 @@
 
 * [[Daniel Zuckerman's Statistical Biophysics Blog|http://statisticalbiophysicsblog.org/]]
 
-* [[WExplore plug-in|https://github.com/ADicksonLab/WESTPA-WExplore]]
+* [[WESTPA-WExplore plug-in|https://github.com/ADicksonLab/WESTPA-WExplore]]
 
 * [[WE String Method|https://stringmethodexamples.readthedocs.io/en/latest/]]
 
