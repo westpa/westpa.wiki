@@ -39,3 +39,7 @@ The following are taken from our 2015 and 2018 WESTPA workshops.  These video wa
 * [[The WESTPA w_ipa analysis tool|https://youtu.be/ZKP5aWDozmM]]
 * [[WExplore Plugin for WESTPA|https://youtu.be/0EVcvfPQosU]]
 
+=== Video Discussions with Matt Zwier ===
+* [[Orion-WESTPA|https://youtu.be/vcNPGqyJw0k]]
+* [[WESTPA Plugins|https://youtu.be/GSGGrtF-2oQ]]
+
