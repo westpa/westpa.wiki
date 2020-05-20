@@ -217,7 +217,7 @@ The following are general options used for specifying the type of work manager a
 
 The <tt>'mpi'</tt> work manager is generally sufficient for most tasks that make use of multiple nodes on a cluster.  The <tt>'zmq'</tt> work manager is preferable if the <tt>mpi</tt> work manager does not work properly on your cluster or if you prefer to have more explicit control over the distribution of communication tasks on your cluster.  
 
-=== ZeroMQ ('zmq') work manager ===
+=== ZeroMQ (zmq) work manager ===
 
 The ZeroMQ work manager offers a number of additional options (all of which are optional and have default values).  All of these options focus on whether the zmq work manager is set up as a server (i.e. task distributor/ventilator) or client (task processor)
 
