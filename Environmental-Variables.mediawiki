@@ -1,0 +1,15 @@
+There are a number of environmental variables that can be set by the user in order to configure a WESTPA simulation:
+
+* WEST_ROOT: path to the base directory containing the WESTPA install
+* WEST_SIM_ROOT: path to the base directory of the WESTPA simulation
+* WEST_PYTHON: path to python executable to run the WESTPA simulation
+* WEST_PYTHONPATH: path to any additional modules that WESTPA will require to run the simulation
+* WEST_KERNPROF: path to <tt>kernprof.py</tt> script to perform line-by-line profiling of a WESTPA simulation (see [http://pythonhosted.org/line_profiler python line_profiler]). This is only required for users who need to profile specific methods in a running WESTPA simulation. 
+
+Work manager related environmental variables:
+
+* WM_WORK_MANAGER
+* WM_N_WORKERS
+
+
+WESTPA makes available to any script executed by it (e.g. '''runseg.sh'''), a number of environmental variables that are set dynamically by the executable propagator from the running simulation.
