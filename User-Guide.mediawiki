@@ -275,7 +275,7 @@ WESTPA has an extensible plugin architecture that allows the user to manipulate 
 
 
 == Plugins packaged with WESTPA ==
-* WEED/WESS
+* WEED/WESS Reweighting Methods
 * String Method 
 
 == Writing custom plugins ==
