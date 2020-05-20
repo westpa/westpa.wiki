@@ -258,7 +258,7 @@ The ZeroMQ work manager offers a number of additional options (all of which are 
 
 == Initializing/Running Simulations ==
 
-For a more complete overview of all the files necessary for setting up a simulation, see the [[UserGuide:Constructing|user guide for initializing a simulation]]
+For a more complete overview of all the files necessary for setting up a simulation, see the documentation on [[Running|https://github.com/westpa/westpa/wiki/Documentation]]
 
 ==Index of command-line tools==
 For a general overview of the command line tools, see the [[UserGuide:ToolRefs|command line tool reference]] page.
