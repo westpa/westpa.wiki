@@ -1,8 +1,8 @@
 ''Under construction''...We are in the process of migrating all documentation pertaining to the use of the weighted ensemble strategy and WESTPA from our [[Sphinx page|https://westpa.github.io/westpa/sphinx_index.html]] to this GitHub wiki page. For an introduction to the method and software, please read our [[LiveCoMS tutorials article|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]]. The documentation found here serves as a more in depth explanation of everything pertaining to WESTPA.  Developers should see our [[westpa-devel Google group|https://groups.google.com/group/westpa-devel]] for discussions pertaining to code development or to post any questions you may have. In progress is a Travis framework for automatic unit testing for future WESTPA code additions/revisions. In the meantime, we suggest that developers test their code developments using the suite of [[LiveCoMS tutorials|https://github.com/westpa/westpa_tutorials]].
 
 =Introduction to Weighted Ensemble=
-* [[Introduction to Weighted Ensemble Simulation: The very basics]]
-=Setup=
+* [[Overview of Weighted Ensemble Simulation: Path sampling, Steady States, Equilibrium]]
+=Setting Up a WESTPA Simulation=
 * [[Defining and Calculating Progress Coordinates]]
 * [[Binning]]
 * [[Basis/Initial States]]
@@ -10,7 +10,7 @@
 * [[Propagators]]
 * [[Configuration File]]
 * [[Environmental Variables]]
-=Running=
+=Running a WESTPA Simulation=
 The '''w_run''' command is used to run weighted ensemble simulations [[previously prepared|https://github.com/westpa/westpa/wiki/Basis-Initial-States]] with '''w_init'''. 
 
 == Setting simulation limits ==
@@ -28,7 +28,7 @@ By default, information about simulation progress is stored in '''west-JOBID.log
 *The error "could not read pcoord from 'tempfile': progress coordinate has incorrect shape" may come about from multiple causes; it is possible that the progress coordinate length is incorrectly specified in system.py ('''self.pcoord_len'''), or that GROMACS (or whatever simulation package you are using) had an error during the simulation.  
 **The first case will be obvious by what comes after the message: (XX, YY) (where XX is non-zero), expected (ZZ, GG) (whatever is in system.py).  This can be corrected by adjusting system.py.
 **In the second case, the progress coordinate length is 0; this indicates that no progress coordinate data exists (null string), which implies that the simulation software did not complete successfully.  By default, the simulation package (GROMACS or otherwise) terminal output is stored in a log file inside of seg_logs.  Any error that occurred during the actual simulation will be logged here, and can be corrected as needed.
-=Analysis=
+=Analyzing a WESTPA Simulation=
 == Gauging simulation progress and convergence ==
 
 === Progress coordinate distribution (w_pcpdist) ===
