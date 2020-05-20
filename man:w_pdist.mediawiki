@@ -1,4 +1,4 @@
-<tt>w_pcpdist</tt> constructs and calculates the progress coordinate probability distribution's evolution over a user-specified number of simulation iterations. <tt>w_pcpdist</tt> supports progress coordinates with dimensionality &ge; 1.
+<tt>w_pdist</tt> constructs and calculates the progress coordinate probability distribution's evolution over a user-specified number of simulation iterations. <tt>w_pdist</tt> supports progress coordinates with dimensionality &ge; 1.
 
 The resulting distribution can be viewed with the [[man:plothist|<tt>plothist</tt>]] tool.
 
