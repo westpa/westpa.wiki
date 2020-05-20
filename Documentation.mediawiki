@@ -32,7 +32,7 @@ For a general overview of the command line tools, see the [[UserGuide:ToolRefs|c
 ==WESTPA Modules==
 
 ==WESTPA Plugins==
-ESTPA has a extensible plugin architecture that allows the user to manipulate the simulation at specified points during an iteration.
+WESTPA has a extensible plugin architecture that allows the user to manipulate the simulation at specified points during an iteration.
 
 * Activating plugins in the config file
 * Plugin execution order/priority
