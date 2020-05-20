@@ -1,0 +1,23 @@
+y Ali Sinan Saglam
+
+<tt>w_truncate</tt> removes all iterations after a certain point
+
+== Overview ==
+
+Usage:
+ $WEST_ROOT/bin/w_truncate [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
+                  [-n N_ITER]
+
+Remove all iterations after a certain point in a
+
+== Command-Line Options ==
+
+See the [[UserGuide:ToolRefs|general command-line tool reference]] for more information on the general options.
+
+=== Iteration Options ===
+                   
+;<code>'''-n ''N_ITER,''''' '''--iter ''N_ITER''''' </code>
+: Truncate this iteration and those following.
+
+== Examples ==
+(TODO: Write up an example)
