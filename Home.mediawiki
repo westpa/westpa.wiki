@@ -8,6 +8,6 @@ This is a repository for community development of the weighted ensemble path sam
 
 * [[WESTPA Tutorials]] 
 
-* [[Documentation]] 
+* [[User Guide]] 
 
 * [[Tips and Tricks]]
