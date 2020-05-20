@@ -1,5 +1,3 @@
-==Introduction==
-
 The Weighted Ensemble method enhances sampling by partitioning the space defined by the progress coordinates into non-overlapping bins. WESTPA provides a number of pre-defined types of bins that the user must parameterize within the system.py file, which are detailed below.
 
 ==Available Bin Mappers==
@@ -26,7 +24,8 @@ A two-dimensional system might look like:
 
 where the first tuple in the list defines the boundaries along the first progress coordinate, and the second tuple defines the boundaries along the second. Of course a list of arbitrary dimensions can be defined to create an N-dimensional grid discretizing the progress coordinate space.
 
-==PiecewiseBinMapper==
+===PiecewiseBinMapper===
+For using a set of boolean-valued functions, one per bin, to determine assignments. This is likely to be much slower than a FuncBinMapper or VectorizingFuncBinMapper equipped with an appropriate function, and its use is discouraged.
 
 ===RecursiveBinMapper===
 
