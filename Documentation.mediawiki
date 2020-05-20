@@ -125,9 +125,6 @@ Command function can be user defined and modified.  The particular parameters of
 
 This page focuses on outlining the general functionality of the command line tools and providing an overview of command line arguments that are shared by multiple tools.  See the [[Command Line Tool Index|index of command-line tools]] for a more comprehensive overview of each tool.
 
-
-=== Overview ===
-
 All tools are located in the <tt>$WEST_ROOT/bin</tt> directory, where the shell variable <tt>'''WEST_ROOT'''</tt> points to the path where the WESTPA package is located on your machine.
 
 You may wish to set this variable automatically by adding the following to your ~/.bashrc or ~/.profile file:
@@ -135,7 +132,6 @@ You may wish to set this variable automatically by adding the following to your 
  export WEST_ROOT="$HOME/westpa"
 
 where the path to the westpa suite is modified accordingly.
-
 
 ==== Tools for setting up and running a simulation ====
 
