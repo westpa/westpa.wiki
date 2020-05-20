@@ -34,15 +34,15 @@ By default, information about simulation progress is stored in '''west-JOBID.log
 **The first case will be obvious by what comes after the message: (XX, YY) (where XX is non-zero), expected (ZZ, GG) (whatever is in system.py).  This can be corrected by adjusting system.py.
 **In the second case, the progress coordinate length is 0; this indicates that no progress coordinate data exists (null string), which implies that the simulation software did not complete successfully.  By default, the simulation package (GROMACS or otherwise) terminal output is stored in a log file inside of seg_logs.  Any error that occurred during the actual simulation will be logged here, and can be corrected as needed.
 ==Analysis==
-== Gauging simulation progress and convergence ==
+=== Gauging simulation progress and convergence ===
 
-=== Progress coordinate distribution (w_pcpdist) ===
+==== Progress coordinate distribution (w_pcpdist) ====
 w_pcpdist and plothist
 
-=== Kinetics for source/sink simulations ===
+==== Kinetics for source/sink simulations ====
 w_fluxanl 
 
-=== Kinetics for arbitrary state definitions  ===
+==== Kinetics for arbitrary state definitions  ====
 
 In order to calculate rate constants, it is necessary to run three different tools:
 
@@ -117,7 +117,7 @@ where ITER is the beginning of the unchanging region.  This will then output inf
 
 Divide by tau to calculate your rate constant.
 
-== Accessing data from custom analysis scripts ==
+=== Accessing data from custom analysis scripts ===
 
 ==Command Line Tool Index==
 
