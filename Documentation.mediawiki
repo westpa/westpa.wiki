@@ -32,6 +32,25 @@ For a general overview of the command line tools, see the [[UserGuide:ToolRefs|c
 ==WESTPA Modules==
 
 ==WESTPA Plugins==
+ESTPA has a extensible plugin architecture that allows the user to manipulate the simulation at specified points during an iteration.
+
+* Activating plugins in the config file
+* Plugin execution order/priority
+
+
+=== Plugins packaged with WESTPA ===
+
+==== WEED/WESS ====
+* Available config options
+
+==== String Method ====
+* Available config options
+
+=== Writing custom plugins ===
+
+* Getting config parameters from yaml file
+* Available callback hooks
+* Registering callbacks
 
 ==HDF5 File Organization==
 
