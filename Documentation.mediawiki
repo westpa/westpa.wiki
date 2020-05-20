@@ -22,16 +22,16 @@ For a general overview of the command line tools, see the [[UserGuide:ToolRefs|c
 * [[man:w_trace|w_trace]]
 * [[man:w_truncate|w_truncate]]
 
-==WEST Tools==
+==WESTPA Tools==
 * [[w_pdist]]
 * [[West MultiTool (Beta)]]
-==WEST Work Manager==
+==WESTPA Work Manager==
 
-==WEST Extensions==
+==WESTPA Extensions==
 
-==WEST Modules==
+==WESTPA Modules==
 
-==WEST Plugins==
+==WESTPA Plugins==
 
 ==HDF5 File Organization==
 
