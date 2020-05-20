@@ -17,9 +17,9 @@ The '''w_run''' command is used to run weighted ensemble simulations [[previousl
 
 == Running on a single node ==
 
-== Running on multiple nodes with MPI ==
-
 == Running on multiple nodes with ZeroMQ ==
+
+== Running on multiple nodes with MPI ==
 
 == Managing data ==
 
