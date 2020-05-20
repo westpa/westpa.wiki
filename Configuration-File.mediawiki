@@ -1,0 +1,89 @@
+The configuration of a WESTPA simulation is specified using a plain text file written in [http://en.wikipedia.org/wiki/YAML YAML]. This file specifies, among many other things, the length of the simulation, which modules should be loaded for specifying the system, how external data should be organized on the file system, and which plugins should used. YAML is a hierarchical format and WESTPA organizes the configuration settings into blocks for each component. While below, the configuration file will be referred to as '''west.cfg''', the user is free to name the configuration file something else. Most of the scripts and tools that WESTPA provides, however, require that the name of the configuration file be specified if the default name is not used.
+
+The top most heading in ''west.cfg'' should be specified as:
+
+<pre class='prettyprint'>
+---
+west:
+    ...
+</pre>
+
+with all sub-section specified below it. A complete example can be found for the methane example:
+https://chong.chem.pitt.edu/redmine/projects/westpa/repository/entry/lib/examples/methane_gmx/west.cfg
+
+In the following section, the specifications for each section of the file can be found, along with default parameters and descriptions. Required parameters are indicated as REQUIRED. 
+
+<pre class='prettyprint'>
+---
+west:
+    ...
+    system:
+        driver: REQUIRED 
+        module_path: []  
+</pre>
+
+The <code>driver</code> parameter must be set to a subclass of <code>WESTSystem</code>, and given in the form ''module.class''. The <code>module_path</code> parameter is appended to the system path and indicates where the class is defined.
+
+<pre class='prettyprint'>
+---
+west:
+    ...
+    we:
+        adjust_counts: True
+        weight_split_threshold: 2.0
+        weight_merge_cutoff: 1.0
+</pre>        
+
+The <code>we</code> section section specifies parameters related to the Huber and Kim resampling algorithm. WESTPA implements a variation of the method, in which setting <code>adust_counts</code> to <code>True</code> strictly enforces that the number of replicas per bin is exactly <code>system.bin_target_counts</code>. Otherwise, the number of replicas per is allowed to fluctuate as in the original implementation of the algorithm. Adjusting the counts can improve load balancing for parallel simulations. Replicas with weights greater than <code>weight_split_threshold</code> times the ideal weight per bin are tagged as candidates for splitting. Replicas with weights less than <code>weight_merge_cutoff</code> times the ideal weight per bin are candidates for merging.
+
+<pre class='prettyprint'>
+---
+west:
+    ...
+    propagation:
+        gen_istates: False
+        block_size: 1
+        save_transition_matrices: False
+        max_run_wallclock: None
+        max_total_iterations: None
+</pre>        
+
+* <code>gen_istates</code>: Boolean specifying whether to generate initial states from the basis states. The executable propagator defines a specific configuration block (''add internal link to other section''), and custom propagators should override the <code>WESTPropagator.gen_istate()</code> method.
+* <code>block_size</code>: An integer defining how many segments should be passed to a worker at a time. When using the serial work manager, this value should be set to the maximum number of segments per iteration to avoid significant overhead incurred by the locking mechanism in the WMFutures framework. Parallel work managers might benefit from setting this value greater than one in some instances to decrease network communication load.
+*<code>save_transition_matrices</code>: 
+*<code>max_run_wallclock</code>: A time in dd:hh:mm:ss or hh:mm:ss specifying the maximum wallclock time of a particular WESTPA run. If running on a batch queuing system, this time should be set to less than the job allocation time to ensure that WESTPA shuts down cleanly.  
+*<code>max_total_iterations</code>: An integer value specifying the number of iterations to run. This parameter is checked against the last completed iteration stored in the HDF5 file, not the number of iterations completed for a specific run. The default value of <code>None</code> only stops upon external termination of the code.
+
+<pre class='prettyprint'>
+---
+west:
+    ...
+    data:
+        west_data_file: REQUIRED
+        aux_compression_threshold: 1048576
+        iter_prec: 8
+        datasets:
+            -name: REQUIRED
+             h5path: 
+             store: True
+             load: False
+             dtype: 
+             scaleoffset: None 
+             compression: None
+             chunks: None
+        data_refs:
+            segment: 
+            basis_state:
+            initial_state:
+</pre>
+
+* <code>west_data_file</code>: The name of the main HDF5 data storage file for the WESTPA simulation.
+* <code>aux_compression_threshold</code>: The threshold in bytes for compressing the auxiliary data in a dataset on an iteration-by-iteration basis.  
+* <code>iter_prec</code>: The length of the iteration index with zero-padding. For the default value, iteration 1 would be specified as iter_00000001.
+
+* <code>datasets</code>:
+
+* <code>data_refs</code>:
+
+* plugins
+* executable
