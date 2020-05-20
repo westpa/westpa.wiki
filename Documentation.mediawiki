@@ -14,7 +14,7 @@
 
 == Overview ==
 
-The '''w_run''' command is used to run weighted ensemble simulations [[https://github.com/westpa/westpa/wiki/Basis-Initial-States|previously prepared]] with '''w_init'''. 
+The '''w_run''' command is used to run weighted ensemble simulations [[previously prepared|https://github.com/westpa/westpa/wiki/Basis-Initial-States]] with '''w_init'''. 
 
 == Setting simulation limits ==
 
