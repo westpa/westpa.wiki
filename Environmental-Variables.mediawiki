@@ -13,3 +13,80 @@ Work manager related environmental variables:
 
 
 WESTPA makes available to any script executed by it (e.g. '''runseg.sh'''), a number of environmental variables that are set dynamically by the executable propagator from the running simulation.
+
+=== Programs executed for an iteration ===
+The following environment variables are passed to programs executed on a per-iteration basis, notably pre-iteration and post-iteration scripts.
+
+{| class="wikitable sortable" style="text-align: left;"
+!Variable
+!Possible values
+!Meaning
+|-
+|WEST_CURRENT_ITER || Integer >=1 || Current iteration number
+|}
+
+=== Programs executed for a segment ===
+The following environment variables are passed to programs executed on a per-segment basis, notably dynamics propagation.
+
+{| class="wikitable sortable" style="text-align: left;"
+!Variable
+!Possible values
+!Meaning
+|-
+|WEST_CURRENT_ITER || Integer >=1 || Current iteration number
+|-
+|WEST_CURRENT_SEG_ID || Integer >=0 || Current segment ID
+|-
+|WEST_CURRENT_SEG_DATA_REF || String || General-purpose reference, based on current segment information, configured in west.cfg. Usually used for storage paths.
+|-
+|WEST_CURRENT_SEG_INITPOINT_TYPE || Enumeration: SEG_INITPOINT_CONTINUES, SEG_INITPOINT_NEWTRAJ || Whether this segment continues a previous trajectory or initiates a new one.
+|-
+|WEST_PARENT_ID || Integer || Segment ID of parent segment. Negative for initial points.
+|-
+|WEST_PARENT_DATA_REF || String || General purpose reference, based on parent segment information, configured in west.cfg. Usually used for storage paths.
+|-
+|WEST_PCOORD_RETURN || Filename || Where progress coordinate data must be stored.
+|-
+|WEST_RAND16 || Integer || 16-bit random integer
+|-
+|WEST_RAND32 || Integer || 32-bit random integer
+|-
+|WEST_RAND64 || Integer || 64-bit random integer
+|-
+|WEST_RAND128 || Integer || 128-bit random integer
+|-
+|WEST_RANDFLOAT || Floating-point || Random number in [0,1).
+|}
+
+Additionally for any additional datasets specified in the configuration file, WESTPA automatically provides <code>WEST_X_RETURN</code>, where <code>X</code> is the uppercase name of the dataset. For example if the configuration file contains the following:
+
+<pre class='prettyprint'>
+data:
+    ...
+    datasets: # dataset storage options
+      - name: energy
+</pre>
+
+WESTPA would make <code>WEST_ENERGY_RETURN</code> available.
+
+=== Programs executed for a single point ===
+Programs used for creating initial states from basis states (<code>gen_istate.sh</code>) or extracting progress coordinates from structures (e.g. <code>get_pcoord.sh</code>) are provided the following environment variables:
+
+{| class="wikitable sortable" style="text-align: left;"
+!Variable
+!Available for
+!Possible values
+!Meaning
+|-
+|WEST_STRUCT_DATA_REF || All single-point calculations || String || General-purpose reference, usually a pathname, associated with the basis/initial state.
+|-
+|WEST_BSTATE_ID || get_pcoord for basis state, gen_istate || Integer >= 0 || Basis state ID
+|-
+|WEST_BSTATE_DATA_REF || get_pcoord for basis state, gen_istate || String || Basis state data reference
+|-
+|WEST_ISTATE_ID || get_pcoord for initial state, gen_istate || Integer >= 0 || Initial state ID
+|-
+|WEST_ISTATE_DATA_REF || get_pcoord for initial state, gen_istate || String || Initial state data reference, usually a pathname.
+|-
+|WEST_PCOORD_RETURN || get_pcoord for basis or initial state || Pathname || Where progress coordinate data is expected to be found after execution.
+|}
