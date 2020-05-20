@@ -70,7 +70,7 @@ rmapper = RecursiveBinMapper(outer_mapper)
 rmapper.add_mapper(inner_mapper, [0.5])
 </pre>
 
-Examples of more complicated nesting schemes can be found in the [https://chong.chem.pitt.edu/redmine/projects/westpa/repository/tools/entry/tests/testbinning.py tests] for the WESTPA binning apparatus.
+Examples of more complicated nesting schemes can be found in the [https://github.com/westpa/west_tools/blob/master/tests/testbinning.py tests] for the WESTPA binning apparatus.
 
 ===FuncBinMapper===
 
