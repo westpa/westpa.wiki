@@ -9,6 +9,19 @@
 * [[Target States]]
 ==Running==
 
+==Command Line Tool Index==
+
+For a general overview of the command line tools, see the [[UserGuide:ToolRefs|command line tool reference]] page.
+
+* [[man:plothist|plothist]]
+* [[man:w_bins|w_bins]]
+* [[man:w_fluxanl|w_fluxanl]]
+* [[man:w_init|w_init]]
+* [[man:w_pcpdist|w_pcpdist]]
+* [[man:w_run|w_run]]
+* [[man:w_trace|w_trace]]
+* [[man:w_truncate|w_truncate]]
+
 ==WEST Tools==
 * [[w_pdist]]
 * [[West MultiTool (Beta)]]
@@ -23,17 +36,4 @@
 ==HDF5 File Organization==
 
 ==File Index==
-
-==Command Line Tool Index==
-
-For a general overview of the command line tools, see the [[UserGuide:ToolRefs|command line tool reference]] page.
-
-* [[man:plothist|plothist]]
-* [[man:w_bins|w_bins]]
-* [[man:w_fluxanl|w_fluxanl]]
-* [[man:w_init|w_init]]
-* [[man:w_pcpdist|w_pcpdist]]
-* [[man:w_run|w_run]]
-* [[man:w_trace|w_trace]]
-* [[man:w_truncate|w_truncate]]
 
