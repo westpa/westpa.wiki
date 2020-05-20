@@ -126,7 +126,7 @@ Command function can be user defined and modified.  The particular parameters of
 
 This page focuses on outlining the general functionality of the command line tools and providing an overview of command line arguments that are shared by multiple tools.  See the Index of Command-Line Tools for a more comprehensive overview of each tool.
 
-All tools are located in the <tt>$WEST_ROOT/bin</tt> directory, where the shell variable <tt>'''WEST_ROOT'''</tt> points to the path where the WESTPA package is located on your machine.
+All tools are located in the <tt>$WEST_ROOT/bin</tt> directory, where the shell variable '''<tt>WEST_ROOT</tt>''' points to the path where the WESTPA package is located on your machine.
 
 You may wish to set this variable automatically by adding the following to your ~/.bashrc or ~/.profile file:
 
@@ -174,13 +174,20 @@ With the exception of the plotting tool <tt>plothist</tt>, all analysis tools re
 
 The following arguments are shared by all command line tools:
 
-;<code>'''-r ''config file'', --rcfile ''config file''''' </code>
+ -r config file, --rcfile config file
+
 : Use ''config file'' as the configuration file ('''Default:''' File named '''west.cfg''')
-;<code>'''--quiet, --verbose, --debug''' </code>
-: Specify command tool output verbosity ('''Default:''' 'quiet' mode)
-;<code>'''--version''' </code>
+
+ --quiet, --verbose, --debug
+
+: Specify command tool output verbosity ('''Default:''' quiet mode)
+
+ --version
+
 : Print WESTPA version number and exit
-;<code>'''-h, --help''' </code>
+
+ -h, --help
+
 : Output the help information for this command line tool and exit
 
 
