@@ -201,7 +201,7 @@ You can override this to use a specified ''file'' by either:
 
 * Setting the environmental variable '''<tt>WESTRC</tt>''' equal to ''file'':
  export WESTRC="file"
-* Including the command line argument '<code>-r file</code>'
+* Including the command line argument <code>-r file</code>
 
 == Work Manager Options ==
 
@@ -218,8 +218,8 @@ The following command-line tools make use of work managers:
 
 The following are general options used for specifying the type of work manager and number of cores:
 
-;<code>'''--wm-work-manager ''work_manager''''' </code>
-: Specify which type of work manager to use, where the possible choices for <tt>''work_manager''</tt> are: {<tt>'processes'</tt>, <tt>'serial'</tt>, <tt>'threads'</tt>, <tt>'mpi'</tt>, or <tt>'zmq'</tt>}.  See the [[WWMGR_overview|wwmgr overview page]] for more information on the different types of work managers ('''Default:''' <tt>'processes'</tt>)
+  --wm-work-manager work_manager
+: Specify which type of work manager to use, where the possible choices for <tt>work_manager</tt> are: {<tt>processes</tt>, <tt>serial</tt>, <tt>threads</tt>, <tt>mpi</tt>, or <tt>zmq</tt>}.  See the [[WWMGR_overview|wwmgr overview page]] for more information on the different types of work managers ('''Default:''' <tt>'processes'</tt>)
 ;<code>'''--wm-n-workers ''n_workers''''' </code>
 : Specify the number of cores to use as <tt>''n_workers''</tt>, if the work manager you selected supports this option (work managers that do not will ignore this option).  If using an <tt>'mpi'</tt> or <tt>'zmq'</tt> work manager, specify <tt>'--wm-n-workers=0'</tt> for a dedicated server ('''Default:''' Number of cores available on machine)
 
