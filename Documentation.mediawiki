@@ -133,7 +133,7 @@ You may wish to set this variable automatically by adding the following to your 
 
 where the path to the westpa suite is modified accordingly.
 
-==== Tools for setting up and running a simulation ====
+=== Tools for setting up and running a simulation ===
 
 Use the following commands to initialize, configure, and run a weighted ensemble simulation.  Command line arguments or environmental variables can be set to specify the work managers for running the simulation, where configuration data is read from, and the ''HDF5'' file in which results are stored.  
 
@@ -149,7 +149,7 @@ Use the following commands to initialize, configure, and run a weighted ensemble
 | [[man:w_truncate|<tt>w_truncate</tt>]]      || Truncates the weighted ensemble simulation from a given iteration. 
 |}
 
-==== Tools for analyzing simulation results ====
+=== Tools for analyzing simulation results ===
 
 The following command line tools are provided for analysis after running a weighted ensemble simulation (and collecting the results in an HDF5 file).
 
