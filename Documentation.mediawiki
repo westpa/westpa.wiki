@@ -251,6 +251,7 @@ For a more complete overview of all the files necessary for setting up a simulat
 
 =Index of command-line tools=
 For a general overview of the command line tools, see the [[UserGuide:ToolRefs|command line tool reference]] page.
+* [[man:w_assign|w_assign]]
 * [[man:plothist|plothist]]
 * [[man:w_bins|w_bins]]
 * [[man:w_fluxanl|w_fluxanl]]
