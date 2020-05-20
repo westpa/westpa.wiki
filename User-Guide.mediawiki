@@ -197,9 +197,9 @@ A ''configuration file'', which should be stored in your simulation root directo
 
 If not specified, the '''default configuration file''' is assumed to be named '''west.cfg'''.
 
-You can override this to use configuration file ''file'' by either:
+You can override this to use a specified ''file'' by either:
 
-* Setting the environmental variable <tt>'''WESTRC'''</tt> equal to ''file'':
+* Setting the environmental variable '''<tt>WESTRC</tt>''' equal to ''file'':
  export WESTRC="''file''"
 * Including the command line argument '<code>-r ''file''</code>'
 
