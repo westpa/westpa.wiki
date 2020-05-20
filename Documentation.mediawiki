@@ -166,7 +166,7 @@ With the exception of the plotting tool <tt>plothist</tt>, all analysis tools re
 |-
 | [[man:w_pdist|<tt>w_pdist</tt>]] || Construct a probability distribution of results (e.g. progress coordinate membership) for subsequent plotting with <tt>plothist</tt>.
 |-
-| [[man:plothist|<tt>plothist</tt>]]   || Tool to plot output from other analysis tools (e.g. <tt>w_pcpdist</tt>).
+| [[man:plothist|<tt>plothist</tt>]]   || Tool to plot output from other analysis tools (e.g. <tt>w_pdist</tt>).
 |}
 
 == General Command Line Options ==
