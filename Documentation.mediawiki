@@ -39,16 +39,11 @@ ESTPA has a extensible plugin architecture that allows the user to manipulate th
 
 
 === Plugins packaged with WESTPA ===
-
-==== WEED/WESS ====
-* Available config options
-
-==== String Method ====
-* Available config options
+* WEED/WESS
+* String Method 
 
 === Writing custom plugins ===
-
-* Getting config parameters from yaml file
+* Getting config parameters from YAML file
 * Available callback hooks
 * Registering callbacks
 
