@@ -31,8 +31,8 @@ By default, information about simulation progress is stored in '''west-JOBID.log
 =Analyzing a WESTPA Simulation=
 == Gauging simulation progress and convergence ==
 
-=== Progress coordinate distribution (w_pcpdist) ===
-w_pcpdist and plothist
+=== Progress coordinate distribution (w_pdist) ===
+w_pdist and plothist
 
 === Kinetics for source/sink simulations ===
 w_fluxanl 
