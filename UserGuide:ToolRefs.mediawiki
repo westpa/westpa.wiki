@@ -6,7 +6,7 @@ Command function can be user defined and modified.  The particular parameters of
 # User defined environmental variables
 # Package defaults
 
-This page focuses on outlining the general functionality of the command line tools and providing an overview of command line arguments that are shared by multiple tools.  See the [[Command Line Tool Index|index of command-line tools]] for a more comprehensive overview of each tool.
+This page focuses on outlining the general functionality of the command line tools and providing an overview of command line arguments that are shared by multiple tools.  See the [[Command Line Tool Index|https://github.com/westpa/westpa/wiki/Documentation]] for a more comprehensive overview of each tool.
 
 
 == Overview ==
