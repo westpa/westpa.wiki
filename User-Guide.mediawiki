@@ -283,8 +283,6 @@ WESTPA has an extensible plugin architecture that allows the user to manipulate 
 * Available callback hooks
 * Registering callbacks
 
-=WESTPA Modules=
-
 =HDF5 File Organization=
 WESTPA stores all of its simulation data in the cross-platform, self-describing [http://www.hdfgroup.org/HDF5 HDF5] file format. This file format can be read and written by a variety of languages and toolkits, including C/C++, Fortran, Python, Java, and [http://www.mathworks.com/help/matlab/ref/hdf5read.html Matlab] so that analysis of weighted ensemble simulations is not tied to using the WESTPA framework. HDF5 files are organized like a filesystem, where arbitrarily-nested groups (i.e. directories) are used to organize datasets (i.e. files). The excellent [http://www.hdfgroup.org/hdf-java-html/hdfview/ HDFView] program may be used to explore WEST data files.
 
@@ -415,4 +413,5 @@ Bin topologies used during a WE simulation are stored as a unique hash identifie
 
 =File Index=
 =For Developers=
+==WESTPA Modules API==
 
