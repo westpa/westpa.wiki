@@ -123,7 +123,7 @@ Command function can be user defined and modified.  The particular parameters of
 # User defined environmental variables
 # Package defaults
 
-This page focuses on outlining the general functionality of the command line tools and providing an overview of command line arguments that are shared by multiple tools.  See the [[Command Line Tool Index|index of command-line tools]] for a more comprehensive overview of each tool.
+This page focuses on outlining the general functionality of the command line tools and providing an overview of command line arguments that are shared by multiple tools.  See the Index of Command-Line Tools for a more comprehensive overview of each tool.
 
 All tools are located in the <tt>$WEST_ROOT/bin</tt> directory, where the shell variable <tt>'''WEST_ROOT'''</tt> points to the path where the WESTPA package is located on your machine.
 
@@ -247,7 +247,7 @@ The ZeroMQ work manager offers a number of additional options (all of which are 
 
 == Initializing/Running Simulations ==
 
-For a more complete overview of all the files necessary for setting up a simulation, see the documentation under Running Simulations. 
+For a more complete overview of all the files necessary for setting up a simulation, see the documentation under Running a WESTPA Simulation. 
 
 =Index of command-line tools=
 For a general overview of the command line tools, see the [[UserGuide:ToolRefs|command line tool reference]] page.
