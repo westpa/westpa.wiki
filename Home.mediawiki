@@ -6,7 +6,7 @@ This is a repository for community development of the weighted ensemble path sam
 
 * [[Getting Started]]
 
-* [[WESTPA Tutorials]] 
+* [[Tutorials]] 
 
 * [[User Guide]] 
 
