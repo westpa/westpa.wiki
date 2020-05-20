@@ -201,8 +201,6 @@ Note: See [[WWMGR_overview|wwmgr overview]] for a more detailed explanation of t
 
 Work managers a used by a number of command-line tools to process more complex tasks, especially in setting up and running simulations (i.e. <tt>w_init</tt> and <tt>w_run</tt>) - in general, work managers are involved in tasks that require multiprocessing and/or tasks distributed over multiple nodes in a cluster.
 
-==== Overview ====
-
 The following command-line tools make use of work managers:
 
 * [[man:w_init|<tt>w_init</tt>]]
@@ -249,9 +247,9 @@ The ZeroMQ work manager offers a number of additional options (all of which are 
 
 === Initializing/Running Simulations ===
 
-For a more complete overview of all the files necessary for setting up a simulation, see the documentation on [[Running|https://github.com/westpa/westpa/wiki/Documentation]]
+For a more complete overview of all the files necessary for setting up a simulation, see the documentation under Running Simulations. 
 
-===Index of command-line tools===
+==Index of command-line tools==
 For a general overview of the command line tools, see the [[UserGuide:ToolRefs|command line tool reference]] page.
 * [[man:plothist|plothist]]
 * [[man:w_bins|w_bins]]
