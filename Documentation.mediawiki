@@ -247,11 +247,11 @@ The ZeroMQ work manager offers a number of additional options (all of which are 
 ;<code>'''--wm-zmq-client-comm-mode ''mode''''' </code>
 : Use the communication mode, <tt>''mode''</tt>, (options: {<tt>'ipc'</tt> for Unix sockets, or <tt>'tcp'</tt> for TCP/IP sockets}) to communicate with worker processes ('''Default:''' <tt>''ipc''</tt>)
 
-== Initializing/Running Simulations ==
+=== Initializing/Running Simulations ===
 
 For a more complete overview of all the files necessary for setting up a simulation, see the documentation on [[Running|https://github.com/westpa/westpa/wiki/Documentation]]
 
-==Index of command-line tools==
+===Index of command-line tools===
 For a general overview of the command line tools, see the [[UserGuide:ToolRefs|command line tool reference]] page.
 * [[man:plothist|plothist]]
 * [[man:w_bins|w_bins]]
