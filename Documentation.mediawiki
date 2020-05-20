@@ -10,34 +10,34 @@
 * [[Propagators]]
 * [[Configuration File]]
 * [[Environmental Variables]]
-==Running==
+=Running=
 The '''w_run''' command is used to run weighted ensemble simulations [[previously prepared|https://github.com/westpa/westpa/wiki/Basis-Initial-States]] with '''w_init'''. 
 
-=== Setting simulation limits ===
+== Setting simulation limits ==
 
-=== Running on a single node ===
+== Running on a single node ==
 
-=== Running on multiple nodes with MPI ===
+== Running on multiple nodes with MPI ==
 
-=== Running on multiple nodes with ZeroMQ ===
+== Running on multiple nodes with ZeroMQ ==
 
-=== Managing data ===
+== Managing data ==
 
-=== Recovering from errors ===
+== Recovering from errors ==
 By default, information about simulation progress is stored in '''west-JOBID.log''' (where JOBID refers to the job ID given by the submission engine); any errors will be logged here.
 *The error "could not read pcoord from 'tempfile': progress coordinate has incorrect shape" may come about from multiple causes; it is possible that the progress coordinate length is incorrectly specified in system.py ('''self.pcoord_len'''), or that GROMACS (or whatever simulation package you are using) had an error during the simulation.  
 **The first case will be obvious by what comes after the message: (XX, YY) (where XX is non-zero), expected (ZZ, GG) (whatever is in system.py).  This can be corrected by adjusting system.py.
 **In the second case, the progress coordinate length is 0; this indicates that no progress coordinate data exists (null string), which implies that the simulation software did not complete successfully.  By default, the simulation package (GROMACS or otherwise) terminal output is stored in a log file inside of seg_logs.  Any error that occurred during the actual simulation will be logged here, and can be corrected as needed.
-==Analysis==
-=== Gauging simulation progress and convergence ===
+=Analysis=
+== Gauging simulation progress and convergence ==
 
-==== Progress coordinate distribution (w_pcpdist) ====
+=== Progress coordinate distribution (w_pcpdist) ===
 w_pcpdist and plothist
 
-==== Kinetics for source/sink simulations ====
+=== Kinetics for source/sink simulations ===
 w_fluxanl 
 
-==== Kinetics for arbitrary state definitions  ====
+=== Kinetics for arbitrary state definitions  ===
 
 In order to calculate rate constants, it is necessary to run three different tools:
 
@@ -112,9 +112,9 @@ where ITER is the beginning of the unchanging region.  This will then output inf
 
 Divide by tau to calculate your rate constant.
 
-=== Accessing data from custom analysis scripts ===
+== Accessing data from custom analysis scripts ==
 
-==WESTPA Tools==
+=WESTPA Tools=
 The command line tools included with the WESTPA software package are broadly separable into two categories:  '''Tools for initializing a simulation''' and '''tools for analyzing results'''.
 
 Command function can be user defined and modified.  The particular parameters of different command line tools are specified, in order of precedence, by:
@@ -133,7 +133,7 @@ You may wish to set this variable automatically by adding the following to your 
 
 where the path to the westpa suite is modified accordingly.
 
-=== Tools for setting up and running a simulation ===
+== Tools for setting up and running a simulation ==
 
 Use the following commands to initialize, configure, and run a weighted ensemble simulation.  Command line arguments or environmental variables can be set to specify the work managers for running the simulation, where configuration data is read from, and the ''HDF5'' file in which results are stored.  
 
@@ -149,7 +149,7 @@ Use the following commands to initialize, configure, and run a weighted ensemble
 | [[man:w_truncate|<tt>w_truncate</tt>]]      || Truncates the weighted ensemble simulation from a given iteration. 
 |}
 
-=== Tools for analyzing simulation results ===
+== Tools for analyzing simulation results ==
 
 The following command line tools are provided for analysis after running a weighted ensemble simulation (and collecting the results in an HDF5 file).
 
@@ -169,7 +169,7 @@ With the exception of the plotting tool <tt>plothist</tt>, all analysis tools re
 | [[man:plothist|<tt>plothist</tt>]]   || Tool to plot output from other analysis tools (e.g. <tt>w_pcpdist</tt>).
 |}
 
-=== General Command Line Options ===
+== General Command Line Options ==
 
 The following arguments are shared by all command line tools:
 
@@ -183,7 +183,7 @@ The following arguments are shared by all command line tools:
 : Output the help information for this command line tool and exit
 
 
-==== A note on specifying a configuration file ====
+=== A note on specifying a configuration file ===
 
 A ''configuration file'', which should be stored in your simulation root directory, is read by all command line tools. The ''configuration file'' specifies parameters for general simulation setup, as well as the ''hdf5'' file name where simulation data is stored and read by analysis tools.
 
@@ -195,7 +195,7 @@ You can override this to use configuration file ''file'' by either:
  export WESTRC="''file''"
 * Including the command line argument '<code>-r ''file''</code>'
 
-=== Work Manager Options ===
+== Work Manager Options ==
 
 Note: See [[WWMGR_overview|wwmgr overview]] for a more detailed explanation of the work manager framework.
 
@@ -206,7 +206,7 @@ The following command-line tools make use of work managers:
 * [[man:w_init|<tt>w_init</tt>]]
 * [[man:w_run|<tt>w_run</tt>]]
 
-==== General work manager options ====
+=== General work manager options ===
 
 The following are general options used for specifying the type of work manager and number of cores:
 
@@ -217,7 +217,7 @@ The following are general options used for specifying the type of work manager a
 
 The <tt>'mpi'</tt> work manager is generally sufficient for most tasks that make use of multiple nodes on a cluster.  The <tt>'zmq'</tt> work manager is preferable if the <tt>mpi</tt> work manager does not work properly on your cluster or if you prefer to have more explicit control over the distribution of communication tasks on your cluster.  
 
-==== ZeroMQ ('zmq') work manager ====
+=== ZeroMQ ('zmq') work manager ===
 
 The ZeroMQ work manager offers a number of additional options (all of which are optional and have default values).  All of these options focus on whether the zmq work manager is set up as a server (i.e. task distributor/ventilator) or client (task processor)
 
@@ -245,11 +245,11 @@ The ZeroMQ work manager offers a number of additional options (all of which are 
 ;<code>'''--wm-zmq-client-comm-mode ''mode''''' </code>
 : Use the communication mode, <tt>''mode''</tt>, (options: {<tt>'ipc'</tt> for Unix sockets, or <tt>'tcp'</tt> for TCP/IP sockets}) to communicate with worker processes ('''Default:''' <tt>''ipc''</tt>)
 
-=== Initializing/Running Simulations ===
+== Initializing/Running Simulations ==
 
 For a more complete overview of all the files necessary for setting up a simulation, see the documentation under Running Simulations. 
 
-==Index of command-line tools==
+=Index of command-line tools=
 For a general overview of the command line tools, see the [[UserGuide:ToolRefs|command line tool reference]] page.
 * [[man:plothist|plothist]]
 * [[man:w_bins|w_bins]]
@@ -262,9 +262,9 @@ For a general overview of the command line tools, see the [[UserGuide:ToolRefs|c
 * [[w_pdist]]
 * [[West MultiTool (Beta)]]
 
-==WESTPA Work Manager==
+=WESTPA Work Manager=
 
-==WESTPA Extensions (Plugins)==
+=WESTPA Extensions (Plugins)=
 
 WESTPA has an extensible plugin architecture that allows the user to manipulate the simulation at specified points during an iteration.
 
@@ -272,23 +272,23 @@ WESTPA has an extensible plugin architecture that allows the user to manipulate 
 * Plugin execution order/priority
 
 
-=== Plugins packaged with WESTPA ===
+== Plugins packaged with WESTPA ==
 * WEED/WESS
 * String Method 
 
-=== Writing custom plugins ===
+== Writing custom plugins ==
 * Getting config parameters from YAML file
 * Available callback hooks
 * Registering callbacks
 
-==WESTPA Modules==
+=WESTPA Modules=
 
-==HDF5 File Organization==
+=HDF5 File Organization=
 WESTPA stores all of its simulation data in the cross-platform, self-describing [http://www.hdfgroup.org/HDF5 HDF5] file format. This file format can be read and written by a variety of languages and toolkits, including C/C++, Fortran, Python, Java, and [http://www.mathworks.com/help/matlab/ref/hdf5read.html Matlab] so that analysis of weighted ensemble simulations is not tied to using the WESTPA framework. HDF5 files are organized like a filesystem, where arbitrarily-nested groups (i.e. directories) are used to organize datasets (i.e. files). The excellent [http://www.hdfgroup.org/hdf-java-html/hdfview/ HDFView] program may be used to explore WEST data files.
 
 The canonical file format reference for a given version of the WEST code is described in [https://chong.chem.pitt.edu/redmine/projects/westpa/repository/entry/src/west/data_manager.py src/west/data_manager.py].
 
-=== Overall structure ===
+== Overall structure ==
 
 [[#The root group (/)|/ (root group)]]
 :[[#ibstates/]]
@@ -318,7 +318,7 @@ The canonical file format reference for a given version of the WEST code is desc
 ::[[...]]
 :[[#The iteration summary table (/summary)|summary]]
 
-=== The root group (/) ===
+== The root group (/) ==
 The root of the WEST HDF5 file contains the following entries (where a trailing "/" denotes a group):
 
 {| class="wikitable sortable"
@@ -335,7 +335,7 @@ The root of the WEST HDF5 file contains the following entries (where a trailing 
 | summary || Dataset (1-dimensional, compound) || Summary data by iteration.
 |}
 
-==== The iteration summary table (/summary) ====
+=== The iteration summary table (/summary) ===
 
 {| class="wikitable"
 ! Field !! Description
@@ -359,7 +359,7 @@ The root of the WEST HDF5 file contains the following entries (where a trailing 
 | binhash || a hex string identifying the binning used in this iteration
 |}
 
-=== Per iteration data (/iterations/iter_XXXXXXXX) ===
+== Per iteration data (/iterations/iter_XXXXXXXX) ==
 Data for each iteration is stored in its own group, named according to the iteration number and zero-padded out to 8 digits, as in <tt>/iterations/iter_00000001</tt> for iteration 1. This is done solely for convenience in dealing with the data in external utilities that sort output by group name lexicographically. The field width is in fact configurable via the <tt>iter_prec</tt> configuration entry under <tt>data</tt> section of the WESTPA configuration file.
 
 The HDF5 group for each iteration contains the following elements:
@@ -381,7 +381,7 @@ The HDF5 group for each iteration contains the following elements:
 |}
 
 
-==== The segment summary table (/iterations/iter_XXXXXXXX/seg_index) ====
+=== The segment summary table (/iterations/iter_XXXXXXXX/seg_index) ===
 
 {| class="wikitable"
 ! Field !! Description
@@ -403,7 +403,7 @@ The HDF5 group for each iteration contains the following elements:
 | status ||
 |}
 
-=== Bin Topologies group (/bin_topologies)===
+== Bin Topologies group (/bin_topologies)==
 
 Bin topologies used during a WE simulation are stored as a unique hash identifier and a serialized <code>BinMapper</code> object in [http://docs.python.org/2/library/pickle.html python pickle] format. This group contains two datasets:
 
@@ -411,5 +411,5 @@ Bin topologies used during a WE simulation are stored as a unique hash identifie
 *<code>pickle</code>: The pickled <code>BinMapper</code> objects for each unique mapper stored in a (num unique mappers, max pickled size) array
 
 
-==File Index==
+=File Index=
 
