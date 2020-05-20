@@ -200,8 +200,8 @@ If not specified, the '''default configuration file''' is assumed to be named ''
 You can override this to use a specified ''file'' by either:
 
 * Setting the environmental variable '''<tt>WESTRC</tt>''' equal to ''file'':
- export WESTRC="''file''"
-* Including the command line argument '<code>-r ''file''</code>'
+ export WESTRC="file"
+* Including the command line argument '<code>-r file</code>'
 
 == Work Manager Options ==
 
