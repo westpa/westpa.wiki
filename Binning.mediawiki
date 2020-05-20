@@ -26,32 +26,51 @@ A two-dimensional system might look like:
 
 where the first tuple in the list defines the boundaries along the first progress coordinate, and the second tuple defines the boundaries along the second. Of course a list of arbitrary dimensions can be defined to create an N-dimensional grid discretizing the progress coordinate space.
 
+==PiecewiseBinMapper==
+
 ===RecursiveBinMapper===
 
 The <code>RecursiveBinMapper</code> is used for assembling more complex bin spaces from simpler components and nesting one set of bins within another. It is initialized as:
 
-  self.bin_mapper = RecursiveBinMapper(base_mapper, start_index=0)
+<pre class='prettyprint'>
+self.bin_mapper = RecursiveBinMapper(base_mapper, start_index=0)
+</pre>
 
-The <code>base_mapper</code> is an instance of one of the other bin mappers, and <code>start_index</code> is an (optional) offset for indexing the bins. Starting with the <code>base_mapper</code>, additional bins can be nested into it using the <code>add_mapper(mapper, replaces_bin_at)</code>. This method will replace the bin containing the coordinate tuple <code>replaces_bin_at</code> with the mapper specified by mapper.
+The <code>base_mapper</code> is an instance of one of the other bin mappers, and <code>start_index</code> is an (optional) offset for indexing the bins. Starting with the <code>base_mapper</code>, additional bins can be nested into it using the <code>add_mapper(mapper, replaces_bin_at)</code>. This method will replace the bin containing the coordinate tuple <code>replaces_bin_at</code> with the mapper specified by <code>mapper</code>.
 
-As a simple example consider a bin space in which the <code>base_mapper</code> assigns a segment with progress coordinate with values <1 into one bin and >= 1 into another. Within the former bin, we will nest a second mapper which partitions progress coordinate space into one bin for progress coordinate values <0.5 and another for progress coordinates with values >=0.5. Corresponding code would look like the following:
-  
-  def fn1(coords, mask, output):
-      test = coords[:,0] < 1
-      output[mask & test] = 0
-      output[mask & ~test] = 1
-  
-  def fn2(coords, mask, output):
-      test = coords[:,0] < 0.5
-      output[mask & test] = 0
-      output[mask & ~test] = 1
-  
-  outer_mapper = FuncBinMapper(fn1,2)
-  inner_mapper = FuncBinMapper(fn2,2)
-  rmapper = RecursiveBinMapper(outer_mapper)
-  rmapper.add_mapper(inner_mapper, [0.5])
+As a simple example consider a bin space in which the <code>base_mapper</code> assigns a segment with progress coordinate with values <1 into one bin and >= 1 into another. Within the former bin, we will nest a second mapper which partitions progress coordinate space into one bin for progress coordinate values <0.5 and another for progress coordinates with values >=0.5. The bin space would look like the following with corresponding code:   
 
-Examples of more complicated nesting schemes can be found in the tests for the WESTPA binning apparatus.
+<pre class='prettyprint'>
+'''         
+             0                            1                      2
+             +----------------------------+----------------------+
+             |            0.5             |                      |
+             | +-----------+------------+ |                      |
+             | |           |            | |                      |
+             | |     1     |     2      | |          0           |
+             | |           |            | |                      |
+             | |           |            | |                      |
+             | +-----------+------------+ |                      |	
+             +---------------------------------------------------+    	
+'''
+
+def fn1(coords, mask, output):
+    test = coords[:,0] < 1
+    output[mask & test] = 0
+    output[mask & ~test] = 1
+  
+def fn2(coords, mask, output):
+    test = coords[:,0] < 0.5
+    output[mask & test] = 0
+    output[mask & ~test] = 1
+
+outer_mapper = FuncBinMapper(fn1,2)
+inner_mapper = FuncBinMapper(fn2,2)
+rmapper = RecursiveBinMapper(outer_mapper)
+rmapper.add_mapper(inner_mapper, [0.5])
+</pre>
+
+Examples of more complicated nesting schemes can be found in the [https://chong.chem.pitt.edu/redmine/projects/westpa/repository/tools/entry/tests/testbinning.py tests] for the WESTPA binning apparatus.
 
 ===FuncBinMapper===
 
