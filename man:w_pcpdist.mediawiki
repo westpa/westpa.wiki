@@ -1,0 +1,56 @@
+By Nick Rego
+
+<tt>w_pcpdist</tt> constructs and calculates the progress coordinate probability distribution's evolution over a user-specified number of simulation iterations. <tt>w_pcpdist</tt> supports progress coordinates with dimensionality &ge; 1.
+
+The resulting distribution can be viewed with the [[man:plothist|<tt>plothist</tt>]] tool.
+
+== Overview ==
+
+Usage:
+ $WEST_ROOT/bin/w_pcpdist [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
+                          [-W WEST_H5FILE] [-o OUTPUT]
+                          [--first-iter N_ITER] [--last-iter N_ITER]
+                          [-b BINEXPR] 
+
+Note:  All command-line arguments are optional for <tt>w_pcpdist</tt>.  The default values for this tool may be sufficient for some users.
+
+== Command-Line Options ==
+
+See the [[UserGuide:ToolRefs|general command-line tool reference]] for more information on the general options.
+
+=== Input/output options ===
+
+These arguments allow the user to specify where to read input simulation result data and where to output calculated progress coordinate probability distribution data.
+
+Both input and output files are ''hdf5'' format.
+
+;<code>'''-W, --west-data ''file''''' </code>
+: Read simulation result data from file ''file''.  ('''Default:''' The ''hdf5'' file specified in the configuration file)
+
+;<code>'''-o, --output ''file''''' </code>
+: Store this tool's output in ''file''.  ('''Default:''' The ''hdf5'' file '''pcpdist.h5''')
+
+=== Iteration range options ===
+
+Specify the range of iterations over which to construct the progress coordinate probability distribution.
+
+;<code>'''--first-iter ''n_iter''''' </code>
+: Construct probability distribution starting with iteration ''n_iter'' ('''Default:''' 1)
+
+;<code>'''--last-iter ''n_iter''''' </code>
+: Construct probability distribution's time evolution up to (and including) iteration ''n_iter'' ('''Default:''' Last completed iteration)
+
+=== Probability distribution binning options ===
+
+Specify the number of bins to use when constructing the progress coordinate probability distribution.  If using a multidimensional progress coordinate, different binning schemes can be used for the probability distribution for each progress coordinate.
+
+;<code>'''-b, --bins ''binexpr''''' </code>
+: ''binexpr'' specifies the number and formatting of the bins. Its format can be as follows:
+:: 1. an integer, in which case all distributions have that many equal sized bins
+:: 2. a python-style list of integers, of length corresponding to the number of dimensions of the progress coordinate, in which case each progress coordinate's probability distribution has the corresponding number of bins
+:: 3. a python-style list of lists of scalars, where the list at each index corresponds to each dimension of the progress coordinate and specifies specific bin boundaries for that progress coordinate's probability distribution.
+:('''Default:''' 100 bins for all progress coordinates)
+
+== Examples ==
+
+(TODO: outline a few example use cases for <tt>w_pcpdist</tt> here.)
