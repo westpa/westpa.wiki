@@ -1,8 +1,8 @@
-The w_multi_west tool gives users a way to combine multiple simulations into one, giving the opportunity for better variation analysis between runs.  It essentially creates a new west.h5 file and dumps all of the contents of the individual west.h5 files into it, as if it were all run as one conglomerate simulation.
+Created by AJ Pratt
 
-Instructions for use are detailed below, provided by AJ Pratt.
+The w_multi_west tool is a new tool that combines multiple WESTPA simulations into a single aggregate simulation and calculates uncertainties in the observable of interest based on the aggregate simulation. In particular, the tool creates a new west.h5 file with all of the contents of the west.h5 files of the individual simulations.
 
-"The branch you need is new_multitool.  To get it, do the following.
+To obtain this tool, which is in "beta" development", please do the following.
 
   git clone https://github.com/westpa/westpa.git westpa-multitool
   cd westpa-multitool
@@ -10,14 +10,14 @@ Instructions for use are detailed below, provided by AJ Pratt.
   ./setup.sh
   source westpa.sh
 
-"Let's assume you have five simulations, and your directory is set up such that you have five directories named numerically with leading zeroes, and in each one there is a <code>west.h5</code>.  If you ran <code>ls</code>, you'd see:
+Example: If you have five simulations, and your directory is set up such that you have five directories are named numerically with leading zeroes, and each directory contains a <code>west.h5</code> file. If you run <code>ls</code>, you will see the following output:
 
   01 02 03 04 05 
 
-"To run the tool, do the following:
+To run the w_multi_west tool, do the following:
 
   west $WEST_ROOT_DIR/lib/west_tools/w_multi_west.py -m . -n 5
 
-Where <code>$WEST_ROOT_DIR</code> is the path to the multi-tool branch of WESTPA.
+where <code>$WEST_ROOT_DIR</code> is the path to the multi-tool branch of WESTPA.
 
-That will output a file called multi.h5.  You can rename it to west.h5."
+The output file is called multi.h5.  You can rename it to west.h5.
