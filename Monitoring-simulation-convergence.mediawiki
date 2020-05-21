@@ -1,12 +1,10 @@
-== Gauging simulation progress and convergence ==
-
-=== Progress coordinate distribution (w_pdist) ===
+== Progress coordinate distribution (w_pdist) ==
 w_pdist and plothist
 
-=== Kinetics for source/sink simulations ===
+== Kinetics for source/sink simulations ==
 w_fluxanl 
 
-=== Kinetics for arbitrary state definitions  ===
+== Kinetics for arbitrary state definitions  ==
 
 In order to calculate rate constants, it is necessary to run three different tools:
 
@@ -81,5 +79,4 @@ where ITER is the beginning of the unchanging region.  This will then output inf
 
 Divide by tau to calculate your rate constant.
 
-== Accessing data from custom analysis scripts ==
 
