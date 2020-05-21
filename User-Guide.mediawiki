@@ -288,7 +288,7 @@ WESTPA has an extensible plugin architecture that allows the user to manipulate 
 
 Also available is a [[WExplore plugin|https://github.com/ADicksonLab/WESTPA-WExplore.git]] for WESTPA.
 
-The following are instructions for working with the WESTPA plugins:
+== Instructions for working with WESTPA plugins ==
 * Activating plugins in the config file
 * Plugin execution order/priority
 
