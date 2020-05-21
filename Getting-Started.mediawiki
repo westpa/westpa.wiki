@@ -25,7 +25,6 @@ This will set up the required WESTPA environment variables, such as WEST_ROOT, W
 Below is a collection of pages that should help you set up a simulation and troubleshoot any issues you may face while doing so.
 
 ==Set Up==
-* [[Installing WESTPA Py3]]
 * [[WESTPA Intro Powerpoint|https://pitt.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]]
 * [[Best Practices for WESTPA Simulations]]
 * [[Guide to Choosing WE Parameters]]
