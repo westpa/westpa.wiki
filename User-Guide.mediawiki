@@ -6,8 +6,8 @@
 ===[[HDF5 File Organization of Simulation Data]]===
 ==[[Best Practices for WESTPA Simulations]]==
 =Setting Up a WESTPA Simulation=
-==[[Defining and Calculating Progress Coordinates]]==
-===[[Binning]]===
+==[[Progress Coordinates]]==
+==[[Binning]]==
 ==[[Basis/Initial States]]==
 ==[[Target States]]==
 ==[[Propagators]]==
