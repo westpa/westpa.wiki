@@ -28,6 +28,8 @@ The '''w_run''' command is used to run weighted ensemble simulations [[previousl
 
 =Analyzing a WESTPA Simulation=
 ==[[Monitoring simulation convergence]]==
+==[[Accessing data from custom analysis scripts]]==
+
 =[[WESTPA Tools]]=
 
 ==INDEX OF COMMAND-LINE TOOLS==
