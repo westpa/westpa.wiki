@@ -285,7 +285,7 @@ WESTPA has an extensible plugin architecture that allows the user to manipulate 
 ==Plugins packaged with WESTPA== 
 All plugins packaged with WESTPA can be found [[here|https://github.com/westpa/westpa/tree/master/src/westext]]. Specifically, these plugins are the following:
 * [[Adaptive Voronoi binning scheme|https://github.com/westpa/westpa/tree/master/src/westext/adaptvoronoi]]
-* [[WE-based string method|https://github.com/westpa/westpa/tree/master/src/westext/stringmethod]]
+* [[WE-based string method|https://github.com/westpa/westpa/tree/master/src/westext/stringmethod]]. Examples for using this plug-in are provided [[here|https://stringmethodexamples.readthedocs.io/en/latest/]].
 * [[Reweighting for steady-state WE simulations|https://github.com/westpa/westpa/tree/master/src/westext/wess]]
 * [[Reweighting for equilibrium WE simulations|https://github.com/westpa/westpa/tree/master/src/westext/weed]]
 
