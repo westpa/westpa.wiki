@@ -27,8 +27,8 @@ To help you get started quickly, we have provided a [[Quickstart Guide]]. Below 
 ==Set Up==
 * [[Introduction to the weighted ensemble strategy|https://westpa.github.io/westpa/overview.html]]
 * [[Introduction to WESTPA|https://pitt.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]]
-* [[Best Practices for WESTPA Simulations]]
 * [[Guide to Choosing WE Parameters]]
+* [[Best Practices for WESTPA Simulations]]
 * [[Checklist for Setting Up a WESTPA Simulation]]
 * [[WESTPA Analysis Tools]]
 
