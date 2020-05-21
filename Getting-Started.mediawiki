@@ -18,7 +18,7 @@ To use WESTPA, activate your conda environment using:
 
 This will set up the required WESTPA environment variables, such as WEST_ROOT, WEST_BIN, and WEST_PYTHON.
 
-==[[Installing WESTPA Py3|Other Scenarios]]==
+==[[Other Scenarios|Installing WESTPA Py3]]==
 
 =Getting Started=
 
