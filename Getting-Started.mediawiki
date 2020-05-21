@@ -1,5 +1,6 @@
-==Quick Install==
+==Installation==
 
+===Quick Install===
 Before installing WESTPA, you must have either [[Anaconda|https://www.anaconda.com/distribution/]] or [[Miniconda|https://docs.conda.io/en/latest/miniconda.html]] installed and your shell initialized:
 
 <code>conda update conda</code><br>
@@ -17,6 +18,8 @@ To use WESTPA, activate your conda environment using:
 <code>conda activate westpa-2020.02</code><br>
 
 This will set up the required WESTPA environment variables, such as WEST_ROOT, WEST_BIN, and WEST_PYTHON.
+
+==[[Other Installation Strategies|Installing WESTPA Py3]]==
 
 ==Getting Started==
 
