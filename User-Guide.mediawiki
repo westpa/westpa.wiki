@@ -274,7 +274,7 @@ Tools for analyzing a simulation:
 * [[w_pdist]]
 * [[man:plothist|plothist]]
 
-* [[West MultiTool (Beta)]]
+* [[w_west_multi (beta)]]
 
 =WESTPA Work Manager=
 
