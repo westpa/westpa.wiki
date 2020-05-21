@@ -38,5 +38,4 @@ Below is a collection of pages that should help you set up a simulation and trou
 * [[Shell Scripts for Running WESTPA in Various Computing Environments]]
 * [[User-Submitted Plug-Ins and Scripts]]
 
-==Miscellaneous==
-* [[How to Edit the Wiki]]
+
