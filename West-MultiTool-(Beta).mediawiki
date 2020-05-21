@@ -2,7 +2,7 @@
 
 This tool gives users a way to combine multiple simulations into one, giving the opportunity for better variation analysis between runs.  It essentially creates a new west.h5 file and dumps all of the contents of the individual west.h5 files into it, as if it were all run as one conglomerate simulation.
 
-Instructions for use are detailed below, provided by Audrey Pratt.
+Instructions for use are detailed below, provided by AJ Pratt.
 
 "The branch you need is new_multitool.  To get it, do the following.
 
