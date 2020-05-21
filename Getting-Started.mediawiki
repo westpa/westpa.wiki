@@ -1,3 +1,4 @@
+=Installation=
 ==Quick Install==
 Before installing WESTPA, you must have either [[Anaconda|https://www.anaconda.com/distribution/]] or [[Miniconda|https://docs.conda.io/en/latest/miniconda.html]] installed and your shell initialized:
 
@@ -19,11 +20,11 @@ This will set up the required WESTPA environment variables, such as WEST_ROOT, W
 
 ==[[Installing WESTPA Py3|Other Installation Strategies]]==
 
-==Getting Started==
+=Getting Started=
 
 Below is a collection of pages that should help you set up a simulation and troubleshoot any issues you may face while doing so.
 
-===Set Up===
+==Set Up==
 * [[Installing WESTPA Py3]]
 * [[WESTPA Intro Powerpoint|https://pitt.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]]
 * [[Best Practices for WESTPA Simulations]]
@@ -31,7 +32,7 @@ Below is a collection of pages that should help you set up a simulation and trou
 * [[Checklist for Setting Up a WESTPA Simulation]]
 * [[WESTPA Analysis Tools]]
 
-===Hardware Considerations===
+==Hardware Considerations==
 * [[Running WESTPA on multiple nodes using ZMQ|Running WESTPA on multiple nodes using ZMQ]]
 * [[Shell Scripts for Running WESTPA in Various Computing Environments]]
 * [[User-Submitted Plug-Ins and Scripts]]
