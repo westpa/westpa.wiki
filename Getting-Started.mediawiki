@@ -1,6 +1,4 @@
-==Installation==
-
-===Quick Install===
+==Quick Install==
 Before installing WESTPA, you must have either [[Anaconda|https://www.anaconda.com/distribution/]] or [[Miniconda|https://docs.conda.io/en/latest/miniconda.html]] installed and your shell initialized:
 
 <code>conda update conda</code><br>
