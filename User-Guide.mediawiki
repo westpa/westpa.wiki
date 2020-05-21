@@ -8,11 +8,11 @@
 =Setting Up a WESTPA Simulation=
 ==[[Defining and Calculating Progress Coordinates]]==
 ===[[Binning]]===
-===[[Basis/Initial States]]===
-===[[Target States]]===
-===[[Propagators]]===
-===[[Configuration File]]===
-===[[Environmental Variables]]===
+==[[Basis/Initial States]]==
+==[[Target States]]==
+==[[Propagators]]==
+==[[Configuration File]]==
+==[[Environmental Variables]]==
 =Running a WESTPA Simulation=
 The '''w_run''' command is used to run weighted ensemble simulations [[previously prepared|https://github.com/westpa/westpa/wiki/Basis-Initial-States]] with '''w_init'''. 
 
