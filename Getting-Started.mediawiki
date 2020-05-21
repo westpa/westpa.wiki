@@ -28,7 +28,7 @@ Below is a collection of pages that should help you set up a simulation and trou
 * [[Best Practices for WESTPA Simulations]]
 * [[Guide to Choosing WE Parameters]]
 * [[Checklist for Setting Up a WESTPA Simulation]]
-* [[WEST Analysis Tools]]
+* [[WESTPA Analysis Tools]]
 
 ===Troubleshooting===
 * [[Frequently Asked Questions (FAQ)]]
