@@ -115,9 +115,6 @@ Divide by tau to calculate your rate constant.
 
 
 =[[WESTPA Tools]]=
-== Initializing/Running Simulations ==
-
-For a more complete overview of all the files necessary for setting up a simulation, see the documentation under Running a WESTPA Simulation. 
 
 ==INDEX OF COMMAND-LINE TOOLS==
 For a general overview of the command line tools, see the [[UserGuide:ToolRefs|command line tool reference]] page.
