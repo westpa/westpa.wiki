@@ -22,9 +22,10 @@ This will set up the required WESTPA environment variables, such as WEST_ROOT, W
 
 =Getting Started=
 
-Below is a collection of pages that should help you set up a simulation and troubleshoot any issues you may face while doing so.
+To help you get started quickly, we have provided a [[Quickstart Guide]]. Below is a collection of pages that should help you set up a simulation and troubleshoot any issues you may face while doing so.
 
 ==Set Up==
+* [[Introduction to the weighted ensemble strategy|https://github.com/westpa/westpa/wiki/Introduction-to-Weighted-Ensemble]]
 * [[WESTPA Intro Powerpoint|https://pitt.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]]
 * [[Best Practices for WESTPA Simulations]]
 * [[Guide to Choosing WE Parameters]]
