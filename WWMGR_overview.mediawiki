@@ -1,4 +1,4 @@
-WWMGR is the parallel task distribution framework originally included as part of the WEMD source. It was extracted to permit independent development, and (more importantly) independent testing.  A number of different schemes can be selected at run-time for distributing work across multiple cores/nodes, as follow:
+The WESTPA work manager WWMGR is the parallel task distribution framework originally included as part of the WEMD source. It was extracted to permit independent development, and (more importantly) independent testing.  A number of different schemes can be selected at run-time for distributing work across multiple cores/nodes, as follow:
 
 {| class="wikitable sortable" style="text-align: left;"
 !Name
