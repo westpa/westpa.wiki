@@ -17,7 +17,7 @@ The '''w_run''' command is used to run weighted ensemble simulations [[previousl
 
 == Running on a single node ==
 
-** [[Running WESTPA on multiple nodes|Running WESTPA on multiple nodes with ZeroMQ]] 
+** [[Running WESTPA on multiple nodes with ZeroMQ|Running WESTPA on multiple nodes]] 
 
 == Running on multiple nodes with MPI ==
 
