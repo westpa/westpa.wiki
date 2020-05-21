@@ -280,15 +280,17 @@ Tools for analyzing a simulation:
 
 =WESTPA Extensions (Plugins)=
 
-WESTPA has an extensible plugin architecture that allows the user to manipulate the simulation at specified points during an iteration.
+WESTPA has an extensible plugin architecture that allows the user to manipulate the simulation at specified points during an iteration. Plugins that are already packaged with WESTPA can be found [[https://github.com/westpa/westpa/tree/master/src/westext|here]]. Specifically, these plugins are the following:
+* [[https://github.com/westpa/westpa/tree/master/src/westext/adaptvoronoi|Adaptive Voronoi binning scheme]]
+* [[https://github.com/westpa/westpa/tree/master/src/westext/stringmethod|WE-based string method]]
+* [[https://github.com/westpa/westpa/tree/master/src/westext/wess|Reweighting for steady-state WE simulations]]
+* [[https://github.com/westpa/westpa/tree/master/src/westext/weed|Reweighting for equilibrium WE simulations]]
 
+Also available is a [[https://github.com/ADicksonLab/WESTPA-WExplore.git|WExplore plugin]] for WESTPA.
+
+The following are instructions for working with the WESTPA plugins:
 * Activating plugins in the config file
 * Plugin execution order/priority
-
-
-== Plugins packaged with WESTPA ==
-* WEED/WESS Reweighting Methods
-* String Method 
 
 == Writing custom plugins ==
 * Getting config parameters from YAML file
