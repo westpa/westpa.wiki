@@ -66,9 +66,7 @@ All plugins packaged with WESTPA can be found [[here|https://github.com/westpa/w
 
 Also available is a [[WExplore plugin|https://github.com/ADicksonLab/WESTPA-WExplore.git]] for WESTPA.
 
-== Instructions for working with WESTPA plugins ==
-* Activating plugins in the config file
-* Plugin execution order/priority
+== [[Working with WESTPA plugins]] ==
 
 == Writing custom plugins ==
 * Getting config parameters from YAML file
