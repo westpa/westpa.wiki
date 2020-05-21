@@ -259,16 +259,21 @@ For a more complete overview of all the files necessary for setting up a simulat
 
 =Index of command-line tools=
 For a general overview of the command line tools, see the [[UserGuide:ToolRefs|command line tool reference]] page.
-* [[man:w_assign|w_assign]]
-* [[man:plothist|plothist]]
-* [[man:w_bins|w_bins]]
-* [[man:w_fluxanl|w_fluxanl]]
+
+Tools for setting up and running a simulation:
 * [[man:w_init|w_init]]
-* [[man:w_pcpdist|w_pcpdist]]
+* [[man:w_bins|w_bins]]
 * [[man:w_run|w_run]]
-* [[man:w_trace|w_trace]]
 * [[man:w_truncate|w_truncate]]
+
+Tools for analyzing a simulation:
+* [[man:w_assign|w_assign]]
+* [[man:w_trace|w_trace]]
+* [[man:w_fluxanl|w_fluxanl]]
+* [[man:w_pcpdist|w_pcpdist]]
 * [[w_pdist]]
+* [[man:plothist|plothist]]
+
 * [[West MultiTool (Beta)]]
 
 =WESTPA Work Manager=
