@@ -30,9 +30,6 @@ Below is a collection of pages that should help you set up a simulation and trou
 * [[Checklist for Setting Up a WESTPA Simulation]]
 * [[WESTPA Analysis Tools]]
 
-===Troubleshooting===
-* [[Frequently Asked Questions (FAQ)]]
-
 ===Hardware Considerations===
 * [[Running WESTPA on multiple nodes using ZMQ|Running WESTPA on multiple nodes using ZMQ]]
 * [[Shell Scripts for Running WESTPA in Various Computing Environments]]
