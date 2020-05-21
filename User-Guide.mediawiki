@@ -15,15 +15,13 @@
 =Running a WESTPA Simulation=
 The '''w_run''' command is used to run weighted ensemble simulations [[previously prepared|https://github.com/westpa/westpa/wiki/Basis-Initial-States]] with '''w_init'''. 
 
-== Setting simulation limits ==
-
 == Running on a single node ==
 
 == Running on multiple nodes with ZeroMQ ==
 
 == Running on multiple nodes with MPI ==
 
-== Managing data ==
+== Effective data management==
 
 == Recovering from errors ==
 By default, information about simulation progress is stored in '''west-JOBID.log''' (where JOBID refers to the job ID given by the submission engine); any errors will be logged here.
