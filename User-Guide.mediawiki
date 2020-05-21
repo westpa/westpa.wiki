@@ -68,10 +68,7 @@ Also available is a [[WExplore plugin|https://github.com/ADicksonLab/WESTPA-WExp
 
 == [[Working with WESTPA plugins]] ==
 
-== Writing custom plugins ==
-* Getting config parameters from YAML file
-* Available callback hooks
-* Registering callbacks
+== [[Writing custom plugins]] ==
 
 =For Developers=
 ==WESTPA Modules API==
