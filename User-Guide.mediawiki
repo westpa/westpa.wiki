@@ -3,6 +3,7 @@
 =Introduction to Weighted Ensemble and WESTPA=
 * [[Overview of Weighted Ensemble Simulation: Path sampling, Steady States, Equilibrium]]
 * [[Overview of WESTPA]]
+** [[Best Practices for WESTPA Simulations]]
 ** [[HDF5 File Organization of Simulation Data]]
 =Setting Up a WESTPA Simulation=
 * [[Defining and Calculating Progress Coordinates]]
