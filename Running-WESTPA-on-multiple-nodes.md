@@ -78,6 +78,3 @@ node.sh contains the following:
 
 which simply starts w_run with the arguments passed into the node.sh
 
-### Troubleshooting
-
-Placeholder.
