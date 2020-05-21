@@ -273,8 +273,8 @@ Tools for analyzing a simulation:
 * [[man:w_pcpdist|w_pcpdist]]
 * [[w_pdist]]
 * [[man:plothist|plothist]]
-
 * [[man:w_multi_west|w_multi_west (beta)]]
+* [[man:w_ipa|w_ipa]]
 
 =WESTPA Work Manager=
 
