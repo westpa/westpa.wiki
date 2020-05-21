@@ -1,6 +1,6 @@
 Created by AJ Pratt
 
-The w_multi_west tool is a new tool that combines multiple WESTPA simulations into a single aggregate simulation and calculates uncertainties in the observable of interest based on the aggregate simulation. In particular, the tool creates a new west.h5 file with all of the contents of the west.h5 files of the individual simulations.
+The w_multi_west tool is a new tool that combines multiple WESTPA simulations into a single aggregate simulation to facilitate the analysis of the set of simulations. In particular, the tool creates a single west.h5 file that contains all of the data from the west.h5 files of the individual simulations.
 
 To obtain this tool, which is in "beta" development", please do the following.
 
@@ -20,4 +20,4 @@ To run the w_multi_west tool, do the following:
 
 where <code>$WEST_ROOT_DIR</code> is the path to the multi-tool branch of WESTPA.
 
-The output file is called multi.h5.  You can rename it to west.h5.
+To proceed in analyzing the aggregated simulation data as a single simulation, rename the output file multi.h5 to west.h5.
