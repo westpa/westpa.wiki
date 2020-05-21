@@ -15,26 +15,26 @@ WWMGR is the parallel task distribution framework originally included as part of
 |-
 |threads
 |Python "threading" module
-|{{Yes}}
+|X
 |{{No}}
 |Dynamics propagated by external executables, large amounts of data transferred per segment
 |-
 |processes
 |Python "multiprocessing" module
-|{{Yes}}
+|X
 |{{No}}
 |Dynamics propagated by Python routines, modest amounts of data transferred per segment
 |-
 |mpi
 |[http://mpi4py.scipy.org/ mpi4py] compiled and linked against system MPI
-|{{Yes}}
-|{{Yes}}
+|X
+|X
 |Distributing calculations across multiple nodes. Start with this on your cluster of choice.
 |-
 |zmq
 |[http://www.zeromq.org/ ZeroMQ] and [http://zeromq.github.com/pyzmq/ PyZMQ]
-|{{Yes}}
-|{{Yes}}
+|X
+|X
 |Distributing calculations across multiple nodes. Use this if MPI does not work properly on your cluster (particularly for spawning child processes).
 |}
 
