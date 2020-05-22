@@ -52,10 +52,10 @@ With the exception of the plotting tool <tt>plothist</tt>, all analysis tools re
 The following arguments are shared by all command line tools:
 
  -r config file, --rcfile config file
- : Use ''config file'' as the configuration file ('''Default:''' File named '''west.cfg''')
+ : Use config file as the configuration file (Default: File named west.cfg)
 
  --quiet, --verbose, --debug
- : Specify command tool output verbosity ('''Default:''' quiet mode)
+ : Specify command tool output verbosity (Default: quiet mode)
 
  --version
  : Print WESTPA version number and exit
