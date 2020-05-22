@@ -45,7 +45,6 @@ Tools for analyzing a simulation:
 * [[man:w_assign|w_assign]]
 * [[man:w_trace|w_trace]]
 * [[man:w_fluxanl|w_fluxanl]]
-* [[man:w_pcpdist|w_pcpdist]]
 * [[man:w_pdist|w_pdist]]
 * [[man:plothist|plothist]]
 * [[man:w_multi_west|w_multi_west (beta)]]
