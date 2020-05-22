@@ -93,13 +93,13 @@ The following are general options used for specifying the type of work manager a
 
   --wm-work-manager work_manager
   : Specify which type of work manager to use, where the possible choices for <tt>work_manager</tt> are: 
-  {<tt>processes</tt>, <tt>serial</tt>, <tt>threads</tt>, <tt>mpi</tt>, or <tt>zmq</tt>}.  See the [[WWMGR_overview|wwmgr 
+  processes, serial, threads, mpi, or zmq.  See the [[WWMGR_overview|wwmgr 
   overview page]] for more information on the different types of work managers (Default: processes)
 
   --wm-n-workers n_workers
-  : Specify the number of cores to use as ''<tt>n_workers</tt>'', if the work manager you selected supports this option 
-  (work managers that do not will ignore this option).  If using an <tt>'mpi'</tt> or <tt>'zmq'</tt> work manager, specify 
-  '<tt>--wm-n-workers=0</tt>' for a dedicated server (Default: Number of cores available on machine)
+  : Specify the number of cores to use as n_workers, if the work manager you selected supports this option 
+  (work managers that do not will ignore this option).  If using an mpi or zmq work manager, specify 
+  --wm-n-workers=0 for a dedicated server (Default: Number of cores available on machine)
 
 The <tt>mpi</tt> work manager may be easier for users who are familiar with MPI protocols and would like to make use of multiple nodes on a cluster.  However, the <tt>zmq</tt> work manager is preferable to take full advantage of the high scalability of WESTPA and to have more explicit control over the distribution of communication tasks on your cluster.  
 
