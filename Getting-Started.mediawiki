@@ -30,7 +30,7 @@ To help you get started quickly, we have provided a [[Quickstart Guide]]. Below 
 * [[Guide to Choosing WE Parameters]]
 * [[Best Practices for WESTPA Simulations]]
 * [[Checklist for Setting Up a WESTPA Simulation]]
-* [[WESTPA Analysis Tools]]
+* [[WESTPA Tools]]
 
 ==Troubleshooting==
 * [[Frequently Asked Questions]]
