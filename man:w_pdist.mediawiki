@@ -30,27 +30,27 @@ These arguments allow the user to specify where to read input simulation result 
 
 Both input and output files are ''hdf5'' format.
 
-;<code>'''-W, --WEST_H5FILE ''file''''' </code>
+  -W, --WEST_H5FILE file
 : Read simulation result data from file ''file''.  ('''Default:''' The ''hdf5'' file specified in the configuration file (default config file is ''west.h5''))
 
-;<code>'''-o, --output ''file''''' </code>
+  -o, --output file 
 : Store this tool's output in ''file''.  ('''Default:''' The ''hdf5'' file '''pcpdist.h5''')
 
 === Iteration range options ===
 
 Specify the range of iterations over which to construct the progress coordinate probability distribution.
 
-;<code>'''--first-iter ''n_iter''''' </code>
+  --first-iter n_iter
 : Construct probability distribution starting with iteration ''n_iter'' ('''Default:''' 1)
 
-;<code>'''--last-iter ''n_iter''''' </code>
+  --last-iter n_iter
 : Construct probability distribution's time evolution up to (and including) iteration ''n_iter'' ('''Default:''' Last completed iteration)
 
 === Probability distribution binning options ===
 
 Specify the number of bins to use when constructing the progress coordinate probability distribution.  If using a multidimensional progress coordinate, different binning schemes can be used for the probability distribution for each progress coordinate.
 
-;<code>'''-b ''binexpr''''' </code>
+  -b binexpr
 : ''binexpr'' specifies the number and formatting of the bins. Its format can be as follows:
 :: 1. an integer, in which case all distributions have that many equal sized bins
 :: 2. a python-style list of integers, of length corresponding to the number of dimensions of the progress coordinate, in which case each progress coordinate's probability distribution has the corresponding number of bins
