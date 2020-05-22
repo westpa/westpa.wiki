@@ -13,7 +13,7 @@ All WESTPA tools are located in the <tt>$WEST_ROOT/bin</tt> directory, where the
 
 == Tools for setting up and running a simulation ==
 
-The following are WESTPA tools to initialize, configure, and run a weighted ensemble simulation. Command line arguments or environmental variables can be set to specify the work managers for running the simulation, where configuration data is read from, and the ''HDF5'' file in which results are stored.  
+Below are WESTPA tools to initialize, configure, and run a weighted ensemble simulation. Command line arguments or environmental variables can be set to specify the work managers for running the simulation, where configuration data is read from, and the ''HDF5'' file in which results are stored.  
 
 {| class="wikitable" 
 !       Command            !!              Function
