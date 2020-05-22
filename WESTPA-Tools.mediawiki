@@ -6,7 +6,10 @@ Command function can be user defined and modified.  The particular parameters of
 # User defined environmental variables
 # Package defaults
 
-This page focuses on outlining the general functionality of the command line tools and providing an overview of command line arguments that are shared by multiple tools. See the [[Index of Command-Line Tools|https://github.com/westpa/westpa/wiki/User-Guide#INDEX_OF_COMMANDLINE_TOOLS]] for a more comprehensive overview of each tool. All tools are located in the <tt>$WEST_ROOT/bin</tt> directory, where the shell variable '''<tt>WEST_ROOT</tt>''' points to the path where the WESTPA package is located on your machine.
+This page focuses on outlining the general functionality of the command line tools and providing an overview of command line arguments that are shared by multiple tools. See the [[Index of Command-Line Tools|https://github.com/westpa/westpa/wiki/User-Guide#INDEX_OF_COMMANDLINE_TOOLS]] for a more comprehensive overview of each tool. 
+
+
+All tools are located in the <tt>$WEST_ROOT/bin</tt> directory, where the shell variable '''<tt>WEST_ROOT</tt>''' points to the location of the WESTPA package on your computer.
 
 To set this variable automatically, add the following to your ~/.bashrc or ~/.profile file:
 
