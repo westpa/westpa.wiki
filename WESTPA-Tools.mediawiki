@@ -101,7 +101,7 @@ The following are general options used for specifying the type of work manager a
   (work managers that do not will ignore this option).  If using an <tt>'mpi'</tt> or <tt>'zmq'</tt> work manager, specify 
   '<tt>--wm-n-workers=0</tt>' for a dedicated server (Default: Number of cores available on machine)
 
-The <tt>'mpi'</tt> work manager may be easier for users who are familiar with MPI protocols and would like to make use of multiple nodes on a cluster.  However, the <tt>'zmq'</tt> work manager is preferable to take full advantage of the high scalability of WESTPA and to have more explicit control over the distribution of communication tasks on your cluster.  
+The <tt>mpi</tt> work manager may be easier for users who are familiar with MPI protocols and would like to make use of multiple nodes on a cluster.  However, the <tt>zmq</tt> work manager is preferable to take full advantage of the high scalability of WESTPA and to have more explicit control over the distribution of communication tasks on your cluster.  
 
 === ZeroMQ (zmq) work manager ===
 
