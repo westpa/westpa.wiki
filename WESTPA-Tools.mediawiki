@@ -1,12 +1,10 @@
-The command line tools included with the WESTPA software package are broadly separable into two categories:  '''Tools for initializing a simulation''' and '''tools for analyzing results'''.
+This page outlines the general functionality of WESTPA command-line tools and provides an overview of command line arguments that are shared by multiple tools. For full details of each tool, see the [[Index of Command-Line Tools|https://github.com/westpa/westpa/wiki/User-Guide#INDEX_OF_COMMANDLINE_TOOLS]]. WESTPA tools are broadly separable into two categories:  '''Tools for initializing a simulation''' and '''tools for analyzing results'''.
 
-Command function can be user defined and modified.  The particular parameters of different command line tools are specified, in order of precedence, by:
+Command function can be user defined and modified. The particular parameters of different command line tools are specified, in order of precedence, by:
 
 # User specified command line arguments
 # User defined environmental variables
 # Package defaults
-
-This page outlines the general functionality of WESTPA tools and provides an overview of command line arguments that are shared by multiple tools. For full details of each tool, see the [[Index of Command-Line Tools|https://github.com/westpa/westpa/wiki/User-Guide#INDEX_OF_COMMANDLINE_TOOLS]].
 
 All WESTPA tools are located in the <tt>$WEST_ROOT/bin</tt> directory, where the shell variable '''<tt>WEST_ROOT</tt>''' points to the location of the WESTPA package on your computer. To set the path for this variable automatically, add the following to your ~/.bashrc or ~/.profile file:
 
