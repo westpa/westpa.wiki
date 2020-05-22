@@ -42,14 +42,15 @@ Tools for setting up and running a simulation:
 * [[man:w_truncate|w_truncate]]
 
 Tools for analyzing a simulation:
-* [[man:w_assign]]
-* [[man:w_trace]]
-* [[man:w_fluxanl]]
-* [[man:w_pcpdist]]
-* [[w_pdist]]
-* [[man:plothist]]
+* [[man:w_assign|w_assign]]
+* [[man:w_trace|w_assign]]
+* [[man:w_fluxanl|w_fluxanl]]
+* [[man:w_pcpdist:w_pcpdist]]
+* [[w_pdist:w_pdist]]
+* [[man:plothist|plothist]]
 * [[man:w_multi_west|w_multi_west (beta)]]
-* [[man:w_ipa]]
+* [[man:w_ipa|w_ipa]]
+* [[man:w_crawl|w_crawl]]
 
 =[[WWMGR_overview|WESTPA Work Manager]]=
 
