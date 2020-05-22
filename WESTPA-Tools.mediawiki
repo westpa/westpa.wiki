@@ -94,14 +94,14 @@ The following are general options used for specifying the type of work manager a
   --wm-work-manager work_manager
   : Specify which type of work manager to use, where the possible choices for <tt>work_manager</tt> are: 
   {<tt>processes</tt>, <tt>serial</tt>, <tt>threads</tt>, <tt>mpi</tt>, or <tt>zmq</tt>}.  See the [[WWMGR_overview|wwmgr 
-  overview page]] for more information on the different types of work managers ('''Default:''' <tt>'processes'</tt>)
+  overview page]] for more information on the different types of work managers (Default: processes)
 
   --wm-n-workers n_workers
-  : Specify the number of cores to use as <tt>''n_workers''</tt>, if the work manager you selected supports this option 
+  : Specify the number of cores to use as ''<tt>n_workers</tt>'', if the work manager you selected supports this option 
   (work managers that do not will ignore this option).  If using an <tt>'mpi'</tt> or <tt>'zmq'</tt> work manager, specify 
-  <tt>'--wm-n-workers=0'</tt> for a dedicated server ('''Default:''' Number of cores available on machine)
+  '<tt>--wm-n-workers=0</tt>' for a dedicated server (Default: Number of cores available on machine)
 
-The <tt>'mpi'</tt> work manager may be easier for users who are familiar with MPI protocols and would like to make use of multiple nodes on a cluster.  However, the <tt>'zmq'</tt> work manager is preferable to take full advantage of the high scalability of WESTPA and to have more explicit control over the distribution of communication tasks on your cluster.  
+The '<tt>mpi</tt>' work manager may be easier for users who are familiar with MPI protocols and would like to make use of multiple nodes on a cluster.  However, the '<tt>zmq</tt>' work manager is preferable to take full advantage of the high scalability of WESTPA and to have more explicit control over the distribution of communication tasks on your cluster.  
 
 === ZeroMQ (zmq) work manager ===
 
@@ -109,7 +109,7 @@ The ZeroMQ work manager offers a number of additional options (all of which are 
 
   --wm-zmq-mode mode
   : Options: {<tt>'server'</tt> or <tt>'client'</tt>}. Specify whether the ZMQ work manager on this node will operate as a 
-  ''server'' or a ''client'' ('''Default:''' <tt>'server'</tt>)
+  ''server'' or a ''client'' (Default: server)
 
   --wm-zmq-info-file info_file
   : Specify the name of a temporary file to write (as a server) or read (as a client) socket connection endpoints 
@@ -117,30 +117,30 @@ The ZeroMQ work manager offers a number of additional options (all of which are 
 
   --wm-zmq-task-endpoint task_endpoint
   : Explicitly use <tt>''task_endpoint''</tt> to bind to (as server) or connect to (as client) for task distribution 
-  ('''Default:''' A randomly determined endpoint that is written or read from the specified <tt>''info_file''</tt>)
+  (Default: A randomly determined endpoint that is written or read from the specified <tt>''info_file''</tt>)
 
   --wm-zmq-result-endpoint result_endpoint
   : Explicitly use <tt>''result_endpoint''</tt> to bind to (as server) or connect to (as client) to distribute and collect 
-  task results ('''Default:''' A randomly determined endpoint that is written to or read from the specified 
+  task results (Default: A randomly determined endpoint that is written to or read from the specified 
   <tt>''info_file''</tt>)
 
   --wm-zmq-announce-endpoint announce_endpoint
   : Explicitly use <tt>''announce_endpoint''</tt> to bind to (as server) or connect to (as client) to distribute central 
-  announcements ('''Default:''' A randomly determined endpoint that is written to or read from the specified 
+  announcements (Default: A randomly determined endpoint that is written to or read from the specified 
   <tt>''info_file''</tt>)
 
   --wm-zmq-heartbeat-interval interval
   : If a server, send an 'I'm alive' ping to connected clients every <tt>''interval''</tt> seconds; If a client, expect to 
   hear a server ping every approximately <tt>''interval''</tt> seconds, or else assume the server has crashed and shutdown 
-  ('''Default:''' 600 seconds)
+  (Default: 600 seconds)
 
   --wm-zmq-task-timeout timeout
-  : Kill worker processes/jobs after that take longer than <tt>''timeout''</tt> seconds to complete ('''Default:''' no time 
+  : Kill worker processes/jobs after that take longer than <tt>''timeout''</tt> seconds to complete (Default: no time 
   limit)
 
   --wm-zmq-client-comm-mode mode
   : Use the communication mode, <tt>''mode''</tt>, (options: {<tt>'ipc'</tt> for Unix sockets, or <tt>'tcp'</tt> for TCP/IP 
-  sockets}) to communicate with worker processes ('''Default:''' <tt>''ipc''</tt>)
+  sockets}) to communicate with worker processes (Default: <tt>''ipc''</tt>)
 
 == Initializing/Running Simulations ==
 
