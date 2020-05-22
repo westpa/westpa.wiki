@@ -57,20 +57,16 @@ With the exception of the plotting tool <tt>plothist</tt>, all analysis tools re
 The following arguments are shared by all command line tools:
 
  -r config file, --rcfile config file
-
-: Use ''config file'' as the configuration file ('''Default:''' File named '''west.cfg''')
+ : Use ''config file'' as the configuration file ('''Default:''' File named '''west.cfg''')
 
  --quiet, --verbose, --debug
-
-: Specify command tool output verbosity ('''Default:''' quiet mode)
+ : Specify command tool output verbosity ('''Default:''' quiet mode)
 
  --version
-
-: Print WESTPA version number and exit
+ : Print WESTPA version number and exit
 
  -h, --help
-
-: Output the help information for this command line tool and exit
+ : Output the help information for this command line tool and exit
 
 
 === A note on specifying a configuration file ===
@@ -101,11 +97,16 @@ The following command-line tools make use of work managers:
 The following are general options used for specifying the type of work manager and number of cores:
 
   --wm-work-manager work_manager
-: Specify which type of work manager to use, where the possible choices for <tt>work_manager</tt> are: {<tt>processes</tt>, <tt>serial</tt>, <tt>threads</tt>, <tt>mpi</tt>, or <tt>zmq</tt>}.  See the [[WWMGR_overview|wwmgr overview page]] for more information on the different types of work managers ('''Default:''' <tt>'processes'</tt>)
-;<code>'''--wm-n-workers ''n_workers''''' </code>
-: Specify the number of cores to use as <tt>''n_workers''</tt>, if the work manager you selected supports this option (work managers that do not will ignore this option).  If using an <tt>'mpi'</tt> or <tt>'zmq'</tt> work manager, specify <tt>'--wm-n-workers=0'</tt> for a dedicated server ('''Default:''' Number of cores available on machine)
+  : Specify which type of work manager to use, where the possible choices for <tt>work_manager</tt> are: 
+  {<tt>processes</tt>, <tt>serial</tt>, <tt>threads</tt>, <tt>mpi</tt>, or <tt>zmq</tt>}.  See the [[WWMGR_overview|wwmgr 
+  overview page]] for more information on the different types of work managers ('''Default:''' <tt>'processes'</tt>)
 
-The <tt>'mpi'</tt> work manager is generally sufficient for most tasks that make use of multiple nodes on a cluster.  The <tt>'zmq'</tt> work manager is preferable if the <tt>mpi</tt> work manager does not work properly on your cluster or if you prefer to have more explicit control over the distribution of communication tasks on your cluster.  
+  --wm-n-workers n_workers
+  : Specify the number of cores to use as <tt>''n_workers''</tt>, if the work manager you selected supports this option 
+  (work managers that do not will ignore this option).  If using an <tt>'mpi'</tt> or <tt>'zmq'</tt> work manager, specify 
+  <tt>'--wm-n-workers=0'</tt> for a dedicated server ('''Default:''' Number of cores available on machine)
+
+The <tt>'mpi'</tt> work manager may be easier for users who are familiar with MPI protocols and would like to make use of multiple nodes on a cluster.  However, the <tt>'zmq'</tt> work manager is preferable to take full advantage of the high scalability of WESTPA and to have more explicit control over the distribution of communication tasks on your cluster.  
 
 === ZeroMQ (zmq) work manager ===
 
