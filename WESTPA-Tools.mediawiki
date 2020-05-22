@@ -8,11 +8,9 @@ Command function can be user defined and modified.  The particular parameters of
 
 This page outlines the general functionality of WESTPA tools and provides an overview of command line arguments that are shared by multiple tools. For full details of each tool, see the [[Index of Command-Line Tools|https://github.com/westpa/westpa/wiki/User-Guide#INDEX_OF_COMMANDLINE_TOOLS]].
 
-All WESTPA tools are located in the <tt>$WEST_ROOT/bin</tt> directory, where the shell variable '''<tt>WEST_ROOT</tt>''' points to the location of the WESTPA package on your computer. To set this variable automatically, add the following to your ~/.bashrc or ~/.profile file:
+All WESTPA tools are located in the <tt>$WEST_ROOT/bin</tt> directory, where the shell variable '''<tt>WEST_ROOT</tt>''' points to the location of the WESTPA package on your computer. To set the path for this variable automatically, add the following to your ~/.bashrc or ~/.profile file:
 
  export WEST_ROOT="$HOME/westpa"
-
-where the path to the WESTPA suite is modified accordingly.
 
 == Tools for setting up and running a simulation ==
 
