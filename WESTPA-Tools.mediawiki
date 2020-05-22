@@ -1,4 +1,4 @@
-This page outlines the general functionality of WESTPA command-line tools and provides an overview of command line arguments that are shared by multiple tools. For full details of each tool, see the [[Index of Command-Line Tools|https://github.com/westpa/westpa/wiki/User-Guide#INDEX_OF_COMMANDLINE_TOOLS]]. WESTPA tools are broadly separable into two categories:  '''Tools for initializing a simulation''' and '''tools for analyzing results'''.
+This page outlines the general functionality of WESTPA command-line tools and provides an overview of command line arguments that are shared by multiple tools. For full details of each tool, see the [[Index of Command-Line Tools|https://github.com/westpa/westpa/wiki/User-Guide#INDEX_OF_COMMANDLINE_TOOLS]]. WESTPA tools are broadly separable into two categories:  '''tools for initializing a simulation''' and '''tools for analyzing results'''.
 
 Command function can be user defined and modified. The particular parameters of different command line tools are specified, in order of precedence, by:
 
