@@ -6,7 +6,7 @@ Command function can be user defined and modified. The particular parameters of 
 # User defined environmental variables
 # Package defaults
 
-All WESTPA tools are located in the <tt>$WEST_ROOT/bin</tt> directory, where the shell variable '''<tt>WEST_ROOT</tt>''' points to the location of the WESTPA package on your computer. To set the path for this variable automatically, add the following to your ~/.bashrc or ~/.profile file:
+All WESTPA tools are located in the <tt>$WEST_ROOT/bin</tt> directory, where the shell variable '''<tt>WEST_ROOT</tt>''' points to the location of the WESTPA package on your computer. To automatically set the path for this variable, add the following to your ~/.bashrc or ~/.profile file:
 
 
  export WEST_ROOT="$HOME/westpa"
