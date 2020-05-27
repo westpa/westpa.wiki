@@ -1,3 +1,3 @@
-'''Figure 1.''' Key steps of running a weighted ensemble simulation and the corresponding components of the WESTPA software package that are utilized.
+'''Figure 1.''' Key steps of running a weighted ensemble simulation within the context of the WESTPA framework. 
 
 [[https://raw.githubusercontent.com/westpa/westpa/gh-pages/images/westpa_map_simple.png|alt=octocat]]
