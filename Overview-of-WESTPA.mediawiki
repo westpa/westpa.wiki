@@ -1,3 +1,3 @@
-A diagram of the organization of the WESTPA can be found here. 
+Below is a diagram of the organization of the WESTPA. 
 
 [[https://raw.githubusercontent.com/westpa/westpa/gh-pages/images/westpa_map_simple.png|alt=octocat]]
