@@ -1,3 +1,3 @@
-'''Figure 1.''' Components of the WESTPA software, as utilized in each stage of running a weighted ensemble simulation. 
+'''Figure 1.''' WESTPA software components, as utilized in each stage of running a weighted ensemble simulation. 
 
 [[https://raw.githubusercontent.com/westpa/westpa/gh-pages/images/westpa_map_simple.png|alt=octocat]]
