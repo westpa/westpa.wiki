@@ -1,0 +1,15 @@
+==Introduction==
+
+Progress coordinates are at the heart of the weighted ensemble strategy. Your choice of progress coordinate(s) will heavily influence the outcome of your simulation. Take great care in choosing these parameters. See the [[Guide to Choosing WE Parameters]] for tips on selecting effective progress coordinates.
+
+This page serves to instruct the user where to define progress coordinates and how to set up their calculation within the code.
+
+==How to Define Progress Coordinates==
+
+===The west.cfg/system.py file===
+
+===The runseg.sh file===
+
+==How to Calculate Progress Coordinates==
+
+===The runseg.sh file===
