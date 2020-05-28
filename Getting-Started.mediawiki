@@ -29,6 +29,7 @@ To help you get started quickly, we have provided a [[Quickstart Guide]]. Below 
 * [[Introduction to WESTPA|https://pitt.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]]
 * [[Guide to Choosing WE Parameters]]
 * [[Best Practices for WESTPA Simulations]]
+* [[Defining and Calculating Progress Coordinates]]
 * [[Checklist for Setting Up a WESTPA Simulation]]
 * [[WESTPA Tools]]
 
