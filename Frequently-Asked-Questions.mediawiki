@@ -80,6 +80,15 @@ To run a single WESTPA job that uses multiple computing nodes, the <code>zeroMQ<
 
 There are a few additional considerations when running WESTPA on a compute cluster/supercomputer.  <ol><li>Since you will be running the job on multiple machines, there is additional room for errors with environment variable inheritance.  On newer systems I have not had much of an issue, but you may find it helpful to print environment variables (e.g., by running <code>env<\code>) at the beginning of your <code>runseg.sh<\code> or other scripts, at least until you have the simulation working.</li>  <li>Since you will be running many processes at the same time, it is possible to overwhelm your computing facility's global storage arrays and network.  For this reason, I suggest writing to local scratch space whenever performing a calculation (e.g., when running <code>gmx mdrun</code>), and then copying any desired files to global storage using <code>rsync</code>, after the calculations for a segment complete.</li>  <li>You may also find it helpful to set an environment variable to the absolute path of each executable you commonly use (e.g., GMX=$(which gmx)) when starting the WESTPA server on each compute node; this decreases the number of times that your shell needs to resolve paths to executables.</li></ol>
 
+== How do I set it so my simulations are evenly distributed across multiple CPUs/GPUs? ==
+
+WESTPA creates a per worker environment variable, $WM_PROCESS_INDEX, to be referenced. This can be passed on to other programs to keep track of available resources. 
+
+Amber, for example, uses $CUDA_VISIBLE_DEVICES to choose the GPU for a simulation to run on. You could include the following comma separate list in your run script to indicate the multiple devices each simulation could run on:
+<pre>
+export CUDA_VISIBLE_DEVICES="\"$WM_PROCESS_INDEX,$WM_PROCESS_INDEX\”” 
+</pre>
+
 == How can I restart a WESTPA simulation? ==
 
 In general, restarting a WESTPA simulation will restart an incomplete WE iteration, retaining data from segments that have completed and re-running segments that were incomplete (or never started).
