@@ -30,6 +30,7 @@ To help you get started quickly, we have provided a [[Quickstart Guide]]. Below 
 * [[Guide to Choosing WE Parameters]]
 * [[Best Practices for WESTPA Simulations]]
 * [[Defining and Calculating Progress Coordinates]]
+* [[Executable version of the Over-damped Langevin Dynamics|]Quick deployment of WESTPA to check cluster settings]
 * [[Checklist for Setting Up a WESTPA Simulation]]
 * [[WESTPA Tools]]
 
