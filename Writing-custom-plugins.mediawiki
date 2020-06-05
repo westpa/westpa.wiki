@@ -1,3 +1,7 @@
+If you are interested in developing a WESTPA plugin, please see the following as examples:
+
+
+Still to document:
 * Getting config parameters from YAML file
 * Available callback hooks
 * Registering callbacks
