@@ -5,5 +5,7 @@
 ==Progress Coordinates in WESTPA==
 
 ===Where to Define===
+*Within the runseg.sh
+*[[Calculating the Progress Coordinate within Python]]
 
 ===Using Multiple Progress Coordinates===
