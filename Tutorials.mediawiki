@@ -23,9 +23,16 @@ The following tutorials are archived and no longer maintained.  However, they ca
 ==WESTPA Instructional Lectures==
 The following video walkthroughs and slides can provide a helpful supplement to the LiveCoMS tutorials.
 
-===Analysis Tools===
+===WESTPA Analysis Tools===
 * [[Sinan Saglam: WESTPA analysis tools|https://www.youtube.com/watch?v=rMFvcHOOxZc&amp;ab_channel=WESTPATutorials]]
 * [[The WESTPA w_ipa analysis tool|https://youtu.be/ZKP5aWDozmM]]
+
+===WESTPA Plug-ins===
+* [[WExplore Plugin for WESTPA|https://youtu.be/0EVcvfPQosU]]
+
+===Non-Spatial WESTPA simulations (system biology)===
+* [[Rory Donovan: WESTPA and MCell (non-spatial simulations)|https://www.youtube.com/watch?v=rY-IJcLFiaM&amp;ab_channel=WESTPATutorials]].  
+* [[Sinan Saglam/AJ Pratt: WESTPA/BioNetGen API and highly scalable storage of WESTPA data |https://www.dropbox.com/s/2ku1t0ktbw7m62b/wshop%281%29.pdf?dl=0]]. Also, see the [[GitHub repo| https://github.com/ASinanSaglam/WESTPA_Workshop_2018_Saglam]] for WESTPA and BioNetGen (systems biology software).
 
 === Video Tutorials from 2015 WESTPA Workshop ===
 * [[Matthew Zwier: The WESTPA software package|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
