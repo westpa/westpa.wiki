@@ -11,7 +11,6 @@ The following tutorials are archived and no longer maintained.  However, they ca
 * [[Na+/Cl- Association with AMBER 16]]
 * [[Na+/Cl- Association with GROMACS 2018.2]] 
 * [[Na+/Cl- Association with NAMD 2.12]] 
-* [[Calculating Progress Coordinates with MDAnalysis and MDTraj]]
 * [[Na+/Cl- Association with OpenMM 5.1]]
 * [[WCA Dimer with OpenMM 6.1]]
 * [[Protein Folding (Chignolin) with AMBER 16]]
