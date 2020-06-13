@@ -17,7 +17,6 @@ The following tutorials are archived and no longer maintained.  However, they ca
 * [[WCA Dimer with OpenMM 6.1]]
 * [[Protein Folding (Chignolin) with AMBER 16]]
 * [[Protein Folding (Chignolin) with NAMD]]
-* [[Weighted Ensemble-Based String Method|http://stringmethodexamples.readthedocs.io/en/latest/]]
 
 ==WESTPA Instructional Lectures==
 The following video walkthroughs and slides can provide a helpful supplement to the LiveCoMS tutorials.
@@ -27,6 +26,7 @@ The following video walkthroughs and slides can provide a helpful supplement to 
 * [[The WESTPA w_ipa analysis tool|https://youtu.be/ZKP5aWDozmM]]
 
 ===WESTPA Plug-ins===
+* [[Weighted Ensemble-Based String Method|http://stringmethodexamples.readthedocs.io/en/latest/]]
 * [[WExplore Plugin for WESTPA|https://youtu.be/0EVcvfPQosU]]
 
 ===Non-Spatial WESTPA simulations (system biology)===
