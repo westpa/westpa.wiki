@@ -24,6 +24,8 @@ The '''w_run''' command is used to run weighted ensemble simulations [[previousl
 
 == [[Running on multiple nodes with MPI]] ==
 
+== [[Running WESTPA on supercomputers]] ==
+
 == [[Error messages]] ==
 
 =Analyzing a WESTPA Simulation=
