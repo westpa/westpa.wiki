@@ -4,7 +4,7 @@ To become acquainted with the WE strategy and WESTPA, we recommend reading the [
 
 == Additional Tutorials ==
 
-Variations of the basic_nacl tutorial can be found in the westpa_tutorials repository.  These include variations for using amber with WESTPA, running WESTPA on GPUs (with GPU optimized MD code) and an example of using the ZMQ work manager with WESTPA, which is useful for running on multiple nodes at once.
+Variations of the basic_nacl tutorial can be found in the westpa_tutorials repository.  These include variations for using Amber with WESTPA, running WESTPA on GPUs (with GPU optimized MD code) and an example of using the ZMQ work manager with WESTPA, which is useful for running on multiple nodes at once.
 
 The following tutorials are archived and no longer maintained.  However, they can be useful if one is interested in certain special cases of using WESTPA and/or further details about the setup of simulations after completing the LiveCoMS tutorials.
 
