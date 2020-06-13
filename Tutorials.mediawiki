@@ -20,8 +20,12 @@ The following tutorials are archived and no longer maintained.  However, they ca
 * [[Weighted Ensemble-Based String Method|http://stringmethodexamples.readthedocs.io/en/latest/]]
 * [[Running WESTPA on supercomputers]]
 
-==WESTPA Workshops==
-The following are taken from our 2015 and 2018 WESTPA workshops.  These video walkthroughs and slides can provide a helpful supplement to the LiveCoMS tutorials.
+==WESTPA Instructional Lectures==
+The following video walkthroughs and slides can provide a helpful supplement to the LiveCoMS tutorials.
+
+===Analysis Tools===
+* [[Sinan Saglam: WESTPA analysis tools|https://www.youtube.com/watch?v=rMFvcHOOxZc&amp;ab_channel=WESTPATutorials]]
+* [[The WESTPA w_ipa analysis tool|https://youtu.be/ZKP5aWDozmM]]
 
 === Video Tutorials from 2015 WESTPA Workshop ===
 * [[Matthew Zwier: The WESTPA software package|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
@@ -39,7 +43,7 @@ The following are taken from our 2015 and 2018 WESTPA workshops.  These video wa
 * [[The WESTPA w_ipa analysis tool|https://youtu.be/ZKP5aWDozmM]]
 * [[WExplore Plugin for WESTPA|https://youtu.be/0EVcvfPQosU]]
 
-=== Video Discussions about WESTPA Development ===
+== WESTPA Development Discussions ==
 * [[Overview of the WESTPA software package|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
 * [[WESTPA code Q&A|https://youtu.be/EIpBzpGvcY4]]
 * [[WESTPA-Orion Interface|https://youtu.be/vcNPGqyJw0k]]
