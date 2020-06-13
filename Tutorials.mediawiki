@@ -8,7 +8,6 @@ Variations of the basic_nacl tutorial can be found in the westpa_tutorials repos
 
 The following tutorials are archived and no longer maintained.  However, they can be useful if one is interested in certain special cases of using WESTPA and/or further details about the setup of simulations after completing the LiveCoMS tutorials.
 
-* [[Executable version of the Over-damped Langevin Dynamics]]
 * [[Na+/Cl- Association with AMBER 16]]
 * [[Na+/Cl- Association with GROMACS 2018.2]] 
 * [[Na+/Cl- Association with NAMD 2.12]] 
