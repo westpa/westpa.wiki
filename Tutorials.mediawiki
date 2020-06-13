@@ -18,7 +18,6 @@ The following tutorials are archived and no longer maintained.  However, they ca
 * [[Protein Folding (Chignolin) with AMBER 16]]
 * [[Protein Folding (Chignolin) with NAMD]]
 * [[Weighted Ensemble-Based String Method|http://stringmethodexamples.readthedocs.io/en/latest/]]
-* [[Running WESTPA on supercomputers]]
 
 ==WESTPA Instructional Lectures==
 The following video walkthroughs and slides can provide a helpful supplement to the LiveCoMS tutorials.
