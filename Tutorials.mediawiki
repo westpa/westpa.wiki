@@ -2,20 +2,6 @@
 
 To become acquainted with the WE strategy and WESTPA, we recommend reading the [[introduction to the weighted ensemble strategy|https://westpa.github.io/westpa/overview.html]] and working through the suite of WESTPA tutorials in [[LiveCoMS|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]]; all the files you will need can be found [[here|https://github.com/westpa/westpa_tutorials]]. We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Simulation|Checklist]] each time you set up a WESTPA simulation. Additional tutorials as well as videos of relevant presentations from previous WESTPA workshops are provided below. 
 
-== Additional Tutorials ==
-
-Variations of the basic_nacl tutorial can be found in the westpa_tutorials repository.  These include variations for using Amber with WESTPA, running WESTPA on GPUs (with GPU optimized MD code) and an example of using the ZMQ work manager with WESTPA, which is useful for running on multiple nodes at once.
-
-The following tutorials are archived and no longer maintained.  However, they can be useful if one is interested in certain special cases of using WESTPA and/or further details about the setup of simulations after completing the LiveCoMS tutorials.
-
-* [[Na+/Cl- Association with AMBER 16]]
-* [[Na+/Cl- Association with GROMACS 2018.2]] 
-* [[Na+/Cl- Association with NAMD 2.12]] 
-* [[Na+/Cl- Association with OpenMM 5.1]]
-* [[WCA Dimer with OpenMM 6.1]]
-* [[Protein Folding (Chignolin) with AMBER 16]]
-* [[Protein Folding (Chignolin) with NAMD]]
-
 ==WESTPA Instructional Lectures==
 The following videos and slides can provide a helpful supplement to the LiveCoMS tutorials.
 
@@ -51,4 +37,19 @@ The following videos and slides can provide a helpful supplement to the LiveCoMS
 * [[Overview of the WESTPA software package|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
 * [[WESTPA code Q&A|https://youtu.be/EIpBzpGvcY4]]
 * [[WESTPA-Orion Interface|https://youtu.be/vcNPGqyJw0k]]
+
+== Additional Tutorials ==
+
+Variations of the basic_nacl tutorial can be found in the westpa_tutorials repository.  These include variations for using Amber with WESTPA, running WESTPA on GPUs (with GPU optimized MD code) and an example of using the ZMQ work manager with WESTPA, which is useful for running on multiple nodes at once.
+
+The following tutorials are archived and no longer maintained.  However, they can be useful if one is interested in certain special cases of using WESTPA and/or further details about the setup of simulations after completing the LiveCoMS tutorials.
+
+* [[Na+/Cl- Association with AMBER 16]]
+* [[Na+/Cl- Association with GROMACS 2018.2]] 
+* [[Na+/Cl- Association with NAMD 2.12]] 
+* [[Na+/Cl- Association with OpenMM 5.1]]
+* [[WCA Dimer with OpenMM 6.1]]
+* [[Protein Folding (Chignolin) with AMBER 16]]
+* [[Protein Folding (Chignolin) with NAMD]]
+
 
