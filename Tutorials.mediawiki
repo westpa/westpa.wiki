@@ -41,6 +41,6 @@ The following are taken from our 2015 and 2018 WESTPA workshops.  These video wa
 
 === Video Discussions about WESTPA Development ===
 * [[Overview of the WESTPA software package|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
-* [[WESTPA-Orion Interface|https://youtu.be/vcNPGqyJw0k]]
 * [[WESTPA code Q&A|https://youtu.be/EIpBzpGvcY4]]
+* [[WESTPA-Orion Interface|https://youtu.be/vcNPGqyJw0k]]
 
