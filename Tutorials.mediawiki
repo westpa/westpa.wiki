@@ -17,7 +17,7 @@ The following tutorials are archived and no longer maintained.  However, they ca
 * [[Protein Folding (Chignolin) with NAMD]]
 
 ==WESTPA Instructional Lectures==
-The following video walkthroughs and slides can provide a helpful supplement to the LiveCoMS tutorials.
+The following videos and slides can provide a helpful supplement to the LiveCoMS tutorials.
 
 ===WESTPA Analysis Tools===
 * [[Sinan Saglam: WESTPA analysis tools|https://www.youtube.com/watch?v=rMFvcHOOxZc&amp;ab_channel=WESTPATutorials]]
