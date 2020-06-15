@@ -82,48 +82,23 @@ By default, progress coordinate information for each iteration is taken from ''p
 
 The output file (-o/--output, by default "assign.h5") contains the following
 attributes datasets:
- '''nbins''' attribute
-    *(Integer)* Number of valid bins. Bin assignments range from 0 to
-    *nbins*-1, inclusive.
-  ``nstates`` attribute
-    *(Integer)* Number of valid macrostates (may be zero if no such states are
-    specified). Trajectory ensemble assignments range from 0 to *nstates*-1,
-    inclusive, when states are defined.
-  ``/assignments`` [iteration][segment][timepoint]
-    *(Integer)* Per-segment and -timepoint assignments (bin indices).
-  ``/npts`` [iteration]
-    *(Integer)* Number of timepoints in each iteration.
-  ``/nsegs`` [iteration]
-    *(Integer)* Number of segments in each iteration.
-  ``/labeled_populations`` [iterations][state][bin]
-    *(Floating-point)* Per-iteration and -timepoint bin populations, labeled
-    by most recently visited macrostate. The last state entry (*nstates-1*)
-    corresponds to trajectories initiated outside of a defined macrostate.
-  ``/bin_labels`` [bin]
-    *(String)* Text labels of bins.
+
+*'''nbins''' attribute (''Integer''):<br />Number of valid bins. Bin assignments range from 0 to '''nbins'''-1, inclusive.
+*'''nstates''' attribute (''Integer''):<br />Number of valid macrostates (may be zero if no such states are specified). Trajectory ensemble assignments range from 0 to '''nstates'''-1, inclusive, when states are defined.
+*'''/assignments''' [iteration][segment][timepoint] (''Integer''):<br />Per-segment and -timepoint assignments (bin indices).
+*'''/npts''' [iteration] (''Integer''):<br />Number of timepoints in each iteration.
+*'''/nsegs''' [iteration] (''Integer''):<br />Number of segments in each iteration.
+*'''/labeled_populations''' [iterations][state][bin] (''Floating-point''):<br />Per-iteration and -timepoint bin populations, labeled by most recently visited macrostate. The last state entry ('''nstates'''-1) corresponds to trajectories initiated outside of a defined macrostate.
+*'''/bin_labels''' [bin] (''String''):<br />Text labels of bins.
+
 When macrostate assignments are given, the following additional datasets are
 present:
-  ``/trajlabels`` [iteration][segment][timepoint]
-    *(Integer)* Per-segment and -timepoint trajectory labels, indicating the
-    macrostate which each trajectory last visited.
-  ``/state_labels`` [state]
-    *(String)* Labels of states.
-  ``/state_map`` [bin]
-    *(Integer)* Mapping of bin index to the macrostate containing that bin.
-    An entry will contain *nbins+1* if that bin does not fall into a 
-    macrostate.
-    
-Datasets indexed by state and bin contain one more entry than the number of
-valid states or bins. For *N* bins, axes indexed by bin are of size *N+1*, and
-entry *N* (0-based indexing) corresponds to a walker outside of the defined bin
-space (which will cause most mappers to raise an error). More importantly, for
-*M* states (including the case *M=0* where no states are specified), axes
-indexed by state are of size *M+1* and entry *M* refers to trajectories
-initiated in a region not corresponding to a defined macrostate.
-Thus, ``labeled_populations[:,:,:].sum(axis=1)[:,:-1]`` gives overall per-bin
-populations, for all defined bins and 
-``labeled_populations[:,:,:].sum(axis=2)[:,:-1]`` gives overall
-per-trajectory-ensemble populations for all defined states. 
+*'''/trajlabels''' [iteration][segment][timepoint] (''Integer''):<br />Per-segment and -timepoint trajectory labels, indicating the macrostate which each trajectory last visited.
+*'''/state_labels''' [state] (''String''):<br />Labels of states.
+*'''/state_map''' [bin] (''Integer''):<br />Mapping of bin index to the macrostate containing that bin. An entry will contain '''nbins'''+1 if that bin does not fall into a macrostate.
+
+: Datasets indexed by state and bin contain one more entry than the number of valid states or bins. For '''N''' bins, axes indexed by bin are of size '''N'''+1, and entry '''N''' (0-based indexing) corresponds to a walker outside of the defined bin space (which will cause most mappers to raise an error). More importantly, for '''M''' states (including the case '''M'''=0 where no states are specified), axes indexed by state are of size '''M'''+1 and entry '''M''' refers to trajectories initiated in a region not corresponding to a defined macrostate.
+: Thus, <code>labeled_populations[:,:,:].sum(axis=1)[:,:-1]</code> gives overall per-bin populations, for all defined bins and <code>labeled_populations[:,:,:].sum(axis=2)[:,:-1]</code> gives overall per-trajectory-ensemble populations for all defined states. 
 
 
 
