@@ -73,5 +73,6 @@ Also available is a [[WExplore plugin|https://github.com/ADicksonLab/WESTPA-WExp
 == [[Writing custom plugins]] ==
 
 =For Developers=
+==WESTPA Developer's Guide==
 ==WESTPA Modules API==
 
