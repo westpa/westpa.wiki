@@ -125,5 +125,4 @@ populations, for all defined bins and
 ``labeled_populations[:,:,:].sum(axis=2)[:,:-1]`` gives overall
 per-trajectory-ensemble populations for all defined states. 
 
-
-== Examples ==
+= Examples ==
