@@ -82,7 +82,7 @@ By default, progress coordinate information for each iteration is taken from ''p
 
 The output file (-o/--output, by default "assign.h5") contains the following
 attributes datasets:
-  ;<code>nbins</code> attribute
+  '''nbins''' attribute
     *(Integer)* Number of valid bins. Bin assignments range from 0 to
     *nbins*-1, inclusive.
   ``nstates`` attribute
