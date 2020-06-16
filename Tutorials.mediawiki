@@ -33,11 +33,6 @@ The following videos and slides can provide a helpful supplement to the LiveCoMS
 * [[The WESTPA w_ipa analysis tool|https://youtu.be/ZKP5aWDozmM]]
 * [[WExplore Plugin for WESTPA|https://youtu.be/0EVcvfPQosU]]
 
-== WESTPA Development Discussions ==
-* [[Overview of the WESTPA software package|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
-* [[WESTPA code Q&A|https://youtu.be/EIpBzpGvcY4]]
-* [[WESTPA-Orion Interface|https://youtu.be/vcNPGqyJw0k]]
-
 == Additional Tutorials ==
 
 Variations of the basic_nacl tutorial can be found in the westpa_tutorials repository.  These include variations for using Amber with WESTPA, running WESTPA on GPUs (with GPU optimized MD code) and an example of using the ZMQ work manager with WESTPA, which is useful for running on multiple nodes at once.
