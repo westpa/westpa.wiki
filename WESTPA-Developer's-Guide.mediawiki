@@ -50,6 +50,7 @@ Functional tests:
 * ODLD test of creating a probability distribution.
 * OpenMM test of WESTPA interface with a dynamics engine via Python libraries.
 * Amber test of WESTPA interface with a dynamics engine via shell scripts.
+* w_ipa analysis tool test.
 
 =6. Coding style for WESTPA=
 
