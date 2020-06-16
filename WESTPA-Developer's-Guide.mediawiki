@@ -31,6 +31,13 @@ Still to document:
 [[https://raw.githubusercontent.com/westpa/westpa/gh-pages/images/westpa_map_dev.png|alt=octocat]]
 
 =4. Process for integration of code additions=
+To contribute to WESTPA, please follow these steps:
+1. Post in the [[https://github.com/westpa/westpa/issues|GitHub Issue Tracker]] your coding plans.
+2. If your receive a response that your coding plans are not duplicating any existing efforts, proceed with your plans while adhering to the coding style detailed below in section 5.
+3. Test your code using the Travis CI.
+4. Once your code has passed the tests in the Travis CI, post to the GitHub Issue Tracker to request that two other community developers review your code for integration into the code base.
+
+=5. Coding style for WESTPA=
 
 
 
