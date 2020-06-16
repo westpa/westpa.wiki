@@ -33,13 +33,13 @@ Still to document:
 =4. Process for integration of code additions=
 To contribute to WESTPA, please follow these steps:
 
-1. Post in the [[GitHub Issue Tracker|https://github.com/westpa/westpa/issues]] your coding plans.
+1. Post your coding plans in the [[GitHub Issue Tracker|https://github.com/westpa/westpa/issues]].
 
-2. If your receive a response that your coding plans are not duplicating any existing efforts, proceed with your plans while adhering to the coding style detailed below in section 5.
+2. If a community developer verifies that your coding plans are not duplicating any existing efforts, proceed with your plans, adhering to the coding style detailed below in section 5.
 
 3. Test your code using the Travis CI.
 
-4. Once your code has passed the tests in the Travis CI, post to the GitHub Issue Tracker to request that two other community developers review your code for integration into the code base.
+4. If your code has passed the tests in the Travis CI, request in the GitHub Issue Tracker for a review of your code for integration into the code base. Once two community developers have reviewed your code, it will be approved for integration into the code base.
 
 =5. Coding style for WESTPA=
 
