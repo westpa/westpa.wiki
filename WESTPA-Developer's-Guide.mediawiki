@@ -42,12 +42,14 @@ To contribute to WESTPA, please follow these steps:
 4. If your code has passed the tests in the Travis CI, request in the GitHub Issue Tracker for a review of your code for integration into the code base. Once two community developers have reviewed your code, it will be approved for integration into the code base.
 
 =5. Travis CI tests=
+Unit tests:
+*For covering all parts of the WESTPA code?
+
+Functional tests:
 * ODLD test of rate-constant calculation
 * ODLD test of creating a probability distribution.
 * OpenMM test of WESTPA interface with a dynamics engine via Python libraries.
 * Amber test of WESTPA interface with a dynamics engine via shell scripts.
-
-* Units tests for covering all parts of the WESTPA code?
 
 =6. Coding style for WESTPA=
 
