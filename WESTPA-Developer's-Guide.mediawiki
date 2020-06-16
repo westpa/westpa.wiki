@@ -32,6 +32,7 @@ Still to document:
 
 =4. Process for integration of code additions=
 To contribute to WESTPA, please follow these steps:
+
 1. Post in the [[GitHub Issue Tracker|https://github.com/westpa/westpa/issues]] your coding plans.
 
 2. If your receive a response that your coding plans are not duplicating any existing efforts, proceed with your plans while adhering to the coding style detailed below in section 5.
