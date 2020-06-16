@@ -1,7 +1,7 @@
 =1. Introduction=
 This guide is for developers who want to contribute to WESTPA by either add features to the code directly or by writing plugins.
 
-[[WESTPA Modules API]]
+[[WESTPA Module API]]
 
 =2. Organization of WESTPA=
 =3. Writing Plugins=
