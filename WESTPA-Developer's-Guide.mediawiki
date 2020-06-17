@@ -41,7 +41,7 @@ To contribute to WESTPA, please follow these steps:
 
 3. Test your code using the Travis CI.
 
-4. If your code has passed the tests in the Travis CI, request in the GitHub Issue Tracker for a review of your code for integration into the code base. Once @mczwier and either @synapticarbors or @burtyellow have reviewed your code, @ltchong will approve your contributions for integration into the code base.
+4. If your code has passed the tests in the Travis CI, request in the GitHub Issue Tracker for a review of your code. Once @mczwier and either @synapticarbors or @burtyellow have reviewed your code, @ltchong will approve your contributions for integration into the code base.
 
 =5. Travis CI tests=
 Unit tests for covering all parts of the WESTPA code:
