@@ -45,7 +45,9 @@ To contribute to WESTPA, please follow these steps:
 
 =5. Travis CI tests=
 Unit tests for covering all parts of the WESTPA code:
-* ??
+* ZMQ work manager
+* simulation manager
+* data manager
 
 Functional tests:
 * ODLD test of rate-constant calculation
@@ -53,6 +55,7 @@ Functional tests:
 * OpenMM test of WESTPA interface with a dynamics engine via Python libraries.
 * Amber test of WESTPA interface with a dynamics engine via shell scripts.
 * w_ipa analysis tool test.
+* Plugin test.
 
 =6. Coding style for WESTPA=
 
