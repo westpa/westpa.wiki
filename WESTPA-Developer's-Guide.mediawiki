@@ -14,7 +14,7 @@ Please also check out the archives for the [[westpa-devel Google group|https://g
 
 [[https://raw.githubusercontent.com/westpa/westpa/gh-pages/images/westpa_map_simple.png|alt=octocat]]
 [[HDF5 File Organization of Simulation Data]]
-[[https://github.com/westpa/westpa/wiki/User-Guide#INDEX_OF_COMMANDLINE_TOOLS|Index of Command-Line Tools]]
+[[Index of Command-Line Tools|https://github.com/westpa/westpa/wiki/User-Guide#INDEX_OF_COMMANDLINE_TOOLS]]
 
 =3. Writing Plugins=
 
