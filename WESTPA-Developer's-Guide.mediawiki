@@ -47,7 +47,8 @@ To contribute to WESTPA, please follow these steps:
 Unit tests for covering all parts of the WESTPA code:
 * ZMQ work manager
 * simulation manager
-* data manager
+* segment manager
+* HDF5 data manager
 
 Functional tests:
 * ODLD test of rate-constant calculation
