@@ -48,9 +48,10 @@ Unit tests:
 * ZMQ work manager
 * MPI work manager
 * simulation manager
+* WE driver
 * segment manager
 * HDF5 data manager
-* WE driver
+
 
 Functional tests:
 * ODLD test of rate-constant calculation
