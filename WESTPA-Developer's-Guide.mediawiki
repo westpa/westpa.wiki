@@ -50,6 +50,7 @@ Unit tests:
 * simulation manager
 * segment manager
 * HDF5 data manager
+* WE driver
 
 Functional tests:
 * ODLD test of rate-constant calculation
