@@ -17,7 +17,7 @@ Please also check out the archives for the [[westpa-devel Google group|https://g
 
 [[Index of Command-Line Tools|https://github.com/westpa/westpa/wiki/User-Guide#INDEX_OF_COMMANDLINE_TOOLS]]
 
-=3. Process for contributing to WESTPA=
+=3. Contributing to WESTPA=
 All developers should be working with forks of the WESTPA repo and all changes should go through a pull request even if you have write permission on the main repository.
 
 To contribute to WESTPA, please follow these steps:
