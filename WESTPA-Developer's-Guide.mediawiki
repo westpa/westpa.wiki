@@ -63,7 +63,7 @@ Functional tests:
 * w_ipa analysis tool test.
 * Plugin test.
 
-=6. Coding style for WESTPA=
+=6. Style Guide=
 
 
 
