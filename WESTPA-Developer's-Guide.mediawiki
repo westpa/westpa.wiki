@@ -45,10 +45,10 @@ To contribute to WESTPA, please follow these steps:
 
 =5. Travis CI tests=
 Unit tests:
-* ZMQ work manager
-* MPI work manager
-* simulation manager
-* WE driver
+* Test ZMQ work manager
+* Test MPI work manager
+* Test simulation manager (done)
+* Test WE driver (done)
 * segment manager
 * HDF5 data manager
 
