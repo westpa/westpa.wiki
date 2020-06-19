@@ -32,7 +32,7 @@ To contribute to WESTPA, please follow these steps:
 
 [[Writing Plugins]]
 
-=5. Style Guide=
+=4. Style Guide=
 
 
 
