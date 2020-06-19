@@ -26,31 +26,13 @@ To contribute to WESTPA, please follow these steps:
 
 2. If a community developer verifies that your coding plans are not duplicating any existing efforts, proceed with your plans, adhering to the coding style detailed below in section 6.
 
-3. Test your code using the Travis CI.
+3. Test your code using the [[Travis CI]].
 
 4. If your code has passed the tests in the Travis CI, request in the GitHub Issue Tracker for a review of your code. Once @mczwier and either @synapticarbors or @burtyellow have reviewed your code, @ltchong will approve your contributions for integration into the code base.
 
 [[Writing Plugins]]
 
-=5. Travis CI tests=
-Unit tests:
-* Test ZMQ work manager
-* Test MPI work manager
-* Test simulation manager (done)
-* Test WE driver (done)
-* Test segment manager
-* Test HDF5 data manager
-
-
-Functional tests:
-* ODLD test of rate-constant calculation
-* ODLD test of creating a probability distribution.
-* OpenMM test of WESTPA interface with a dynamics engine via Python libraries.
-* Amber test of WESTPA interface with a dynamics engine via shell scripts.
-* w_ipa analysis tool test.
-* Plugin test.
-
-=6. Style Guide=
+=5. Style Guide=
 
 
 
