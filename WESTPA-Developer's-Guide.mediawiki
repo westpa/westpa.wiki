@@ -49,8 +49,8 @@ Unit tests:
 * Test MPI work manager
 * Test simulation manager (done)
 * Test WE driver (done)
-* segment manager
-* HDF5 data manager
+* Test segment manager
+* Test HDF5 data manager
 
 
 Functional tests:
