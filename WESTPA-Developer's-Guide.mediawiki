@@ -18,17 +18,16 @@ Please also check out the archives for the [[westpa-devel Google group|https://g
 [[Index of Command-Line Tools|https://github.com/westpa/westpa/wiki/User-Guide#INDEX_OF_COMMANDLINE_TOOLS]]
 
 =3. Contributing to WESTPA=
-All developers should be working with forks of the WESTPA repo and all changes should go through a pull request even if you have write permission on the main repository.
 
-To contribute to WESTPA, please follow these steps:
+To contribute to WESTPA, please do the following:
 
 1. Post your coding plans in the [[GitHub Issue Tracker|https://github.com/westpa/westpa/issues]].
 
-2. If a community developer verifies that your coding plans are not duplicating any existing efforts, proceed with your plans, adhering to the coding style detailed below in section 6.
+2. If a community developer verifies that your coding plans are not duplicating any existing efforts, proceed with implementing your plans in a '''separate fork''' of the main WESTPA repository, adhering to the style guide (section 4).
 
-3. Test your code using the [[Travis CI]].
+3. Ensure that your code passes all tests in the [[Travis CI]].
 
-4. If your code has passed the tests in the Travis CI, request in the GitHub Issue Tracker for a review of your code. Once @mczwier and either @synapticarbors or @burtyellow have reviewed your code, @ltchong will approve your contributions for integration into the code base.
+4. Make a pull request. ''This should be done regardless of whether or not you have write permission on the main WESTPA repository.'' Once two members of the community have reviewed and approve of your pull request, your code will be merged by @mczwier or @ltchong. 
 
 [[Writing Plugins]]
 
