@@ -2,7 +2,7 @@
 
 ''UNDER CONSTRUCTION...''
 
-This guide is for developers who would like to contribute to the WESTPA software package by either directly adding features to the code or writing plugins. We welcome your contributions and thank you for your efforts in helping us maintain and develop open-source software that enables exciting advances in the simulation community.  
+Thank you for your interest in contributing to the WESTPA software package! This guide is intended to facilitate your development efforts by outlining the organization of the WESTPA code and the process to be followed for submitting your contribution, either by directly adding features to the WESTPA code or writing plugins. 
 
 As a start, the following video discussions involving WESTPA development may be helpful to you:
 * [[Overview of the WESTPA software package|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
