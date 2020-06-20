@@ -22,7 +22,7 @@ Please also check out the archives for the [[westpa-devel Google group|https://g
 ==Guidelines:==
 * All code should have tests (see [[Test Coverage]] below for more details).
 * All code should be documented (Section 5)
-* No changes are ever committed without review and approval by a core WESTPA developer. Every effort will be made to respond to your Pull Request within a week. 
+* No changes are ever committed without review and approval by a core WESTPA developer. Every effort will be made to respond to your Pull Request within one week. 
 
 ==Development process:==
 
