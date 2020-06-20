@@ -2,7 +2,7 @@
 
 ''UNDER CONSTRUCTION...''
 
-Thank you for your interest in contributing code to the WESTPA software package! This guide is intended to facilitate your efforts by outlining the organization of the WESTPA code and the development process to be followed for submitting your contribution, which may involve either directly adding features to the WESTPA code or [[writing plugins|Writing Plugins]]. 
+Thank you for your interest in contributing to the WESTPA software package! This guide is intended to facilitate your coding efforts by outlining the organization of the WESTPA code and the development process for submitting your contribution. Contributions may involve either directly adding features to the WESTPA code or [[writing plugins|Writing Plugins]]. 
 
 As a start, the following video discussions involving WESTPA development may be helpful to you:
 * [[Overview of the WESTPA software package|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
