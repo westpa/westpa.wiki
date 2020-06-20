@@ -9,6 +9,4 @@ Among the Black configuration options, we enforce the following for the WESTPA c
 We use the Flake8 linter (https://flake8.pycqa.org/en/latest) with the following configuration options:
 * ??
 
-To avoid the need for subsequent commits to fix formatting issues, please apply Black and Flake8 linter on your code prior to making a Pull Request (PR). If your code needs additional formatting, [[Travis CI]] on your PR will give an error.  
-
-Finally, we recommend that individual developers set up pre-commit (https://pre-commit.com)
+To avoid the need for subsequent commits to fix formatting issues, please apply Black and Flake8 linter on your code prior to making a Pull Request (PR). If your code needs additional formatting, [[Travis CI]] on your PR will give an error. Finally, we recommend that individual developers set up pre-commit (https://pre-commit.com)
