@@ -25,9 +25,15 @@ To contribute to WESTPA, please do the following:
 
 2. If both @mczwier and @ltchong confirm that your coding plans are not duplicating existing efforts, create your own copy of the WESTPA repository by clicking on the Fork button on [[GitHub|https://github.com/westpa/westpa]] and develop your contribution in this separate fork, adhering to Stylistic Guidelines (section 4). 
 
-3. Ensure that your contribution passes all tests in the [[Travis CI]].
+3. Submit your contribution by making a Pull Request (PR). ''This should be done regardless of whether or not you have write permission on the main WESTPA repository.'' If your contribution introduces a new feature or changes functionality, post on the [[westpa-devel Google group|https://groups.google.com/group/westpa-devel]] to explain your changes. For bug fixes, documentation updates, etc., posting to the developer's mailing list is generally not necessary, though if you do not get any response, do feel free to ask for review on the mailing list.
 
-4. Submit your contribution by making a pull request. ''This should be done regardless of whether or not you have write permission on the main WESTPA repository.'' Once two WESTPA developers have reviewed and approve of your pull request, your contribution will be merged by @mczwier or @ltchong. 
+Review process: Reviewers (the other developers and interested community members) will comment inline on your PR to help you improve its implementation, documentation and style. Every single developer working on the project has their code reviewed with the intention of a friendly conversation from which we all learn to improve the quality of the project. 
+
+To update your PR, make your changes on your local repository, commit, run tests, and only if they succeed, push to your fork. As soon as those changes are pushed up (to the same branch as before) the PR will update automatically. If you have no idea how to fix the test failures, you may push your changes anyway and ask for help in a PR comment.
+
+Various [[continuous integration (CI) services|Travis CI]] are triggered after each PR update to build the code, run unit tests, measure code coverage and check coding style of your branch. The CI tests must pass before your PR can be merged. If CI fails, you can find out why by clicking on the “failed” icon (red cross) and inspecting the build and test log. To avoid overuse and waste of this resource, test your work locally before committing.
+
+A PR must be approved by at least one core team member before merging. Approval means the core team member has carefully reviewed the changes, and the PR is ready for merging.
 
 [[Writing Plugins]]
 
