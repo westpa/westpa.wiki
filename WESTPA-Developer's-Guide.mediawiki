@@ -42,7 +42,7 @@ To update your PR, make your changes on your fork, commit, run tests, and only i
 
 Various [[Travis CI|continuous integration (CI) services]] are triggered after each PR update to build the code, run unit tests, measure code coverage, and check coding style of your branch. The CI tests must pass before your PR can be merged. If CI fails, you can find out why by clicking on the “failed” icon (red cross) and inspecting the build and test log. To avoid overuse and waste of this resource, test your work locally before committing.
 
-A PR must be approved by at least one core team member before merging. Approval means the core team member has carefully reviewed the changes, and the PR is ready for merging.
+A PR must be approved by at least one core WESTPA developer before merging. Approval means the core developer has carefully reviewed the changes, and the PR is ready for merging.
 
 ===5. Document changes===
 Beyond changes to a functions docstring and possible description in the general documentation, if your change introduces any user-facing modifications they may need to be mentioned in the release notes. To add your change to the release notes, you need to create a short file with a summary and place it in ??. The file ??/README.rst details the format and filename conventions. If your change introduces a deprecation, make sure to discuss this first on [[GitHub|https://github.com/westpa/westpa/issues]].
