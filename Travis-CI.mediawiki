@@ -1,11 +1,13 @@
+A Travis CI is currently set up [[here|https://github.com/burntyellow/westpa/tree/travis_ci]].
+
 Unit tests:
 * Test ZMQ work manager
 * Test MPI work manager
-* Test simulation manager (done)
-* Test WE driver (done)
+* Test simulation manager 
+* Test WE driver 
 * Test segment manager
+* Test functional bin mapper
 * Test HDF5 data manager
-
 
 Functional tests:
 * ODLD test of rate-constant calculation
