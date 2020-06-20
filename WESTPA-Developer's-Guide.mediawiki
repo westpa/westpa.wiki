@@ -20,7 +20,7 @@ Please also check out the archives for the [[westpa-devel Google group|https://g
 =3. Contributing to WESTPA=
 
 ==Guidelines:==
-* All code should have tests (see test coverage below for more details).
+* All code should have tests (see [[Test Coverage]] below for more details).
 * All code should be documented.
 * No changes are ever committed without review and approval by a core WESTPA developer. Please ask politely on the Pull Request or on the [[WESTPA developer's mailing list|https://groups.google.com/group/westpa-devel]] if you get no response to your Pull Request within a week.
 
