@@ -1,0 +1,13 @@
+''Rough draft that needs to be discussed...''
+
+To maintain consistency in this WESTPA project with multiple developers, we apply the Black Python code formatter (https://black.readthedocs.io/en/stable/) to the entire WESTPA code base. Black is used on a number of large Python projects, including pandas and sqlalchemy (see https://github.com/psf/black#used-by). It does a consistency check between the AST from the parsed Python code and the reformatted code, so it is just not blindly rewriting files.
+
+Among the Black configuration options, we enforce the following for the WESTPA code:
+* A maximum line length of ??
+* Single (or double?) quotes
+
+We also use the flake8 linter (https://flake8.pycqa.org/en/latest/) with the following configuration options:
+
+To avoid the need for subsequent commits to fix formatting issues, please apply Black and the flake8 linter on your Pull Request (PR). If your code needs additional formatting, [[Travis CI]] on your PR will give an error.  
+
+Also individual developers would probably benefit from setting up pre-commit (https://pre-commit.com/)
