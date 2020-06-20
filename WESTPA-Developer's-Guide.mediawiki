@@ -27,10 +27,10 @@ Please also check out the archives for the [[westpa-devel Google group|https://g
 ==Development process:==
 
 ===1. Post your coding plans===
-Open an issue or comment on a relevant issue on [[GitHub|https://github.com/westpa/westpa/issues]].
+To post your coding plans, please open an issue or comment on a relevant issue on [[GitHub|https://github.com/westpa/westpa/issues]].
 
 ===2. Develop your contribution===
-If both @mczwier and @ltchong confirm that your coding plans are not duplicating existing efforts, create your own copy of the WESTPA repository by clicking on the Fork button on [[GitHub|https://github.com/westpa/westpa]] and develop your contribution in this separate fork, adhering to Stylistic Guidelines. 
+If both @ltchong and @mczwier confirm that your coding plans are not duplicating existing efforts, create your own copy of the WESTPA repository by clicking on the Fork button on [[GitHub|https://github.com/westpa/westpa]] and develop your contribution in this separate fork, adhering to Stylistic Guidelines. 
 
 ===3. Submit your contribution===
 Submit your contribution by making a Pull Request (PR). ''This should be done even if you have write permission on the WESTPA repository.'' If your contribution introduces a new feature or changes functionality, post inline to explain your changes. 
