@@ -23,7 +23,7 @@ To contribute to WESTPA, please do the following:
 
 1. Post your coding plans by opening an issue or commenting on a relevant issue on [[GitHub|https://github.com/westpa/westpa/issues]].
 
-2. If both @mczwier and @ltchong confirm that your coding plans are not duplicating existing efforts, proceed with implementing your plans in a '''separate fork''' of the main WESTPA repository, adhering to Stylistic Guidelines (section 4).
+2. If both @mczwier and @ltchong confirm that your coding plans are not duplicating existing efforts, create your own copy of the WESTPA repository by clicking on the Fork button on [[GitHub|https://github.com/westpa/westpa]] and implement your plans in this separate fork, adhering to Stylistic Guidelines (section 4). 
 
 3. Ensure that your code passes all tests in the [[Travis CI]].
 
