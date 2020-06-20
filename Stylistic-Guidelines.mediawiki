@@ -6,8 +6,8 @@ Among the Black configuration options, we enforce the following for the WESTPA c
 * A maximum line length of ??
 * Single (or double?) quotes
 
-We also use the flake8 linter (https://flake8.pycqa.org/en/latest/) with the following configuration options:
+We also use the flake8 linter (https://flake8.pycqa.org/en/latest) with the following configuration options:
 
-To avoid the need for subsequent commits to fix formatting issues, please apply Black and the flake8 linter on your Pull Request (PR). If your code needs additional formatting, [[Travis CI]] on your PR will give an error.  
+To avoid the need for subsequent commits to fix formatting issues, please apply Black and flake8 linter on your Pull Request (PR). If your code needs additional formatting, [[Travis CI]] on your PR will give an error.  
 
-Also individual developers would probably benefit from setting up pre-commit (https://pre-commit.com/)
+Also individual developers would probably benefit from setting up pre-commit (https://pre-commit.com)
