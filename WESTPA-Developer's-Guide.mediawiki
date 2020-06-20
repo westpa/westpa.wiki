@@ -25,9 +25,9 @@ To contribute to WESTPA, please do the following:
 
 2. If both @mczwier and @ltchong confirm that your coding plans are not duplicating existing efforts, create your own copy of the WESTPA repository by clicking on the Fork button on [[GitHub|https://github.com/westpa/westpa]] and develop your contribution in this separate fork, adhering to Stylistic Guidelines (section 4). 
 
-3. Ensure that your code passes all tests in the [[Travis CI]].
+3. Ensure that your contribution passes all tests in the [[Travis CI]].
 
-4. Make a pull request. ''This should be done regardless of whether or not you have write permission on the main WESTPA repository.'' Once two WESTPA developers have reviewed and approve of your pull request, your code will be merged by @mczwier or @ltchong. 
+4. Submit your contribution by making a pull request. ''This should be done regardless of whether or not you have write permission on the main WESTPA repository.'' Once two WESTPA developers have reviewed and approve of your pull request, your code will be merged by @mczwier or @ltchong. 
 
 [[Writing Plugins]]
 
