@@ -45,7 +45,7 @@ Various [[Travis CI|continuous integration (CI) services]] are triggered after e
 A PR must be approved by at least one core team member before merging. Approval means the core team member has carefully reviewed the changes, and the PR is ready for merging.
 
 ===5. Document changes===
-Beyond changes to a functions docstring and possible description in the general documentation, if your change introduces any user-facing modifications they may need to be mentioned in the release notes. To add your change to the release notes, you need to create a short file with a summary and place it in ??. The file ??/README.rst details the format and filename conventions. If your change introduces a deprecation, make sure to discuss this first on GitHub or the developer's mailing list first. 
+Beyond changes to a functions docstring and possible description in the general documentation, if your change introduces any user-facing modifications they may need to be mentioned in the release notes. To add your change to the release notes, you need to create a short file with a summary and place it in ??. The file ??/README.rst details the format and filename conventions. If your change introduces a deprecation, make sure to discuss this first on [[GitHub|https://github.com/westpa/westpa/issues]].
 
 ===6. Cross referencing issues===
 If the PR relates to any issues, you can add the text xref gh-xxxx where xxxx is the number of the issue to GitHub comments. Likewise, if the PR solves an issue, replace the xref with closes, fixes or any of the other flavors GitHub accepts. In the source code, be sure to preface any issue or PR reference with gh-xxxx.
