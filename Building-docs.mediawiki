@@ -1,0 +1,12 @@
+To build docs, run make from the doc directory. make help lists all targets. For example, to build the HTML documentation, you can run:
+
+make html
+Then, all the HTML files will be generated in doc/build/html/. Since the documentation is based on docstrings, the appropriate version of numpy must be installed in the host Python used to run Sphinx.
+
+Requirements
+Sphinx is needed to build the documentation. Matplotlib, SciPy, and IPython are also required.
+
+Fixing Warnings
+“citation not found: R###” There is probably an underscore after a reference in the first line of a docstring (e.g. [1]_). Use this method to find the source file: $ cd doc/build; grep -rin R####
+
+“Duplicate citation R###, other instance in…”” There is probably a [2] without a [1] in one of the docstrings
