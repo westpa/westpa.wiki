@@ -24,7 +24,7 @@ Please also check out the archives for the [[westpa-devel Google group|https://g
 * All code should be documented.
 * No changes are ever committed without review and approval by a core WESTPA developer. Please ask politely on the Pull Request or on the [[WESTPA developer's mailing list|https://groups.google.com/group/westpa-devel]] if you get no response to your Pull Request within a week.
 
-==To contribute to WESTPA:==
+==Development process:==
 
 ===1. Post your coding plans===
 Open an issue or comment on a relevant issue on [[GitHub|https://github.com/westpa/westpa/issues]].
