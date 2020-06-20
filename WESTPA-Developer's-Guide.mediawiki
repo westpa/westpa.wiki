@@ -19,6 +19,11 @@ Please also check out the archives for the [[westpa-devel Google group|https://g
 
 =3. Contributing to WESTPA=
 
+Guidelines:
+* All code should have tests (see test coverage below for more details).
+* All code should be documented.
+* No changes are ever committed without review and approval by a core WESTPA developer. Please ask politely on the PR or on the [[WESTPA developer's mailing list|https://groups.google.com/group/westpa-devel]] if you get no response to your pull request within a week.
+
 To contribute to WESTPA, please do the following:
 
 1. Post your coding plans by opening an issue or commenting on a relevant issue on [[GitHub|https://github.com/westpa/westpa/issues]].
@@ -27,13 +32,18 @@ To contribute to WESTPA, please do the following:
 
 3. Submit your contribution by making a Pull Request (PR). ''This should be done even if you have write permission on the WESTPA repository.'' If your contribution introduces a new feature or changes functionality, post on the [[westpa-devel Google group|https://groups.google.com/group/westpa-devel]] to explain your changes. 
 
-Review process: Reviewers (the other developers and interested community members) will comment inline on your PR to help you improve its implementation, documentation and style. Every single developer working on the project has their code reviewed with the intention of a friendly conversation from which we all learn to improve the quality of the project. 
+4. Review process: Reviewers (the other developers and interested community members) will comment inline on your PR to help you improve its implementation, documentation and style. Every single developer working on the project has their code reviewed with the intention of a friendly conversation from which we all learn to improve the quality of the project. 
 
 To update your PR, make your changes on your fork, commit, run tests, and only if they succeed, push to your fork. As soon as those changes are pushed up (to the same branch as before) the PR will update automatically. If you have no idea how to fix the test failures, you may push your changes anyway and ask for help in a PR comment.
 
 Various [[Travis CI|continuous integration (CI) services]] are triggered after each PR update to build the code, run unit tests, measure code coverage, and check coding style of your branch. The CI tests must pass before your PR can be merged. If CI fails, you can find out why by clicking on the “failed” icon (red cross) and inspecting the build and test log. To avoid overuse and waste of this resource, test your work locally before committing.
 
 A PR must be approved by at least one core team member before merging. Approval means the core team member has carefully reviewed the changes, and the PR is ready for merging.
+
+5. Document changes: Beyond changes to a functions docstring and possible description in the general documentation, if your change introduces any user-facing modifications they may need to be mentioned in the release notes. To add your change to the release notes, you need to create a short file with a summary and place it in ??. The file ??/README.rst details the format and filename conventions. If your change introduces a deprecation, make sure to discuss this first on GitHub or the developer's mailing list first. 
+
+6. Cross referencing issues: If the PR relates to any issues, you can add the text xref gh-xxxx where xxxx is the number of the issue to github comments. Likewise, if the PR solves an issue, replace the xref with closes, fixes or any of the other flavors github accepts. In the source code, be sure to preface any issue or PR reference with gh-xxxx.
+
 
 [[Writing Plugins]]
 
