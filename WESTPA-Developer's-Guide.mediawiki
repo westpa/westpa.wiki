@@ -32,7 +32,7 @@ To post your coding plans, please open an issue or comment on a relevant issue o
 ===2. Develop your contribution===
 If both @ltchong and @mczwier confirm that your coding plans are not duplicating existing efforts, create your own copy of the WESTPA repository by clicking on the Fork button on [[GitHub|https://github.com/westpa/westpa]] and develop your contribution in this separate fork, adhering to [[Stylistic Guidelines]]. 
 
-All [[Travis CI|continuous integration (CI) tests]], including unit/functional tests, measurement of code coverage, and checks on the coding style, must pass before submitting your contribution. If the CI fails, you can find out why by clicking on the “failed” icon (red cross) and inspecting the build and test log. To avoid overuse and waste of this resource, please test your work locally before committing.
+All [[Travis CI|Travis continuous integration (CI) tests]], including unit/functional tests, measurement of code coverage, and checks on the coding style, must pass before submitting your contribution. If the CI fails, you can find out why by clicking on the “failed” icon (red cross) and inspecting the build and test log. To avoid overuse and waste of this resource, please test your work locally before committing.
 
 ===3. Submit your contribution===
 Submit your contribution by making a Pull Request (PR). ''This should be done even if you have write permission on the WESTPA repository.'' If your contribution introduces a new feature or changes functionality, post inline to explain your changes. 
@@ -40,7 +40,7 @@ Submit your contribution by making a Pull Request (PR). ''This should be done ev
 ===4. Review process===
 Reviewers (other developers and interested community members) will comment inline on your PR to help you improve its implementation, documentation and style. Every single developer working on the project has their code reviewed with the intention of a friendly conversation from which we all learn to improve the quality of the project. 
 
-To update your PR, make your changes on your fork, commit, run tests, and only if they succeed, push to your fork. As soon as those changes are pushed up (to the same branch as before) the PR will update automatically. If you have no idea how to fix the test failures, you may push your changes anyway and ask for help in a PR comment. Note that the [[Travis CI|continuous integration (CI) services]] are triggered after each PR update. 
+To update your PR, make your changes on your fork, commit, run tests, and only if they succeed, push to your fork. As soon as those changes are pushed up (to the same branch as before) the PR will update automatically. If you have no idea how to fix the test failures, you may push your changes anyway and ask for help in a PR comment. Note that the [[Travis CI|Travis CI services]] are triggered after each PR update. 
 
 A PR must be approved by at least one core WESTPA developer before merging. Approval means the core developer has carefully reviewed the changes, and the PR is ready for merging.
 
