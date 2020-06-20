@@ -40,7 +40,7 @@ Submit your contribution by making a Pull Request (PR). ''This should be done ev
 ===4. Review process===
 Reviewers (other developers and interested community members) will comment inline on your PR to help you improve its implementation, documentation, and style. Every single developer working on the project has their code reviewed with the intention of a friendly conversation from which we all learn to improve the quality of the project. 
 
-To update your PR, make your changes on your fork, commit, run tests, and only if they succeed, push to your fork. As soon as those changes are pushed up (to the same branch as before) the PR will update automatically. If you have no idea how to fix the test failures, you may push your changes anyway and ask for help in a PR comment. Note that the [[Travis CI|Travis CI services]] are triggered after each PR update. 
+To update your PR, make your changes on your fork, commit, run tests, and only if they succeed, push to your fork. As soon as those changes are pushed up (to the same branch as before) the PR will update automatically. The [[Travis CI|Travis CI services]] are triggered after each PR update. If you have no idea how to fix the test failures, you may push your changes anyway and ask for help in a PR comment. 
 
 A PR must be approved by at least one core WESTPA developer before merging. Approval means the core developer has carefully reviewed the changes, and the PR is ready for merging.
 
