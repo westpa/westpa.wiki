@@ -4,7 +4,7 @@ To maintain consistency in this WESTPA project with multiple developers, we appl
 
 Among the Black configuration options, we enforce the following for the WESTPA code:
 * A maximum line length of 79 (or default of 88?)
-* Single (or double?) quotes
+* Single quotes (?)
 
 We also use the Flake8 linter (https://flake8.pycqa.org/en/latest) with the following configuration options:
 
