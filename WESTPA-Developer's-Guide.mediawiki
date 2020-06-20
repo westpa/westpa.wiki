@@ -27,7 +27,7 @@ To contribute to WESTPA, please do the following:
 
 3. Ensure that your contribution passes all tests in the [[Travis CI]].
 
-4. Submit your contribution by making a pull request. ''This should be done regardless of whether or not you have write permission on the main WESTPA repository.'' Once two WESTPA developers have reviewed and approve of your pull request, your code will be merged by @mczwier or @ltchong. 
+4. Submit your contribution by making a pull request. ''This should be done regardless of whether or not you have write permission on the main WESTPA repository.'' Once two WESTPA developers have reviewed and approve of your pull request, your contribution will be merged by @mczwier or @ltchong. 
 
 [[Writing Plugins]]
 
