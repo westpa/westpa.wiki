@@ -38,7 +38,7 @@ All [[Travis CI|Travis continuous integration (CI) tests]], including unit/funct
 Submit your contribution by making a Pull Request (PR). ''This should be done even if you have write permission on the WESTPA repository.'' If your contribution introduces a new feature or changes functionality, post inline to explain your changes. 
 
 ===4. Review process===
-Reviewers (other developers and interested community members) will comment inline on your PR to help you improve its implementation, documentation and style. Every single developer working on the project has their code reviewed with the intention of a friendly conversation from which we all learn to improve the quality of the project. 
+Reviewers (other developers and interested community members) will comment inline on your PR to help you improve its implementation, documentation, and style. Every single developer working on the project has their code reviewed with the intention of a friendly conversation from which we all learn to improve the quality of the project. 
 
 To update your PR, make your changes on your fork, commit, run tests, and only if they succeed, push to your fork. As soon as those changes are pushed up (to the same branch as before) the PR will update automatically. If you have no idea how to fix the test failures, you may push your changes anyway and ask for help in a PR comment. Note that the [[Travis CI|Travis CI services]] are triggered after each PR update. 
 
