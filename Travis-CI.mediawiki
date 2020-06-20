@@ -1,4 +1,4 @@
-A Travis CI is currently set up [[here|https://github.com/burntyellow/westpa/tree/travis_ci]].
+A Travis CI is currently set up [[here|https://github.com/burntyellow/westpa/tree/travis_ci]]. The following are unit/functional tests that should be passed after making new contributions to your fork of WESTPA. 
 
 Unit tests:
 * Test ZMQ work manager
