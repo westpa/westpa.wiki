@@ -32,7 +32,7 @@ To post your coding plans, please open an issue or comment on a relevant issue o
 ===2. Develop your contribution===
 If both @ltchong and @mczwier confirm that your coding plans are not duplicating existing efforts, create your own copy of the WESTPA repository by clicking on the Fork button on [[GitHub|https://github.com/westpa/westpa]] and develop your contribution in this separate fork, adhering to [[Stylistic Guidelines]]. 
 
-All [[Travis CI|Travis continuous integration (CI) tests]], including unit/functional tests, measurement of code coverage, and checks on the coding style, must pass before submitting your contribution. If the CI fails, you can find out why by clicking on the “failed” icon (red cross) and inspecting the build and test log. To avoid overuse and waste of this resource, please test your work locally before committing.
+All [[Travis CI|Travis continuous integration (CI) tests]], including unit/functional tests, measurement of code coverage, and checks on coding style, must pass before submitting your contribution. If the CI fails, you can find out why by clicking on the “failed” icon (red cross) and inspecting the build and test log. To avoid overuse and waste of this resource, please test your work locally before committing.
 
 ===3. Submit your contribution===
 Submit your contribution by making a Pull Request (PR). ''This should be done even if you have write permission on the WESTPA repository.'' If your contribution introduces a new feature or changes functionality, post inline to explain your changes. 
