@@ -33,7 +33,7 @@ Open an issue or comment on a relevant issue on [[GitHub|https://github.com/west
 If both @mczwier and @ltchong confirm that your coding plans are not duplicating existing efforts, create your own copy of the WESTPA repository by clicking on the Fork button on [[GitHub|https://github.com/westpa/westpa]] and develop your contribution in this separate fork, adhering to Stylistic Guidelines. 
 
 ===3. Submit your contribution===
-Submit your contribution by making a Pull Request (PR). ''This should be done even if you have write permission on the WESTPA repository.'' If your contribution introduces a new feature or changes functionality, post on the [[westpa-devel Google group|https://groups.google.com/group/westpa-devel]] to explain your changes. 
+Submit your contribution by making a Pull Request (PR). ''This should be done even if you have write permission on the WESTPA repository.'' If your contribution introduces a new feature or changes functionality, post inline to explain your changes. 
 
 ===4. Review process===
 Reviewers (the other developers and interested community members) will comment inline on your PR to help you improve its implementation, documentation and style. Every single developer working on the project has their code reviewed with the intention of a friendly conversation from which we all learn to improve the quality of the project. 
