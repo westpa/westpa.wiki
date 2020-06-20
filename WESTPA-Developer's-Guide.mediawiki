@@ -21,7 +21,7 @@ Please also check out the archives for the [[westpa-devel Google group|https://g
 
 To contribute to WESTPA, please do the following:
 
-1. Post your coding plans in the [[GitHub Issue Tracker|https://github.com/westpa/westpa/issues]].
+1. Post your coding plans by opening an issue or commenting on a relevant issue on [[GitHub|https://github.com/westpa/westpa/issues]].
 
 2. If a community developer verifies that your coding plans are not duplicating any existing efforts, proceed with implementing your plans in a '''separate fork''' of the main WESTPA repository, adhering to the style guide (section 4).
 
