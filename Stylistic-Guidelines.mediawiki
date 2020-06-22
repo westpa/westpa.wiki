@@ -1,4 +1,4 @@
-''Rough draft that needs to be discussed to reach a consensus...''
+''Rough draft to be discussed...''
 
 To maintain consistency in this WESTPA project with multiple developers, we apply the Black Python code formatter (https://black.readthedocs.io/en/stable/) to the entire WESTPA code base. Black is used on a number of large Python projects, including pandas and sqlalchemy (see https://github.com/psf/black#used-by). It does a consistency check between the AST from the parsed Python code and the reformatted code, so it is just not blindly rewriting files. 
 
