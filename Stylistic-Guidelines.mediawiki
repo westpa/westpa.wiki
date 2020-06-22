@@ -8,6 +8,7 @@ Among the Black configuration options, we enforce the following for the WESTPA c
 
 Or is the [[PEP8 Style Guide|https://www.python.org/dev/peps/pep-0008/]] preferred?
 
+
 We use the Flake8 linter (https://flake8.pycqa.org/en/latest) with the following configuration options:
 * ??
 
