@@ -1,4 +1,4 @@
-''Under consideration: Test coverage of only key components of WESTPA?''
+''Under consideration...Test coverage of only key components of WESTPA?''
 
 Pull requests (PRs) that modify code should either have new tests, or modify existing tests to fail before the PR and pass afterwards. You should run the tests before pushing a PR.
 
