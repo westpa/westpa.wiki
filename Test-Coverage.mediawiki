@@ -1,3 +1,5 @@
+''Under consideration: Test coverage of only key components of WESTPA?''
+
 Pull requests (PRs) that modify code should either have new tests, or modify existing tests to fail before the PR and pass afterwards. You should run the tests before pushing a PR.
 
 Tests for a module should ideally cover all code in that module, i.e., statement coverage should be at 100%. To measure the test coverage, install pytest-cov and then run:
