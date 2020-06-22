@@ -3,8 +3,8 @@
 To maintain consistency in this WESTPA project with multiple developers, we apply the Black Python code formatter (https://black.readthedocs.io/en/stable/) to the entire WESTPA code base. Black is used on a number of large Python projects, including pandas and sqlalchemy (see https://github.com/psf/black#used-by). It does a consistency check between the AST from the parsed Python code and the reformatted code, so it is just not blindly rewriting files. 
 
 Among the Black configuration options, we enforce the following for the WESTPA code:
-* A maximum line length of 79 (or default of 88?)
-* Single quotes (?)
+* Maximum line length? (Black default is 88)
+* Single or double quotes?
 
 We use the Flake8 linter (https://flake8.pycqa.org/en/latest) with the following configuration options:
 * ??
