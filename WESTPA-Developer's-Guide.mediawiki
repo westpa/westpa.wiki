@@ -38,6 +38,8 @@ If both @ltchong and @mczwier confirm that your coding plans are not duplicating
 
 All [[Travis CI|Travis continuous integration (CI) tests]], including unit/functional tests and checks on coding style must pass before submitting your contribution. If the CI fails, you can find out why by clicking on the “failed” icon (red cross) and inspecting the build and test log. To avoid overuse and waste of this resource, please test your work locally before committing.
 
+All documentation must build properly with Read the Docs. Please check code documentation before committing.
+
 ===3. Submit your contribution===
 Submit your contribution by making a PR. If your contribution introduces a new feature or changes functionality, please explain in a PR comment. 
 
