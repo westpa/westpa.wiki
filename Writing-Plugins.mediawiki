@@ -5,7 +5,8 @@ If you are interested in developing a WESTPA plugin, please see the following as
 
 Consider using the [[MolSSI Python-centric cookiecutter template|https://github.com/MolSSI/cookiecutter-cms]].
 
-Still to document:
+
+Document the following?
 * Getting config parameters from YAML file
 * Available callback hooks
 * Registering callbacks
