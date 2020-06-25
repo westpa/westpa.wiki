@@ -1,10 +1,8 @@
-''Rough draft to be discussed...''
-
-The WESTPA software has been written using relatively long lines and variable lengths in order to minimize the number of comments in the code. We would like to continue in this vein. To maintain consistency among multiple developers, please apply the Black Python code formatter (https://black.readthedocs.io/en/stable/) as a pre-commit hook, alongside flake8 for non-style linting. Black is used on a number of large Python projects, including pandas and sqlalchemy (see https://github.com/psf/black#used-by). It does a consistency check between the AST from the parsed Python code and the reformatted code, so it is just not blindly rewriting files. 
+The WESTPA software has been written using relatively long variable names and lines in order to minimize the number of comments in the code. We would like to continue in this vein. To maintain consistency among multiple developers, please apply the Black Python code formatter (https://black.readthedocs.io/en/stable/) as a pre-commit hook, alongside flake8 for non-style linting. Black is used on a number of large Python projects, including pandas and sqlalchemy (see https://github.com/psf/black#used-by). It does a consistency check between the AST from the parsed Python code and the reformatted code, so it is just not blindly rewriting files. 
 
 Among the Black configuration options, we enforce the following for the WESTPA code:
-* Maximum line length of 132 (Black default is 88)
-* Single or double quotes?
+* Maximum line length of 132 
+* Single (vs. double) quotes
 
 An example `pyproject.toml` config for black:
 
@@ -46,7 +44,7 @@ We use the flake8 linter (https://flake8.pycqa.org/en/latest) with the following
 
 To avoid the need for subsequent commits to fix formatting issues, please apply Black and Flake8 linter on your code prior to making a Pull Request (PR). If your code needs additional formatting, [[Travis CI]] on your PR will give an error. Finally, we recommend that individual developers set up pre-commit (https://pre-commit.com).
 
-To this end we need to add the following files to WESTPA:
+To this end, we need to add the following files to WESTPA:
 * .flake8 -- configure flake8
 * pyproject.toml -- configure black
 * .pre-commit-config.yaml -- configure pre-commit to run black and flake8 before allowing pushes (propose also adding "end-of-file-fixer" and "trailing-whitespace" hooks along with flake8 and black). See https://pre-commit.com/hooks.html for full list.
