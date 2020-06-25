@@ -4,7 +4,7 @@ Among the Black configuration options, we enforce the following for the WESTPA c
 * Maximum line length of 132 
 * Single (vs. double) quotes
 
-An example `pyproject.toml` config for black:
+An example pyproject.toml config for Black:
 
  [tool.black]
  line-length = 132
