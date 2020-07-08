@@ -4,6 +4,8 @@
 
 * [[Daniel Zuckerman's Statistical Biophysics Blog|http://statisticalbiophysicsblog.org/]]
 
+* [[Video lectures/tutorials for 2020 MolSSI School on Open-Source Software in Rare-Event Path Sampling Strategies]]
+
 * [[WESTPA-WExplore plug-in|https://github.com/ADicksonLab/WESTPA-WExplore]]
 
 * [[WE-based String Method|https://stringmethodexamples.readthedocs.io/en/latest/]]
