@@ -1,5 +1,5 @@
 Due to the pandemic, we have postponed the MolSSI School to June 2021. In the meantime, below are video lectures/tutorials that have been prepared for your enjoyment. 
 
-* [[LOOS MD analysis tutorial by Alan Grossfield|https://www.youtube.com/watch?v=JFyuJiBRIUk&feature=youtu.be]]
+* [[Open Path Sampling (OPS) tutorials by David Swendson|https://gitlab.e-cam2020.eu:10443/dwhswenson/ops_tutorial/]]
 * [[Tau-RAMD tutorial: Fast estimation of drug residence times by Daria Kokh & Rebecca Wade|https://youtu.be/kCUyQtoo4cE]]
-
+* [[LOOS MD analysis tutorial by Alan Grossfield|https://www.youtube.com/watch?v=JFyuJiBRIUk&feature=youtu.be]]
