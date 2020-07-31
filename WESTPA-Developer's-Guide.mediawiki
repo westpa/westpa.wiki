@@ -35,7 +35,7 @@ To post your coding plans, please open an issue or comment on a relevant issue o
 ===2. Develop your contribution===
 If both @ltchong and @mczwier confirm that your coding plans are not duplicating existing efforts, create your own copy of the WESTPA repository by clicking on the Fork button on [[GitHub|https://github.com/westpa/westpa]] and develop your contribution in this separate fork, adhering to [[Stylistic Guidelines]]. 
 
-All [[Travis CI|Travis continuous integration (CI) tests]], including unit/functional tests and checks on coding style must pass before submitting your contribution. If the CI fails, you can find out why by clicking on the “failed” icon (red cross) and inspecting the build and test log. To avoid overuse and waste of this resource, please test your work locally before committing.
+All [[GitHub Actions continuous integration (CI) tests]], including unit/functional tests and checks on coding style must pass before submitting your contribution. If the CI fails, you can find out why by clicking on the “failed” icon (red cross) and inspecting the build and test log. To avoid overuse and waste of this resource, please test your work locally before committing.
 
 All documentation must build properly with Read the Docs. Please check code documentation before committing.
 
@@ -45,7 +45,7 @@ Submit your contribution by making a PR. If your contribution introduces a new f
 ===4. Review process===
 Reviewers (other developers and interested community members) will comment inline on your PR to help you improve its implementation, documentation, and style. Every single developer working on the project has their code reviewed with the intention of a friendly conversation from which we all learn to improve the quality of the project. 
 
-To update your PR, make your changes on your fork, commit, run tests, and only if they succeed, push to your fork. As soon as those changes are pushed up (to the same branch as before) the PR will update automatically. The [[Travis CI|Travis CI services]] are triggered after each PR update. If you do not know how to fix the test failures, you may still push your changes and ask for help in a PR comment. 
+To update your PR, make your changes on your fork, commit, run tests, and only if they succeed, push to your fork. As soon as those changes are pushed up (to the same branch as before) the PR will update automatically. The [[GitHub Actions CI services]] are triggered after each PR update. If you do not know how to fix the test failures, you may still push your changes and ask for help in a PR comment. 
 
 A PR must be approved by at least one core WESTPA developer before merging. Approval means the core developer has carefully reviewed the changes, and the PR is ready for merging.
 
