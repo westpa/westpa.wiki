@@ -35,7 +35,7 @@ To post your coding plans, please open an issue or comment on a relevant issue o
 ===2. Develop your contribution===
 If @ltchong or @mczwier confirms that your coding plans are not duplicating existing efforts, create your own copy of the WESTPA repository by clicking on the Fork button on [[GitHub|https://github.com/westpa/westpa]] and develop your contribution in this separate fork. To adhere to the [[Stylistic Guidelines]], make sure you have [[pre-commit|https://pre-commit.com/]] configured and test your contribution locally using [[pytest|https://docs.pytest.org/en/stable]].
 
-All [[GitHub Actions continuous integration (CI) tests]], including unit/functional tests and checks on coding style must pass before submitting your contribution. If the CI fails, you can find out why by clicking on the “failed” icon (red cross) and inspecting the build and test log. To avoid overuse and waste of this resource, please test your work locally before committing.
+All [[GitHub Actions continuous integration (CI) tests]], including unit/functional tests and checks on coding style must pass before submitting your contribution. If any of the CI tests fail, you can find out why by clicking on the “failed” icon (red cross) and inspecting the build and test log. To avoid overuse and waste of this resource, please test your work locally before committing.
 
 All documentation must build properly with Read the Docs. Please check code documentation before committing.
 
