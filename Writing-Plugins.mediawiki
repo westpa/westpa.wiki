@@ -1,3 +1,5 @@
+The WESTPA software has been designed to be highly modular to facilitate any future code modifications or extensions. If your coding plans involve making use of data that is already outputted by WESTPA, we recommend that you develop a plugin for WESTPA. More specifically, any functions that would be applied either before or after the resampler (split/merge) step of weighted ensemble simulations would be ideally implemented as a WESTPA plugin. In the event that your code involves modification of the resampler scheme, we suggest replacing the resampler module with a modified resampler module.  
+
 If you are interested in developing a WESTPA plugin, please see the following as examples:
 * [[Adaptive Voronoi binning scheme|https://github.com/westpa/westpa/tree/master/src/westext/adaptvoronoi]]
 * [[WE-based string method|https://github.com/westpa/westpa/tree/master/src/westext/stringmethod]]. Instructions and examples for using this plug-in are provided [[here|https://stringmethodexamples.readthedocs.io/en/latest/]].
