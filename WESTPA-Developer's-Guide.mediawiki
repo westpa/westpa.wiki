@@ -12,9 +12,14 @@ Other resources include our [[GitHub Issue Tracker|https://github.com/westpa/wes
 
 =2. Organization of WESTPA=
 
-'''Figure 1 | Key steps of running a weighted ensemble simulation within the WESTPA framework.''' Upon initialization of the WESTPA environment and trajectories, the simulation manager controls the execution of a weighted ensemble simulation, including dynamics propagation using a selected dynamics engine via the work manager.
+'''Figure 1 | Modular components of WESTPA.''' The WESTPA program is designed to be modular, where each logical component can be swapped out or customized as needed. The following diagram is taken from Figure 2 of the original WESTPA paper [[(Zwier et al., 2015)|https://pubs.acs.org/doi/abs/10.1021/ct5010615]].
 
-[[https://raw.githubusercontent.com/westpa/westpa/gh-pages/images/westpa_map_simple.png|alt=octocat]]
+[[https://raw.githubusercontent.com/westpa/westpa/gh-pages/images/westpa_dev_fig2.png|upright=0.75|alt=octocat]]
+
+'''Figure 2 | Key steps of running a weighted ensemble simulation within the WESTPA framework.''' Upon initialization of the WESTPA environment and trajectories, the simulation manager controls the execution of a weighted ensemble simulation, including dynamics propagation using a selected dynamics engine via the work manager.
+
+[[https://raw.githubusercontent.com/westpa/westpa/gh-pages/images/westpa_map_simple.png|upright=0.75|alt=octocat]]
+
 [[HDF5 File Organization of Simulation Data]]
 
 [[Index of Command-Line Tools|https://github.com/westpa/westpa/wiki/User-Guide#INDEX_OF_COMMANDLINE_TOOLS]]
