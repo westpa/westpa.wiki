@@ -1,14 +1,18 @@
 = Running a WESTPA Simulation =
+== How can I run WESTPA on multiple nodes of a SLURM-queuing supercomputer? ==
 
-== What if I encounter an issue while running the simulation? ==
+To run a single WESTPA job that uses multiple computing nodes, the <code>zeroMQ</code> work manager (zmq) is the best option.  The basic idea is that your slurm submission script will start WESTPA as a master ZMQ server. Using <code>srun</code>, you will then launch a WESTPA process on each compute node; these WESTPA processes will be ZMQ clients (<code>--zmq-mode=node</code>) which do the actual processing for the trajectory segments.  WESTPA ZMQ internals will handle the allocation of trajectory segments among the nodes and handle data collection.  
 
-Use the --debug option on the servers w_run and save the output to a file. (note that this will generate a very detailed log of the process, try searching for "ERROR" for any errors and "iteration" to look at every iteration)
-Use a program like hdfview, h5ls or Python with h5py library to open the <code>west.h5</code> file and ensure that the progress coordinate is being passed around correctly.
-Use hdfview, h5ls or Python with h5py library to ensure that the number of trajectory walkers is correct.
+There are a few additional considerations when running WESTPA on a compute cluster/supercomputer.  <ol><li>Since you will be running the job on multiple machines, there is additional room for errors with environment variable inheritance.  On newer systems I have not had much of an issue, but you may find it helpful to print environment variables (e.g., by running <code>env<\code>) at the beginning of your <code>runseg.sh<\code> or other scripts, at least until you have the simulation working.</li>  <li>Since you will be running many processes at the same time, it is possible to overwhelm your computing facility's global storage arrays and network.  For this reason, I suggest writing to local scratch space whenever performing a calculation (e.g., when running <code>gmx mdrun</code>), and then copying any desired files to global storage using <code>rsync</code>, after the calculations for a segment complete.</li>  <li>You may also find it helpful to set an environment variable to the absolute path of each executable you commonly use (e.g., GMX=$(which gmx)) when starting the WESTPA server on each compute node; this decreases the number of times that your shell needs to resolve paths to executables.</li></ol>
 
-== What if my simulation is failing while the progress coordinate is being calculated? ==
+== How do I set it so my simulations are evenly distributed across multiple CPUs/GPUs? ==
 
-One of the most error prone part during an iteration is the progress coordinate extraction. Programs that are not designed for quick execution have a lot of trouble during this step (VMD is a very commonly encountered one for example). Probably the best way to deal with this issue is to hard code a script to do the progress coordinate extraction. If you are doing molecular dynamics simulations multiple libraries for Python and C/C++ that deal with most output formats for MD packages exist and they usually come with a lot of convenience functions that can help you extract the progress coordinate. AMBER tools and GROMACS tools seems to work adequately for this purpose as well.
+WESTPA creates a per worker environment variable, $WM_PROCESS_INDEX, to be referenced. This can be passed on to other programs to keep track of available resources. 
+
+Amber, for example, uses $CUDA_VISIBLE_DEVICES to choose the GPU for a simulation to run on. You could include the following comma separate list in your run script to indicate the multiple devices each simulation could run on:
+<pre>
+export CUDA_VISIBLE_DEVICES="\"$WM_PROCESS_INDEX,$WM_PROCESS_INDEX\”” 
+</pre>
 
 == How do I change the progress coordinate 'on the fly'? ==
 
@@ -74,21 +78,6 @@ If you would like to switch your progress coordinate to one in which the observa
 
 It is generally safe to shutdown a WESTPA simulation by simply canceling the job through your queue management. However, to ensure data integrity in the HDF5 file, you should wait until the WESTPA log indicates that an iteration has begun or is occurring; canceling a job too quickly after submission can result in the absolute corruption of the HDF5 file and should be avoided.
 
-== How can I run WESTPA on multiple nodes of a SLURM-queuing supercomputer? ==
-
-To run a single WESTPA job that uses multiple computing nodes, the <code>zeroMQ</code> work manager (zmq) is the best option.  The basic idea is that your slurm submission script will start WESTPA as a master ZMQ server. Using <code>srun</code>, you will then launch a WESTPA process on each compute node; these WESTPA processes will be ZMQ clients (<code>--zmq-mode=node</code>) which do the actual processing for the trajectory segments.  WESTPA ZMQ internals will handle the allocation of trajectory segments among the nodes and handle data collection.  
-
-There are a few additional considerations when running WESTPA on a compute cluster/supercomputer.  <ol><li>Since you will be running the job on multiple machines, there is additional room for errors with environment variable inheritance.  On newer systems I have not had much of an issue, but you may find it helpful to print environment variables (e.g., by running <code>env<\code>) at the beginning of your <code>runseg.sh<\code> or other scripts, at least until you have the simulation working.</li>  <li>Since you will be running many processes at the same time, it is possible to overwhelm your computing facility's global storage arrays and network.  For this reason, I suggest writing to local scratch space whenever performing a calculation (e.g., when running <code>gmx mdrun</code>), and then copying any desired files to global storage using <code>rsync</code>, after the calculations for a segment complete.</li>  <li>You may also find it helpful to set an environment variable to the absolute path of each executable you commonly use (e.g., GMX=$(which gmx)) when starting the WESTPA server on each compute node; this decreases the number of times that your shell needs to resolve paths to executables.</li></ol>
-
-== How do I set it so my simulations are evenly distributed across multiple CPUs/GPUs? ==
-
-WESTPA creates a per worker environment variable, $WM_PROCESS_INDEX, to be referenced. This can be passed on to other programs to keep track of available resources. 
-
-Amber, for example, uses $CUDA_VISIBLE_DEVICES to choose the GPU for a simulation to run on. You could include the following comma separate list in your run script to indicate the multiple devices each simulation could run on:
-<pre>
-export CUDA_VISIBLE_DEVICES="\"$WM_PROCESS_INDEX,$WM_PROCESS_INDEX\”” 
-</pre>
-
 == How can I restart a WESTPA simulation? ==
 
 In general, restarting a WESTPA simulation will restart an incomplete WE iteration, retaining data from segments that have completed and re-running segments that were incomplete (or never started).
@@ -99,7 +88,35 @@ In case that the WE iteration data got corrupted or you want to go back to a spe
 
 A WESTPA simulation can generate tens of millions of trajectory files. To more conveniently store these files, we recommend tarring these files up into larger files in the 'offline' mode (e.g., one tarball per iteration). Consult with your sysadmin on how to handle large files to ensure file integrity and system performance. For example, files <300 GB are recommended on the Ranch long-term archival storage system at the Texas Advanced Computing Center (TACC). 
 
-= Analyzing a WESTPA simulation? =
+--------------------
+= Debugging a WESTPA simulation =
+
+== What if I encounter an issue while running the simulation? ==
+
+Use the --debug option on the servers w_run and save the output to a file. (note that this will generate a very detailed log of the process, try searching for "ERROR" for any errors and "iteration" to look at every iteration)
+Use a program like hdfview, h5ls or Python with h5py library to open the <code>west.h5</code> file and ensure that the progress coordinate is being passed around correctly.
+Use hdfview, h5ls or Python with h5py library to ensure that the number of trajectory walkers is correct.
+
+== What if my simulation is failing while the progress coordinate is being calculated? ==
+
+One of the most error prone part during an iteration is the progress coordinate extraction. Programs that are not designed for quick execution have a lot of trouble during this step (VMD is a very commonly encountered one for example). Probably the best way to deal with this issue is to hard code a script to do the progress coordinate extraction. If you are doing molecular dynamics simulations multiple libraries for Python and C/C++ that deal with most output formats for MD packages exist and they usually come with a lot of convenience functions that can help you extract the progress coordinate. AMBER tools and GROMACS tools seems to work adequately for this purpose as well.
+
+== What are some commonly-found errors related to probability weights and how do I fix it? ==
+
+WESTPA may fail to initialize a new iteration when dealing with segments where the probability weights are less than 10<sup>-300</sup> or are many orders of magnitude apart. At these cases, it is useful to use hdfview, h5ls or Python with h5py library to check where the probability is getting lost and which segments are at fault. Some other telltale signs include an assertion error claiming the norm is not within tolerance of 1: 
+<pre>File "sim_manager.py", line 160, in report_bin_statistics
+   assert abs(1 - norm) < EPS*(len(segments)+n_active_bins)
+AssertionError</pre> 
+or when the per-segment and per-bin probability dynamic range (kT) is inf, causing WESTP to divide by zero: 
+<pre>File "we_driver.py", line 138, in split_by_weight
+   m = int(ceil(segment.weight / ideal_weight))
+ZeroDivisionError: float division by zero </pre>
+
+In some cases, these errors may occur due to rounding errors caused incompatibilities between the weights and binning. These can be circumvented by changing the bin spacing or nesting bins to encourage merging, thereby reducing the rounding errors. For more information, please read the following conversations on our google users group
+[[here|https://groups.google.com/g/westpa-users/c/hu8UL6Ig2e4/m/7Bp1Y-556U4J]] and [[here|https://groups.google.com/g/westpa-users/c/IBOYEiOecBk/m/FOYMF1ANuUoJ]].
+
+--------------
+= Analyzing a WESTPA simulation =
 
 == What if I get the error message "H5py Inflate() Failed error"? ==
 
@@ -123,6 +140,7 @@ To fix this, simply pass in the last frame of the imaged parent trajectory and u
 
 Auxiliary data can be accessed in the main hdf5 file just as pcoord data would be. Perhaps the fastest way to check the distribution of data for your auxiliary coordinates would be to use <code>w_pdist</code>. There is a command line flag and python script that you will need to generate distributions of this data, see full instructions [https://github.com/westpa/westpa/wiki/w_pdist here].
 
+-------------
 = Developing scripts/plug-ins for WESTPA =
 
 == I'm trying to profile a parallel script using the --profile option of bin/west. I get a PicklingError. What gives? ==
