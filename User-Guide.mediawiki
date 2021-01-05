@@ -1,10 +1,14 @@
 This guide for WESTPA users is provided in wiki format to make it easy for everyone to contribute to the documentation. We are in the process of setting things up such that the content in this wiki is automatically copied to our [[Sphinx page|https://westpa.github.io/westpa/sphinx_index.html]]. For best practices in using the WESTPA software, please refer to our [[LiveCoMS tutorials article|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]]. The documentation found here serves as a more in depth explanation of everything pertaining to WESTPA.  
 
 =Introduction to Weighted Ensemble and WESTPA=
+
 ==[[Overview of Weighted Ensemble Simulation: Path sampling, Steady States, Equilibrium]]==
 ==[[Overview of WESTPA]]==
 ==[[Best Practices for WESTPA Simulations]]==
+
+-------------
 =Setting Up a WESTPA Simulation=
+
 ==[[Progress Coordinates]]==
 ==[[Binning]]==
 ==[[Basis/Initial States]]==
@@ -12,26 +16,25 @@ This guide for WESTPA users is provided in wiki format to make it easy for every
 ==[[Propagators]]==
 ==[[Configuration File]]==
 ==[[Environmental Variables]]==
+
+-------------
 =Running a WESTPA Simulation=
-The '''w_run''' command is used to run weighted ensemble simulations [[previously prepared|https://github.com/westpa/westpa/wiki/Basis-Initial-States]] with '''w_init'''. 
+The <code>w_run</code> command is used to run weighted ensemble simulations [[previously prepared|https://github.com/westpa/westpa/wiki/Basis-Initial-States]] with <code>w_init</code>. 
 
 == [[Running on a single node]] ==
-
 == [[Running WESTPA on multiple nodes using ZMQ|Running WESTPA on multiple nodes using ZMQ]] ==
-
 == [[Running on multiple nodes with MPI]] ==
-
 == [[Running WESTPA on supercomputers]] ==
-
 == [[Error messages]] ==
 
+-------------
 =Analyzing a WESTPA Simulation=
 ==[[Monitoring simulation convergence]]==
 ==[[HDF5 File Schema]]==
 ==[[Accessing data from custom analysis scripts]]==
 
+-------------
 =[[WESTPA Tools]]=
-
 ==INDEX OF COMMAND-LINE TOOLS==
 For a general overview of the command line tools, see the [[UserGuide:ToolRefs|command line tool reference]] page.
 
@@ -51,10 +54,11 @@ Tools for analyzing a simulation:
 * [[man:w_ipa|w_ipa]]
 * [[man:w_crawl|w_crawl]]
 
+-------------
 =[[WWMGR_overview|WESTPA Work Manager]]=
 
+-------------
 =WESTPA Extensions (Plugins)=
-
 WESTPA has an extensible plugin architecture that allows the user to manipulate the simulation at specified points during an iteration. 
 
 ==Plugins packaged with WESTPA== 
