@@ -136,7 +136,7 @@ The HDF5 group for each iteration contains the following elements:
 |
 |}
 
-==The iteration summary table (/summary)==
+==The segment summary table (/iterations/iter_XXXXXXXX/seg_index)==
 {| class="wikitable"
 |-
 |Field
