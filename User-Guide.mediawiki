@@ -27,6 +27,7 @@ The '''w_run''' command is used to run weighted ensemble simulations [[previousl
 
 =Analyzing a WESTPA Simulation=
 ==[[Monitoring simulation convergence]]==
+==[[HDF5 File Schema]]==
 ==[[Accessing data from custom analysis scripts]]==
 
 =[[WESTPA Tools]]=
