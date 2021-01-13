@@ -1,6 +1,8 @@
 =1. Introduction=
 
-Thank you for your interest in contributing to the WESTPA software package! This guide is intended to facilitate your coding efforts by outlining the organization of the WESTPA code and the development process that should be followed. Contributions may involve either directly adding features to the WESTPA code or [[writing plugins|Writing Plugins]]. 
+Thank you for your interest in contributing to the WESTPA software package! For your development efforts, we recommend working with the [[beta version of WESTPA 2.0|https://github.com/westpa/westpa/tree/westpa-2.0-restruct]].
+
+This guide is intended to facilitate your coding efforts by outlining the organization of the WESTPA code and the development process that should be followed. Contributions may involve either directly adding features to the WESTPA code or [[writing plugins|Writing Plugins]]. 
 
 As a start, the following video discussions involving WESTPA development may be helpful to you:
 * [[Overview of WESTPA 1.0|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
