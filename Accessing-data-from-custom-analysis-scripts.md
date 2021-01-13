@@ -1,7 +1,7 @@
 # Outline
 ### Accessing data from west.h5
 * Visualize h5 file with HDFView
-    * Identify desired data/directory to extract
+    * Identify desired data/directory to extract (e.g. aux, weights, pcoord)
 * Data can be extracted and plotted in python with h5py   
 ``` Python
 import h5py
@@ -15,5 +15,15 @@ string = 'iterations/iter_' + str(1).zfill(8) + '/pcoord'
 h5_data = f[string]
 
 # convert to more interpretable format (e.g. list, ndarray, DataFrame)
-data = list(h5_data)
-````
+data = list(h5_data[])
+```
+
+### Working with data for a single trajectory
+* 
+*
+*
+
+### Another case ???
+*
+*
+*
