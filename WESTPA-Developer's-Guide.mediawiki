@@ -14,13 +14,13 @@ Other resources include our [[GitHub Issue Tracker|https://github.com/westpa/wes
 
 =2. Organization of WESTPA=
 
-The WESTPA software is designed to be highly scalable, interoperable with any dynamics engine (e.g. Amber, OpenMM, NAMD, etc.), and modular, where each component of WESTPA can be swapped out or customized as needed ('''Figure 1'''). 
+The WESTPA software is designed to be highly scalable, interoperable with any dynamics engine (e.g. Amber, OpenMM, NAMD, etc.), and modular, where each component of WESTPA can be swapped out or customized as needed ('''Figure 1'''). '''Figure 2''' shows the key steps of running a weighted ensemble simulation within the WESTPA framework. 
 
 '''Figure 1 | Logical structure of WESTPA.''' Components in blue are implemented in WESTPA and may be replaced, if desired, by custom code. Components in yellow are managed by WESTPA and can generally be customized using configuration options. Components in red are defined by the user, typically as Python modules, shell scripts, or compiled executables. This diagram is taken from the original WESTPA software paper [[(Zwier et al., 2015)|https://pubs.acs.org/doi/abs/10.1021/ct5010615]].
 
 [[https://raw.githubusercontent.com/westpa/westpa/gh-pages/images/westpa_dev_fig2.png|upright=0.75|alt=octocat]]
 
-'''Figure 2 | Key steps of running a weighted ensemble simulation within the WESTPA framework.''' Upon initialization of the WESTPA environment and trajectories, the simulation manager controls the execution of a weighted ensemble simulation, including dynamics propagation using a selected dynamics engine via the work manager.
+'''Figure 2 | Key steps of running a weighted ensemble simulation within the WESTPA framework.''' Upon initialization of the WESTPA environment and trajectories, the simulation manager controls the execution of a weighted ensemble simulation, including dynamics propagation using a selected dynamics engine via the work manager. 
 
 [[https://raw.githubusercontent.com/westpa/westpa/gh-pages/images/westpa_map_simple.png|upright=0.75|alt=octocat]]
 
