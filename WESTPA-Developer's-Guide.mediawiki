@@ -1,6 +1,6 @@
 =1. Introduction=
 
-Thank you for your interest in contributing to the WESTPA software package! For your development efforts, we recommend working with the [[beta version of WESTPA 2.0|https://github.com/westpa/westpa/tree/westpa-2.0-restruct]]. This guide is intended to facilitate your coding efforts by outlining the organization of the WESTPA code and the development process that should be followed. 
+Thank you for your interest in contributing to the WESTPA software package! For your development efforts, we recommend working with the [[beta version of WESTPA 2.0|https://github.com/westpa/westpa/tree/westpa-2.0-restruct]] for which . This guide is intended to facilitate your coding efforts by outlining the organization of the WESTPA code and the development process that should be followed. 
 
 Code contributions may involve either directly adding features to the WESTPA software or [[writing plugins|Writing Plugins]]. If your coding plans involve making use of data that is already outputted by WESTPA, we recommend that you develop a plugin for WESTPA. More specifically, any functions that would be applied either before or after the resampler (split/merge) step of weighted ensemble simulations would be ideally implemented as a WESTPA plugin (e.g., implementing a particular progress coordinate, as in the plugin for a [[WE-based string method|https://github.com/westpa/westpa/tree/master/src/westext/stringmethod]]). If your plans involve modification of the resampler scheme, we suggest replacing the resampler module with a modified resampler module.  
 
@@ -49,7 +49,7 @@ All GitHub Actions continuous integration (CI) tests, including unit/functional 
 All documentation must build properly with Read the Docs. Please check code documentation before committing.
 
 ===3. Submit your contribution===
-Submit your contribution by making a PR. If your contribution introduces a new feature or changes functionality, please explain in a PR comment. 
+Submit your contribution by making a PR using the [[PR template|https://github.com/westpa/westpa/blob/westpa-2.0-restruct/.github/pull_request_template.md]]. If your contribution introduces a new feature or changes functionality, please explain in a PR comment. 
 
 ===4. Review process===
 Reviewers (other developers and interested community members) will comment inline on your PR to help you improve its implementation, documentation, and style. Every single developer working on the project has their code reviewed with the intention of a friendly conversation from which we all learn to improve the quality of the project. 
