@@ -1,4 +1,4 @@
-If you are interested in developing a WESTPA plugin, please see the following as examples:
+If you are interested in developing a WESTPA plugin, please see the following examples:
 * [[Adaptive Voronoi binning scheme|https://github.com/westpa/westpa/tree/master/src/westext/adaptvoronoi]]
 * [[WE-based string method|https://github.com/westpa/westpa/tree/master/src/westext/stringmethod]]. Instructions and examples for using this plug-in are provided [[here|https://stringmethodexamples.readthedocs.io/en/latest/]].
 * [[WExplore method|https://github.com/ADicksonLab/WESTPA-WExplore]]
