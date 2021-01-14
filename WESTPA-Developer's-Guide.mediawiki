@@ -1,6 +1,12 @@
 =1. Introduction=
 
-Thank you for your interest in contributing to the WESTPA software package! For your development efforts, we recommend working with the [[beta version of WESTPA 2.0|https://github.com/westpa/westpa/tree/westpa-2.0-restruct]] for which . This guide is intended to facilitate your coding efforts by outlining the organization of the WESTPA code and the development process that should be followed. 
+Thank you for your interest in contributing to the WESTPA software package! This guide is intended to facilitate your coding efforts by outlining the organization of the WESTPA code and the development process that should be followed. 
+
+For your development efforts, we recommend working with the [[beta version of WESTPA 2.0|https://github.com/westpa/westpa/tree/westpa-2.0-restruct]] which features the following:
+* A single package that is pip-installable
+* A single 'setup.py' that defines all command-line interfaces as Python entry points
+* Removes the need for many WESTPA-specific environment variables in version 1.0
+* Automated code quality checks via GitHub Actions Continuous Integration (CI) tests 
 
 Code contributions may involve either directly adding features to the WESTPA software or [[writing plugins|Writing Plugins]]. If your coding plans involve making use of data that is already outputted by WESTPA, we recommend that you develop a plugin for WESTPA. More specifically, any functions that would be applied either before or after the resampler (split/merge) step of weighted ensemble simulations would be ideally implemented as a WESTPA plugin (e.g., implementing a particular progress coordinate, as in the plugin for a [[WE-based string method|https://github.com/westpa/westpa/tree/master/src/westext/stringmethod]]). If your plans involve modification of the resampler scheme, we suggest replacing the resampler module with a modified resampler module.  
 
