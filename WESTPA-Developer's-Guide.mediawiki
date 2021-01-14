@@ -14,7 +14,7 @@ Other resources include our [[GitHub Issue Tracker|https://github.com/westpa/wes
 
 =2. Organization of WESTPA=
 
-The WESTPA software is designed to be highly scalable, interoperable with any dynamics engine (e.g. Amber, OpenMM, NAMD, etc.), and modular, where each component of WESTPA can be swapped out or customized as needed ('''Figure 1'''). '''Figure 2''' shows key step of running a weighted ensemble simulation within the WESTPA framework. 
+The WESTPA software is designed to be highly scalable, interoperable with any dynamics engine (e.g. Amber, OpenMM, NAMD, etc.), and modular, where each component of WESTPA can be swapped out or customized as needed ('''Figure 1'''). '''Figure 2''' shows key steps of running a weighted ensemble simulation within the WESTPA framework. 
 
 [[https://raw.githubusercontent.com/westpa/westpa/gh-pages/images/westpa_dev_fig2.png|upright=0.75|alt=octocat]]
 
@@ -22,7 +22,7 @@ The WESTPA software is designed to be highly scalable, interoperable with any dy
 
 [[https://raw.githubusercontent.com/westpa/westpa/gh-pages/images/westpa_map_dev.png|alt=octocat]]
 
-'''Figure 2 | Key steps of running a weighted ensemble simulation within the WESTPA framework.''' Upon initialization of the WESTPA environment and trajectories, the simulation manager controls the execution of a weighted ensemble simulation, including dynamics propagation using a selected dynamics engine via the work manager. The Plugin manager can be used to initiate callbacks at certain time points during the simulation.
+'''Figure 2 | Key steps of running a weighted ensemble simulation within the WESTPA framework.''' Upon initialization of the WESTPA environment and trajectories, the simulation manager controls the execution of a weighted ensemble simulation, including dynamics propagation using a selected dynamics engine via the work manager. As noted in '''Figure 1''', user-defined modules can be in the form of Python modules, shell scripts, or compiled executables. The Plugin manager (for developing WESTPA Plugins) can be used to initiate callbacks at certain time points during the simulation.
 
 [[HDF5 File Organization of Simulation Data]]
 
