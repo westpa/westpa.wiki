@@ -67,7 +67,7 @@ srun -N1 -n1 $WEST_SIM_ROOT/node.sh --work-manager=zmq --zmq-mode=client --n-wor
 wait
 ```
 
-srun is a SLURM-given binary which launches the given command on all of the nodes available during the job (depending on how many you have requested).  We are telling it to launch node.sh, a script which launches w_run with the arguments given in the above command.  The wait command simply waits until all processes have exited before ending the script; without it, all the processes would launch, and then the job would end.
+srun is a SLURM-given binary which launches the given command on all of the nodes available during the job (depending on how many you have requested).  We are telling it to launch node.sh, a script which launches w_run with the arguments given in the above command.  Do note that the `--n-workers` option should be equal to the number of CPUs or GPUs you have in each node. The wait command simply waits until all processes have exited before ending the script; without it, all the processes would launch, and then the job would end.
 
 node.sh contains the following:
 
