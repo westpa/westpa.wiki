@@ -35,7 +35,7 @@ All simulation and analysis files used in the brute force tutorial example can b
 == Analysing the Simulation ==
 To analyze the brute force simulation, run these commands:
 
-<code>python extract_distance.py</code>
+<code>python extract_distance.py</code><br>
 <code>python calculate_statistics.py</code>
 
 == Weighted Ensemble Simulations ==
