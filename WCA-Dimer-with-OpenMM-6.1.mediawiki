@@ -39,18 +39,19 @@ To analyze the brute force simulation, run these commands:
 <code>python calculate_statistics.py</code>
 
 == Weighted Ensemble Simulations ==
+All simulation and analysis files used in both weighted ensemble WCA dimer simulation examples are provided for your convenience. For the custom propagator example, the files can be found [[here|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct/for_developers/wca-dimer_openmm/we_custom]], while the executable propagator example can be found [[here|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct/for_developers/wca-dimer_openmm/we_exec]].
 
-Two implementations of the WE simulation are provided. In we_custom, we define a custom propagator class in openmm_propagator.py that uses the OpenMM python API to run each trajectory segment. The system is initialized once per worker and the propagator pushes the appropriate coordinates and velocities onto the simulation context for each replica. The we_exec implemetaiton uses the executable propagator packaged with WESTPA to run openmm_app.py in a shell environment for each replica. This mode is perhaps more typical, as most dynamics engines provide an executable, rather than an API. The openmmm_app.py script is meant to mimic an executable like pmemd in Amber or mdrun in Gromacs.
+For the weighted ensemble WCA dimer example, two implementations of the WE simulation are provided. In we_custom, we define a custom propagator class in openmm_propagator.py that uses the OpenMM python API to run each trajectory segment. The system is initialized once per worker and the propagator pushes the appropriate coordinates and velocities onto the simulation context for each replica. The we_exec implemetaiton uses the executable propagator packaged with WESTPA to run openmm_app.py in a shell environment for each replica. This mode is perhaps more typical, as most dynamics engines provide an executable, rather than an API. The openmmm_app.py script is meant to mimic an executable like pmemd in Amber or mdrun in Gromacs.
 
 To modify these simulations to run on a different machine, you might need to modify:
 
-    run.sh: The number of workers (--n-workers) is set to 4. This should match the number of compute devices or cores on your machine
+<code>run.sh # The number of workers (--n-workers) is set to 4. This should match the number of compute devices or cores on your machine</code>
 
 For the custom propagator system, the OpenMM platform setting is specified in west.cfg. For the executable propagator implementation, the platform setting is specified in the call to openmm_app.py in the runseg.sh script.
 
-To run either of the implementations, cd into either we_custom or we_exec and run:
+To run either of the implementations, cd into either we_custom or we_exec directories and run the following commands:
 
-<code>python build_system.py</code>
+<code>python build_system.py</code><br>
 <code>python gen_bstate.py --two</code>
 
 These scripts setup up the simulation system and prepare the basis states, respectively. Settings for gen_bstate.py related to the OpenMM platform and device can be specified using command line arguments. See python gen_bstate.py -h for more details.
