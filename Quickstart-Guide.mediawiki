@@ -59,5 +59,3 @@ norm = 1, error in norm = 0 (0*epsilon)</pre>
 simulation nacl_namd root is $HOME/westpa/lib/examples/nacl_namd</pre>
 
 Voila! Your simulation results can be found in the west.h5 file. 
-
-Before moving on to run WESTPA simulations of your own system, we recommend working through the suite of WESTPA tutorials in [[LiveCoMS|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]]; all the files you will need can be found [[here|https://github.com/westpa/westpa_tutorials]]. We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Simulation|Checklist]] each time you set up a WESTPA simulation. 
