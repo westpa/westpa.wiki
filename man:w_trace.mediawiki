@@ -13,7 +13,7 @@ Note:  You must specify (at least one) segment ID and the final iteration to tra
 
 == Command-Line Options ==
 
-See the [[UserGuide:ToolRefs|general command-line tool reference]] for more information on the general options.
+See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
 
 === Input/output options ===
 
