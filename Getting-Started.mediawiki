@@ -26,6 +26,7 @@ Before starting a WESTPA simulation of your own system, we recommend:
 * Reading the [[introduction to the weighted ensemble strategy|https://westpa.github.io/westpa/overview.html]]
 * Working through the suite of WESTPA tutorials in [[LiveCoMS|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]] (all the files you will need can be found [[here|https://github.com/westpa/westpa_tutorials]]) before moving on to WESTPA simulations of your own system. 
 * Completing the [[Checklist for Setting Up a WESTPA Simulation|Checklist]] each time you set up a WESTPA simulation. 
+* [[Executable version of the Over-damped Langevin Dynamics|Quick deployment of WESTPA to check cluster settings]]
 
 =Quickstart Guide=
 * Because there are so many working parts of a WESTPA simulation, it's generally recommended to start with an existing simulation directory (either from the tutorials or one received from an experienced user) rather than building one from scratch. To begin, copy an existing simulation directory that most closely matches you use case.
@@ -47,7 +48,6 @@ Below is a collection of pages that should help you set up a simulation and trou
 * [[Guide to Choosing WE Parameters]]
 * [[Best Practices for WESTPA Simulations]]
 * [[Defining and Calculating Progress Coordinates]]
-* [[Executable version of the Over-damped Langevin Dynamics|Quick deployment of WESTPA to check cluster settings]]
 * [[Checklist for Setting Up a WESTPA Simulation]]
 * [[WESTPA Tools]]
 
