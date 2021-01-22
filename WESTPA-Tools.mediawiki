@@ -18,7 +18,7 @@ Below are WESTPA tools to initialize, configure, and run a weighted ensemble sim
 {| class="wikitable" 
 !       Command            !!              Function
 |-
-| [[man:w_init|<tt>w_init</tt>]]    || Initializes simulation configuration files and environment. Always run this command before starting a new simulation.
+| [[w_init|<tt>w_init</tt>]]    || Initializes simulation configuration files and environment. Always run this command before starting a new simulation.
 |-
 | [[man:w_bins|<tt>w_bins</tt>]]    || Set up binning, progress coordinate
 |-
