@@ -12,7 +12,7 @@ Note:  All command line arguments are optional for <tt>w_fluxanl</tt>.
 
 == Command-Line Options ==
 
-See the [[UserGuide:ToolRefs|general command-line tool reference]] for more information on the general options.
+See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
 
 === Input/output options ===
 
