@@ -2,8 +2,11 @@
 === Accessing data from west.h5 ===
 
 * Visualize h5 file with HDFView
+** See [[HDF5 File Organization of Simulation Data]] for overview of formatting
 ** Identify desired data/directory to extract (e.g. aux, weights, pcoord)
-* Data can be extracted and plotted in python with h5py   
+* Use of the [https://numpy.org/ Numpy] and [https://pandas.pydata.org/ Pandas] Python libraries are highly recommended to better accommodate the large datasets from WESTPA
+* Data can be extracted in Python with [https://www.h5py.org/ H5PY]
+* Plotting is commonly done in [https://matplotlib.org/ Matplotlib]
 
 ``` Python
 import h5py
@@ -20,12 +23,17 @@ h5_data = f[string]
 data = list(h5_data[])
 ```
 
-=== Working with data for a single trajectory ===
-* 
+=== Working with data for a single continuous trajectory ===
+* Getting trace output
+* Iterating west.h5 and 
+*
+
+=== Accessing data from pdist.h5 ===
+*
 *
 *
 
-=== Another case ??? ===
+=== Accessing data from other h5 files ===
 *
 *
 *
