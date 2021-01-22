@@ -1,10 +1,11 @@
-== Progress coordinate distribution (w_pdist) ==
-w_pdist and plothist
+== Progress Coordinate Distribution (w_pdist) ==
+* [[man:w_pdist|w_pdist]] <br>
+* [[man:plothist|plothist]]
 
-== Kinetics for source/sink simulations ==
-w_fluxanl 
+== Kinetics for Source/Sink Simulations ==
+* [[man:w_fluxanl|w_fluxanl]] 
 
-== Kinetics for arbitrary state definitions  ==
+== Kinetics for Arbitrary State Definitions  ==
 
 In order to calculate rate constants, it is necessary to run three different tools:
 
