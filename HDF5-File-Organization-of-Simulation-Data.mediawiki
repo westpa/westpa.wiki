@@ -19,7 +19,7 @@ The canonical file format reference for a given version of the WEST code is desc
             index
             pickles
         iterations/
-            iter_XXXXXXXX/\|iter_XXXXXXXX/
+            iter_XXXXXXXX/
                 auxdata/
                 bin_target_counts
                 ibstates/
