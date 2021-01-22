@@ -21,6 +21,7 @@ Therefore, this tool is always called as:
 
  $WEST_ROOT/bin/plothist mode input_file [''other options'']
 
+For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/plothist</code> with <code>plothist</code>
 
 === '<tt>instant</tt>' mode ===
 
