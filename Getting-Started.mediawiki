@@ -43,7 +43,6 @@ Before starting a WESTPA simulation of your own system, we recommend the followi
 Below is a collection of pages that should help you set up a simulation and troubleshoot issues you may face while doing so.
 
 ==Set Up==
-* [[Introduction to the weighted ensemble strategy|https://westpa.github.io/westpa/overview.html]]
 * [[Introduction to WESTPA|https://pitt.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]]
 * [[Guide to Choosing WE Parameters]]
 * [[Best Practices for WESTPA Simulations]]
