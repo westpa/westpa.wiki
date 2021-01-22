@@ -21,9 +21,17 @@ This will set up the required WESTPA environment variables, such as WEST_ROOT, W
 ==[[Installing WESTPA Py3|Other Installation Scenarios]]==
 
 =Before starting a WESTPA simulation=
+==Introduction to WE/WESTPA and tutorials==
 * Read the [[introduction to the weighted ensemble strategy|https://westpa.github.io/westpa/overview.html]] and [[introduction to WESTPA|https://pitt.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]].
-* Work through the suite of WESTPA tutorials in [[LiveCoMS|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]] (all the files you will need can be found [[here|https://github.com/westpa/westpa_tutorials]]) before moving on to WESTPA simulations of your own system. 
-* Complete the [[Checklist for Setting Up a WESTPA Simulation|checklist]] each time you set up a WESTPA simulation. 
+* Work through the suite of WESTPA tutorials in [[LiveCoMS|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]] (all the files you will need can be found [[here|https://github.com/westpa/westpa_tutorials]]) before moving on to WESTPA simulations of your own system. Complete the [[Checklist for Setting Up a WESTPA Simulation|checklist]] each time you set up a WESTPA simulation. 
+* [[Guide to Choosing WE Parameters]]
+* [[Best Practices for WESTPA Simulations]]
+* [[Defining and Calculating Progress Coordinates]]
+
+==Hardware Considerations==
+* [[Work Manager|Which work manager should I use?]]
+* [[Shell Scripts for Running WESTPA in Various Computing Environments]]
+* [[Running WESTPA on multiple nodes using ZMQ|Running WESTPA on multiple nodes using ZMQ]]
 * [[Executable version of the Over-damped Langevin Dynamics|Quickly deploy WESTPA to check cluster settings]].
 
 =Quickstart Guide=
@@ -36,20 +44,13 @@ This will set up the required WESTPA environment variables, such as WEST_ROOT, W
 * Edit <code>run.slurm</code> to conform with your specific hardware requirements.
 * Go into <code>westpa_scripts</code> and edit <code>get_pcoord.sh</code> and <code>runseg.sh</code> to have the correct names for your topology and bstate files, run dynamics using your specified resource and calculate a progress coordinate.
 
-=Best practices and troubleshooting=
-* [[Guide to Choosing WE Parameters]]
-* [[Best Practices for WESTPA Simulations]]
-* [[Defining and Calculating Progress Coordinates]]
+=Troubleshooting=
 * [[WESTPA Tools]]
 * [[Frequently Asked Questions]]
 * [[Tips and Tricks]]
 
-==Hardware Considerations==
-* [[Work Manager|Which work manager should I use?]]
-* [[Running WESTPA on multiple nodes using ZMQ|Running WESTPA on multiple nodes using ZMQ]]
-
-==Other Scripts==
+=User-Submitted Scripts=
 * [[User-Submitted Plug-Ins and Scripts]]
-* [[Shell Scripts for Running WESTPA in Various Computing Environments]]
+
 
 
