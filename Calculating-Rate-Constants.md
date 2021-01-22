@@ -1,0 +1,13 @@
+# Calculating Rate Constants
+
+One awesome feature of weighted ensemble is the ability to directly calculate rate constants from your simulation fluxes into a target state. Before calculating rate constants, make sure you consider the following about your simulation:
+- [ ] Is your simulation converged? There are ways to monitor convergence that are discussed elsewhere in the wiki, such as plotting the flux into the target state versus time and making sure it has levelled off. Do not calculate rate constants for a simulation that is not yet converged.
+- [ ] Are your trajectory weights reasonably large enough? The power of weighted ensemble lies in the splitting of trajectories. This encourages progress towards a target state; however if too much splitting occurred, the resulting trajectory weights may be too small to give accurate rate constants. While the definition of "too small" is not rigid, anything lower then 1E-100 would fit in that category. This may be an indicator that your simulation is not yet converged, but it may be the case that your system is very large or that your timescale is just very long. Please see this page for techniques to make sure that your trajectory weights are not too small.
+- [ ] Are my state definitions appropriate? The states you define for analysis do not necessarily have to be the same states you used to run the simulation. Make sure your initial and target states are correctly and accurately defined, as this choice could impact the accuracy of your calculated rate constants. 
+- [ ] Do I have high quality reference data to compare my rate constants to? This could include experimental rate constants or rate constants from long brute force simulations. For instructions on calculating rate constants from brute force simulation, see this page (coming soon...).
+- [ ] What is my concentration? If your system was bi-molecular, you will need to calculate an effective concentration for your system to use in the rate constant calculation. 
+- [ ] What was my dynamics timestep?  The tau value is not recorded in the west.h5 file (yet, though this feature may be coming soon so stay tuned...) so you'll have to get it check what it is in your dynamics input files. You should know what it is after having carefully considered this before beginning your simulation, but check and make sure it is correct.
+
+Have you checked all the boxes? Great! Now let's being with the calculations.
+
+## Unimolecular Processes
