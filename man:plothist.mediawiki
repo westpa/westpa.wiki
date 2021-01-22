@@ -53,7 +53,7 @@ usage:
  
 == Command-Line Options ==
 
-See the [[UserGuide:ToolRefs|general command-line tool reference]] for more information on the general options.
+See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
 
 Unless specified (as a '''Note''' in the command-line option description), the command-line options below are shared for all three plotting modes
 
