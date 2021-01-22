@@ -46,5 +46,6 @@ The following tutorials are archived and no longer maintained.  However, they ca
 * [[WCA Dimer with OpenMM 6.1]]
 * [[Protein Folding (Chignolin) with AMBER 16]]
 * [[Protein Folding (Chignolin) with NAMD]]
+* Old [[Quickstart Guide]]
 
 
