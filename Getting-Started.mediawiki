@@ -29,7 +29,7 @@ Before starting a WESTPA simulation of your own system, we recommend the followi
 * [[Executable version of the Over-damped Langevin Dynamics|Quickly deploy WESTPA to check cluster settings]].
 
 =Quickstart Guide=
-* Because there are so many working parts of a WESTPA simulation, it's generally recommended to start with an existing simulation directory (either from the tutorials or one received from an experienced user) rather than building one from scratch. To begin, copy an existing simulation directory that most closely matches you use case.
+* To minimize errors, we recommend starting with an existing WESTPA simulation directory (e.g. from a tutorial or one from an experienced user) that most closely matches your use case rather than building a directory from scratch. 
 * Copy your basis state(s) into the <code>bstates</code> folder and make sure that the name matches that in the bstates.txt file. If you want to use more than one basis state for your simulation, please see this page (coming soon...) for more detailed instructions on how to do that.
 * Copy your system topology and dynamics input file(s) into the <code>common_files</code> folder.
 * Edit <code>env.sh</code> to make sure that all required programs are sourced and all required conda environments are activated.
