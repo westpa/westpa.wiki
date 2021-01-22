@@ -27,7 +27,7 @@ Running on this hardware configuration, the total simulation time is approximate
 
 == Running the Brute Force Simulation ==
 
-All simulation and analysis files used in the brute force tutorial example can be found [[here|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct/for_developers/wca-dimer_openmm/bruteforce]]. To run the simulation, run this set of commands:
+All simulation and analysis files used in the brute force tutorial example can be found [[here|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct/for_developers/wca-dimer_openmm/bruteforce]]. To run the simulation, use this set of commands:
 
 <code>cd bruteforce</code>
 <code>python run-md-solvent-langevin.py</code>
