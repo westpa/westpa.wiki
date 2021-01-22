@@ -37,16 +37,11 @@ This will set up the required WESTPA environment variables, such as WEST_ROOT, W
 * Go into <code>westpa_scripts</code> and edit <code>get_pcoord.sh</code> and <code>runseg.sh</code> to have the correct names for your topology and bstate files, run dynamics using your specified resource and calculate a progress coordinate.
 
 =More Info=
-
-Below is a collection of pages that can help with setting up a WESTPA simulation and troubleshooting any issues.
-
-==Set Up==
+The following pages can help with setting up a WESTPA simulation and troubleshooting any issues:
 * [[Guide to Choosing WE Parameters]]
 * [[Best Practices for WESTPA Simulations]]
 * [[Defining and Calculating Progress Coordinates]]
 * [[WESTPA Tools]]
-
-==Troubleshooting==
 * [[Frequently Asked Questions]]
 * [[Tips and Tricks]]
 
