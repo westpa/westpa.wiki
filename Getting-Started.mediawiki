@@ -27,6 +27,18 @@ Before starting a WESTPA simulation of your own system, we recommend:
 * Working through the suite of WESTPA tutorials in [[LiveCoMS|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]] (all the files you will need can be found [[here|https://github.com/westpa/westpa_tutorials]]) before moving on to WESTPA simulations of your own system. 
 * Completing the [[Checklist for Setting Up a WESTPA Simulation|Checklist]] each time you set up a WESTPA simulation. 
 
+=Quickstart Guide=
+* Because there are so many working parts of a WESTPA simulation, it's generally recommended to start with an existing simulation directory (either from the tutorials or one received from an experienced user) rather than building one from scratch. To begin, copy an existing simulation directory that most closely matches you use case.
+* Copy your basis state(s) into the <code>bstates</code> folder and make sure that the name matches that in the bstates.txt file. If you want to use more than one basis state for your simulation, please see this page (coming soon...) for more detailed instructions on how to do that.
+* Copy your system topology and dynamics input file(s) into the <code>common_files</code> folder.
+* Edit <code>env.sh</code> to make sure that all required programs are sourced and all required conda environments are activated.
+* Edit <code>west.cfg</code> accordingly to specify WE parameters.
+* If you want to run steady-state WE, make sure your <code>init.sh</code> has the target state options defined and that you define that target state, either in <code>init.sh</code> or in <code>tstate.file</code>.
+* Edit <code>run.slurm</code> to conform with your specific hardware requirements.
+* Go into <code>westpa_scripts</code> and edit <code>get_pcoord.sh</code> and <code>runseg.sh</code> to have the correct names for your topology and bstate files, run dynamics using your specified resource and calculate a progress coordinate.
+
+=More Info=
+
 Below is a collection of pages that should help you set up a simulation and troubleshoot issues you may face while doing so.
 
 ==Set Up==
@@ -44,7 +56,7 @@ Below is a collection of pages that should help you set up a simulation and trou
 * [[Tips and Tricks]]
 
 ==Hardware Considerations==
-* [[Work-Manager#Overview|Which work manager should I use?]]
+* [[WWMGR_overview|Which work manager should I use?]]
 * [[Running WESTPA on multiple nodes using ZMQ|Running WESTPA on multiple nodes using ZMQ]]
 * [[Shell Scripts for Running WESTPA in Various Computing Environments]]
 * [[User-Submitted Plug-Ins and Scripts]]
