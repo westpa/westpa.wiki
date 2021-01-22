@@ -40,7 +40,7 @@ Before starting a WESTPA simulation of your own system, we recommend the followi
 
 =More Info=
 
-Below is a collection of pages that should help you set up a simulation and troubleshoot issues you may face while doing so.
+Below is a collection of pages that can help with setting up a WESTPA simulation and troubleshooting any issues.
 
 ==Set Up==
 * [[Guide to Choosing WE Parameters]]
