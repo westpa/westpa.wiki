@@ -27,6 +27,8 @@ data = list(h5_data[])
 * After analyzing your west.h5 file in w_ipa, you may have a few trajectories that you're interested in further analyzing
 * Getting trace output
 ``` Python
+import numpy as np
+
 def trace_walker(walker_tuple, h5_file):
     # unroll the tuple into iteration/walker 
     it, wlk = walker_tuple
