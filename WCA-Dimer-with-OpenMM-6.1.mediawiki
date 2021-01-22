@@ -69,4 +69,4 @@ Commands to analyze the WE simulations are provided in analyze.sh. This script a
 
 Assuming that the provided analysis scripts for both the brute force and WE simulation in we_custom have been run, we can compare the results and generate publication quality plots using the code provided in the IPython notebook wca_analysis.ipynb.
 
-A static version of that notebook can be seen [[here|http://nbviewer.jupyter.org/github/westpa/westpa/blob/master/lib/examples/wca-dimer_openmm/wca_analysis.ipynb]].
+A static version of that notebook can be seen [[here|https://github.com/westpa/westpa_tutorials/blob/main/other_tutorials/wca-dimer_openmm/wca_analysis.ipynb]].
