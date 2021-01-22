@@ -25,7 +25,7 @@ This will set up the required WESTPA environment variables, such as WEST_ROOT, W
 Before starting a WESTPA simulation of your own system, we recommend the following:
 * Read the [[introduction to the weighted ensemble strategy|https://westpa.github.io/westpa/overview.html]] and [[introduction to WESTPA|https://pitt.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]].
 * Work through the suite of WESTPA tutorials in [[LiveCoMS|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]] (all the files you will need can be found [[here|https://github.com/westpa/westpa_tutorials]]) before moving on to WESTPA simulations of your own system. 
-* Complete the [[Checklist for Setting Up a WESTPA Simulation|Checklist]] each time you set up a WESTPA simulation. 
+* Complete the [[Checklist for Setting Up a WESTPA Simulation|checklist]] each time you set up a WESTPA simulation. 
 * [[Executable version of the Over-damped Langevin Dynamics|Quickly deploy WESTPA to check cluster settings]].
 
 =Quickstart Guide=
