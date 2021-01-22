@@ -134,6 +134,7 @@ The HDF5 group for each iteration contains the following elements:
 |Dataset (1-dimensional)
 |
 |}
+Note that <code>pcoord_len = num of frames + 1</code> with the first <code>pcoord</code> being that of the last frame of the previous (parent) trajectory.
 
 ==The segment summary table (/iterations/iter_XXXXXXXX/seg_index)==
 {| class="wikitable"
