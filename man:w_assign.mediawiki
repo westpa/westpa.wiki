@@ -29,8 +29,7 @@ See the [[UserGuide:ToolRefs|general command-line tool reference]] for more info
 == Input/output Options ==
 
   -W, --west-data file
-  : Read simulation result data from file.  (Default: The hdf5 file specified in the configuration file, 
-  by default west.h5)
+  : Read simulation result data from file. If no argument is provided, the default is the hdf5 file specified in the configuration file, which is in turn by default west.h5 (assumed to be in the working directory.)
 
 ;<code>'''-o, --output ''outfile''''' </code>
 : Write assignment results to file ''outfile''.  ('''Default:''' ''hdf5'' file '''assign.h5''')
