@@ -1,4 +1,4 @@
-This page outlines the general functionality of WESTPA command-line tools and provides an overview of command line arguments that are shared by multiple tools. For full details of each tool, see the [[Index of Command-Line Tools|https://github.com/westpa/westpa/wiki/User-Guide#INDEX_OF_COMMANDLINE_TOOLS]]. WESTPA tools are broadly separable into two categories:  '''tools for initializing a simulation''' and '''tools for analyzing results'''.
+This page outlines the general functionality of WESTPA command-line tools and provides an overview of command line arguments that are shared by multiple tools. For full details of each tool, see the [[Index of Command-Line Tools|https://github.com/westpa/westpa/wiki/User-Guide#INDEX_OF_COMMANDLINE_TOOLS]]. WESTPA tools are broadly separable into two categories:  [[WESTPA-Tools#Tools-for-setting-up-and-running-a-simulation|tools for initializing a simulation]] and [[WESTPA-Tools#tools-for-analyzing-simulation-results|tools for analyzing results]].
 
 Command function can be user defined and modified by specifying the following particular parameters, in order of precedence: 
 
@@ -93,8 +93,9 @@ The following are general options used for specifying the type of work manager a
 
   --wm-work-manager work_manager
   : Specify which type of work manager to use, where the possible choices for work_manager are: 
-  processes, serial, threads, mpi, or zmq.  See the WWMGR overview page for more information on the different types of work 
-  managers (Default: processes)
+  processes, serial, threads, mpi, or zmq.  
+
+See the [[Work-Manager#Overview|Work Manager Overview]] page for more information on the different types of work managers (Default: processes)
 
   --wm-n-workers n_workers
   : Specify the number of cores to use as n_workers, if the work manager you selected supports this option 
@@ -142,4 +143,4 @@ The ZeroMQ work manager offers a number of additional options (all of which are 
 
 == Initializing/Running Simulations ==
 
-For a more complete overview of all the files necessary for setting up a simulation, see the documentation under Running a WESTPA Simulation. 
+For a more complete overview of all the files necessary for setting up a simulation, see the documentation under [[User-Guide#Running_a_WESTPA_Simulation|Running a WESTPA Simulation]]. 
