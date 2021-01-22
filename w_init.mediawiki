@@ -1,7 +1,9 @@
+By Ali Sinan Saglam
+
 <code>w_init</code> initializes the weighted ensemble simulation, creates the main HDF5 file and prepares the first iteration. 
 
 ==Overview==
-
+Usage:
     $WEST_ROOT/bin/w_init [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
               [--force] [--bstate-file BSTATE_FILE] [--bstate BSTATES]
               [--tstate-file TSTATE_FILE] [--tstate TSTATES]
@@ -12,8 +14,6 @@
               [--wm-zmq-announce-endpoint ANNOUNCE_ENDPOINT]
               [--wm-zmq-heartbeat-interval INTERVAL]
               [--wm-zmq-task-timeout TIMEOUT] [--wm-zmq-client-comm-mode MODE]
-
-Usage:
 
 Initialize a new WESTPA simulation, creating the WESTPA HDF5 file and preparing the first iteration's segments. Initial states are generated from one or more "basis states" which are specified either in a file specified with <code>--bstates-from</code>, or by one or more <code>--bstate</code> arguments. If neither <code>--bstates-from</code> nor at least one <code>--bstate</code> argument is provided, then a default basis state of probability one identified by the state ID zero and label "basis" will be created (a warning will be printed in this case, to remind you of this behavior, in case it is not what you wanted). Target states for (non-equilibrium) steady-state simulations are specified either in a file specified with <code>--tstates-from</code>, or by one or more <code>--tstate </code> arguments. If neither <code>--tstates-from</code> nor at least one <code>--tstate</code> argument is provided, then an equilibrium simulation (without any sinks) will be performed.
 
