@@ -46,7 +46,6 @@ Below is a collection of pages that should help you set up a simulation and trou
 * [[Guide to Choosing WE Parameters]]
 * [[Best Practices for WESTPA Simulations]]
 * [[Defining and Calculating Progress Coordinates]]
-* [[Checklist for Setting Up a WESTPA Simulation]]
 * [[WESTPA Tools]]
 
 ==Troubleshooting==
