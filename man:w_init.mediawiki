@@ -20,7 +20,7 @@ Initialize a new WESTPA simulation, creating the WESTPA HDF5 file and preparing 
 For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_init</code> with <code> w_init </code>
 == Command-Line Options ==
 
-See the [[UserGuide:ToolRefs|general command-line tool reference]] for more information on the general options.
+See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
 
 === State Options ===
   --force
