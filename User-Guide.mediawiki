@@ -36,7 +36,7 @@ The <code>w_run</code> command is used to run weighted ensemble simulations [[pr
 -------------
 =[[WESTPA Tools]]=
 ==INDEX OF COMMAND-LINE TOOLS==
-For a general overview of the command line tools, see the [[UserGuide:ToolRefs|command line tool reference]] page.
+For a general overview of the command line tools, see the [[WESTPA-Tools|command line tool reference]] page.
 
 Tools for setting up and running a simulation:
 * [[man:w_init|w_init]]
