@@ -12,7 +12,7 @@ Remove all iterations after a certain point in a
 
 == Command-Line Options ==
 
-See the [[UserGuide:ToolRefs|general command-line tool reference]] for more information on the general options.
+See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
 
 === Iteration Options ===
                    
