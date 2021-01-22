@@ -36,20 +36,20 @@ This will set up the required WESTPA environment variables, such as WEST_ROOT, W
 * Edit <code>run.slurm</code> to conform with your specific hardware requirements.
 * Go into <code>westpa_scripts</code> and edit <code>get_pcoord.sh</code> and <code>runseg.sh</code> to have the correct names for your topology and bstate files, run dynamics using your specified resource and calculate a progress coordinate.
 
-=More Info=
-The following pages can help with setting up a WESTPA simulation and troubleshooting any issues:
+=Best practices and troubleshooting=
 * [[Guide to Choosing WE Parameters]]
 * [[Best Practices for WESTPA Simulations]]
 * [[Defining and Calculating Progress Coordinates]]
 * [[WESTPA Tools]]
 * [[Frequently Asked Questions]]
 * [[Tips and Tricks]]
-* [[User-Submitted Plug-Ins and Scripts]]
 
 ==Hardware Considerations==
 * [[Work Manager|Which work manager should I use?]]
 * [[Running WESTPA on multiple nodes using ZMQ|Running WESTPA on multiple nodes using ZMQ]]
-* [[Shell Scripts for Running WESTPA in Various Computing Environments]]
 
+==Other Scripts==
+* [[User-Submitted Plug-Ins and Scripts]]
+* [[Shell Scripts for Running WESTPA in Various Computing Environments]]
 
 
