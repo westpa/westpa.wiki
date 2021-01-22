@@ -44,11 +44,12 @@ The following pages can help with setting up a WESTPA simulation and troubleshoo
 * [[WESTPA Tools]]
 * [[Frequently Asked Questions]]
 * [[Tips and Tricks]]
+* [[User-Submitted Plug-Ins and Scripts]]
 
 ==Hardware Considerations==
 * [[Work Manager|Which work manager should I use?]]
 * [[Running WESTPA on multiple nodes using ZMQ|Running WESTPA on multiple nodes using ZMQ]]
 * [[Shell Scripts for Running WESTPA in Various Computing Environments]]
-* [[User-Submitted Plug-Ins and Scripts]]
+
 
 
