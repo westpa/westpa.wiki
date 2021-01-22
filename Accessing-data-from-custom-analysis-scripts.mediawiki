@@ -28,9 +28,6 @@ data = list(h5_data[])
 * Getting trace output
 ``` Python
 def trace_walker(walker_tuple, h5_file):
-    """
-    
-    """
     # Unroll the tuple into iteration/walker 
     it, wlk = walker_tuple
 
@@ -44,7 +41,7 @@ def trace_walker(walker_tuple, h5_file):
 
     return np.array(sorted(path, key=lambda x: x[0]))
 ```
-* Iterating west.h5 and 
+* Iterating west.h5 and extracting data from a single trajectory
 *
 
 === Accessing data from pdist.h5 ===
