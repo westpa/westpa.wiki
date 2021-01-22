@@ -2,7 +2,7 @@ By Nick Rego
 
 <tt>w_assign</tt> uses simulation output to assign walkers to user-specified bins and macrostates.  These assignments are required for some other simulation tools, namely w_kinetics and w_kinavg.
 
-<tt>w_assign</tt> supports parallelization (see [[UserGuide:ToolRefs#Work_Manager_Options|general work manager options]] for more on command line options to specify a work manager).
+<tt>w_assign</tt> supports parallelization (see [[WESTPA-Tools#Work_Manager_Options|general work manager options]] for more on command line options to specify a work manager).
 
 == Overview ==
 
@@ -24,7 +24,7 @@ Usage:
 
 == Command-Line Options ==
 
-See the [[UserGuide:ToolRefs|general command-line tool reference]] for more information on the general options.
+See the [[WESTPA-Tools|general command-line tool reference]] for more information on the general options.
 
 == Input/output Options ==
 
