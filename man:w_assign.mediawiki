@@ -29,7 +29,8 @@ See the [[UserGuide:ToolRefs|general command-line tool reference]] for more info
 == Input/output Options ==
 
   -W, --west-data file
-  : Read simulation result data from file. If no argument is provided, the default is the hdf5 file specified in the configuration file, which is in turn by default west.h5 (assumed to be in the working directory.)
+  : Read simulation result data from file. 
+If no argument is provided, the default is the hdf5 file specified in the configuration file, which is in turn by default west.h5 (assumed to be in the working directory.)
 
 ;<code>'''-o, --output ''outfile''''' </code>
 : Write assignment results to file ''outfile''.  ('''Default:''' ''hdf5'' file '''assign.h5''')
@@ -42,7 +43,7 @@ Specify how binning is to be assigned to the dataset.
 
 ;<code>'''--bins-from-expr ''bin_expr'''''</code> 
 : Use binning scheme specified in ''<tt>bin_expr</tt>'', which takes the form a Python list of lists, where each inner list corresponds to the binning a given dimension. 
-: (for example, "[[0,1,2,4,inf],[-inf,0,inf]]" specifies bin boundaries for two dimensional progress coordinate.  Note that this option accepts the special symbol 'inf' for floating point infinity
+: (for example, <nowiki>"[[0,1,2,4,inf],[-inf,0,inf]]"</nowiki> specifies bin boundaries for two dimensional progress coordinate.  Note that this option accepts the special symbol 'inf' for floating point infinity
 
 ;<code>'''--bins-from-function ''bin_func'''''</code>
 : Bins specified by calling an external function ''<tt>bin_func</tt>''.  ''<tt>bin_func</tt>'' should be formatted as '[PATH:]module.function', where the function 'function' in module 'module' will be used
