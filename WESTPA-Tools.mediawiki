@@ -78,7 +78,7 @@ You can override this to use a specified ''file'' by either:
 
 == Work Manager Options ==
 
-Note: See [[WWMGR_overview|wwmgr overview]] for a more detailed explanation of the work manager framework.
+Note: See [[Work-Manager#Overview|Work Manager Overview]] for a more detailed explanation of the work manager framework.
 
 Work managers a used by a number of command-line tools to process more complex tasks, especially in setting up and running simulations (i.e. <tt>w_init</tt> and <tt>w_run</tt>) - in general, work managers are involved in tasks that require multiprocessing and/or tasks distributed over multiple nodes in a cluster.
 
