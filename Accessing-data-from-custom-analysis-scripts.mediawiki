@@ -1,4 +1,4 @@
-== Outline ==
+== Overview ==
 === Accessing data from west.h5 ===
 
 * Visualize h5 file with HDFView
@@ -24,7 +24,26 @@ data = list(h5_data[])
 ```
 
 === Working with data for a single continuous trajectory ===
+* After analyzing your west.h5 file in w_ipa, you may have a few trajectories that you're interested in further analyzing
 * Getting trace output
+``` Python
+def trace_walker(walker_tuple, h5_file):
+    """
+    
+    """
+    # Unroll the tuple into iteration/walker 
+    it, wlk = walker_tuple
+
+    # Initialize our path
+    path = [(it,wlk)]
+
+    # And trace it
+    while it > 1: 
+        parent = h5_file["iterations/iter_{:08d}".format(it)]["seg_index"]["parent_id"][wlk]
+        path.append((it-1, parent))
+
+    return np.array(sorted(path, key=lambda x: x[0]))
+```
 * Iterating west.h5 and 
 *
 
@@ -34,6 +53,11 @@ data = list(h5_data[])
 *
 
 === Accessing data from other h5 files ===
+*
+*
+*
+
+=== Combining aggregate or a single trajectory ===
 *
 *
 *
