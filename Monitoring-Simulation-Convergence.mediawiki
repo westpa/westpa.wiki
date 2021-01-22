@@ -17,7 +17,7 @@ The w_assign tool assigns trajectories to states (states which correspond to a t
 
 Although the bin and state definitions can be pulled from the system, it is frequently more convenient to specify custom bin boundaries and states; this eliminates the need to know what constitutes a state prior to starting the simulation.  Both files must be in the YAML format, of which there are numerous examples of online.  A quick example for each file follows:
 
-STATES
+===STATES===
   ---
   states:
     - label: unbound
@@ -27,7 +27,7 @@ STATES
       coords:
         - [1.5,33.0]
 
-BINS
+===BINS===
   ---
   bins:
       type: RectilinearBinMapper
@@ -79,5 +79,3 @@ where ITER is the beginning of the unchanging region.  This will then output inf
   bound   -> unbound: mean=1.819520888349874e-02 CI=(1.704608273094848e-02, 1.926165865735958e-02) * tau^-1
 
 Divide by tau to calculate your rate constant.
-
-
