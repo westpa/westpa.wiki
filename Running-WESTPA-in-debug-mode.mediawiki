@@ -19,4 +19,5 @@ Each walker has the following attributes that can be found in the west.log:
 *Previous parents 
 *Progress coordinate
 
+
 Looking at this information might be helpful if you want to learn more about what splitting/merging is going on, if you want to know parent information, or for developers. 
