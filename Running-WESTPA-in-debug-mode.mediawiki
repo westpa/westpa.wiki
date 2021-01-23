@@ -1,0 +1,22 @@
+== Running a simulation in debug mode (STUB) ==
+
+If you find yourself wanting to look for more information about the individual walkers in your simulation or see what is happening behind the scenes, it might be beneficial to run WESTPA in debug mode. It is very simple to do. All you need to add when calling w_run in your run.sh script is this:
+
+``` Bash
+w_run --debug &> west.log
+```
+
+You can find the following information in the west.log file for each iteration when run in debug mode:
+*How many walkers were recycled if running a steady state simulation
+*How many walkers were propagated
+*All merging events (i.e. what walkers merged and their corresponding attributes)
+*All splitting events (i.e. which walker split into how many walkers and their corresponding attributes)
+*List of walkers generated after dynamics
+
+Each walker has the following attributes that can be found in the west.log: 
+*Weight
+*New parent ID 
+*Previous parents 
+*Progress coordinate
+
+Looking at this information might be helpful if you want to learn more about what splitting/merging is going on, if you want to know parent information, or for developers. 
