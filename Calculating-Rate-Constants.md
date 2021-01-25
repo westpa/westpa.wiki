@@ -1,6 +1,8 @@
 # Calculating Rate Constants
 
-One awesome feature of weighted ensemble is the ability to directly calculate rate constants from your simulation fluxes into a target state. Before calculating rate constants, make sure you consider the following about your simulation:
+One awesome feature of weighted ensemble is the ability to directly calculate rate constants from your simulation fluxes into any arbitrary state, including the target state. 
+
+Before calculating rate constants, make sure you consider the following about your simulation:
 - [ ] Is your simulation converged? There are ways to monitor convergence that are discussed elsewhere in the wiki, such as plotting the flux into the target state versus time and making sure it has levelled off. Do not calculate rate constants for a simulation that is not yet converged.
 - [ ] Are your trajectory weights reasonably large enough? The power of weighted ensemble lies in the splitting of trajectories. This encourages progress towards a target state; however if too much splitting occurred, the resulting trajectory weights may be too small to give accurate rate constants. While the definition of "too small" is not rigid, anything lower then 1E-100 would fit in that category. This may be an indicator that your simulation is not yet converged, but it may be the case that your system is very large or that your timescale is just very long. Please see this page for techniques to make sure that your trajectory weights are not too small.
 - [ ] Are my state definitions appropriate? The states you define for analysis do not necessarily have to be the same states you used to run the simulation. Make sure your initial and target states are correctly and accurately defined, as this choice could impact the accuracy of your calculated rate constants. 
