@@ -50,7 +50,7 @@ usage:
                                    [--first-iter N_ITER] [--last-iter N_ITER]
                                    [--step-iter STEP]                                   
                                    [DIMENSION]
- 
+
 == Command-Line Options ==
 
 See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
