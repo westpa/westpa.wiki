@@ -16,6 +16,7 @@ This guide for WESTPA users is provided in wiki format to make it easy for every
 ==[[Propagators]]==
 ==[[Configuration File]]==
 ==[[Environmental Variables]]==
+==[[Setting Max Min Trajectory Weight Thresholds]]==
 
 -------------
 =Running a WESTPA Simulation=
