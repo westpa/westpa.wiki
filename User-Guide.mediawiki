@@ -35,6 +35,7 @@ The <code>w_run</code> command is used to run weighted ensemble simulations [[pr
 ==[[HDF5 File Organization of Simulation Data]]==
 ==[[Calculating Rate Constants]]==
 ==[[Accessing data from custom analysis scripts]]==
+==[[Extracting Bin Positions from a Completed Simulation h5 File]]==
 
 -------------
 =[[WESTPA Tools]]=
