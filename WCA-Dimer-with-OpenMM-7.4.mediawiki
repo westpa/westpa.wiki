@@ -40,7 +40,7 @@ Median difference in forces between platforms:
 Reference vs. CPU: 6.29379e-06
 Reference vs. OpenCL: 6.75312e-06
 CPU vs. OpenCL: 8.12555e-07
-</nowiki><br>
+ </nowiki><br>
 
 We run a long brute force trajectory to act as a reference for comparison with the WE results. This section can be skipped if a direct comparison is not desired.
 
