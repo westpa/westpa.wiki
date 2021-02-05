@@ -1,6 +1,6 @@
 by Joshua L. Adelman
 
-Updated with WESTPA version 1.0 beta and OpenMM 6.1 
+Updated with WESTPA version 2.0 beta and OpenMM 7.4 
 
 = OpenMM Tutorial: Bistable dimer in a dense fluid of WCA particles =
 
