@@ -94,8 +94,11 @@ A WESTPA simulation can generate tens of millions of trajectory files. To more c
 == What if I encounter an issue while running the simulation? ==
 
 Use the --debug option on the servers w_run and save the output to a file. (note that this will generate a very detailed log of the process, try searching for "ERROR" for any errors and "iteration" to look at every iteration)
-Use a program like hdfview, h5ls or Python with h5py library to open the <code>west.h5</code> file and ensure that the progress coordinate is being passed around correctly. See [[Running WESTPA in debug mode|https://github.com/westpa/westpa/wiki/Running-WESTPA-in-debug-mode]].
+Use a program like hdfview, h5ls or Python with h5py library to open the <code>west.h5</code> file and ensure that the progress coordinate is being passed around correctly. 
+
 Use hdfview, h5ls or Python with h5py library to ensure that the number of trajectory walkers is correct.
+
+See [[Running WESTPA in debug mode|https://github.com/westpa/westpa/wiki/Running-WESTPA-in-debug-mode]].
 
 == What if my simulation is failing while the progress coordinate is being calculated? ==
 
