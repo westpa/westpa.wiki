@@ -20,7 +20,7 @@ string = 'iterations/iter_' + str(1).zfill(8) + '/pcoord'
 h5_data = f[string]
 
 # convert to more interpretable format (e.g. list, ndarray, DataFrame)
-data = list(h5_data[])
+data = list(h5_data)
 ```
 
 === Working with data for a single continuous trajectory ===
@@ -56,7 +56,42 @@ def trace_walker(walker_tuple, h5_file):
 *
 *
 
-=== Combining aggregate or a single trajectory ===
+=== Combining aggregate or single iteration trajectories ===
+* If you want to analyze
+``` Python
+def concat_iter(iter, top, out_path=None):
+    """
+    Parameters
+    ----------
+    iter : int
+        Desired iteration to concatenate.
+    top : str
+        Path string to topology/parameter file.
+    out_path : str
+        Optional path string for trajectory output.    
+        File extension must be MDA compatible (e.g. *.ncdf).
+
+    Returns
+    -------
+    iter_traj : MDA Universe object
+        Concatenated trajectory of all iteration segments.
+    """
+    iter_path = f"traj_segs/{iter:06d}"
+
+    # all path segs for target iteration 
+    paths = [f"{iter_path}/{i}/seg.nc" for i in os.listdir(iter_path)] 
+    
+    # load all segment trajectories for iteration into Universe object
+    iter_traj = mda.Universe(top, paths)
+
+    if out_path:
+        protein = iter_traj.select_atoms("protein")
+        with mda.Writer(out_path, protein.n_atoms) as W:
+            for ts in iter_traj.trajectory:
+                W.write(protein)
+
+    return iter_traj
+```
 *
-*
-*
+
+=== Combining aggregate or single continuous trajectories ===
