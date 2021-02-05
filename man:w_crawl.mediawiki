@@ -1,4 +1,11 @@
 == Overview ==
+
+Crawl a weighted ensemble dataset, executing a function for each iteration.
+This can be used for postprocessing of trajectories, cleanup of datasets,
+or anything else that can be expressed as "do X for iteration N, then do
+something with the result". Tasks are parallelized by iteration, and
+no guarantees are made about evaluation order.
+
 === Usage ===
 ``` 
        w_crawl [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
@@ -17,4 +24,7 @@
 === Command-Line Options ===
 
 See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
+
+=== Examples ===
+
 
