@@ -190,7 +190,7 @@ class Crawler(WESTPACrawler):
                                             )
 ```
 
-* Then run
+* Then set up the entry point
 ``` Python
 # Entry point for w_crawl
 iteration_processor = IterationProcessor()
