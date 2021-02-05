@@ -25,9 +25,7 @@ Prior to starting this tutorial, you should verify that you have successfully in
 
 Here, you should see output similar to this (with possible changes to the Git Revision hash):
 
- <nowiki>
-<code>
-OpenMM Version: 7.4.2
+ <nowiki>OpenMM Version: 7.4.2
 Git Revision: dc9d188939ad630d240e89806b185061f7cd661a
 
 There are 3 Platforms available:
@@ -40,7 +38,7 @@ Median difference in forces between platforms:
 
 Reference vs. CPU: 6.29379e-06
 Reference vs. OpenCL: 6.75312e-06
-CPU vs. OpenCL: 8.12555e-07</code><br>
+CPU vs. OpenCL: 8.12555e-07</nowiki><br>
 
 We run a long brute force trajectory to act as a reference for comparison with the WE results. This section can be skipped if a direct comparison is not desired.
 
