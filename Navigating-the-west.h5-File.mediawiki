@@ -1,0 +1,3 @@
+== How to open and navigate the west.h5 file ==
+
+While there may be other ways to open and use the data recorded in the <code>west.h5</code> file, here is what we use and recommend for getting started with h5 file analysis.
