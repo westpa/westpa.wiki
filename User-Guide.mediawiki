@@ -59,7 +59,7 @@ Tools for analyzing a simulation:
 * [[man:w_crawl|w_crawl]]
 
 -------------
-=[[Work Manager|Work Managers and Running with MPI]]=
+=[[Work Managers and Running with MPI|Work Managers]]=
 
 -------------
 =WESTPA Extensions (Plugins)=
