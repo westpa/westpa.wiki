@@ -24,7 +24,7 @@ The <code>w_run</code> command is used to run weighted ensemble simulations [[pr
 
 == [[Running on a single node]] ==
 == [[Running WESTPA on multiple nodes using ZMQ|Running WESTPA on multiple nodes using ZMQ]] ==
-== [[Work Managers and Running with MPI]] ==
+== [[Work Managers and Running with MPI|Running on multiple nodes with MPI]] ==
 == [[Running WESTPA on supercomputers]] ==
 == [[Error messages]] ==
 
