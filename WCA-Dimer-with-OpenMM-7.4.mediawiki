@@ -42,9 +42,9 @@ Here, you should see output similar to this (with possible changes to the Git Re
  
 We run a long brute force trajectory to act as a reference for comparison with the WE results. This section can be skipped if a direct comparison is not desired.
 
-Within the run-md-solvtent-langevin.py script, you may adjust the niterations variable to control the length of the simulation (the provided setting of 1000000 should result in nearly 500 transitions) and the deviceid variable determines which GPU to run on. Simulations were internally tested on a workstation with 4 NVidia GTX 680s, and the deviceid is set to 0 to run on the 1st GPU. The deviceid is ignorned when using the CPU platform.
+Within the run-md-solvtent-langevin.py script, you may adjust the niterations variable to control the length of the simulation (the provided setting of 1000000 should result in nearly 500 transitions) and the deviceid variable determines which GPU to run on. Simulations were internally tested on a workstation with single NVidia GTX 1080 running on the OpenCL platform. The deviceid is ignorned when using the CPU platform.
 
-Running on this hardware configuration, the total simulation time is approximately 10 hours.
+Running on this hardware configuration, the total simulation time is approximately 12 hours.
 
 == Running the Brute Force Simulation ==
 
