@@ -104,7 +104,7 @@ All simulation and analysis files used in the custom propagator tutorial example
 <code>cd we_custom</code><br>
 <code>python build_system.py</code><br>
 <code>python gen_bstate.py --two</code><br>
-...edit run.sh as needed...
+...edit run.sh as needed...<br>
 <code>nohup ./run.sh &> run.log &</code><br>
 
 Running on four NVidia GTX 680 GPUs the total simulation time is approximately 18 hours for the custom propagator and  200 hours for the executable propagator implementation.
