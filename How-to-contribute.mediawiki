@@ -1,28 +1,7 @@
-<div id="mw-page-base" class="noprint">
 
+= WESTPA Wiki Style Guide =
 
-
-</div>
-<div id="mw-head-base" class="noprint">
-
-
-
-</div>
-<div id="content" class="mw-body">
-
-<span id="top"></span>
-<div id="mw-js-message" style="display:none;">
-
-
-
-</div>
-= <span dir="auto">WESTPA Wiki Style Guide</span> =
-
-<div id="bodyContent">
-
-<div id="siteSub">
-
-== <span id="Preface" class="mw-headline">Preface</span> ==
+== Preface</span> ==
 
 The WESTPA wiki should help the user to understand how WESTPA works and how to use it. To aid in effective communication, a number of guidelines appear below.
 
@@ -35,22 +14,27 @@ When writing in the WESTPA wiki, please be:
 
 Articles on this wiki should follow the guidelines on this page. However, there may be cases when following these guidelines will make an article confusing: when in doubt, use your best judgment and ask for the opinions of those around you.
 
-== <span id="Style_and_Usage" class="mw-headline">Style and Usage</span> ==
+== Style and Usage ==
 
-=== <span id="Acronyms_and_abbreviations" class="mw-headline">Acronyms and abbreviations</span> ===
+=== Acronyms and abbreviations ===
 
 * Software documentation often involves extensive use of acronyms and abbreviations.
 
 Acronym: A word formed from the initial letter or letters of each or most of the parts of a compound term ([http://www.merriam-webster.com/ Merriam-Webster])
 Abbreviation: A shortened form of a written word or name that is used in place of the full word or name ([http://www.merriam-webster.com/ Merriam-Webster])
+
 * Define non-standard acronyms and abbreviations on their first use by using the full-length term, followed by the acronym or abbreviation in parentheses.
 
-A potential of mean force (PMF) diagram may aid the user in visuallizing the energy landscape of the simulation.
+A potential of mean force (PMF) diagram may aid the user in visualizing the energy landscape of the simulation.
 * Only use acronyms and abbreviations when they make an idea more clear than spelling out the full term. Consider clarity from the point of view of a new user who is intelligent but may have little experience with computers.
 
 Correct: The WESTPA wiki supports HyperText Markup Language (HTML). For example, the user may use HTML tags to give text special formatting. However, be sure to test that the HTML tag gives the desired effect by previewing edits before saving.
+
 Avoid: The WESTPA wiki supports HyperText Markup Language. For example, the user may use HyperText Markup Language tags to give text special formatting. However, be sure to test that the HyperText Markup Language tag gives the desired effect by previewing edits before saving.
+
 Avoid: For each iter, make sure to return the pcoord and any auxdata.
+
+
 * Use all capital letters for abbreviating file types. File extensions should be lowercase.
 
 HDF5, PNG, MP4, GRO, XTC
@@ -66,43 +50,45 @@ Avoid: H.T.M.L., US
 * Do not capitalize after a semicolon.
 * Do not capitalize after a colon, unless multiple sentences follow the colon. In this case, capitalize each sentence.
 * Preserve the capitalization of computer language elements (commands, utilities, variables, modules, classes, and arguments).
-* Capitilize generic Python variables according to the [http://www.python.org/dev/peps/pep-0008/#class-names PEP 0008 Python Style Guide]. For example, generic class names should follow the ''CapWords'' convention.
-
+* Capitalize generic Python variables according to the [http://www.python.org/dev/peps/pep-0008/#class-names PEP 0008 Python Style Guide]. For example, generic class names should follow the ''CapWords'' convention.
 <code>GenericClass</code>
-=== <span id="Contractions" class="mw-headline">Contractions</span> ===
+
+=== Contractions ===
 
 * Do not use contractions. Contractions are a shortened version of word characterized by the omission of internal letters.
 
 Avoid: can't, don't, shouldn't
 * Possessive nouns are not contractions. Use possessive nouns freely.
 
-=== <span id="Internationalization" class="mw-headline">Internationalization</span> ===
+=== Internationalization ===
 
 * Use short sentences (less than 25 words). Although we do not maintain WESTPA documentation in languages other than English, some users may use automatic translation programs. These programs function best with short sentences.
 * Do not use technical terms where a common term would be equally or more clear.
 * Use multiple simple sentences in place of a single complicated sentence.
 
-=== <span id="Italics" class="mw-headline">Italics</span> ===
+=== Italics ===
 
 * Use italics (surround the term with ' ' two single quotes on each side) to highlight words that are not part of a sentence's normal grammer.
 
 The word ''istates'' refers to the initial states that WESTPA uses to begin trajectories.
-=== <span id="Non-English_words" class="mw-headline">Non-English words</span> ===
+
+=== Non-English words ===
 
 * Avoid Latin words and abbreviations.
 
 Avoid: etc., et cetera, e.g., i.e.
-=== <span id="Specially_formatted_characters" class="mw-headline">Specially formatted characters</span> ===
+=== Specially formatted characters ===
 
 * Never begin a sentence with a specially formatted character. This includes abbreviations, variable names, and anything else this guide instructs to use with special tags. Sentences may begin with ''WESTPA''.
 
 Correct: The program <code>ls</code> allows the user to see the contents of a directory.
 Avoid: <code>ls</code> allows the user to see the contents of a directory.
 * Use the word ''and'' rather than an <code>&amp;</code> ampersand .
-* When a special character has a unique meaning to a program, first use the character surrounded by <code>&lt;code&gt;</code> tags and then spell it out.
+* When a special character has a unique meaning to a program, first use the character surrounded by <code><code></code> tags and then spell it out.
 
-Correct: Append an <code>&amp;</code> ampersand to a command to let it run in the background.
-Avoid: Append an &quot;&amp;&quot; to a command... Append an <code>&amp;</code> to a command... Append an ampersand to a command...
+Correct: Append an <code>&</code> ampersand to a command to let it run in the background.
+
+Avoid: Append an "&" to a command... Append an <code>&</code> to a command... Append an ampersand to a command...
 * There are many names for the <code>#</code> hash mark, including hash tag, number sign, pound sign, and octothorpe. Refer to this symbol as a ''hash mark''.
 
 === <span id="Subject" class="mw-headline">Subject</span> ===
@@ -126,15 +112,20 @@ WESTPA will create a HDF5 file when the user runs <code>w_init</code>.
 * Use active voice. Passive voice can obscure a sentence and add unnecessary words.
 
 Correct: WESTPA will return an error if the sum of the weights of segments does not equal one.
+
 Avoid: An error will be returned if the sum of the weights of segments does not equal one.
 === <span id="Weighted_ensemble" class="mw-headline">Weighted ensemble</span> ===
 
 * Refer to weighted ensemble in all lowercase, unless at the beginning of a sentence. Do not hyphenate.
 
 Correct: WESTPA is an implementation of the weighted ensemble algorithm.
+
 Avoid: WESTPA is an implementation of the weighted-ensemble algorithm.
+
 Avoid  : WESTPA is an implementation of the Weighted Ensemble algorithm.
-=== <span id="WESTPA" class="mw-headline">WESTPA</span> ===
+
+
+=== WESTPA ===
 
 * Refer to WESTPA in all capitals. Do not use bold, italics, or other special formatting except when another guideline from this style guide applies.
 
@@ -143,35 +134,40 @@ Install the WESTPA software package.
 
 WESTPA includes a number of analysis utilities.
 WESTPA will return an error if the user does not supply a configuration file.
-<br />
+<br/>
 
 
-== <span id="Computer_Language_Elements" class="mw-headline">Computer Language Elements</span> ==
+== Computer Language Elements ==
 
-=== <span id="Classes.2C_modules.2C_and_libraries" class="mw-headline">Classes, modules, and libraries</span> ===
+=== Classes, modules, and libraries ===
 
-* Use the <code>&lt;code&gt;</code> tag for specific class names.
+* Use the <code><code></code> tag for specific class names.
 
 <code>WESTPropagator</code>
 The <code>numpy</code> library provides access to various low-level mathematical and scientific calculation routines.
-* Use the <code>&lt;var&gt;</code> tag for generic class names. Generic class names should be relevant to the properties of the class; do not use ''foo'' or ''bar''
+* Use the <code><var></code> tag for generic class names. Generic class names should be relevant to the properties of the class; do not use ''foo'' or ''bar''
 
 <code>class UserDefinedBinMapper(RectilinearBinMapper)</code>
-=== <span id="Methods_and_commands" class="mw-headline">Methods and commands</span> ===
 
-* Refer to a method by its name without parentheses, and without prepending the name of its class. Display methods in fixed-width font using the <code>&lt;code&gt;</code> tag.
+=== Methods and commands ===
+
+* Refer to a method by its name without parentheses, and without prepending the name of its class. Display methods in fixed-width font using the <code><code></code> tag.
 
 Correct: the <code>arange</code> method of the <code>numpy</code> library
+
 Avoid: the <code>arange()</code> method of the <code>numpy</code> library
+
 Avoid: the <code>numpy.arange</code> method
-* When referring to the arguments that a method expects, mention the method without arguments first, and then use the method's name followed by parenthesis and arguments. Use the <code>&lt;var&gt;</code> tag for generic arguments.
+
+* When referring to the arguments that a method expects, mention the method without arguments first, and then use the method's name followed by parenthesis and arguments. Use the <code><var></code> tag for generic arguments.
 
 WESTPA calls the <code>assign</code> method as <code>assign(coords, mask=None, output=None)</code>
 * Never use a method or command as a verb.
 
 Correct: Run <code>cd</code> to change the current working directory.
 Avoid: <code>cd</code> into the main simulation directory.
-=== <span id="Programming_Lanuages" class="mw-headline">Programming Lanuages</span> ===
+
+=== Programming Lanuages ===
 
 * Some programming languages are both a language and a command. When referring to the language, capitalize the word and use standard font. When referring to the command, preserve capitalization as it would appear in a terminal and use <code>&lt;code&gt;</code> tags.
 
@@ -179,9 +175,10 @@ Using WESTPA requires some knowledge of Python.
 Run <code>python</code> to launch an interactive session.
 The Bash shell provides some handy capabilities, such as wildcard matching.
 Use <code>bash</code> to run <code>example.sh</code>.
-=== <span id="Scripts" class="mw-headline">Scripts</span> ===
 
-* Use the <code>&lt;pre class='prettyprint'&gt;</code> tag for short scripts. Options are available for some languages, such as <code>&lt;pre class=&quot;prettyprint bash&quot;&gt;</code> and <code>&lt;pre class=&quot;prettyprint python&quot;&gt;</code>.
+=== Scripts ===
+
+* Use the <code><pre class='prettyprint'></code> tag for short scripts. Options are available for some languages, such as <code><pre class="prettyprint bash"></code> and <code><pre class="prettyprint python"></code>.
 
 <source lang="bash">#!/bin/bash
 # This is a generic Bash script. 
@@ -215,20 +212,19 @@ def some_function(generic_vals):
 ** Break lines after 80 characters.
 * For other languages, consider following a logical style guide. At minimum, be consistent.
 
-=== <span id="Variables" class="mw-headline">Variables</span> ===
+=== Variables ===
 
-* Use the <code>&lt;code&gt;</code> tag when referring to a specific variable (for example, a default attribute of a WESTPA class).
+* Use the <code><code></code> tag when referring to a specific variable (for example, a default attribute of a WESTPA class).
 
 the <code>ndim</code> attribute
-* Use the <code>&lt;var&gt;</code> tag when referring to a generic variable.
+* Use the <code><var></code> tag when referring to a generic variable.
 
-Create a some variable my_var and check its class by printing its <code>__class__</code> attribute.
+Create a some variable ''my_var'' and check its class by printing its <code>__class__</code> attribute.
 * When explicitly referring to an attribute as well as its class, refer to an attribute as: the <code>attr</code> attribute of <code>GenericClass</code>, rather than <code>GenericClass.attr</code>
 * Use the <code>$</code> dollar sign before Bash variables.
 
 WESTPA makes the variable <code>$WEST_BSTATE_DATA_REF</code> available to new trajectories.
 
-</div>
-<div class="printfooter">
 
-Retrieved from &quot;https://chong.chem.pitt.edu/_wewiki/index.php?title=WESTPA_Wiki_Style_Guide&oldid=2221&quot;
+
+Retrieved from [[here|https://chong.chem.pitt.edu/_wewiki/index.php?title=WESTPA_Wiki_Style_Guide&oldid=2221]]
