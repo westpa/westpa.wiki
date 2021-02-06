@@ -59,6 +59,18 @@ To analyze the brute force simulation, run these commands:
 <code>python extract_distance.py</code><br>
 <code>python calculate_statistics.py</code>
 
+After the final command, you should see output data that looks similar to this:
+
+ <nowiki>ntranstions a->b:  501
+ ntranstions b->a:  500
+ time in a:  406365
+ time in b:  593635
+ Frac a:  0.406365
+ Frac b:  0.593635
+ MFPT a->b:  811.1077844311376
+ MFPT b->a:  1187.27</nowiki><br>
+
+
 == Weighted Ensemble Simulations ==
 All simulation and analysis files used in both weighted ensemble WCA dimer simulation examples are provided for your convenience. For the custom propagator example, the files can be found [[here|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct/for_developers/wca-dimer_openmm/we_custom]], while the executable propagator example can be found [[here|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct/for_developers/wca-dimer_openmm/we_exec]].
 
