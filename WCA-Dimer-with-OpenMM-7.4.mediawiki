@@ -38,7 +38,7 @@ Here, you should see output similar to this (with possible changes to the Git Re
  
  Reference vs. CPU: 6.29379e-06
  Reference vs. OpenCL: 6.75312e-06
- CPU vs. OpenCL: 8.12555e-07</nowiki><br>
+ CPU vs. OpenCL: 8.12555e-07</nowiki>
  
 We run a long brute force trajectory to act as a reference for comparison with the WE results. This section can be skipped if a direct comparison is not desired.
 
@@ -68,7 +68,7 @@ After the final command, you should see output data that looks similar to this:
  Frac a:  0.406365
  Frac b:  0.593635
  MFPT a->b:  811.1077844311376
- MFPT b->a:  1187.27</nowiki><br>
+ MFPT b->a:  1187.27</nowiki>
 
 
 == Weighted Ensemble Simulations ==
