@@ -74,7 +74,7 @@ All plugins packaged with WESTPA can be found [[here|https://github.com/westpa/w
 
 Also available is a [[WExplore plugin|https://github.com/ADicksonLab/WESTPA-WExplore.git]] for WESTPA.
 
-== [[Working with WESTPA plugins]] ==
+== [[Writing-Plugins|Working with WESTPA plugins]] ==
 
 
 
