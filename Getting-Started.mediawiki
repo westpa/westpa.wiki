@@ -29,7 +29,7 @@ This will set up the required WESTPA environment variables, such as WEST_ROOT, W
 * [[Defining and Calculating Progress Coordinates]]
 
 ==Hardware Considerations==
-* [[Work Manager|Which work manager should I use?]]
+* [[Work-Managers-and-Running-with-MPI|Which work manager should I use?]]
 * [[Running WESTPA on multiple nodes using ZMQ|Running WESTPA on multiple nodes using ZMQ]]
 * [[Executable version of the Over-damped Langevin Dynamics|Quickly deploy WESTPA to check cluster settings]].
 
