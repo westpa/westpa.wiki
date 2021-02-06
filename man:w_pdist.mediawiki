@@ -1,6 +1,6 @@
-<tt>w_pdist</tt> constructs and calculates the progress coordinate probability distribution's evolution over a user-specified number of simulation iterations. <tt>w_pdist</tt> supports progress coordinates with dimensionality &ge; 1.
+<tt>w_pdist</tt> constructs and calculates the progress coordinate probability distribution's evolution over a user-specified number of simulation iterations. The <code>w_pdist</code> tool allows a user to generate histograms of WESTPA simulation data. These histograms take into account the probability associated with each segment during the course of the simulation. Note that only coordinates that were tracked during the course of the WESTPA simulation can be used to histogram the data (ONLY pcoord or auxdata sets). <tt>w_pdist</tt> supports progress coordinates with dimensionality &ge; 1. 
 
-The resulting distribution can be viewed with the [[man:plothist|<tt>plothist</tt>]] tool.
+The histograms are stored in <code>pdist.h5</code> and can be plotted with the [[man:plothist|<tt>plothist</tt>]] tool.
 
 == Overview ==
 
@@ -68,3 +68,22 @@ Calculate a probability distribution histogram using all default options (output
 Same as above, except using the serial work manager (which may be more efficient for smaller datasets):
 
  $WEST_ROOT/bin/w_pdist --serial
+
+
+== Analyzing Auxdata Datasets ==
+By default, <code>w_pdist</code> will analyze the first two dimensions of the pcoord dataset (if two dimensions exist, if not just one will be analyzed).  To specify which datasets should be used, one can use the following command line option.
+
+  $WEST_ROOT/bin/w_pdist --construct-dataset module.load_auxdata
+
+And where, in the same directory this command is run from, a python script titled <code>module.py</code> contains the following.
+
+  
+  import numpy
+  
+  def load_auxdata(n_iter, iter_group):
+      auxgroup1 = iter_group['auxdata/dihedral']
+      auxgroup2 = iter_group['pcoord']
+      dataset = numpy.dstack((auxgroup1, auxgroup2))
+      return dataset
+
+Where <code>auxgroup1</code> and <code>auxgroup2</code> can be either pcoord or auxdata sets in any order.  As of right now, <code>w_pdist</code> cannot handle the analysis of more than 2 datasets at a time.
