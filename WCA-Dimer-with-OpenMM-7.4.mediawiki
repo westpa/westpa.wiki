@@ -53,7 +53,7 @@ All simulation and analysis files used in the brute force tutorial example can b
 <code>cd bruteforce</code><br>
 <code>python run-md-solvent-langevin.py</code>
 
-== Analysing the Simulation ==
+== Analysing the Brute Force Simulation ==
 To analyze the brute force simulation, run these commands:
 
 <code>python extract_distance.py</code><br>
@@ -96,6 +96,16 @@ The WE simulation can then be started via:
 <code>nohup ./run.sh &> run.log &</code>
 
 We recommend running the WE simulation in we_custom as it is significantly faster than the executable propagator version. As the system size is small and the cost of propagating a replica is cheap, the overhead of file I/O dominates in the executable case. Both implementation give the same results within statistical error.
+
+== Running the Custom Propagator WE Simulation ==
+
+All simulation and analysis files used in the custom propagator tutorial example can be found [[here|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct/for_developers/wca-dimer_openmm/we_custom]]. To run the simulation, use this set of commands:
+
+<code>cd we_custom</code><br>
+<code>python build_system.py</code><br>
+<code>python gen_bstate.py --two</code><br>
+...edit run.sh as needed...
+<code>nohup ./run.sh &> run.log &</code><br>
 
 Running on four NVidia GTX 680 GPUs the total simulation time is approximately 18 hours for the custom propagator and  200 hours for the executable propagator implementation.
 Analysis of the WE simulations
