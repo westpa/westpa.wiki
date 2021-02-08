@@ -3,10 +3,10 @@
 While there may be other ways to open and use the data recorded in the <code>west.h5</code> file, here is what we use and recommend for getting started with h5 file analysis.
 
 === Explore h5 file using HDFView ===
-HDFView is a visual tool written in Java for browsing and editing HDF files in the formats of HDF4 and HDF5 (saved as *.h4 or *.h5). It is a stand-alone program can be downloaded from the [[HDF group|https://www.hdfgroup.org/downloads/hdfview/]]. Please read the [[user's guides|https://support.hdfgroup.org/products/java/hdfview/UsersGuide/]] and [[tutorials|https://support.hdfgroup.org/HDF5/Tutor/hdfview.html]] for more details. 
+HDFView is a visual tool written in Java for browsing and editing HDF5 files (saved as *.h5). It is a stand-alone program available from the [[HDF group|https://www.hdfgroup.org/downloads/hdfview/]]. Please read the [[user's guides|https://support.hdfgroup.org/products/java/hdfview/UsersGuide/]] and [[tutorials|https://support.hdfgroup.org/HDF5/Tutor/hdfview.html]] for more details. 
 
 === Install HDFView for Linux systems ===
-HDFView can be installed for Linux systems using sudo command such as <code>sudo apt-get install hdfview</code> on a Ubuntu workstation. However, the default version might be an old version (2.11.0 for Ubuntu 20.04) which is not consistent with WESPTA. A short instruction for upgrading to 3.1.2 is listed as below. Please contact to a system administrator if you have trouble to install. 
+HDFView can be installed for Linux systems using sudo command such as <code>sudo apt-get install hdfview</code> on a Ubuntu workstation. However, the default version might be an old version (2.11.0 for Ubuntu 20.04) which is not consistent with WESTPA. A short instruction for upgrading to 3.1.2 is listed as below. Please contact to a system administrator if you have trouble to install. 
  1). Download the first centos tar file (HDFView-3.1.2-centos7_64.tar.gz) from the link (https://www.hdfgroup.org/downloads/hdfview/).
  2). Install alien command (sudo apt install alien).
  3). Untar the downloaded tar file (tar xzvf HDFView-3.1.2-centos7_64.tar.gz).
@@ -14,4 +14,4 @@ HDFView can be installed for Linux systems using sudo command such as <code>sudo
  5). Allow other users to run HDFView under the folder /opt/hdfview/bin. 
 
 === Explore h5 file using h5py module ===
-For more experienced users, h5 files can be loaded into Python scripts using the [[h5py|https://pypi.org/project/h5py/]] module. Please reference the [[quick start|https://docs.h5py.org/en/stable/quick.html]] and [[documentation page|https://docs.h5py.org/en/stable/]] for more details.  
+For more experienced users, h5 files can be loaded into Python using the [[h5py|https://pypi.org/project/h5py/]] module. Please reference the [[quick start|https://docs.h5py.org/en/stable/quick.html]] and [[documentation page|https://docs.h5py.org/en/stable/]] for more details.  
