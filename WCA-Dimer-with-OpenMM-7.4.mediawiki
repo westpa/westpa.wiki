@@ -97,18 +97,21 @@ The WE simulation can then be started via:
 
 We recommend running the WE simulation in we_custom as it is significantly faster than the executable propagator version. As the system size is small and the cost of propagating a replica is cheap, the overhead of file I/O dominates in the executable case. Both implementation give the same results within statistical error.
 
-== Running the Custom Propagator WE Simulation ==
+== Running the WE Simulations ==
 
-All simulation and analysis files used in the custom propagator tutorial example can be found [[here|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct/for_developers/wca-dimer_openmm/we_custom]]. To run the simulation, go back to the main <code>wca-dimer_openmm</code> directory and use this set of commands:
+All simulation and analysis files used in the custom propagator tutorial example can be found [[here|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct/for_developers/wca-dimer_openmm/we_custom]] for the custom propagator, and [[here|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct/for_developers/wca-dimer_openmm/we_exec]] for the executable propagator version. To run the simulation, go back to the main <code>wca-dimer_openmm</code> directory and use this set of commands:
 
-<code>cd we_custom</code><br>
+<code>cd we_custom. # for the custom propagator</code><br>
+<code>cd we_custom. # for the executable propagator</code><br>
+
 <code>python build_system.py</code><br>
 <code>python gen_bstate.py --two</code><br>
 ...edit run.sh as needed...<br>
 <code>nohup ./run.sh &> run.log &</code><br>
 
-Running on four NVidia GTX 680 GPUs the total simulation time is approximately 18 hours for the custom propagator and  200 hours for the executable propagator implementation.
-Analysis of the WE simulations
+Running on a single NVidia GTX 1080 GPU will require simulation time of approximately 40 hours for the custom propagator, and 440 hours for the executable propagator implementation.
+
+== Analysis of the WE simulations ==
 
 Commands to analyze the WE simulations are provided in analyze.sh. This script assigns replicas to bins and then calculates the probability distribution of finding the dimer at a particular extension distance as well as the interconversion rates between the compact and extended states. Results from these analyses are then plotted via calls to plothist and ploterr. These commands can be used during a running WE simulation to gauge progress, although the --last-iteration flag may need to be set for several of the commands to ensure that assignment data exists for all iterations being considered.
 
