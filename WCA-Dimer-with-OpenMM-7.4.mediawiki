@@ -101,8 +101,8 @@ We recommend running the WE simulation in we_custom as it is significantly faste
 
 All simulation and analysis files used in the custom propagator tutorial example can be found [[here|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct/for_developers/wca-dimer_openmm/we_custom]] for the custom propagator, and [[here|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct/for_developers/wca-dimer_openmm/we_exec]] for the executable propagator version. To run the simulation, go back to the main <code>wca-dimer_openmm</code> directory and use this set of commands:
 
-<code>cd we_custom. # for the custom propagator</code><br>
-<code>cd we_custom. # for the executable propagator</code><br>
+<code>cd we_custom # for the custom propagator</code><br>
+<code>cd we_exec   # for the executable propagator</code><br>
 
 <code>python build_system.py</code><br>
 <code>python gen_bstate.py --two</code><br>
