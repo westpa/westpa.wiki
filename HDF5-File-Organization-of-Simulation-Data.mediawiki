@@ -175,6 +175,72 @@ Bin topologies used during a WE simulation are stored as a unique hash identifie
 - <code>pickle</code>: The pickled <code>BinMapper</code> objects for each unique mapper stored in a (num unique mappers, max pickled size) array
 
 ------------------
+
+=Overall structure of assign.h5 (STUB)=
+    /
+        nbins
+        nstates
+        assignments
+        npts
+        nsegs
+        labeled_populations
+        bin_labels
+        #trajlabels
+        #state_labels
+        #state_map
+------------------
+
+==The root group of assign.h5(/)==
+The root of the W_assign HDF5 file contains the following entries (where a
+trailing "/" denotes a group). Datasets that are present will depend on which mode w_assign is run on (designated by #):
+{| class="wikitable"
+|-
+|Name
+|Type
+|Description
+|-
+|nbins
+|Attribute
+|Number of valid bins. Bin assignments range from 0 to nbins-1, inclusive. (Integer)
+|-
+|nstates
+|Attribute
+|Number of valid macrostates (may be zero if no such states are specified). Trajectory ensemble assignments range from 0 to *nstates*-1, inclusive, when states are defined. (Integer)
+|-
+|assignments
+|Dataset (1-dimensional, compound) 
+|Per-segment and -timepoint assignments (bin indices) (Integer) [iteration][segment][timepoint]
+|-
+|npts
+|Dataset (1-dimensional, compound) 
+|Number of timepoints in each iteration. (Integer) [iteration]
+|-
+|nsegs
+|Dataset (1-dimensional, compound) 
+|Number of segments in each iteration. (Integer) [iteration]
+|-
+|labeled_populations
+|Dataset (1-dimensional, compound) 
+|Per-iteration and -timepoint bin populations, labeled by most recently visited macrostate. The last state entry nstates-1 corresponds to trajectories initiated outside of a defined macrostate. (Floating-point) [iteration][state][bin]
+|-
+|bin_labels
+|Dataset (1-dimensional) 
+|Text labels of bins (String) [bin]
+|-
+|trajlabels #
+|Dataset (1-dimensional, Compound) 
+|Per-segment and -timepoint trajectory labels, indicating the macrostate which each trajectory last visited. (Integer) [iteration][segment][timepoint]
+|-
+|state_labels #
+|Dataset (1-dimensional) 
+|Text labels of state (String) [state]
+|-
+|state_maps #
+|Dataset (1-dimensional) 
+|Mapping of bin index to the macrostate containing that bin. An entry will contain nbins+1 if that bin does not fall into a macrostate. (Integer) [bin]
+|}
+
+------------------
 =Overall structure of direct.h5 (STUB)=
     /
         conditional_fluxes
