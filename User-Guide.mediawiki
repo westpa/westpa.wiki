@@ -50,6 +50,7 @@ Tools for setting up and running a simulation:
 
 Tools for analyzing a simulation:
 * [[man:w_assign|w_assign]]
+* [[man:w_direct|w_direct]]
 * [[man:w_trace|w_trace]]
 * [[man:w_fluxanl|w_fluxanl]]
 * [[man:w_pdist|w_pdist]]
