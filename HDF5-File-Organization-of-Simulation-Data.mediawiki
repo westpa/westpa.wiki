@@ -4,16 +4,16 @@ The canonical file format reference for a given version of the WEST code is desc
 
 
 =HDF5 File Organization of Simulation Data=
-=Overall structure=
+=Overall structure of west.h5=
     /
-        #ibstates/
+        ibstates/
             index
             naming
                 bstate_index
                 bstate_pcoord
                 istate_index
                 istate_pcoord
-        #tstates/
+        tstates/
             index
         bin_topologies/
             index
@@ -34,7 +34,7 @@ The canonical file format reference for a given version of the WEST code is desc
         summary
 ------------------
 
-=The root group (/)=
+==The root group of west.h5 (/)==
 The root of the WEST HDF5 file contains the following entries (where a
 trailing "/" denotes a group):
 {| class="wikitable"
@@ -64,7 +64,7 @@ trailing "/" denotes a group):
 |Summary data by iteration
 |}
 
-==The iteration summary table (/summary)==
+===The iteration summary table (/summary)===
 {| class="wikitable"
 |-
 |Field
@@ -99,7 +99,7 @@ trailing "/" denotes a group):
 |}
 ------------------
 
-=Per iteration data (/iterations/iter_XXXXXXXX)=
+==Per iteration data (/iterations/iter_XXXXXXXX)==
 Data for each iteration is stored in its own group, named according to the iteration number and zero-padded out to 8 digits, as in <code>/iterations/iter_00000001</code> for iteration 1. This is done solely for convenience in dealing with the data in external utilities that sort output by group name lexicographically. The field width is in fact configurable via the <code>iter_prec</code> configuration entry under <code>data</code> section of the WESTPA configuration file.
 
 
@@ -136,7 +136,7 @@ The HDF5 group for each iteration contains the following elements:
 |}
 Note that <code>pcoord_len = num of frames + 1</code> with the first <code>pcoord</code> being that of the last frame of the previous (parent) trajectory.
 
-==The segment summary table (/iterations/iter_XXXXXXXX/seg_index)==
+===The segment summary table (/iterations/iter_XXXXXXXX/seg_index)===
 {| class="wikitable"
 |-
 |Field
@@ -168,8 +168,83 @@ Note that <code>pcoord_len = num of frames + 1</code> with the first <code>pcoor
 |}
 ------------------
 
-=Bin Topologies group (/bin_topologies)=
+==Bin Topologies group (/bin_topologies)==
 Bin topologies used during a WE simulation are stored as a unique hash identifier and a serialized <code>BinMapper</code> object in [[python pickle|https://docs.python.org/3/library/pickle.html]] format. This group contains two datasets:
 
 - <code>index</code>: Compound array containing the bin hash and pickle length <br>
 - <code>pickle</code>: The pickled <code>BinMapper</code> objects for each unique mapper stored in a (num unique mappers, max pickled size) array
+
+------------------
+=Overall structure of direct.h5 (STUB)=
+    /
+        conditional_fluxes
+        conditional_arrival
+        total_fluxes
+        arrivals
+        duration_count
+        durations/
+            istate
+            fstate
+            duration
+            weight
+
+------------------
+
+==The root group of direct.h5(/)==
+The root of the W_direct HDF5 file contains the following entries (where a
+trailing "/" denotes a group). Datasets that are present will depend on which mode w_direct is run on:
+{| class="wikitable"
+|-
+|Name
+|Type
+|Description
+|-
+|conditional_fluxes
+|Dataset (1-dimensional, compound)
+|Macrostate-to-macrostate fluxes (Not normalized to population of initial macrostate) [iteration][state][state]
+|-
+|conditional_arrivals
+|Dataset (1-dimensional, compound)
+|Number of trajectories arriving at stateB in a given iteration, given that they departed from stateA [iteration][stateA][stateB]
+|-
+|total_fluxes
+|Dataset (1-dimensional, compound) 
+|Total flux into a given macrostate [iteration][state]
+|-
+|arrivals
+|Dataset (1-dimensional, compound) 
+|Number of trajectories arriving at a given state in a given iteration, regardless of where they originated. [iteration][state]
+|-
+|duration_count
+|Dataset (1-dimensional, compound) 
+|The number of event durations recorded in each iteration. [iteration]
+|-
+|summary
+|Group
+|Event durations for transition events ending during a given iteration. [iteration][event duration]
+|}
+
+===The duration summary table (/duration)===
+{| class="wikitable"
+|-
+|Field
+|Description
+|-
+|istate
+|Initial state of transition event (Integer)   
+|-
+|fstate
+|Final state of transition event (Integer)
+|-
+|duration
+|Duration of transition, in units of tau (Floating-point)
+|-
+|weight
+| Weight of trajectory at end of transition (Not normalized by initial state population) (Floating-point)
+|-
+|cputime
+|Total cpu time required to run the segment
+|}
+------------------
+
+
