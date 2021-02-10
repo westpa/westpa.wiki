@@ -74,6 +74,8 @@ If the PR relates to any issues, you can add the text xref gh-xxxx where xxxx is
 
 ==[[Stylistic Guidelines]]==
 
+==[[Writing pytests for WESTPA]]==
+
 ==[[Test Coverage]]==
 
 ==[[Writing Plugins]]==
