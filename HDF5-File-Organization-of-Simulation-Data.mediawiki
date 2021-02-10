@@ -3,7 +3,6 @@ WESTPA stores all of its simulation data in the cross-platform, self-describing 
 The canonical file format reference for a given version of the WEST code is described in [[src/west/data_manager.py|https://github.com/westpa/westpa/blob/master/src/west/data_manager.py>]].
 
 
-=HDF5 File Organization of Simulation Data=
 =Overall structure of west.h5=
     /
         ibstates/
@@ -205,18 +204,18 @@ trailing "/" denotes a group). Datasets that are present will depend on which mo
 |-
 |nstates
 |Attribute
-|Number of valid macrostates (may be zero if no such states are specified). Trajectory ensemble assignments range from 0 to *nstates*-1, inclusive, when states are defined. (Integer)
+|Number of valid macrostates (may be zero if no such states are specified). Trajectory ensemble assignments range from 0 to nstates-1, inclusive, when states are defined. (Integer)
 |-
 |assignments
 |Dataset (1-dimensional, compound) 
 |Per-segment and -timepoint assignments (bin indices) (Integer) [iteration][segment][timepoint]
 |-
 |npts
-|Dataset (1-dimensional, compound) 
+|Dataset (1-dimensional) 
 |Number of timepoints in each iteration. (Integer) [iteration]
 |-
 |nsegs
-|Dataset (1-dimensional, compound) 
+|Dataset (1-dimensional) 
 |Number of segments in each iteration. (Integer) [iteration]
 |-
 |labeled_populations
@@ -282,7 +281,7 @@ trailing "/" denotes a group). Datasets that are present will depend on which mo
 |Number of trajectories arriving at a given state in a given iteration, regardless of where they originated. [iteration][state]
 |-
 |duration_count
-|Dataset (1-dimensional, compound) 
+|Dataset (1-dimensional) 
 |The number of event durations recorded in each iteration. [iteration]
 |-
 |summary
