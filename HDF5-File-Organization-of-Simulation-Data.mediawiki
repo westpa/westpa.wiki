@@ -190,7 +190,7 @@ Bin topologies used during a WE simulation are stored as a unique hash identifie
 ------------------
 
 ==The root group of assign.h5(/)==
-The root of the W_assign HDF5 file contains the following entries (where a
+The root of the w_assign HDF5 file contains the following entries (where a
 trailing "/" denotes a group). Datasets that are present will depend on which mode w_assign is run on (designated by #):
 {| class="wikitable"
 |-
@@ -256,7 +256,7 @@ trailing "/" denotes a group). Datasets that are present will depend on which mo
 ------------------
 
 ==The root group of direct.h5(/)==
-The root of the W_direct HDF5 file contains the following entries (where a
+The root of the w_direct HDF5 file contains the following entries (where a
 trailing "/" denotes a group). Datasets that are present will depend on which mode w_direct is run on:
 {| class="wikitable"
 |-
@@ -311,5 +311,43 @@ trailing "/" denotes a group). Datasets that are present will depend on which mo
 |Total cpu time required to run the segment
 |}
 ------------------
+
+=Overall structure of pdist.h5 (STUB)=
+    /
+        histogram
+        binbounds_*
+        midpoints_*
+        n_iter
+
+------------------
+
+==The root group of pdist.h5(/)==
+The root of the w_pdist HDF5 file contains the following entries (where a
+trailing "/" denotes a group). Datasets that are present will depend on which mode w_direct is run on:
+{| class="wikitable"
+|-
+|Name
+|Type
+|Description
+|-
+|histogram
+|Dataset (n+1-dimensional)
+|Normalized histograms. The first axis corresponds to iteration, and remaining axes correspond to dimensions of the input dataset.
+|-
+|binbounds_*
+|Dataset (1-dimensional)
+|Vector of bin boundaries for the * dimension. Datasets are named and created for additional dimensions (/binbounds_0, /binbounds_1, ...).
+|-
+|midpoints_*
+|Dataset (1-dimensional)
+|Vector of bin midpoints for the * dimension. Datasets are named and created for additional dimensions (/midpoints_0, /midpoints_1, ...).
+|-
+|n_iter
+|Dataset (1-dimensional)
+|The first axis of the histograms dataset
+|}
+------------------
+
+
 
 
