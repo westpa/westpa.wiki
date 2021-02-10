@@ -16,4 +16,6 @@ This is a repository for community development of the weighted ensemble path sam
 
 * [[Frequently Asked Questions]]
 
+* [[Error messages]]
+
 * [[How to Edit the Wiki]]
