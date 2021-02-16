@@ -115,6 +115,10 @@ Running on a single NVidia GTX 1080 GPU will require simulation time of approxim
 
 Commands to analyze the WE simulations are provided in analyze.sh. This script assigns replicas to bins and then calculates the probability distribution of finding the dimer at a particular extension distance as well as the interconversion rates between the compact and extended states. Results from these analyses are then plotted via calls to plothist and ploterr. These commands can be used during a running WE simulation to gauge progress, although the --last-iteration flag may need to be set for several of the commands to ensure that assignment data exists for all iterations being considered.
 
+To analyze the simulations, run the analysis script provided with the tutorial in either the we_custom or the we_exec directories: 
+
+<code>./analyze.sh</code>
+
 == Comparing the brute force and WE results ==
 
 Assuming that the provided analysis scripts for both the brute force and WE simulation in we_custom have been run, we can compare the results and generate publication quality plots using the code provided in the IPython notebook wca_analysis.ipynb.
