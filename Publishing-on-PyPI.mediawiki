@@ -9,13 +9,12 @@ Instructions are adapted from [[here|https://packaging.python.org/guides/distrib
   git tag -a "v2.0a1" -m "v2.0a1"
 
 3) In the source directory <code>/westpa</code>, run the following command. It should generate a <code>.whl</code> file and a <code>tar.gz</code> source file in <code>/westpa/dist</code>:
-  python setup.py sdist bdist_wheel
-Due to how the WESTPA is written, the wheel files are system dependent. It might be beneficial to create multiple environments and generate multiple wheel files. For example <code>westpa-2.0a1-cp37-cp37m-linux_x86_64.whl</code> is WESTPA v2.0a1 generated using Python 3.7 on a Linux x86_64 system. Systems configurations that don't have corresponding wheels will install using the source code (the <code>tar.gz</code> file).
+  python setup.py sdist
 
-4) Register an api token for PyPI and Test PyPI accounts. Put those information into your <code>.pypirc</code>. See the following links for [[PyPI|https://packaging.python.org/guides/distributing-packages-using-setuptools/#create-an-account]] and [[Test PyPI|https://packaging.python.org/guides/using-testpypi/#setting-up-testpypi-in-pypirc]]. '''Files should be uploaded to the [[Test PyPI servers|https://test.pypi.org/]] for testing before uploaded to the official PyPI servers.'''
+4) Create separate PyPI and Test PyPI accounts. See the following links for [[PyPI|https://packaging.python.org/guides/distributing-packages-using-setuptools/#create-an-account]] and [[Test PyPI|https://packaging.python.org/guides/using-testpypi/#setting-up-testpypi-in-pypirc]]. '''Files should be uploaded to the [[Test PyPI servers|https://test.pypi.org/]] for testing before uploaded to the official PyPI servers.'''
 
 5) Upload to Test PyPI for testing. (See [[here| https://packaging.python.org/guides/using-testpypi/#using-test-pypi]] for official instructions.)
-  twine upload --repository testpypi dist/westpa-2.0a1-*
+  twine upload --repository testpypi dist/westpa-2.0a1.tar.gz
 
 6) Test out the package and see it works in a separate environment.
   python -m pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple westpa==v2.0a1
@@ -25,8 +24,6 @@ Due to how the WESTPA is written, the wheel files are system dependent. It might
 
 8) Test out the package to see it works from the official channel.
   pip install westpa
-
-
 
 Resources/Additional Reading:
 
