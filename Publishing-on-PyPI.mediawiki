@@ -18,7 +18,7 @@ Due to how the WESTPA is written, the wheel files are system dependent. It might
   twine upload --repository testpypi dist/westpa-2.0a1-*
 
 6) Test out the package and see it works in a separate environment.
-  pip install --index-url https://test.pypi.org/username/ westpa
+  pip install --index-url https://test.pypi.org/simple/ westpa
 
 7) Upload the files to PyPI servers. (See [[here|https://packaging.python.org/guides/distributing-packages-using-setuptools/#upload-your-distributions]] for official instructions.)
   twine upload dist/westpa-2.0a1-*
