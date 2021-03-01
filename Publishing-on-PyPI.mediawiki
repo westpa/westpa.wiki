@@ -28,3 +28,7 @@ Due to how the WESTPA is written, the wheel files are system dependent. It might
 
 
 
+Resources/Additional Reading:
+
+* [[Installing cython/scipy/numpy dependencies before setup.|https://luminousmen.com/post/resolve-cython-and-numpy-dependencies]]
+
