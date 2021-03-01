@@ -25,7 +25,7 @@ Instructions are adapted from [[here|https://packaging.python.org/guides/distrib
 8) Test out the package to see it works from the official channel.
   pip install westpa
 
-Resources/Additional Reading:
+Resources/Additional Reading/Author's Notes:
 
 * [[Installing cython/scipy/numpy dependencies before setup.|https://luminousmen.com/post/resolve-cython-and-numpy-dependencies]]
-
+* TODO: Create a docker for generating manylinux wheel.
