@@ -1,4 +1,4 @@
-=Publishing on PyPI (STUB)=
+=Publishing on PyPI=
 
 Instructions are adapted from [[here|https://packaging.python.org/guides/distributing-packages-using-setuptools/]].
 
