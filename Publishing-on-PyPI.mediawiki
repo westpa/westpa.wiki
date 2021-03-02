@@ -5,7 +5,7 @@ Instructions are adapted from [[here|https://packaging.python.org/guides/distrib
 1) Install <code>wheel</code> and <code>twine</code>. Make sure all dependencies, such as <code>numpy</code>, <code>scipy</code> and <code>Cython</code> are also installed.
   pip install wheel numpy scipy cython twine
 
-2) Make sure your version of WESTPA is tagged in git. Run the following to create a release version number/tag. We use v2.0a1 as an example here.
+2) Make sure your version of WESTPA is tagged in git. Run the following to create a release version number/tag. We used v2.0a1 as an example here. Follow the [[PEP 440 naming scheme|https://www.python.org/dev/peps/pep-0440/#pre-releases]].
   git tag -a "v2.0a1" -m "v2.0a1"
 
 3) In the source directory <code>/westpa</code>, run the following command. It should generate a <code>.whl</code> file and a <code>tar.gz</code> source file in <code>/westpa/dist</code>:
