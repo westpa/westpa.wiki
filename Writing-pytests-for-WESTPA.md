@@ -8,7 +8,7 @@ If you would like to develop a pytest for WESTPA, please follow these recommenda
 
 Below is an example of a pytest that has been developed for the WESTPA command-line tool, `w_init`:
  
-# Example: `test_w_init.py`
+# Example: `test_init.py`
 
 ## Identifying what to test
 
@@ -48,9 +48,7 @@ PyTest relies on the files, classes, and methods your tests live in following ce
 
 ### Test code
 
-**TODO:** Replace the link to the test with a link to the test in the WESTPA repository once [PR #136](https://github.com/westpa/westpa/pull/136) is merged.
-
-The full test code is available [here](https://github.com/jeremyleung521/westpa/blob/westpa-2.0-tests/tests/test_tools/test_init.py).
+The full test code is available [here](https://github.com/westpa/westpa/blob/westpa-2.0-restruct/tests/test_tools/test_init.py).
 
 Let's examine a few parts of this in more detail.
 
