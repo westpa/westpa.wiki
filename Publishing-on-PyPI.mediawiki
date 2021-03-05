@@ -2,14 +2,14 @@
 
 Instructions are adapted from [[here|https://packaging.python.org/guides/distributing-packages-using-setuptools/]].
 
-1) Install <code>wheel</code> and <code>twine</code>. Make sure all dependencies, such as <code>numpy</code>, <code>scipy</code> and <code>Cython</code> are also installed.
-  pip install wheel numpy scipy cython twine
+1) Install <code>build</code> and <code>twine</code>. It is suggested that all dependencies, such as <code>numpy</code>, <code>scipy</code> and <code>Cython</code> are also installed.
+  pip install build numpy scipy cython twine
 
 2) Make sure your version of WESTPA is tagged in git. Run the following to create a release version number/tag. We used v2.0a1 as an example here. Follow the [[PEP 440 naming scheme|https://www.python.org/dev/peps/pep-0440/#pre-releases]].
   git tag -a "v2.0a1" -m "v2.0a1"
 
-3) In the source directory <code>/westpa</code>, run the following command. It should generate a <code>.whl</code> file and a <code>tar.gz</code> source file in <code>/westpa/dist</code>:
-  python setup.py sdist
+3) In the source directory <code>/westpa</code>, run the following command. It should generate a <code>.whl</code> file and a <code>tar.gz</code> source file in <code>/westpa/dist</code>. Since pip doesn't take wheels for systems format of <code>linux_x86_64.whl</code> (It requires a special os environment to build for the compatible manylinux), disregard the wheel file:
+  python -m build
 
 4) Create separate PyPI and Test PyPI accounts. See the following links for [[PyPI|https://packaging.python.org/guides/distributing-packages-using-setuptools/#create-an-account]] and [[Test PyPI|https://packaging.python.org/guides/using-testpypi/#setting-up-testpypi-in-pypirc]]. '''Files should be uploaded to the [[Test PyPI servers|https://test.pypi.org/]] for testing before uploaded to the official PyPI servers.'''
 
