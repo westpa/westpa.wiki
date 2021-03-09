@@ -11,6 +11,8 @@ Usage:
 
 Note:  You must specify (at least one) segment ID and the final iteration to trace with ''n_iter:seg_id''
 
+For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_trace</code> with <code>w_trace</code>.
+
 == Command-Line Options ==
 
 See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
