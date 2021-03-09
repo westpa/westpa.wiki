@@ -16,6 +16,6 @@ To run the w_multi_west tool, do the following:
 
   west $WEST_ROOT_DIR/lib/west_tools/w_multi_west.py -m . -n 5
 
-where <code>$WEST_ROOT_DIR</code> is the path to the multi-tool branch of WESTPA.
+where <code>$WEST_ROOT_DIR</code> is the path to the multi-tool branch of WESTPA. If you used any custom WESTSystem, include that in the directory where you run the code.
 
 To proceed in analyzing the aggregated simulation data as a single simulation, rename the output file multi.h5 to west.h5.
