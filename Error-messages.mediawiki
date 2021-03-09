@@ -1,4 +1,35 @@
+===General Errors===
 By default, information about simulation progress is stored in '''west-JOBID.log''' (where JOBID refers to the job ID given by the submission engine); any errors will be logged here.
 *The error "could not read pcoord from 'tempfile': progress coordinate has incorrect shape" may come about from multiple causes; it is possible that the progress coordinate length is incorrectly specified in system.py ('''self.pcoord_len'''), or that GROMACS (or whatever simulation package you are using) had an error during the simulation.  
 **The first case will be obvious by what comes after the message: (XX, YY) (where XX is non-zero), expected (ZZ, GG) (whatever is in system.py).  This can be corrected by adjusting system.py.
 **In the second case, the progress coordinate length is 0; this indicates that no progress coordinate data exists (null string), which implies that the simulation software did not complete successfully.  By default, the simulation package (GROMACS or otherwise) terminal output is stored in a log file inside of seg_logs.  Any error that occurred during the actual simulation will be logged here, and can be corrected as needed.
+
+===ZMQ Errors===
+I have been getting the following error routinely when running large-scale simulations on our local cluster with ZMQ:
+
+  
+  Thu Feb 11 13:48:15 2021
+  Iteration 689 (1500 requested)
+  0 segments remain in iteration 689 (225 total)
+  45 of 173 (26.011561%) active bins are populated
+  per-bin minimum non-zero probability:       1.31043e-07
+  per-bin maximum probability:                0.660496
+  per-bin probability dynamic range (kT):     15.433
+  per-segment minimum non-zero probability:   2.62087e-08
+  per-segment maximum non-zero probability:   0.147805
+  per-segment probability dynamic range (kT): 15.5453
+  norm = 1, error in norm = 0 (0*epsilon)
+  -- ERROR    [westpa.work_managers.zeromq.core.ZMQWorkManager.44cf5bca-d8ef-4687-911a-5b5631e44d8d] -- startup phase elapsed with no contact from workers; shutting down
+  exception caught; shutting down
+  -- ERROR    [w_run] -- Traceback (most recent call last):
+  File "/ihome/lchong/atb43/apps/anaconda3/westpa/src/westpa/cli/core/w_run.py", line 56, in entry_point
+    sim_manager.run()
+  File "/ihome/lchong/atb43/apps/anaconda3/westpa/src/westpa/core/sim_manager.py", line 653, in run
+    self.prepare_iteration()
+  File "/ihome/lchong/atb43/apps/anaconda3/westpa/src/westpa/core/sim_manager.py", line 420, in prepare_iteration
+    self.work_manager.submit(wm_ops.prep_iter, args=(self.n_iter, segments)).get_result()
+  File "/ihome/lchong/atb43/apps/anaconda3/westpa/src/westpa/work_managers/core.py", line 343, in get_result
+    raise self._exception.with_traceback(self._traceback)
+  westpa.work_managers.zeromq.core.ZMQWorkerMissing: no workers available
+
+I'm not entirely sure what the cause of this is.  For some more details, I'm running on 10 nodes at a time with 28 cores per node (my exact segment count is in the log info above). However, I've found that this only occurs when I have more than one of these simulations running at a time, meaning that if I just run this single simulation I am much less likely to encounter this error.  Also, if I run two WE simulations on five modes each, I can also generally avoid this error.  Maybe too much writing to disk?
