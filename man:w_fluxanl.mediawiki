@@ -10,6 +10,8 @@ usage:
 
 Note:  All command line arguments are optional for <tt>w_fluxanl</tt>.
 
+For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_fluxanl</code> with <code>w_fluxanl</code>.
+
 == Command-Line Options ==
 
 See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
