@@ -22,7 +22,7 @@ Usage:
                          [--wm-zmq-task-timeout TIMEOUT]
                          [--wm-zmq-client-comm-mode MODE]
 
-For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_assign</code> with <code>w_assign</code>
+For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_assign</code> with <code>w_assign</code>.
 
 == Command-Line Options ==
 
