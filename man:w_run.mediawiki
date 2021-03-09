@@ -14,6 +14,8 @@ Usage:
               [--wm-zmq-heartbeat-interval INTERVAL]
               [--wm-zmq-task-timeout TIMEOUT] [--wm-zmq-client-comm-mode MODE]
 
+For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_run</code> with <code>w_run</code>.
+
 == Command-Line Options ==
 
 See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
