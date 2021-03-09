@@ -14,9 +14,8 @@ For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_truncate</code> with <code
 
 See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
 
-=== Iteration Options ===
-                   
-;<code>'''-n ''N_ITER,''''' '''--iter ''N_ITER''''' </code>
+=== Iteration Options ===            
+  '''-n ''N_ITER,''''' '''--iter ''N_ITER''''' 
 : Truncate this iteration and those following.
 
 == Examples ==
