@@ -1,6 +1,6 @@
-y Ali Sinan Saglam
+By Ali Sinan Saglam
 
-<tt>w_truncate</tt> removes all iterations after a certain point
+<tt>w_truncate</tt> removes all iterations after a certain point in a west.h5 file.
 
 == Overview ==
 
@@ -8,7 +8,7 @@ Usage:
  $WEST_ROOT/bin/w_truncate [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
                   [-n N_ITER]
 
-Remove all iterations after a certain point in a
+For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_truncate</code> with <code>w_truncate</code>.
 
 == Command-Line Options ==
 
