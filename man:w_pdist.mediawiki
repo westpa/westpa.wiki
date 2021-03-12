@@ -36,7 +36,7 @@ Both input and output files are ''hdf5'' format.
 : Read simulation result data from file ''file''.  ('''Default:''' The ''hdf5'' file specified in the configuration file (default config file is ''west.h5''))
 
   -o, --output file 
-: Store this tool's output in ''file''.  ('''Default:''' The ''hdf5'' file '''pcpdist.h5''')
+: Store this tool's output in ''file''.  ('''Default:''' The ''hdf5'' file '''pdist.h5''')
 
 === Iteration range options ===
 
