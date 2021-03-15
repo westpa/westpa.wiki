@@ -16,7 +16,7 @@ To run the <code>w_multi_west</code> tool, do the following:
 
   $WEST_ROOT/bin/w_multi_west -m . -n 5
 
-where <code>-m</code> is the path to your five directories and <code>-n</code> specifies the number of simulations. If you used any custom WESTSystem, include that in the main directory (what's specified in <code>-m</code>). Additional auxiliary datasets can be specified using the <code>--aux=NAME_OF_DATASET</code> option. If you wish to combine all auxiliary datasets, just run the ``--auxall`` flag. It will generate a list based on datasets in the 01 folder.
+where <code>-m</code> is the path to your five directories and <code>-n</code> specifies the number of simulations. If you used any custom WESTSystem, include that in the main directory (what's specified in <code>-m</code>). Additional auxiliary datasets can be specified using the <code>--aux=NAME_OF_DATASET</code> option. If you wish to combine all auxiliary datasets, just run the ``--auxall`` flag. It will generate a list based on datasets in ``01/west.h5``.
 
 For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_multi_west</code> with <code>w_multi_west</code>.
 
