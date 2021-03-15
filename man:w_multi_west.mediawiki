@@ -14,9 +14,9 @@ Example: If you have five simulations, and your directory is set up such that yo
 
 To run the <code>w_multi_west</code> tool, do the following:
 
-  $WEST_ROOT/bin/w_multi_west.py -m . -n 5
+  $WEST_ROOT/bin/w_multi_west -m . -n 5
 
-where <code>$WEST_ROOT_DIR</code> is the path to the multi-tool branch of WESTPA. If you used any custom WESTSystem, include that in the directory where you run the code. Additional auxiliary datasets can be specified using the <code>--aux=NAME_OF_DATASET</code> option.
+where <code>-m</code> is the path to your five directories and <code>-n</code> specifies the number of simulations. If you used any custom WESTSystem, include that in the directory where you run the code (what's specified in <code>-m</code>. Additional auxiliary datasets can be specified using the <code>--aux=NAME_OF_DATASET</code> option.
 
 For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_multi_west.py</code> with <code>w_multi_west</code>.
 
