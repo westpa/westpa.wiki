@@ -20,4 +20,4 @@ where <code>-m</code> is the path to your five directories and <code>-n</code> s
 
 For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_multi_west</code> with <code>w_multi_west</code>.
 
-To proceed in analyzing the aggregated simulation data as a single simulation, rename the output file multi.h5 to west.h5.
+To proceed in analyzing the aggregated simulation data as a single simulation, rename the output file <code>multi.h5</code> to <code>west.h5</code>.
