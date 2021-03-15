@@ -18,6 +18,6 @@ To run the <code>w_multi_west</code> tool, do the following:
 
 where <code>-m</code> is the path to your five directories and <code>-n</code> specifies the number of simulations. If you used any custom WESTSystem, include that in the main directory (what's specified in <code>-m</code>). Additional auxiliary datasets can be specified using the <code>--aux=NAME_OF_DATASET</code> option.
 
-For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_multi_west.py</code> with <code>w_multi_west</code>.
+For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_multi_west</code> with <code>w_multi_west</code>.
 
 To proceed in analyzing the aggregated simulation data as a single simulation, rename the output file multi.h5 to west.h5.
