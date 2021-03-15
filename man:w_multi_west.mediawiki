@@ -2,9 +2,9 @@ The w_multi_west tool combines multiple WESTPA simulations into a single aggrega
 
 To obtain this tool, which is in "beta development", please do the following.
 
-  git clone https://github.com/westpa/westpa.git westpa-multitool
-  cd westpa-multitool
-  git checkout new_multitool
+  git clone https://github.com/jeremyleung521/westpa.git multitool-py3
+  cd westpa
+  git checkout multitool-py3
   ./setup.sh
   source westpa.sh
 
@@ -12,12 +12,12 @@ Example: If you have five simulations, and your directory is set up such that yo
 
   01 02 03 04 05 
 
-To run the w_multi_west tool, do the following:
+To run the <code>w_multi_west</code> tool, do the following:
 
-  west $WEST_ROOT_DIR/lib/west_tools/w_multi_west.py -m . -n 5
+  $WEST_ROOT/bin/w_multi_west.py -m . -n 5
 
-where <code>$WEST_ROOT_DIR</code> is the path to the multi-tool branch of WESTPA. If you used any custom WESTSystem, include that in the directory where you run the code.
+where <code>$WEST_ROOT_DIR</code> is the path to the multi-tool branch of WESTPA. If you used any custom WESTSystem, include that in the directory where you run the code. Additional auxiliary datasets can be specified using the <code>--aux=NAME_OF_DATASET</code> option.
 
-For WESTPA 2.0 (beta), replace <code>west $WEST_ROOT_DIR/lib/west_tools/w_multi_west.py</code> with <code>w_multi_west</code>.
+For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_multi_west.py</code> with <code>w_multi_west</code>.
 
 To proceed in analyzing the aggregated simulation data as a single simulation, rename the output file multi.h5 to west.h5.
