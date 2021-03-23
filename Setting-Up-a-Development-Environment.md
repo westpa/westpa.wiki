@@ -3,20 +3,36 @@ This page is a stub detailing instructions for setting up a WESTPA development e
 ## Getting Started
 
 1. Set up a development conda environment
+
     `conda create -n westpa-dev python=3.7`
+
 1. Clone repo
+
     `git clone https://github.com/westpa/westpa`
-1. **At time of writing, this is correct, but check!** Check out the latest development branch
+
+1. Check out the latest development branch
+
     `git checkout westpa-2.0-restruct`
+
+    **At time of writing, this is correct, but verify you're checking out the right branch!** 
+
 1. Create development branch
+
     `git checkout -b dev`
-1. Install, with support for tests. (Can add `".[tests,mpi]"` to build with MPI support)
+
+1. Install, with support for tests.
+
     ```
     cd westpa
     python3 -m pip install -e ".[tests]"
     ```
+
+    Can add `".[tests,mpi]"` to build with MPI support
+
 1. Run tests to verify installation was successful.
+
     `python3 -m pytest`
+
     **NOTE:** If you installed WESTPA without MPI support, then this will throw an error when trying to collect the MPI tests, since `mpi4py` will not be installed. To run the tests anyways, add the `--continue-on-collection-errors` flag to the pytest invocation.
 
 
