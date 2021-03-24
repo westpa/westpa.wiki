@@ -6,28 +6,24 @@ This page is a stub detailing instructions for setting up a WESTPA development e
 
     `conda create -n westpa-dev python=3.7`
 
-1. Clone repo
+1. Clone the latest development branch 
 
-    `git clone https://github.com/westpa/westpa`
-
-1. Check out the latest development branch
-
-    `git checkout westpa-2.0-restruct`
+    `git clone -b westpa-2.0-restruct git@github.com:westpa/westpa.git`
 
     **At time of writing, this is correct, but verify you're checking out the right branch!** 
 
-1. Create development branch
+1. Create a new development branch
 
-    `git checkout -b dev`
+    `git checkout -b dev_branch`
 
 1. Install, with support for tests.
 
     ```
     cd westpa
-    python3 -m pip install -e ".[tests]"
+    python3 -m pip install -e ".[dev]"
     ```
 
-    Can add `".[tests,mpi]"` to build with MPI support
+    Can add `".[dev,mpi]"` to build with MPI support
 
 1. Run tests to verify installation was successful.
 
@@ -37,7 +33,7 @@ This page is a stub detailing instructions for setting up a WESTPA development e
 
 
 ## TODO:
-- [x] Installing in 'editable mode' with `pip install -e .[tests]`
+- [x] Installing in 'editable mode' with `pip install -e .[dev]`
     By default, when you install a package it throws the current state into site-packages. Installing with `-e` puts a symlink in site-packages, so your local changes will be reflected whenever you modify your working version.
 
     This is useful for developing + testing, since the tests import the system version of WESTPA. So, if you install WESTPA in this way, then when you run the tests, you're accurately testing against your currently installed version.
@@ -46,7 +42,7 @@ This page is a stub detailing instructions for setting up a WESTPA development e
 
 - [ ] Platform-specific dependencies?
     - What's supported on what platforms? Is MPI supported on all linux/windows/mac? ZMQ?
-    - MPI+Mac does not appear to work out of the box, so we should either provide instructions on getting it working or document that as expected behavior (**and we should confirm that's the case for other people, and not a local issue w/ my configuration**)
+    - MPI+MacOS does not appear to work out of the box, so we should either provide instructions on getting it working or document that as expected behavior (**and we should confirm that's the case for other people, and not a local issue w/ my configuration**)
 
 - [ ] Supported python versions
     - The tests currently appear to require Python3.7 on macOS 10.15 and many fail on 3.8/3.9 [(see this CI run)](https://github.com/jeremyleung521/westpa/runs/2178528315?check_suite_focus=true#step:6:280). This is partially documented in [Issue #114](https://github.com/westpa/westpa/issues/114).
