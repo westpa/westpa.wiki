@@ -23,12 +23,12 @@ Usage:
               [--zmq-startup-timeout STARTUP_TIMEOUT] [--zmq-shutdown-timeout SHUTDOWN_TIMEOUT]
 
 ==General options==
-  -m, --master directory Master path of simulations where all the smaller simulations are stored 
-                         (default: Current Directory)
-  -n, --sims n           Number of simulation directories. Assumes leading zeros. (default: 0)
-  --quiet                emit only essential information
-  --verbose              emit extra information
-  --version              show program's version number and exit
+  -m, --master directory    Master path of simulations where all the smaller simulations are stored 
+                            (default: Current Directory)
+  -n, --sims n              Number of simulation directories. Assumes leading zeros. (default: 0)
+  --quiet                   emit only essential information
+  --verbose                 emit extra information
+  --version                 show program's version number and exit
 
 ==Command-Line Options==
 
