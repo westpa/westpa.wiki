@@ -8,7 +8,7 @@ To obtain this tool for WESTPA 1.0, which is in "beta development", please do th
   ./setup.sh
   source westpa.sh
 
-The w_multi_west tool is included in WESTPA 2.0 (beta).
+The <code>w_multi_west</code> tool is included in WESTPA 2.0 (beta).
 
 Example: If you have five simulations, and your directory is set up such that you have five directories are named numerically with leading zeroes, and each directory contains a <code>west.h5</code> file. If you run <code>ls</code>, you will see the following output:
 
