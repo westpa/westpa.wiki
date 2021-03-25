@@ -41,10 +41,12 @@ These arguments allow the user to specify where to read input simulation result 
 
 Both input and output files are *hdf5* format:
 
-  -W, --west, --WEST_H5FILE file The name of the main .h5 file inside each simulation directory. (Default: west.h5)
-  -o, --output file              Store this tool's output in file. (Default: multi.h5)
-  -a, --aux auxdata              Name of additional auxiliary dataset to be combined. Can be called multiple times. (Default: None)
-  -aa, --auxall                  Combine all auxiliary datsets as labeled in ``west.h5`` in folder 01. (Default: False)
+  -W, --west, --WEST_H5FILE file 
+                        The name of the main .h5 file inside each simulation directory. (Default: west.h5)
+  -o, --output file     Store this tool's output in file. (Default: multi.h5)
+  -a, --aux auxdata     Name of additional auxiliary dataset to be combined. Can be called multiple times. 
+                        (Default: None)
+  -aa, --auxall         Combine all auxiliary datsets as labeled in ``west.h5`` in folder 01. (Default: False)
 
 ==Example== 
 If you have five simulations, and your directory is set up such that you have five directories are named numerically with leading zeroes, and each directory contains a <code>west.h5</code> file. If you run <code>ls</code>, you will see the following output:
