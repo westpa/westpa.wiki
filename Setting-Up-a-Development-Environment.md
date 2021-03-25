@@ -20,20 +20,19 @@ This page is a stub detailing instructions for setting up a WESTPA development e
 
     ```
     cd westpa
-    python3 -m pip install -e ".[dev]"
+    python3 -m pip install -e ".[test]"
     ```
 
-    Can add `".[dev,mpi]"` to build with MPI support
+1. This also enables installing the hook for pre-commit linting.
 
-1. Run the following command so pre-commit is run every time you commit.
-   ```
-   cd westpa
-   pre-commit install
-   ```
+    ```
+    pre-commit install
+    ```
+
 
 1. Run tests to verify installation was successful.
 
-    `python3 -m pytest -v .`
+    `python3 -m pytest`
 
     **NOTE:** If you installed WESTPA without MPI support, then this will throw an error when trying to collect the MPI tests, since `mpi4py` will not be installed. To run the tests anyways, add the `--continue-on-collection-errors` flag to the pytest invocation.
 
