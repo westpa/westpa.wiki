@@ -14,7 +14,7 @@ Example: If you have five simulations, and your directory is set up such that yo
 
   01 02 03 04 05 
 
-If you ran your simulation using a <code>system.py</code> or <code>adaptive.py</code> file, you must also include this in the directory which contains your simulation folders (what's specified in <code>-m</code>).
+If you ran your simulation using a custom WESTSystem (such as in <code>system.py</code> or <code>adaptive.py</code>), you must also include this in the directory which contains your simulation folders.
 
 To run the <code>w_multi_west</code> tool, do the following:
 
