@@ -8,9 +8,46 @@ To obtain this tool for WESTPA 1.0, which is in "beta development", please do th
   ./setup.sh
   source westpa.sh
 
-The w_multi_west tool is included in WESTPA 2.0 (beta).
+The <code>w_multi_west</code> tool is included in WESTPA 2.0 (beta).
 
-Example: If you have five simulations, and your directory is set up such that you have five directories are named numerically with leading zeroes, and each directory contains a <code>west.h5</code> file. If you run <code>ls</code>, you will see the following output:
+==Overview==
+
+Usage:
+ w_multi_west [-h] [-m master] [-n sims] [--quiet | --verbose | --debug] [--version] 
+              [-W WEST_H5FILE] [-a aux] [--auxall]
+              [--serial | --parallel | --work-manager WORK_MANAGER] [--n-workers N_WORKERS]
+              [--zmq-mode MODE] [--zmq-comm-mode COMM_MODE] [--zmq-write-host-info INFO_FILE]
+              [--zmq-read-host-info INFO_FILE] [--zmq-upstream-rr-endpoint ENDPOINT]
+              [--zmq-upstream-ann-endpoint ENDPOINT] [--zmq-downstream-rr-endpoint ENDPOINT]
+              [--zmq-downstream-ann-endpoint ENDPOINT] [--zmq-master-heartbeat MASTER_HEARTBEAT]
+              [--zmq-worker-heartbeat WORKER_HEARTBEAT] [--zmq-timeout-factor FACTOR]
+              [--zmq-startup-timeout STARTUP_TIMEOUT] [--zmq-shutdown-timeout SHUTDOWN_TIMEOUT]
+
+==General options==
+  -m, --master directory Master path of simulations where all the smaller simulations are stored 
+                         (default: Current Directory)
+  -n, --sims n           Number of simulation directories. Assumes leading zeros. (default: 0)
+  --quiet                emit only essential information
+  --verbose              emit extra information
+  --version              show program's version number and exit
+
+==Command-Line Options==
+
+See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
+
+==Input/output options==
+
+These arguments allow the user to specify where to read input simulation result data and where to output calculated progress coordinate probability distribution data.
+
+Both input and output files are *hdf5* format:
+
+  -W, --west, --WEST_H5FILE file The name of the main .h5 file inside each simulation directory. (Default: west.h5)
+  -o, --output file              Store this tool's output in file. (Default: multi.h5)
+  -a, --aux auxdata              Name of additional auxiliary dataset to be combined. Can be called multiple times. (Default: None)
+  -aa, --auxall                  Combine all auxiliary datsets as labeled in ``west.h5`` in folder 01. (Default: False)
+
+==Example== 
+If you have five simulations, and your directory is set up such that you have five directories are named numerically with leading zeroes, and each directory contains a <code>west.h5</code> file. If you run <code>ls</code>, you will see the following output:
 
   01 02 03 04 05 
 
