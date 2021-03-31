@@ -155,7 +155,7 @@ class Crawler(WESTPACrawler):
         Create an HDF5 file for saving the data.  Change the file path to
         a location that is available to you. 
         '''
-        self.output_file = h5io.WESTPAH5File('/home/atb43/Documents/wcrawl_template/coords.h5', 'w')
+        self.output_file = h5io.WESTPAH5File('/path/to/new/h5file/filename.h5', 'w')
         h5io.stamp_iter_range(self.output_file, iter_start, iter_stop)
 
     def finalize(self):
