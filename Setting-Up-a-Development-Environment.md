@@ -32,7 +32,9 @@ This page is a stub detailing instructions for setting up a WESTPA development e
 
 1. Run tests to verify installation was successful.
 
-    `python3 -m pytest`
+    ```
+    python3 -m pytest
+    ```
 
     **NOTE:** If you installed WESTPA without MPI support, then this will throw an error when trying to collect the MPI tests, since `mpi4py` will not be installed. To run the tests anyways, add the `--continue-on-collection-errors` flag to the pytest invocation.
 
