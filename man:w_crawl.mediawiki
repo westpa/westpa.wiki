@@ -54,7 +54,7 @@ class IterationProcessor(object):
     as the argument ``result``. 
     '''
     # Store the location of the PDB file to be used as the topology 
-    topology_filename = '/home/atb43/Documents/wcrawl_template/sumo/folded.pdb'
+    topology_filename = '/path/to/pdb/file/topology.pdb'
     # Define the pattern used for finding each segment's traj file
     traj_pattern = 'traj_segs/{n_iter:06d}/{seg_id:06d}/testout.xtc'
     # In this example, there are three frames saved for each segment.
