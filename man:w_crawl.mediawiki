@@ -211,7 +211,6 @@ w_crawl \
   --debug \
   --work-manager=processes \
   --n-workers=4 \
-  #&> ${ANALYSIS_DIR}/w_crawl-${WEST_JOBID}.log 
   &> ${ANALYSIS_DIR}/w_crawl.log 
 ```
 
