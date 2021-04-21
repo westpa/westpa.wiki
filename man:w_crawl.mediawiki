@@ -214,7 +214,7 @@ w_crawl \
   &> ${ANALYSIS_DIR}/w_crawl.log 
 ```
 
-### After running w_crawl: 
+==== After running w_crawl: ====
 * You will then have an output h5 file containing the newly calculated auxiliary data for each segment of each iteration that was specified.
 * You will then have to make a new main west.h5 file with the additional w_crawl data copied over per iteration.
 * After this step, you will have the main west.h5 file with your WESTPA run information and data, updated with the additional w_crawl data that was calculated.
