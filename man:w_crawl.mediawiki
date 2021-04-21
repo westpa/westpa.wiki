@@ -219,7 +219,6 @@ w_crawl \
 * To make a new main west.h5 file with the additional (1-D) w_crawl data copied over per iteration:
 ``` python
 import h5py
-import numpy as np
 from shutil import copyfile
 
 crawl_aux = "Name of the Aux Data Specified in wcrawl_functions.py calculation"
