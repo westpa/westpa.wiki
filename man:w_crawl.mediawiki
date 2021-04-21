@@ -215,10 +215,8 @@ w_crawl \
 ```
 
 ==== After running w_crawl: ====
-* You will then have an output h5 file containing the newly calculated auxiliary data for each segment of each iteration that was specified.
-* You will then have to make a new main west.h5 file with the additional w_crawl data copied over per iteration.
-* After this step, you will have the main west.h5 file with your WESTPA run information and data, updated with the additional w_crawl data that was calculated.
-* An example script to copy over the new data is shown below for a 1D dataset.
+* You will have created an output h5 file containing the newly calculated auxiliary data for each segment of each iteration that was specified.
+* To make a new main west.h5 file with the additional (1-D) w_crawl data copied over per iteration:
 ``` python
 import h5py
 import numpy as np
@@ -240,3 +238,5 @@ for iter in range(1, crawl_h5.attrs["iter_stop"]):
                   west_h5[f"iterations/iter_{iter:08d}/auxdata"]
                  )
 ```
+* After this step, you will have the main west.h5 file with your WESTPA run information and data, updated with the additional w_crawl data that was calculated.
+* All done!
