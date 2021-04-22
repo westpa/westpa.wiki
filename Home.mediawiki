@@ -12,12 +12,12 @@ Tutorials - Learning oriented
 
 How to Guide - Problem oriented
 * [[User Guide]] 
-* [[WESTPA Developer's Guide| Developer Guide]]
 * [[Tips and Tricks]]
 * [[Frequently Asked Questions]]
 * [[Error messages]]
 
 References - Information oriented
+* [[WESTPA Developer's Guide| Developer Guide]]
 * [[Sphinx Documentation| https://westpa.readthedocs.io/en/latest/sphinx_index.html]]
 
 Discussions - Understanding oriented
