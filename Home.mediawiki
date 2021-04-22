@@ -21,5 +21,6 @@ References - Information oriented
 * [[Sphinx Documentation| https://westpa.readthedocs.io/en/latest/sphinx_index.html]]
 
 Discussions - Understanding oriented
-* 
+* [[Introduction to the Weighted Ensemble Strategy|https://westpa.github.io/westpa/overview.html]]
+* [[Introduction to WESTPA|https://pitt.app.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]] 
 
