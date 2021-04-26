@@ -17,6 +17,7 @@ The goal of this section of the wiki is to:
 * Provide background and context: why is the software / code the way it is (e.g. design decisions, historical reasons, technical constraints), with examples and implications.
 * Talk about the subject: guides about a topic / around a topic.
 * Discuss alternatives and opinions: Is WESTPA the best choice for your problem? What are the other tools that could be used and how do they compare?
+    * When is WESTPA needed, or would brute force MD simulations be enough?
 * Note: Don't instruct or provide technical reference
 
 
