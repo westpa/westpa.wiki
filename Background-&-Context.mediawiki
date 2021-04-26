@@ -2,7 +2,7 @@
 
 Background and context behind WESTPA.  
 
-See [[https://diataxis.fr/explanation/]] for additional details.
+See [[https://diataxis.fr/explanation/]] for additional details:
 
 "Explanation clarifies, deepens and broadens the reader’s understanding of a subject.
 
