@@ -18,8 +18,8 @@ The goal of this section of the wiki is to:
 * Provide background and context: why is the software / code the way it is, with examples and implications.
 ** e.g. design decisions, historical reasons, technical constraints.
 * Talk about the subject: guides about a topic / around a topic.
-** About the HDF5 file format and WESTPA data storage.
-** About the WESTPA implementation of the Huber & Kim algoritm.
+** About HDF5 file formatting and WESTPA data storage.
+** About the WESTPA implementation of the Huber & Kim algorithm.
 ** About the propagation and dynamics of WESTPA simulations.
 ** About WESTPA task distribution and work managers.
 * Discuss alternatives and opinions: Is WESTPA the best choice for your problem? What are the other tools that could be used and how do they compare?
