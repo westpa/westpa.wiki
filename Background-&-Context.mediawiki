@@ -4,8 +4,8 @@ Background and context behind WESTPA.
 
 Why parts of the code / setup are the way that they are and clarification of various topics.
 
-<div class="WESTPA Organization">[[https://ibb.co/wz8TxKH|&nbsp;]]</div>
-[[https://ibb.co/wz8TxKH]]
+<div class="WESTPA Organization">[[https://i.ibb.co/bKYx8rh/WEST-org.png|&nbsp;]]</div>
+[[https://i.ibb.co/bKYx8rh/WEST-org.png]]
 
 
 === Header ===
