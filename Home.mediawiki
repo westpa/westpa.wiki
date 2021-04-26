@@ -23,4 +23,4 @@ References - Information oriented
 Discussions - Understanding oriented
 * [[Introduction to the Weighted Ensemble Strategy|https://westpa.github.io/westpa/overview.html]]
 * [[Introduction to WESTPA|https://pitt.app.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]] 
-
+* [[Background & Context]]
