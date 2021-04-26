@@ -33,3 +33,39 @@ I have been getting the following error routinely when running large-scale simul
   westpa.work_managers.zeromq.core.ZMQWorkerMissing: no workers available
 
 I'm not entirely sure what the cause of this is.  For some more details, I'm running on 10 nodes at a time with 28 cores per node (my exact segment count is in the log info above). However, I've found that this only occurs when I have more than one of these simulations running at a time, meaning that if I just run this single simulation I am much less likely to encounter this error.  Also, if I run two WE simulations on five modes each, I can also generally avoid this error.  Maybe too much writing to disk?
+
+
+===To separate error and output files for easier troubleshooting===
+In the executable section of the west.cfg file, change the following for easier error message separation and parsing.
+''' yaml
+  executable:
+    environ:
+      PROPAGATION_DEBUG: 1
+    datasets:
+      - name:    coord
+        enabled: false
+    propagator:
+      executable: $WEST_SIM_ROOT/westpa_scripts/runseg.sh
+      stdout:     $WEST_SIM_ROOT/seg_logs/{segment.n_iter:06d}-{segment.seg_id:06d}.log
+      stderr:     stdout ---> $WEST_SIM_ROOT/job_logs/propagator.err
+      stdin:      null
+      cwd:        null
+      environ:
+        SEG_DEBUG: 1
+    get_pcoord:
+      executable: $WEST_SIM_ROOT/westpa_scripts/get_pcoord.sh
+      stdout:     /dev/null 
+      stderr:     stdout
+    gen_istate:
+      executable: $WEST_SIM_ROOT/westpa_scripts/gen_istate.sh
+      stdout:     /dev/null 
+      stderr:     stdout
+    post_iteration:
+      enabled:    true
+      executable: $WEST_SIM_ROOT/westpa_scripts/post_iter.sh
+      stderr:     stdout
+    pre_iteration:
+      enabled:    false
+      executable: $WEST_SIM_ROOT/westpa_scripts/pre_iter.sh
+      stderr:     stdout
+'''
