@@ -6,6 +6,4 @@ Why parts of the code / setup are the way that they are and clarification of var
 
 [[https://i.ibb.co/JdySMSC/WEST-ORG.png]]
 
-
-=== Header ===
-
+This schematic represents the logical structure of the WESTPA software package. Components shown in blue are implemented in WESTPA and may be replaced, if desired, by custom code. Components shown in yellow indicate functionality that WESTPA coordinates, which can be customized by configuration options, plug-ins, or custom code. Components shown in red must be provided by the user. In particular, dynamics propagation and progress coordinate calculation must be provided by an external executable or a custom Python (or Python-accessible routine), and the presence of a filesystem shared among multiple nodes of a cluster is currently presumed.
