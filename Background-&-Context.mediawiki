@@ -3,6 +3,8 @@
 Background and context behind WESTPA.
 Why parts of the code / setup are the way that they are and clarification of various topics.
 
+[[https://ibb.co/wz8TxKH|alt=octocat]]
+
 
 === Header ===
 
