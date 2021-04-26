@@ -71,4 +71,4 @@ In the executable section of the west.cfg file, change the following for easier 
       stdout:     /dev/null    # change to => $WEST_SIM_ROOT/job_logs/pre_iter.log
       stderr:     stdout       # change to => $WEST_SIM_ROOT/job_logs/pre_iter.err
 '''
-For example, if you encounter issues with generation of the initial progress coordinate values, perhaps upon running w_init or init.sh, you can check the pcoord.err and pcoord.log files for a more detailed error message separate from other error and output content.
+For example, if you encounter issues with generation of the initial progress coordinate values, perhaps upon running w_init or init.sh, you can check the pcoord.err and pcoord.log files for a more detailed error message separate from other error and output content, which can often be hard to isolate in the overall output file.
