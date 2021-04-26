@@ -36,8 +36,8 @@ I'm not entirely sure what the cause of this is.  For some more details, I'm run
 
 
 ===To separate error and output files for easier troubleshooting===
-In the executable section of the west.cfg file, change the following for easier error message separation and parsing.
-''' yaml
+In the executable section of the west.cfg file, change the following for easier error message separation and parsing. In this example, output and error messages are sent to a job_logs directory.
+'''
   executable:
     environ:
       PROPAGATION_DEBUG: 1
@@ -47,25 +47,28 @@ In the executable section of the west.cfg file, change the following for easier 
     propagator:
       executable: $WEST_SIM_ROOT/westpa_scripts/runseg.sh
       stdout:     $WEST_SIM_ROOT/seg_logs/{segment.n_iter:06d}-{segment.seg_id:06d}.log
-      stderr:     stdout ---> $WEST_SIM_ROOT/job_logs/propagator.err
+      stderr:     stdout        # change to => $WEST_SIM_ROOT/job_logs/propagator.err
       stdin:      null
       cwd:        null
       environ:
         SEG_DEBUG: 1
     get_pcoord:
       executable: $WEST_SIM_ROOT/westpa_scripts/get_pcoord.sh
-      stdout:     /dev/null 
-      stderr:     stdout
+      stdout:     /dev/null     # change to => $WEST_SIM_ROOT/job_logs/pcoord.log
+      stderr:     stdout        # change to => $WEST_SIM_ROOT/job_logs/pcoord.err
     gen_istate:
       executable: $WEST_SIM_ROOT/westpa_scripts/gen_istate.sh
-      stdout:     /dev/null 
-      stderr:     stdout
+      stdout:     /dev/null     # change to => $WEST_SIM_ROOT/job_logs/istate.log
+      stderr:     stdout        # change to => $WEST_SIM_ROOT/job_logs/istate.err
     post_iteration:
       enabled:    true
       executable: $WEST_SIM_ROOT/westpa_scripts/post_iter.sh
-      stderr:     stdout
+      stdout:     /dev/null     # change to => $WEST_SIM_ROOT/job_logs/post_iter.log
+      stderr:     stdout        # change to => $WEST_SIM_ROOT/job_logs/post_iter.err
     pre_iteration:
       enabled:    false
       executable: $WEST_SIM_ROOT/westpa_scripts/pre_iter.sh
-      stderr:     stdout
+      stdout:     /dev/null    # change to => $WEST_SIM_ROOT/job_logs/pre_iter.log
+      stderr:     stdout       # change to => $WEST_SIM_ROOT/job_logs/pre_iter.err
 '''
+For example, if you encounter issues with generation of the initial progress coordinate values, perhaps upon running w_init or init.sh, you can check these pcoord.err and pcoord.log for a more detailed error message separate from other error and output.
