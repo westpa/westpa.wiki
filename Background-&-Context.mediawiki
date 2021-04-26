@@ -1,9 +1,22 @@
 == Overview (STUB) ==
 
 Background and context behind WESTPA.  
+See [[https://diataxis.fr/explanation/]] for additional details.
+"Explanation clarifies, deepens and broadens the reader’s understanding of a subject.
+
+It’s not concerned with what the user might be doing, like tutorials and how-to guides. It’s not a close-up view of the machinery, like reference material. It’s documentation that approaches a topic from a higher perspective, and from different angles.
+
+This allows explanation to become discussion, a more relaxed, freer way to consider something. Explanation joins things together. It’s documentation that it makes sense to read while away from the product itself."
 
 Why parts of the code / setup are the way that they are and clarification of various topics.
 
 [[https://i.ibb.co/JdySMSC/WEST-ORG.png]]
 
 This schematic represents the logical structure of the WESTPA software package. Components shown in blue are implemented in WESTPA and may be replaced, if desired, by custom code. Components shown in yellow indicate functionality that WESTPA coordinates, which can be customized by configuration options, plug-ins, or custom code. Components shown in red must be provided by the user. In particular, dynamics propagation and progress coordinate calculation must be provided by an external executable or a custom Python (or Python-accessible routine), and the presence of a filesystem shared among multiple nodes of a cluster is currently presumed.
+
+
+=== Background ===
+* TODO: place and explain additional background topics of interest here.
+
+=== Clarification ===
+* TODO: place and explain additional background topics of interest here.
