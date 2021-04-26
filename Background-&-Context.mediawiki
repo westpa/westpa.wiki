@@ -5,11 +5,11 @@ Why parts of the code / setup are the way that they are and clarification of var
 
 See [[https://diataxis.fr/explanation/]] for additional details:
 
-''"Explanation clarifies, deepens and broadens the reader’s understanding of a subject.
+''"Explanation clarifies, deepens and broadens the reader’s understanding of a subject.''
 
-It’s not concerned with what the user might be doing, like tutorials and how-to guides. It’s not a close-up view of the machinery, like reference material. It’s documentation that approaches a topic from a higher perspective, and from different angles.
+''It’s not concerned with what the user might be doing, like tutorials and how-to guides. It’s not a close-up view of the machinery, like reference material. It’s documentation that approaches a topic from a higher perspective, and from different angles.''
 
-This allows explanation to become discussion, a more relaxed, freer way to consider something. Explanation joins things together. It’s documentation that it makes sense to read while away from the product itself."''
+''This allows explanation to become discussion, a more relaxed, freer way to consider something. Explanation joins things together. It’s documentation that it makes sense to read while away from the product itself."''
 
 === Potential Topics to be Addressed ===
 The goal of this section of the wiki is to:
