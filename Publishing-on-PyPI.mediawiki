@@ -11,7 +11,7 @@ Instructions are adapted from [[here|https://packaging.python.org/guides/distrib
 3) In the source directory <code>/westpa</code>, run the following command. It should generate a <code>.whl</code> file and a <code>tar.gz</code> source file in <code>/westpa/dist</code>. Since pip doesn't take wheels for systems format of <code>linux_x86_64.whl</code> (It requires a special os environment to build for the compatible manylinux), disregard the wheel file:
   python -m build
 
-4) Test the installation files that were made by attempting to install the file. Untar the relevant files in dist (<code>tar -xzf westpa-2.0a1.tar.gz</code>) and run <code>python -m pip install -e .</code> inside that folder. It is recommended that the files are tested in a fresh conda environment.
+4) Test the installation files that were made by attempting to install the binary. Untar the relevant files in dist (<code>tar -xzf westpa-2.0a1.tar.gz</code>) and run <code>python -m pip install -e .</code> inside that folder. It is recommended that the files are tested in a fresh conda environment.
 
 5) Create separate PyPI and Test PyPI accounts. See the following links for [[PyPI|https://packaging.python.org/guides/distributing-packages-using-setuptools/#create-an-account]] and [[Test PyPI|https://packaging.python.org/guides/using-testpypi/#setting-up-testpypi-in-pypirc]]. '''Files should be uploaded to the [[Test PyPI servers|https://test.pypi.org/]] for testing before uploaded to the official PyPI servers.'''
 
