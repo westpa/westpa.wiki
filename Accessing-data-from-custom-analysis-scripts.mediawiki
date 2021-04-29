@@ -10,6 +10,8 @@
 
 ``` Python
 import h5py
+import numpy as np
+import pandas as pd
 
 f = h5py.File('west.h5', mode='r')
 
@@ -21,6 +23,8 @@ h5_data = f[string]
 
 # convert to more interpretable format (e.g. list, ndarray, DataFrame)
 data = list(h5_data)
+data = np.array(h5_data)
+data = pd.DataFrame(h5_data)
 ```
 
 === Working with data for a single continuous trajectory ===
