@@ -17,7 +17,7 @@ The goal of this section of the wiki is to:
 ** Relation to other enhanced sampling packages and methods.
 * Provide background and context: why is the software / code the way it is, with examples and implications.
 ** e.g. design decisions, historical reasons, technical constraints.
-* Talk about the subject: guides about a topic / around a topic. The goal of this is to informally address these topics as if the audience was a new lab member:
+* Talk about the subject: guides about a topic / around a topic. The goal of this is to informally address these topics (e.g. what you would say if a new lab member asked "what is hdf5 and why does westpa use it?":
 ** About HDF5 file formatting and WESTPA data storage.
 ** About the WESTPA implementation of the Huber & Kim algorithm.
 ** About the propagation and dynamics of WESTPA simulations.
