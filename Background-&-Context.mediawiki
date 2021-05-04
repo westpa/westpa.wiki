@@ -25,6 +25,7 @@ The goal of this section of the wiki is to:
 * Discuss alternatives and opinions: Is WESTPA the best choice for your problem? What are the other tools that could be used and how do they compare?
 ** When is WESTPA needed, or would brute force MD simulations be enough?
 *** If it is feasible to to run and capture the rare event of interest with ~5 brute force simulations, it would be best to stick with using standard simulations instead of WESTPA, and you would be able to make less assumptions.
+*** If you are looking to reach timescales not accessible to brute force simulations, WESTPA may be right for your system.
 * Note: Don't instruct or provide technical reference
 
 
