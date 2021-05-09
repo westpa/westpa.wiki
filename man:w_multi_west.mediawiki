@@ -1,13 +1,6 @@
 The <code>w_multi_west</code> tool combines multiple WESTPA simulations into a single aggregate simulation to facilitate the analysis of the set of simulations. In particular, the tool creates a single west.h5 file that contains all of the data from the <code>west.h5</code> files of the individual simulations. Each iteration x in the new file contains all of the segments from iteration x from each of the set of simulation, all normalized to the total weight.
 
-To obtain this tool for WESTPA 1.0, which is in "beta development", please do the following.
-
-  git clone -b multitool-py3 git@github.com:jeremyleung521/westpa.git
-  cd westpa
-  ./setup.sh
-  source westpa.sh
-
-The <code>w_multi_west</code> tool is included in WESTPA 2.0 (beta).
+This tool is available as part of [[WESTPA v2020.04|https://github.com/westpa/westpa/releases/tag/v2020.04]] (WESTPA 1.0). The <code>w_multi_west</code> tool is also included in WESTPA 2.0 (beta). The tool is not cross-compatible, so WESTPA 1.0 simulations will need to use the WESTPA 1.0 tool and WESTPA 2.0 simulations will need to use the WESTPA 2.0 tool. All simulations made in v2020.01 ~ v2020.04 (Python 3 versions of WESTPA) should work with the WESTPA v2020.04 tool.
 
 ==Overview==
 
