@@ -1,4 +1,4 @@
-<tt>w_direct</tt> is an all inclusive tool for calculating flux and rate values from your WESTPA simulations. There are 3 schemes available that are detailed below (average, kinetics, probs). These correspond to the deprecated kinetics tools w_kinavg, w_kinetics, and w_stateprobs. Note that arguments available to these deprecated tools are still available to w_direct, but are not yet available in all of the documentation/help messages.
+<tt>w_direct</tt> is an all inclusive tool for calculating flux and rate values from your WESTPA simulations. There are 3 schemes available that are detailed below (average, kinetics, probs). These correspond to the following deprecated kinetics tools: w_kinavg, w_kinetics, and w_stateprobs. Note that arguments available to these deprecated tools are still available to w_direct, but are not yet available in all of the documentation/help messages.
 
 <tt>w_direct</tt> supports parallelization (see [[WESTPA-Tools#Work_Manager_Options|general work manager options]] for more on command line options to specify a work manager).
 
