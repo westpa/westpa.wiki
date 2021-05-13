@@ -105,3 +105,105 @@ present:
 For more information on how to work with h5 data, see this page: [[Accessing data from custom analysis scripts]].
 
 == Examples ==
+In this example, a 2D binning scheme is made by creating auxiliary yaml files to pass into w_assign.
+``` Bash
+#!/bin/bash
+
+WEST=west.h5
+AUX_A="1_75_39_c2"
+AUX_B="fit_m1_rms_heavy_m2"
+SCHEME="C2_M2"
+
+mkdir $SCHEME
+cd $SCHEME
+
+# define bins and states with yaml files
+cat << EOF > BINS
+---
+bins:
+    type: RectilinearBinMapper
+    boundaries: [[0.0, 45.0, 'inf'], [0.0, 6.25, 'inf']]
+EOF
+
+cat << EOF > STATES
+---
+states:
+  - label: a
+    coords:
+      - [46.0, 6.5]
+
+  - label: b
+    coords:
+      - [44.0, 6.0]
+EOF
+
+# create module.py file to process 1D or 2D scheme
+cat << EOF > module.py
+#!/usr/bin/env python
+
+import numpy
+
+def pull_data_1d(n_iter, iter_group):
+    '''
+    This function reshapes auxiliary data for each iteration and returns it.
+    '''
+    auxdata = iter_group['auxdata']['${AUX_A}'][...]
+    data = auxdata[:,:,numpy.newaxis]
+    return data
+
+def pull_data_2d(n_iter, iter_group):
+    '''
+    This function reshapes 2 auxiliary datasets for each iteration and returns it.
+    '''
+    auxdata1 = iter_group['auxdata']['${AUX_A}'][...]
+    auxdata2 = iter_group['auxdata']['${AUX_B}'][...]
+    data = numpy.dstack((auxdata1, auxdata2))
+    return data
+EOF
+
+# run w_assign to assign macrostates based off of defined BINS and STATES
+w_assign -W ../${WEST} --bins-from-file BINS --states-from-file STATES -o assign.h5 --construct-dataset module.pull_data_2d --serial
+```
+
+Alternatively, the scheme/bins/states can be defined in the west.cfg file, which can also be passed into w_assign. In your west.cfg file, fill out or add a section for analysis:
+``` yaml
+  # Settings for w_ipa, an interactive analysis program that can also automate analysis.
+  analysis:
+     directory: ANALYSIS                # specify the directory all analysis files should exist in.
+     kinetics:                          # general options for both kinetics routines.
+       step_iter: 1 
+       evolution: cumulative
+       extra: [ 'disable-correl' ]
+     analysis_schemes:                  # Analysis schemes.  Required: name, states, and bins
+       AB:
+         enabled: True
+         bins:
+           - type: RectilinearBinMapper
+             boundaries: 
+               - [0.0,  4, 17, 'inf']
+         states:
+           - label: unbound
+             coords: 
+               - [18]
+           - label: encounter
+             coords:
+               - [3.9]
+```
+
+Create a custom function to construct the desired dataset.
+``` Python
+#!/usr/bin/env python
+
+import numpy
+
+def load_distances(n_iter, iter_group):
+    auxgroup1 = iter_group['auxdata/distance3']
+    auxgroup2 = iter_group['auxdata/distance3']
+    dataset = numpy.dstack((auxgroup1, auxgroup2))
+    return dataset
+```
+
+Then run w_assign.
+``` Bash
+w_assign -W west.h5 --config-from-file --scheme AB --construct-dataset module.load_distances --serial
+```
