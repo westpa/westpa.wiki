@@ -1,9 +1,11 @@
+<tt>w_direct</tt> is an all inclusive tool for calculating flux and kinetics values of your simulations. There are 3 schemes available that are detailed below (average, kinetics, probs). These correspond to the deprecated kinetics tools w_kinavg, w_kinetics, and w_stateprobs. Note that arguments available to these depracated tools are still available to w_direct, but are not yet available in the documentation.
 
 <tt>w_direct</tt> supports parallelization (see [[WESTPA-Tools#Work_Manager_Options|general work manager options]] for more on command line options to specify a work manager).
 
 == Overview (STUB) ==
 
-usage: w_direct [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
+usage: 
+       w_direct [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
                 [--max-queue-length MAX_QUEUE_LENGTH]
                 [--serial | --parallel | --work-manager WORK_MANAGER] [--n-workers N_WORKERS]
                 [--zmq-mode MODE] [--zmq-comm-mode COMM_MODE] [--zmq-write-host-info INFO_FILE]
@@ -16,16 +18,9 @@ usage: w_direct [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
 
 For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_direct</code> with <code>w_direct</code>.
 
-optional arguments:
-  -h, --help            show this help message and exit
+== Command-Line Options ==
 
-general options:
-  -r RCFILE, --rcfile RCFILE
-                        use RCFILE as the WEST run-time configuration file (default: west.cfg)
-  --quiet               emit only essential information
-  --verbose             emit extra information
-  --debug               enable extra checks and emit copious information
-  --version             show program's version number and exit
+See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
 
 parallelization options:
   --max-queue-length MAX_QUEUE_LENGTH
@@ -36,7 +31,235 @@ direct kinetics analysis schemes:
   {help,init,average,kinetics,probs,all}
     help                print help for this command or individual subcommands
     init                calculate state-to-state kinetics by tracing trajectories
-    average             Averages and returns fluxes, rates, and color/state populations.
     kinetics            Generates rate and flux values from a WESTPA simulation via tracing.
+    average             Averages and returns fluxes, rates, and color/state populations.
     probs               Calculates color and state probabilities via tracing.
     all                 Runs the full suite, including the tracing of events.
+
+== Scheme: w_direct kinetics ==
+    default_kinetics_file = 'direct.h5'
+    default_output_file = 'direct.h5'
+
+Calculate state-to-state rates and transition event durations by tracing
+trajectories.
+
+A bin assignment file (usually "assign.h5") including trajectory labeling
+is required (see "w_assign --help" for information on generating this file).
+
+This subcommand for w_direct is used as input for all other w_direct
+subcommands, which will convert the flux data in the output file into
+average rates/fluxes/populations with confidence intervals.
+
+=== Output format ===
+The output file (-o/--output, by default "direct.h5") contains the
+following datasets:
+
+  ``/conditional_fluxes`` [iteration][state][state]
+    *(Floating-point)* Macrostate-to-macrostate fluxes. These are **not**
+    normalized by the population of the initial macrostate.
+
+  ``/conditional_arrivals`` [iteration][stateA][stateB]
+    *(Integer)* Number of trajectories arriving at state *stateB* in a given
+    iteration, given that they departed from *stateA*.
+
+  ``/total_fluxes`` [iteration][state]
+    *(Floating-point)* Total flux into a given macrostate.
+
+  ``/arrivals`` [iteration][state]
+    *(Integer)* Number of trajectories arriving at a given state in a given
+    iteration, regardless of where they originated.
+
+  ``/duration_count`` [iteration]
+    *(Integer)* The number of event durations recorded in each iteration.
+
+  ``/durations`` [iteration][event duration]
+    *(Structured -- see below)*  Event durations for transition events ending
+    during a given iteration. These are stored as follows:
+
+      istate
+        *(Integer)* Initial state of transition event.
+      fstate
+        *(Integer)* Final state of transition event.
+      duration
+        *(Floating-point)* Duration of transition, in units of tau.
+      weight
+        *(Floating-point)* Weight of trajectory at end of transition, **not**
+        normalized by initial state population.
+
+Because state-to-state fluxes stored in this file are not normalized by
+initial macrostate population, they cannot be used as rates without further
+processing. The ``w_direct kinetics`` command is used to perform this normalization
+while taking statistical fluctuation and correlation into account. See
+``w_direct kinetics --help`` for more information.  Target fluxes (total flux
+into a given state) require no such normalization.
+
+== Scheme: w_direct average ==
+    default_kinetics_file = 'direct.h5'
+
+Calculate average rates/fluxes and associated errors from weighted ensemble
+data. Bin assignments (usually "assign.h5") and kinetics data (usually
+"direct.h5") data files must have been previously generated (see
+"w_assign --help" and "w_direct init --help" for information on
+generating these files).
+
+The evolution of all datasets may be calculated, with or without confidence
+intervals.
+
+=== Output format ===
+The output file (-o/--output, usually "direct.h5") contains the following
+dataset:
+
+  /avg_rates [state,state]
+    (Structured -- see below) State-to-state rates based on entire window of
+    iterations selected.
+
+  /avg_total_fluxes [state]
+    (Structured -- see below) Total fluxes into each state based on entire
+    window of iterations selected.
+
+  /avg_conditional_fluxes [state,state]
+    (Structured -- see below) State-to-state fluxes based on entire window of
+    iterations selected.
+
+If --evolution-mode is specified, then the following additional datasets are
+available:
+
+  /rate_evolution [window][state][state]
+    (Structured -- see below). State-to-state rates based on windows of
+    iterations of varying width.  If --evolution-mode=cumulative, then
+    these windows all begin at the iteration specified with
+    --start-iter and grow in length by --step-iter for each successive
+    element. If --evolution-mode=blocked, then these windows are all of
+    width --step-iter (excluding the last, which may be shorter), the first
+    of which begins at iteration --start-iter.
+
+  /target_flux_evolution [window,state]
+    (Structured -- see below). Total flux into a given macro state based on
+    windows of iterations of varying width, as in /rate_evolution.
+
+  /conditional_flux_evolution [window,state,state]
+    (Structured -- see below). State-to-state fluxes based on windows of
+    varying width, as in /rate_evolution.
+
+The structure of these datasets is as follows:
+
+  iter_start
+    (Integer) Iteration at which the averaging window begins (inclusive).
+
+  iter_stop
+    (Integer) Iteration at which the averaging window ends (exclusive).
+
+  expected
+    (Floating-point) Expected (mean) value of the observable as evaluated within
+    this window, in units of inverse tau.
+
+  ci_lbound
+    (Floating-point) Lower bound of the confidence interval of the observable
+    within this window, in units of inverse tau.
+
+  ci_ubound
+    (Floating-point) Upper bound of the confidence interval of the observable
+    within this window, in units of inverse tau.
+
+  stderr
+    (Floating-point) The standard error of the mean of the observable
+    within this window, in units of inverse tau.
+
+  corr_len
+    (Integer) Correlation length of the observable within this window, in units
+    of tau.
+
+Each of these datasets is also stamped with a number of attributes:
+
+  mcbs_alpha
+    (Floating-point) Alpha value of confidence intervals. (For example,
+    *alpha=0.05* corresponds to a 95% confidence interval.)
+
+  mcbs_nsets
+    (Integer) Number of bootstrap data sets used in generating confidence
+    intervals.
+
+  mcbs_acalpha
+    (Floating-point) Alpha value for determining correlation lengths.
+== Scheme: w_direct probs ==
+    default_kinetics_file = 'direct.h5'
+
+Calculate average populations and associated errors in state populations from
+weighted ensemble data. Bin assignments, including macrostate definitions,
+are required. (See "w_assign --help" for more information).
+
+=== Output format ===
+The output file (-o/--output, usually "direct.h5") contains the following
+dataset:
+
+  /avg_state_probs [state]
+    (Structured -- see below) Population of each state across entire
+    range specified.
+
+  /avg_color_probs [state]
+    (Structured -- see below) Population of each ensemble across entire
+    range specified.
+
+If --evolution-mode is specified, then the following additional datasets are
+available:
+
+  /state_pop_evolution [window][state]
+    (Structured -- see below). State populations based on windows of
+    iterations of varying width.  If --evolution-mode=cumulative, then
+    these windows all begin at the iteration specified with
+    --start-iter and grow in length by --step-iter for each successive
+    element. If --evolution-mode=blocked, then these windows are all of
+    width --step-iter (excluding the last, which may be shorter), the first
+    of which begins at iteration --start-iter.
+
+  /color_prob_evolution [window][state]
+    (Structured -- see below). Ensemble populations based on windows of
+    iterations of varying width.  If --evolution-mode=cumulative, then
+    these windows all begin at the iteration specified with
+    --start-iter and grow in length by --step-iter for each successive
+    element. If --evolution-mode=blocked, then these windows are all of
+    width --step-iter (excluding the last, which may be shorter), the first
+    of which begins at iteration --start-iter.
+
+The structure of these datasets is as follows:
+
+  iter_start
+    (Integer) Iteration at which the averaging window begins (inclusive).
+
+  iter_stop
+    (Integer) Iteration at which the averaging window ends (exclusive).
+
+  expected
+    (Floating-point) Expected (mean) value of the observable as evaluated within
+    this window, in units of inverse tau.
+
+  ci_lbound
+    (Floating-point) Lower bound of the confidence interval of the observable
+    within this window, in units of inverse tau.
+
+  ci_ubound
+    (Floating-point) Upper bound of the confidence interval of the observable
+    within this window, in units of inverse tau.
+
+  stderr
+    (Floating-point) The standard error of the mean of the observable
+    within this window, in units of inverse tau.
+
+  corr_len
+    (Integer) Correlation length of the observable within this window, in units
+    of tau.
+
+Each of these datasets is also stamped with a number of attributes:
+
+  mcbs_alpha
+    (Floating-point) Alpha value of confidence intervals. (For example,
+    *alpha=0.05* corresponds to a 95% confidence interval.)
+
+  mcbs_nsets
+    (Integer) Number of bootstrap data sets used in generating confidence
+    intervals.
+
+  mcbs_acalpha
+    (Floating-point) Alpha value for determining correlation lengths.
+
+== Examples ==
