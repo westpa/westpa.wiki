@@ -329,7 +329,7 @@ To recap, the entire process of west.h5 to assign.h5 and then to direct.h5 is de
 # Run in a directory with target west.h5 file
 # currently configured to run kinetics for a 2D scheme with 2 aux values
 
-WEST=west_i200_crawled.h5
+WEST=west.h5
 AUX_A="1_75_39_c2"
 AUX_B="fit_m1_rms_heavy_m2"
 SCHEME="C2_M2"
