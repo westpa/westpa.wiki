@@ -311,3 +311,83 @@ Each of these datasets is also stamped with a number of attributes:
     (Floating-point) Alpha value for determining correlation lengths.
 
 == Examples ==
+To use w_direct, w_assign must first be ran to assign your walkers to a specified binning scheme and create an assign.h5 file.
+See [[man:w_assign]] for details and examples of how to do this.
+
+Once you have an assign.h5 file with your walker macrostate assignments, you can just run the w_direct command.
+``` Bash
+w_direct all -a assign.h5 -W west.h5 -o direct.h5 --step-iter 1
+```
+
+To recap, the entire process of west.h5 to assign.h5 and then to direct.h5 is detailed in the following script.
+``` Bash
+#!/bin/bash
+# Reproduces the results of w_ipa -ao, but manually with self defined aux values
+# w_ipa is essentially: w_assign and w_direct
+# w_direct all is: w_kinetics, w_kinavg, and w_stateprobs
+# Pipeline of commands to get kinetics information from west.h5 file.
+# Run in a directory with target west.h5 file
+# currently configured to run kinetics for a 2D scheme with 2 aux values
+
+WEST=west_i200_crawled.h5
+AUX_A="1_75_39_c2"
+AUX_B="fit_m1_rms_heavy_m2"
+SCHEME="C2_M2"
+
+mkdir $SCHEME
+cd $SCHEME
+
+# define bins and states with yaml files
+cat << EOF > BINS
+---
+bins:
+    type: RectilinearBinMapper
+    boundaries: [[0.0, 45.0, 'inf'], [0.0, 6.25, 'inf']]
+EOF
+
+cat << EOF > STATES
+---
+states:
+  - label: a
+    coords:
+      - [46.0, 6.5]
+
+  - label: b
+    coords:
+      - [44.0, 6.0]
+EOF
+
+# create module.py file to process 1D or 2D scheme
+cat << EOF > module.py
+#!/usr/bin/env python
+
+import numpy
+
+def pull_data_1d(n_iter, iter_group):
+    '''
+    This function reshapes auxiliary data for each iteration and returns it.
+    '''
+    auxdata = iter_group['auxdata']['${AUX_A}'][...]
+    data = auxdata[:,:,numpy.newaxis]
+    return data
+
+def pull_data_2d(n_iter, iter_group):
+    '''
+    This function reshapes 2 auxiliary datasets for each iteration and returns it.
+    '''
+    auxdata1 = iter_group['auxdata']['${AUX_A}'][...]
+    auxdata2 = iter_group['auxdata']['${AUX_B}'][...]
+    data = numpy.dstack((auxdata1, auxdata2))
+    return data
+EOF
+
+# run w_assign to assign macrostates based off of defined BINS and STATES
+w_assign -W ../${WEST} --bins-from-file BINS --states-from-file STATES -o assign.h5 --construct-dataset module.pull_data_2d --serial &&
+echo "    w_assign finished: assign.h5 file created in $SCHEME directory"
+
+# run w_direct to then calculate multiple flux values and rate constants
+# 'all' is equivalent to w_kinetics, w_kinavg, and w_stateprobs
+# step size of 1 is used, and can later be window averaged based off of ACF decay lag time
+w_direct all -a assign.h5 -W ../${WEST} -o direct.h5 --step-iter 1 &&
+echo "    w_direct finished: direct.h5 file created in $SCHEME directory"
+```
