@@ -2,7 +2,7 @@
 
 <tt>w_direct</tt> supports parallelization (see [[WESTPA-Tools#Work_Manager_Options|general work manager options]] for more on command line options to specify a work manager).
 
-== Overview (STUB) ==
+== Overview ==
 
 usage: 
        w_direct [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
