@@ -3,5 +3,6 @@ Below are video lectures/tutorials that have been prepared for your interests. P
 * [[Open Path Sampling (OPS) tutorial by David Swenson|https://www.youtube.com/watch?v=a46tOWnqjNY]]. See also [[GitHub repo|https://gitlab.e-cam2020.eu:10443/dwhswenson/ops_tutorial/]].
 * [[Tau-RAMD tutorial: Fast estimation of drug residence times by Daria Kokh & Rebecca Wade|https://youtu.be/kCUyQtoo4cE]]
 * [[LOOS MD analysis tutorial by Alan Grossfield|https://www.youtube.com/watch?v=JFyuJiBRIUk&feature=youtu.be]]
+* [[Tutorials for using the BioSimSpace interoperability layer|https://biosimspace.org]] for different MD engines offered by [[CCP-BioSim|https://www.ccpbiosim.ac.uk/training]] 
 
 
