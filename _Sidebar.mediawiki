@@ -6,8 +6,6 @@
 
 * [[2021 MolSSI School on Open Source Software in Rare Event Path Sampling Strategies]]
 
-* [[WESTPA Videos on YouTube|https://www.youtube.com/playlist?list=PLLfi4uMcAMv4vttmGfRrZI_VVatYA5yDt]]
-
 * [[WESTPA-WExplore plug-in|https://github.com/ADicksonLab/WESTPA-WExplore]]
 
 * [[WE-based String Method|https://stringmethodexamples.readthedocs.io/en/latest/]]
