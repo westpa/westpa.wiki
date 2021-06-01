@@ -22,5 +22,5 @@ References - Information oriented
 
 Discussions - Understanding oriented
 * Introduction to the Weighted Ensemble Strategy [[document|https://westpa.github.io/westpa/overview.html]]/[[video|https://www.youtube.com/watch?v=EMZu-n4WCH0]], and [[recent advances| https://youtu.be/ICQWQDBz87g]] by Daniel Zuckerman
-* [[2021 HITS seminar on recent weighted ensemble applications|https://youtu.be/ShtrAD-tT7c]] and [[Introduction to WESTPA slides|https://pitt.app.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]] by Lillian Chong
+* [[2021 HITS seminar on recent weighted ensemble applications|https://youtu.be/ShtrAD-tT7c]] and [[introduction to WESTPA slides|https://pitt.app.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]] by Lillian Chong
 * [[Background & Context]]
