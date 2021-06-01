@@ -23,4 +23,5 @@ References - Information oriented
 Discussions - Understanding oriented
 * [[Introduction to the Weighted Ensemble Strategy|https://westpa.github.io/westpa/overview.html]] and [[YouTube video|https://www.youtube.com/watch?v=EMZu-n4WCH0]]
 * [[Introduction to WESTPA|https://pitt.app.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]] 
+* [[Recent advances in Weighted Ensemble Simulations by Daniel Zuckerman| https://youtu.be/ICQWQDBz87g]]
 * [[Background & Context]]
