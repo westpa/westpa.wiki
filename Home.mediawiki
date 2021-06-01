@@ -21,6 +21,6 @@ References - Information oriented
 * [[Sphinx Documentation| https://westpa.readthedocs.io/en/latest/sphinx_index.html]]
 
 Discussions - Understanding oriented
-* [[Introduction to the Weighted Ensemble Strategy|https://westpa.github.io/westpa/overview.html]], [[YouTube video|https://www.youtube.com/watch?v=EMZu-n4WCH0]], and [[Recent advances in Weighted Ensemble Simulations| https://youtu.be/ICQWQDBz87g]] by Daniel Zuckerman
-* [[Seminar at HITS on "Weighted ensemble simulations of long-timescale dynamics: From chemical reactions to SARS-CoV-2"|https://youtu.be/ShtrAD-tT7c]] and [[Introduction to WESTPA slides|https://pitt.app.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]]by Lillian Chong
+* Introduction to the Weighted Ensemble Strategy [[document|https://westpa.github.io/westpa/overview.html]]/[[video|https://www.youtube.com/watch?v=EMZu-n4WCH0]], and [[Recent advances| https://youtu.be/ICQWQDBz87g]] by Daniel Zuckerman
+* [[HITS seminar on "Weighted ensemble simulations of long-timescale dynamics: From chemical reactions to SARS-CoV-2"|https://youtu.be/ShtrAD-tT7c]] and [[Introduction to WESTPA slides|https://pitt.app.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]]by Lillian Chong
 * [[Background & Context]]
