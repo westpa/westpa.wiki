@@ -22,5 +22,5 @@ References - Information oriented
 
 Discussions - Understanding oriented
 * Introduction to the WE Strategy [[document|https://westpa.github.io/westpa/overview.html]]/[[video|https://www.youtube.com/watch?v=EMZu-n4WCH0]], and [[recent advances| https://youtu.be/ICQWQDBz87g]] by Daniel Zuckerman
-* [[2021 HITS seminar on recent WE applications|https://youtu.be/ShtrAD-tT7c]] and [[introduction to the WE strategy slides|https://pitt.app.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]] by Lillian Chong
+* [[2021 HITS seminar on recent WE applications|https://youtu.be/ShtrAD-tT7c]] and [[slides introducing the WE strategy|https://pitt.app.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]] by Lillian Chong
 * [[Background & Context]]
