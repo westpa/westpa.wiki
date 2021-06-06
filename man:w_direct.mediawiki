@@ -312,7 +312,7 @@ Each of these datasets is also stamped with a number of attributes:
 
 == Examples ==
 To use w_direct, w_assign must first be ran to assign your walkers to a specified binning scheme and create an assign.h5 file.
-See [[man:w_assign]] for details and examples of how to do this.
+See [[man:w_assign|w_assign]] for details and examples of how to do this.
 
 Once you have an assign.h5 file with your walker macrostate assignments, you can just run the w_direct command.
 ``` Bash
