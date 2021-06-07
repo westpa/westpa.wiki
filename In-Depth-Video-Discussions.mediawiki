@@ -1,0 +1,30 @@
+== In-Depth Video Discussions == 
+
+
+===WESTPA Analysis Tools===
+* [[Sinan Saglam: WESTPA analysis tools|https://www.youtube.com/watch?v=rMFvcHOOxZc&amp;ab_channel=WESTPATutorials]]
+* [[The WESTPA w_ipa analysis tool|https://youtu.be/ZKP5aWDozmM]]
+
+===WESTPA Plug-ins===
+* [[Weighted Ensemble-Based String Method|http://stringmethodexamples.readthedocs.io/en/latest/]]
+* [[WExplore Plugin for WESTPA|https://youtu.be/0EVcvfPQosU]]
+
+===Non-Spatial WESTPA simulations (system biology)===
+* [[Rory Donovan: WESTPA and MCell (non-spatial simulations)|https://www.youtube.com/watch?v=rY-IJcLFiaM&amp;ab_channel=WESTPATutorials]].  
+* [[Sinan Saglam/AJ Pratt: WESTPA/BioNetGen API and highly scalable storage of WESTPA data |https://www.dropbox.com/s/2ku1t0ktbw7m62b/wshop%281%29.pdf?dl=0]]. Also, see the [[GitHub repo| https://github.com/ASinanSaglam/WESTPA_Workshop_2018_Saglam]] for WESTPA and BioNetGen (systems biology software).
+
+=== Video Tutorials from 2015 WESTPA Workshop ===
+* [[Matthew Zwier: The WESTPA software package|https://www.youtube.com/watch?v=YpltPzpcmLY&amp;ab_channel=WESTPATutorials]] 
+* [[Rory Donovan: WESTPA and MCell (non-spatial simulations)|https://www.youtube.com/watch?v=rY-IJcLFiaM&amp;ab_channel=WESTPATutorials]].  
+* [[Sinan Saglam: WESTPA analysis tools|https://www.youtube.com/watch?v=rMFvcHOOxZc&amp;ab_channel=WESTPATutorials]]
+
+=== Presentation Slides from 2018 WESTPA Workshop ===
+* [[Lillian Chong: Introduction to WE/WESTPA and recent applications|https://www.dropbox.com/s/1nzah6q7b74mvzq/Chong.pdf?dl=0]]
+* [[Sinan Saglam/AJ Pratt: WESTPA/BioNetGen API and highly scalable storage of WESTPA data |https://www.dropbox.com/s/2ku1t0ktbw7m62b/wshop%281%29.pdf?dl=0]]. Also, see the [[GitHub repo| https://github.com/ASinanSaglam/WESTPA_Workshop_2018_Saglam]] for WESTPA and BioNetGen (systems biology software).
+* [[Alex Dickson: The WExplore hierarchical weighted ensemble strategy|https://www.dropbox.com/s/d0qd2h1iwlf77in/Dickson.pdf?dl=0]]
+* [[Elizabeth Read: Sampling rare events in cell fate decisions (systems biology) |https://www.dropbox.com/s/feb40o1kmyihmra/Read.pdf?dl=0]]
+* [[Daniel Zuckerman: How far can we push WE today?|https://www.dropbox.com/s/64w132dhdqzdgxs/Zuckerman.pdf?dl=0]]
+
+=== Video Tutorials from 2018 WESTPA Workshop ===
+* [[The WESTPA w_ipa analysis tool|https://youtu.be/ZKP5aWDozmM]]
+* [[WExplore Plugin for WESTPA|https://youtu.be/0EVcvfPQosU]]
