@@ -1,5 +1,5 @@
 == In-Depth Video Discussions == 
-
+These discussions are mainly from WESTPA workshops of years past and contain many great tips and bits of information from experienced users.
 
 ===WESTPA Analysis Tools===
 * [[Sinan Saglam: WESTPA analysis tools|https://www.youtube.com/watch?v=rMFvcHOOxZc&amp;ab_channel=WESTPATutorials]]
