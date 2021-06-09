@@ -7,7 +7,7 @@ Below are video lectures/tutorials that have been prepared for your interests. P
 * [[Tutorials for using the BioSimSpace interoperability layer|https://biosimspace.org/media.html]] for different MD engines offered by [[CCP-BioSim|https://www.ccpbiosim.ac.uk/training]] 
 
 
-==Recordings on Youtube==
+==Lecture Videos==
 
 <u>''Full Playlist''</u>
 * [[Playlist| https://www.youtube.com/playlist?list=PLLfi4uMcAMv5_G7PUdPRYXQ5ZJvz7kOlT]]
