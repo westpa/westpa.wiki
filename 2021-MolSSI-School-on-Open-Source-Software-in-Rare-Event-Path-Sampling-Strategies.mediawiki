@@ -21,7 +21,7 @@ Below are video lectures/tutorials that have been prepared for your interests. P
 ** ''[[Analyzing molecular dynamics simulations with LOOS| https://youtu.be/b_DP8WSEzTM]]''
 * Greg Bowman (Washington University in St. Louis)
 ** ''[[Goal-oriented adaptive sampling and potential synergies with weighted ensembles| https://youtu.be/m-NqYlBuay4]]''
-* Dr. Rebecca Wade (Heidelberg Institute for Theoretical Studies)
+* Rebecca Wade (Heidelberg Institute for Theoretical Studies)
 ** Session was not recorded due to the interactive nature.
 ** ''[[Computing ligand-protein residence times using tauRAMD|https://youtu.be/kCUyQtoo4cE]]'' (Recording of a previous talk)
 
@@ -30,7 +30,7 @@ Below are video lectures/tutorials that have been prepared for your interests. P
 ** ''[[Efficient Generation and Analysis of Rare-Event Trajectory Ensembles with OpenPathSampling]]''
 * Alex Dickson (Michigan State University)
 ** ''[[High-dimensional weighted ensemble algorithms: Rates, free energies, and mechanisms for extremely rare events]]''
-* Dr. Sapna Sarupia (Clemson University)
+* Sapna Sarupia (Clemson University)
 ** ''[[Forward Flux methods: the good, the bad, the ugly]]''
-* Dr. Daniel Zuckerman (Oregon Health & Science University)
+* Daniel Zuckerman (Oregon Health & Science University)
 ** ''[[Learning from history to get rates and mechanism from trajectories]]''
