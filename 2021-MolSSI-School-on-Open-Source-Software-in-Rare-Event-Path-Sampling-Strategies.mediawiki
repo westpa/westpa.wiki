@@ -1,4 +1,4 @@
-==Materials==
+==Resources and Materials==
 Below are video lectures/tutorials that have been prepared for your interests. Please revisit us here after the completion of the MolSSI School for additional resources.
 * [[Introduction to Weighted Ensemble Simulation by Daniel Zuckerman| https://www.youtube.com/watch?v=EMZu-n4WCH0]] and [[Getting ready for WESTPA 2.0 by Anthony Bogetti|https://youtu.be/-STKsK0PzHA]]. 
 * [[Open Path Sampling (OPS) tutorial by David Swenson|https://www.youtube.com/watch?v=a46tOWnqjNY]]. See also [[GitHub repo|https://gitlab.e-cam2020.eu:10443/dwhswenson/ops_tutorial/]].
@@ -22,8 +22,8 @@ Below are video lectures/tutorials that have been prepared for your interests. P
 * Greg Bowman (Washington University in St. Louis)
 ** ''[[Goal-oriented adaptive sampling and potential synergies with weighted ensembles| https://youtu.be/m-NqYlBuay4]]''
 * Dr. Rebecca Wade (Heidelberg Institute for Theoretical Studies)
-** Session was not recorded due to the interactive nature. Recording of a previous talk:
-** ''[[Computing ligand-protein residence times using tauRAMD|https://youtu.be/kCUyQtoo4cE]]''
+** Session was not recorded due to the interactive nature.
+** ''[[Computing ligand-protein residence times using tauRAMD|https://youtu.be/kCUyQtoo4cE]]'' (Recording of a previous talk)
 
 <u>''Day 2 (June 15)''</u>
 * Peter Bolhuis (University of Amsterdam)
