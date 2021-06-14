@@ -58,3 +58,5 @@ For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_multi_west</code> with <co
 To proceed in analyzing the aggregated simulation data as a single simulation, rename the output file <code>multi.h5</code> to <code>west.h5</code>.
 
 Note that if you ran your simulation with a <code>system.py</code> you must have this file in your working directory when running <code>w_multi_west</code>.
+
+Also note that at the current state, <code>w_multi_west</code> will only merge up to iterations n-1, ignoring the last iteration.
