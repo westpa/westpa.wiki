@@ -10,8 +10,10 @@ Below are video lectures/tutorials that have been prepared for your interests. P
 
 ==Lecture Videos==
 
-<u>''Full Playlist''</u>
+<u>''Full Playlist and Chat History''</u>
 * [[Playlist| https://www.youtube.com/playlist?list=PLLfi4uMcAMv5_G7PUdPRYXQ5ZJvz7kOlT]]
+* [[Day 1 Chat History| https://raw.githubusercontent.com/westpa/westpa/gh-pages/static/meeting_saved_chat_MOLSSI2021_Day1.txt]]
+* [[Day 2 Chat History| https://raw.githubusercontent.com/westpa/westpa/gh-pages/static/meeting_saved_chat_MOLSSI2021_Day2.txt]]
 
 
 <u>''Day 1 (June 8)''</u>
@@ -25,6 +27,7 @@ Below are video lectures/tutorials that have been prepared for your interests. P
 * Rebecca Wade (Heidelberg Institute for Theoretical Studies)
 ** Session was not recorded due to the interactive nature.
 ** ''[[Computing ligand-protein residence times using tauRAMD|https://youtu.be/kCUyQtoo4cE]]'' (Recording of a previous talk)
+
 
 <u>''Day 2 (June 15)''</u>
 * Peter Bolhuis (University of Amsterdam)
