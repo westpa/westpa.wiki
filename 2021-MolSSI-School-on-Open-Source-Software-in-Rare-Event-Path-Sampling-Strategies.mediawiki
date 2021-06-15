@@ -1,6 +1,6 @@
 ==Resources and Materials==
 Below are video lectures/tutorials that have been prepared for your interests. Please revisit us here after the completion of the MolSSI School for additional resources.
-* [[Introduction to Weighted Ensemble Simulation by Daniel Zuckerman| https://www.youtube.com/watch?v=EMZu-n4WCH0]] and [[Getting ready for WESTPA 2.0 by Anthony Bogetti|https://youtu.be/-STKsK0PzHA]]; other introductory WESTPA tutorials can be found [[here|https://github.com/westpa/westpa/wiki]].
+* [[Introduction to Weighted Ensemble Simulation by Daniel Zuckerman| https://www.youtube.com/watch?v=EMZu-n4WCH0]] and [[Getting ready for WESTPA 2.0 by Anthony Bogetti|https://youtu.be/-STKsK0PzHA]]. See also [[WESTPA wiki|https://github.com/westpa/westpa/wiki]].
 * [[Wepy tutorial for simulating ligand dissociation by Alex Dickson|https://zenodo.org/record/4926575#.YMN3QDZKh-V]]. 
 * [[Open Path Sampling (OPS) tutorial by David Swenson|https://www.youtube.com/watch?v=a46tOWnqjNY]]. See also [[GitHub repo|https://gitlab.e-cam2020.eu:10443/dwhswenson/ops_tutorial/]].
 * [[Tau-RAMD tutorial: Fast estimation of drug residence times by Daria Kokh & Rebecca Wade|https://youtu.be/kCUyQtoo4cE]]
