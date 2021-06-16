@@ -1,5 +1,5 @@
 ==Tutorials and Other Learning Materials==
-Below are video lectures/tutorials that have been prepared for your interests. Please revisit us here after the completion of the MolSSI School for additional resources.
+Below are video lectures/tutorials that have been prepared for your interests. Please revisit us here after the completion of the 2021 Virtual MolSSI School for additional resources.
 * [[Introduction to Weighted Ensemble Simulation by Daniel Zuckerman| https://www.youtube.com/watch?v=EMZu-n4WCH0]] and [[Getting ready for WESTPA 2.0 by Anthony Bogetti|https://youtu.be/-STKsK0PzHA]]. See also [[WESTPA wiki|https://github.com/westpa/westpa/wiki]].
 * [[Wepy tutorial for simulating ligand dissociation by Alex Dickson|https://zenodo.org/record/4926575#.YMN3QDZKh-V]]. 
 * [[Open Path Sampling (OPS) tutorial by David Swenson|https://www.youtube.com/watch?v=a46tOWnqjNY]]. See also [[GitHub repo|https://gitlab.e-cam2020.eu:10443/dwhswenson/ops_tutorial/]].
@@ -8,7 +8,7 @@ Below are video lectures/tutorials that have been prepared for your interests. P
 * [[Tutorials for using the BioSimSpace interoperability layer|https://biosimspace.org/media.html]] for different MD engines offered by [[CCP-BioSim|https://www.ccpbiosim.ac.uk/training]] 
 
 
-==Lecture Videos from the Virtual MolSSI School==
+==Lecture Videos from the MolSSI School==
 
 <u>''Full Playlist and Chat History''</u>
 * [[Playlist| https://www.youtube.com/playlist?list=PLLfi4uMcAMv5_G7PUdPRYXQ5ZJvz7kOlT]]
