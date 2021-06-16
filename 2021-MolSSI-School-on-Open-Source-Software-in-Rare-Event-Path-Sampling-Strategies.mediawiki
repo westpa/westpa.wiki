@@ -29,7 +29,7 @@ Below are video lectures/tutorials that have been prepared for your interests. P
 ** ''[[Computing ligand-protein residence times using tauRAMD|https://youtu.be/kCUyQtoo4cE]]'' (Recording of a previous talk)
 
 
-<u>''Day 2 (June 15)''</u>
+<u>''Day 2 (June 15)''</u> - still processing the videos...please check back soon!
 * Peter Bolhuis (University of Amsterdam)
 ** ''[[Efficient Generation and Analysis of Rare-Event Trajectory Ensembles with OpenPathSampling]]''
 * Alex Dickson (Michigan State University)
