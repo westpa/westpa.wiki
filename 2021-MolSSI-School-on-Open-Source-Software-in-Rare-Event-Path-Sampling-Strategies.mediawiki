@@ -1,4 +1,4 @@
-==Resources and Materials==
+==Tutorials and Other Learning Materials==
 Below are video lectures/tutorials that have been prepared for your interests. Please revisit us here after the completion of the MolSSI School for additional resources.
 * [[Introduction to Weighted Ensemble Simulation by Daniel Zuckerman| https://www.youtube.com/watch?v=EMZu-n4WCH0]] and [[Getting ready for WESTPA 2.0 by Anthony Bogetti|https://youtu.be/-STKsK0PzHA]]. See also [[WESTPA wiki|https://github.com/westpa/westpa/wiki]].
 * [[Wepy tutorial for simulating ligand dissociation by Alex Dickson|https://zenodo.org/record/4926575#.YMN3QDZKh-V]]. 
