@@ -20,15 +20,15 @@ Below are video lectures/tutorials that have been prepared for your interests. P
 ** ''[[Goal-oriented adaptive sampling and potential synergies with weighted ensembles| https://youtu.be/m-NqYlBuay4]]''
 * Rebecca Wade (Heidelberg Institute for Theoretical Studies)
 ** Session was not recorded due to the interactive nature.
-** ''[[Computing ligand-protein residence times using tauRAMD|https://youtu.be/kCUyQtoo4cE]]'' (Recording of a previous talk)
+** ''[[Computing ligand-protein residence times using tauRAMD| https://youtu.be/kCUyQtoo4cE]]'' (Recording of a previous talk)
 
 
-<u>''Day 2 (June 15)''</u> - still processing the videos...please check back soon!
+<u>''Day 2 (June 15)''</u>
 * Peter Bolhuis (University of Amsterdam)
-** ''[[Efficient Generation and Analysis of Rare-Event Trajectory Ensembles with OpenPathSampling]]''
+** ''[[Efficient Generation and Analysis of Rare-Event Trajectory Ensembles with OpenPathSampling| https://youtu.be/r_PLqfFIDzI]]''
 * Alex Dickson (Michigan State University)
-** ''[[High-dimensional weighted ensemble algorithms: Rates, free energies, and mechanisms for extremely rare events]]''
+** ''[[High-dimensional weighted ensemble algorithms: Rates, free energies, and mechanisms for extremely rare events| https://youtu.be/46PBNZ4EzF8]]''
 * Sapna Sarupia (Clemson University)
-** ''[[Forward Flux methods: the good, the bad, the ugly]]''
+** ''[[Forward Flux methods: the good, the bad, the ugly| https://youtu.be/iMAhuENA7aE]]''
 * Daniel Zuckerman (Oregon Health & Science University)
-** ''[[Learning from history to get rates and mechanism from trajectories]]''
+** ''[[Learning from history to get rates and mechanism from trajectories| https://youtu.be/yqTV2igPcak]]''
