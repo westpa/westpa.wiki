@@ -1,6 +1,6 @@
 == How to open and navigate the west.h5 file ==
 
-While there may be other ways to open and use the data recorded in the <code>west.h5</code> file, here is what we use and recommend for getting started with h5 file analysis.
+While there may be other ways to open and use the data recorded in the <code>west.h5</code> file, here is what we use and recommend for getting started with h5 file analysis. For information on how the data is organized within the <code>.h5</code> files, check [[HDF5 File Organization of Simulation Data|this]] page in our wiki.
 
 === Explore h5 file using HDFView ===
 HDFView is a visual tool written in Java for browsing and editing HDF5 files (saved as *.h5). It is a stand-alone program available from the [[HDF group|https://www.hdfgroup.org/downloads/hdfview/]]. Please read the [[user's guides|https://support.hdfgroup.org/products/java/hdfview/UsersGuide/]] and [[tutorials|https://support.hdfgroup.org/HDF5/Tutor/hdfview.html]] for more details. 
