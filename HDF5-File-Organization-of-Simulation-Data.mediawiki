@@ -145,7 +145,7 @@ Note that <code>pcoord_len = num of frames + 1</code> with the first <code>pcoor
 |Segment weight   
 |-
 |parent_id
-|Index of parent
+|Index of parent (negative indices refer to those from ['ibstates']['istate_index'])
 |-
 |wtg_n_parents
 |
