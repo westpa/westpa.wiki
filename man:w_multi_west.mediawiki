@@ -41,7 +41,7 @@ Both input and output files are *hdf5* format:
   -aa, --auxall         Combine all auxiliary datsets as labeled in ``west.h5`` in folder 01. (Default: False)
 
 ==Example== 
-If you have five simulations, and your directory is set up such that you have five directories are named numerically with leading zeroes, and each directory contains a <code>west.h5</code> file. If you run <code>ls</code>, you will see the following output:
+If you have five simulations, set up your directory such that you have five directories are named numerically with leading zeroes, where each directory contains a <code>west.h5</code> file. If you run <code>ls</code>, you will see the following output:
 
   01 02 03 04 05 
 
@@ -56,7 +56,5 @@ where <code>-m</code> is the path to your five directories and <code>-n</code> s
 For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_multi_west</code> with <code>w_multi_west</code>.
 
 To proceed in analyzing the aggregated simulation data as a single simulation, rename the output file <code>multi.h5</code> to <code>west.h5</code>.
-
-Note that if you ran your simulation with a <code>system.py</code> you must have this file in your working directory when running <code>w_multi_west</code>.
 
 Also note that at the current state, <code>w_multi_west</code> will only merge up to iterations n-1, ignoring the last iteration.
