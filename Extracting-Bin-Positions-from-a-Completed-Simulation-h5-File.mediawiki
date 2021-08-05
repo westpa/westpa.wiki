@@ -12,7 +12,7 @@ Make sure you are in your <code>$WEST_SIM_ROOT</code> and run the following line
   dm = rc.get_data_manager()
   dm.open_backing(mode='r')
   binhash = dm.we_h5file['iterations/iter_00000002'].attrs['binhash']
-  bins = dm.get_bin_mapper(binhash.encode())
+  bins = dm.get_bin_mapper(binhash)
   print(bins.labels)
 
 === Recursive Bin Extraction ===
@@ -22,7 +22,7 @@ Make sure you are in your <code>$WEST_SIM_ROOT</code> and run the following line
   dm = rc.get_data_manager()
   dm.open_backing(mode='r')
   binhash = dm.we_h5file['iterations/iter_00000002'].attrs['binhash']
-  bins = dm.get_bin_mapper(binhash.encode())
+  bins = dm.get_bin_mapper(binhash)
   print(bins.base_mapper._boundaries[0])
   print(bins.base_mapper._boundaries[1])
   a=list(bins._recursion_targets.values())
