@@ -1,5 +1,5 @@
 =Running both WESTPA 1.0 and WESTPA 2.0 on the same system=
-The WESTPA 1.0 actually modifies conda so it sources your westpa.sh when an environment is activated. This might interfere with WESTPA 2.0. You can run the following steps to ensure the WESTPA1.0 variables are disabled when WESTPA2.0 (and vice versa).
+The WESTPA 1.0 actually modifies conda so it sources your westpa.sh when an environment is activated. This might interfere with WESTPA 2.0. You can run the following steps to ensure the WESTPA1.0 variables are disabled when WESTPA2.0 is run (and vice versa).
 
 There are three steps to decouple the two installations. Steps 1 and 2 need to be done every time you want to disable WESTPA1.0 and use WESTPA 2.0. Step 3 just needs to be done once. WESTPA 2.0 can simply be disabled by deactivating the associated conda environment.
 
