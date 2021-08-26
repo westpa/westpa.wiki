@@ -40,13 +40,17 @@ Run the following commands:
   unset WEST_BIN
   unset WEST_PYTHON
 
-These can also be added into your anaconda install (e.g. <code>~/anaconda3/etc/conda/deactivate.d/env_vars.sh</code>) so they are deactivated when an environment is deactivated:
+These can also be added into your anaconda install (e.g. <code>~/anaconda3/etc/conda/deactivate.d/env_vars.sh</code>) and specific environment install (e.g. <code>~/anaconda3/envs/westpa-2020.03/etc/conda/deactivate.d/env_vars.sh</code>so they are deactivated when an environment is deactivated:
 
   #!/usr/bin/env bash
   unset WEST_ROOT
   unset WEST_BIN
   unset WEST_PYTHON
 
+More information of this process are available in the [https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#macos-and-linux anaconda user guide].
+
 ==Removing the auto sourcing of westpa.sh==
-Move to <code>~/anaconda3/etc/conda/activate.d/env_vars.sh</code> and comment out the line that sources westpa.sh. When you want to run WESTPA 1.0, you will have to source the westpa.sh manually. 
+Move to <code>~/anaconda3/etc/conda/activate.d/env_vars.sh</code> and comment out the line that sources westpa.sh. You may also wish to disable it on the environment specific version as well (e.g. <code>~/anaconda3/envs/westpa-2020.03/etc/conda/activate.d/env_vars.sh</code>). 
+
+When you want to run WESTPA 1.0, you might have to source the westpa.sh manually. This will require you to do steps 1 and 2 to switch WESTPA 1.0 off.
   source anaconda3/westpa-2020.03/westpa.sh
