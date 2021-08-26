@@ -60,3 +60,7 @@ If you somehow make a mistake or you just want to take the simulation back to a 
   w_truncate -n 20
 
 This will remove all data from the west.h5 file after iteration 19.  You must also (manually, unfortunately) delete all traj_segs and seg_logs associated with those iterations you threw away with w_truncate.
+
+===Running WESTPA 1.0 and 2.0 on the same system===
+Check this page:
+[[Decoupling-WESTPA-1.0-and-2.0]]
