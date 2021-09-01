@@ -147,7 +147,7 @@ where <code>p</code> is the progress coordinates of a single segment at one time
 ==Where to Specify==
 
 ==Adjusting Bins on the Fly==
-The Minimal, Adaptive Binning (MAB) scheme dynamically adjusts bin boundaries per iteration based on extrema trajectories. For more information, read [[the relevant paper|https://pubs.acs.org/doi/abs/10.1021/acs.jpca.0c10724]] by Torrillo, Bogetti, and Chong (2021). The implemented code is located [[here|https://github.com/westpa/user_submitted_scripts/tree/main/Adaptive_Binning]].
+The Minimal, Adaptive Binning (MAB) scheme dynamically adjusts bin boundaries per iteration based on the positions of trailing and leading trajectories along a chosen progress coordinate. For more information, read [[the relevant paper|https://pubs.acs.org/doi/abs/10.1021/acs.jpca.0c10724]] by Torrillo, Bogetti, and Chong (2021). The implemented code is located [[here|https://github.com/westpa/user_submitted_scripts/tree/main/Adaptive_Binning]].
 
 =="Binless" Schemes==
 WESTPA 2.0 (beta) introduces a new "binless" scheme, allowing for custom ways to group trajectories for splitting and merging. This is done by adding parameters into <code>west.cfg</code> and introducing a group.py file which contains instructions on the grouping. When specified, trajectories are passed into the group.py before splitting and merging occur. Current code that do not use the new binning scheme will continue to work and will default to the existing grouping scheme, where eligibility occurs at a per-bin basis and merging of low weight trajectories are prioritized.
