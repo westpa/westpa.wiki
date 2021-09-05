@@ -39,6 +39,7 @@ Both input and output files are *hdf5* format:
   -a, --aux auxdata     Name of additional auxiliary dataset to be combined. Can be called multiple times. 
                         (Default: None)
   -aa, --auxall         Combine all auxiliary datsets as labeled in ``west.h5`` in folder 01. (Default: False)
+  -nr, --no-reweight    Do not perform reweighting. (Default: False)
 
 ==Example== 
 If you have five simulations, set up your directory such that you have five directories are named numerically with leading zeroes, where each directory contains a <code>west.h5</code> file. If you run <code>ls</code>, you will see the following output:
