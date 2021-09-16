@@ -31,3 +31,4 @@ Resources/Additional Reading/Author's Notes:
 
 * [[Installing cython/scipy/numpy dependencies before setup.|https://luminousmen.com/post/resolve-cython-and-numpy-dependencies]]
 * TODO: Create a docker/workflow for generating manylinux wheel.
+* Pypi is very particular with the documentation. You may get an error when uploading. Use the following to check to see if README.rst is correctly formatted: [[https://pypi.org/project/restructuredtext-lint/]]
