@@ -155,3 +155,17 @@ PicklingError: Can't pickle <type 'function'>: attribute lookup __builtin__.func
 </pre>
 The cProfile module used by the --profile option modifies function definitions such that they are no longer pickleable, meaning that they cannot be passed through the work manager to other processes. If you absolutely must profile a parallel script, use the threads work manager.
 
+--------------
+= Debugging ZMQ errors on HPC environments =
+
+== My simulation appears to be set up correctly, but ZMQ keeps dropping client processes. How can I prevent this? ==
+
+The main ZMQ process will "ping" the client processes at a given amount of time to see if they are still responsive. If they are not, the WESTPA simulation will crash and you will see an error including <code>no contact from worker</code> in your ZMQ host file. This probably means that a combination of two things may be occuring: 1) is that the network speeds on your cluster are slow, which could just be from the fact that your job is large or the cluster is currently under heavy use and 2) your ZMQ heartbeat is set too short. You won't really be able to do anything about 1) but you can lengthen the ZMQ heartbeat in your <code>env.sh</code> file to give the clients longer to respond on a slow network. Add the following lines anywhere in your <code>env.sh</code> file and submit again:
+
+```
+export WM_ZMQ_MASTER_HEARTBEAT=100
+export WM_ZMQ_WORKER_HEARTBEAT=100
+```
+
+The default heartbeat which is set by WESTPA is 20 (seconds) which might be too short on large clusters, so 100 is a good place to start. If you see improvements but still have random client abandonment, try increasing it to 300 or maybe even higher if needed. There is no danger of making this too high but you might just be waiting around longer to observe failures (so at worst just wasting time).
+
