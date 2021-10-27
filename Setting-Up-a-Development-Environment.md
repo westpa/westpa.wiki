@@ -1,11 +1,12 @@
-This page is a stub detailing instructions for setting up a WESTPA development environment.
+This page is a stub detailing instructions for setting up a WESTPA development environment. While it is recommended you clone our latest changes from GitHub, you can also install an older (frozen) version of the beta via PIP.
 
-## Getting Started
+## Installing from GitHub (Recommended)
 
-1. Set up a development conda environment (Python 3.7 or higher, Python 3.7 required for MacOS 10.15)
-
-    `conda create -n westpa-dev python=3.7`
-
+1. Set up and activate a development conda environment (Python 3.7 or higher, Python 3.7 required for MacOS 10.15)
+    ```
+    conda create -n westpa-dev python=3.7
+    conda activate westpa-dev
+    ```
 1. Clone the latest development branch 
 
     `git clone -b westpa-2.0-restruct git@github.com:westpa/westpa.git`
@@ -20,7 +21,7 @@ This page is a stub detailing instructions for setting up a WESTPA development e
 
     ```
     cd westpa
-    python3 -m pip install -e ".[test]"
+    python3 -m pip install -e ".[dev]"
     ```
 
 1. This also enables installing the hook for pre-commit linting.
@@ -38,6 +39,19 @@ This page is a stub detailing instructions for setting up a WESTPA development e
 
     **NOTE:** If you installed WESTPA without MPI support, then this will throw an error when trying to collect the MPI tests, since `mpi4py` will not be installed. To run the tests anyways, add the `--continue-on-collection-errors` flag to the pytest invocation.
 
+## Installing with PIP
+
+1. Set up and activate a development conda environment (Python 3.7 or higher, Python 3.7 required for MacOS 10.15)
+    ```
+    conda create -n westpa-dev python=3.7
+    conda activate westpa-dev
+    ```
+
+1. Install WESTPA v2.0b5 
+
+    `python -m pip install westpa==v2.0b5`
+
+    **At time of writing, 2.0b5 contains changes up until 74104b8, but check to see if a newer beta is released!** 
 
 ## TODO:
 - [x] Installing in 'editable mode' with `pip install -e .[dev]`
