@@ -8,6 +8,7 @@ For your coding efforts, we recommend working with the [[beta version of WESTPA 
 * Removes the need for many WESTPA-specific environment variables in version 1.0.
 * Automated code quality checks via GitHub Actions Continuous Integration (CI) tests. 
 
+
 For more information about the installation process, see our [[Setting Up a Development Environment]] Page.
 
 
