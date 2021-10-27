@@ -10,6 +10,7 @@ For your coding efforts, we recommend working with the [[beta version of WESTPA 
 
 For more information about the installation process, see our [[Setting Up a Development Environment]] Page.
 
+
 Code contributions may involve either directly adding features to the WESTPA software (e.g. replacing an existing WESTPA module with a modified module) or [[writing plugins|Writing Plugins]]:
 * '''Replacing an existing module.''' For example, if you would like to modify the WE resampler (split/merge) scheme, we suggest replacing the resampler module with a modified resampler module.
 * '''Writing a plugin.''' If you would like to make use of data already outputted by WESTPA or apply any functions either before or after the resampler step, we suggest developing a WESTPA plugin (e.g., implementing a particular progress coordinate, as in the plugin for a [[WE-based string method|https://github.com/westpa/westpa/tree/master/src/westext/stringmethod]]). 
