@@ -10,7 +10,7 @@ Tutorials - Learning oriented
 * [[Getting Started]]
 * [[Tutorials]] 
 
-How to Guide - Problem oriented
+How-to Guide - Problem oriented
 * [[User Guide]] 
 * [[Tips and Tricks]]
 * [[Frequently Asked Questions]]
