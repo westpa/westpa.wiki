@@ -8,10 +8,11 @@ For OpenMM users, you may also find the following WESTPA tutorial helpful:
 We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Simulation|Checklist]] each time you set up a WESTPA simulation. Additional tutorials as well as videos of relevant presentations from previous WESTPA workshops are provided below. 
 
 ==WESTPA Video Tutorials==
-The following videos will walk you through how to perform certain tasks in WESTPA step-by-step.
+The following resources will walk you through how to perform certain tasks in WESTPA step-by-step.
 
 * [[How to upgrade from WESTPA 1.0 to WESTPA 2.0|https://www.youtube.com/watch?v=-STKsK0PzHA&list=PLLfi4uMcAMv4vttmGfRrZI_VVatYA5yDt&index=1]]
 * [[How to use the MAB scheme with WESTPA 2.0|https://www.youtube.com/watch?v=L1nStFcG6H8&list=PLLfi4uMcAMv4vttmGfRrZI_VVatYA5yDt&index=2]]
+* [[Decoupling WESTPA 1.0 and 2.0]]
 
 == Additional Tutorials ==
 
@@ -28,8 +29,8 @@ The following tutorials are archived and no longer maintained.  However, they ca
 * [[Protein Folding (Chignolin) with NAMD]]
 * Old [[Quickstart Guide]]
 
-== Tutorials for WESTPA-2.0==
-In anticipation of the upcoming WESTPA-2.0 release in Fall 2021, we have been updating our officially-supported tutorials to use WESTPA-2.0.  Please take a look at these for examples of how to use WESTPA-2.0 and how to adapt your current WESTPA-1.0 simulation setup.
+== Tutorials for WESTPA 2.0==
+In anticipation of the upcoming WESTPA 2.0 release in 2021, we have been updating our officially-supported tutorials to use WESTPA 2.0.  Please take a look at these for examples of how to use WESTPA 2.0 and how to adapt your current WESTPA 1.0 simulation setup.
 
-* [[WESTPA-2.0 Tutorials|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct]]
+* [[WESTPA Tutorials (for WESTPA 2.0)|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct]]
 * [[WE-based string method tutorial|https://stringmethodexamples.readthedocs.io/en/latest/]] (this also serves as an example of how to create a plugin for WESTPA)
