@@ -2,9 +2,15 @@
 
 In the case that bins were frequently changed during the course of the simulation, a user may want to know what the bin positions were at a given iteration in order to replicate simulation results or just for general analysis. This information can be extracted with the following lines of code, setting your iteration number to the iteration of which you are wondering about the bin positions. Note that depending on whether or not you used a rectilinear, recursive or functional bin mapper, the code will vary slightly.
 
+=== Using w_bins ===
+Make sure you are in your <code>$WEST_SIM_ROOT</code> (with your `west.h5`) and run the following bash code:
+  w_bins info -n N_ITER --bins-from-file
+N_ITER being the iteration you would like to look at. Adding a `--detail` option will display extra per-bin information next to summary information.
+
+
 === Rectilinear Bin Extraction ===
 
-Make sure you are in your <code>$WEST_SIM_ROOT</code> and run the following lines of python code:
+Make sure you are in your <code>$WEST_SIM_ROOT</code> and run the following lines of python code (For WESTPA 2.0 only):
 
   from westpa import rc
   import os
