@@ -1,5 +1,5 @@
 
-==Installing WESTPA==
+=Installing WESTPA 1.0 (v2020.XX)=
 
 We have streamlined the installation of WESTPA by leveraging conda-forge for the package distribution.  Described below are several scenarios that may be pertinent to your compute environment.
 
@@ -14,13 +14,13 @@ Installing packages within a conda environment is considered the best practice a
 <code>conda update conda</code><br>
 <code>conda update --all</code><br>
 
-WESTPA can be installed into a conda environment named <code>westpa-2020.02</code> by executing the following commands on a terminal
+WESTPA can be installed into a conda environment named <code>westpa-2020.05</code> by executing the following commands on a terminal
 
-<code>conda create --yes -n westpa-2020.02 -c conda-forge westpa</code><br>
+<code>conda create --yes -n westpa-2020.05 -c conda-forge westpa</code><br>
 
 The workflow for using WESTPA will consist of the following steps
 
-<code>conda activate westpa-2020.02</code><br>
+<code>conda activate westpa-2020.05</code><br>
 <code>{Perform WESTPA simulations}</code><br>
 <code>conda deactivate</code><br>
 
@@ -40,7 +40,7 @@ WESTPA installation uses the standard <code>conda install <package></code> synta
 To initialize the WESTPA environment prior to performing simulations, you need to execute the following commands
 
 <code>export ENV_PREFIX="$(dirname $(dirname `which python3`))"</code><br>
-<code>. $ENV_PREFIX/westpa-2020.02/westpa.sh</code><br>
+<code>. $ENV_PREFIX/westpa-2020.05/westpa.sh</code><br>
 
 These commands can be placed inside your <code>~/.bashrc</code> file.  The WESTPA environment will then automatically initialize every time you log in, and the tools become available for use.
 
@@ -55,13 +55,13 @@ Next, change the script to be executable and run it using
 <code>chmod +x miniconda_install_westpa.sh</code><br>
 <code>./miniconda_install_westpa.sh <INSTALLATION_PREFIX></code><br>
 
-where <code><INSTALLATION_PREFIX></code> is the directory path where you want to install Miniconda and where you have write permission.  For example, this can be <code>$HOME/my_packages/Miniconda3</code>.  Following installation of Miniconda, the script will automatically install WESTPA into a virtual environment named <code>westpa-2020.02</code> using
+where <code><INSTALLATION_PREFIX></code> is the directory path where you want to install Miniconda and where you have write permission.  For example, this can be <code>$HOME/my_packages/Miniconda3</code>.  Following installation of Miniconda, the script will automatically install WESTPA into a virtual environment named <code>westpa-2020.05</code> using
 
-<code>conda create --yes -n westpa-2020.02 -c conda-forge  westpa</code><br>
+<code>conda create --yes -n westpa-2020.05 -c conda-forge  westpa</code><br>
 
 Note that you don't need to execute the above command.  This is all taken care of inside the provided script and mirrors exactly the commands shown in the above section '''Inside a virtual environment'''. Assuming conda is configured correctly, 
 
-<code>conda activate westpa-2020.02</code><br>
+<code>conda activate westpa-2020.05</code><br>
 
 will make the WESTPA tools available on the command line.  To exit the WESTPA environment after completing WESTPA simulations, you execute the standard <code>conda deactivate</code>.  
 
@@ -71,9 +71,11 @@ The provided installation script is well documented internally with step-wise co
 
 If a user wishes to utilize a Python package such as OpenMM or MDTraj while running WESTPA, a separate conda environment can be created with WESTPA and the desired packages.  An example of how this can be done is shown below.
 
-<code>conda create -n westpa-openmm -c conda-forge -c omnia westpa=2020.02 openmm mdtraj</code><br>
+<code>conda create -n westpa-openmm -c conda-forge -c omnia westpa=2020.05 openmm mdtraj</code><br>
 
 Where <code>westpa-openmm</code> is the name given to this unique environment.  The user will now be able to use OpenMM and MDTraj within WESTPA by activating that environment with <code>conda activate westpa-openmm</code>.  Similarly, the environment can be deactivated with <code>conda deactivate</code>.
 
 Creating such an environment is necessary for completing the [[Basic NaCl tutorial|https://github.com/westpa/westpa_tutorials]] found in our suite of tutorials.
 
+=Installing WESTPA 2.0=
+See the [[Setting Up a Development Environment]] page.
