@@ -2,7 +2,7 @@ This page is a stub detailing instructions for setting up a WESTPA development e
 
 ## Installing from GitHub (Recommended)
 
-1. Set up and activate a development conda environment (Python 3.7 or higher, Python 3.7 required for MacOS 10.15)
+1. Set up and activate a development conda environment (Python 3.7 or higher, Python 3.7 required for MacOS >=10.15 to complete all tests.)
     ```
     conda create -n westpa-dev python=3.7
     conda activate westpa-dev
@@ -43,7 +43,7 @@ This page is a stub detailing instructions for setting up a WESTPA development e
 
 ## Installing with Conda
 
-1. Set up and activate a development conda environment (Python 3.7 or higher, Python 3.7 required for MacOS >=10.15)
+1. Set up and activate a development conda environment (Python 3.7 or higher, Python 3.7 required for MacOS >=10.15 to use the "processes" work manager (See below).)
     ```
     conda create -n westpa-dev python=3.7
     conda activate westpa-dev
@@ -57,7 +57,7 @@ This page is a stub detailing instructions for setting up a WESTPA development e
 
 ## Installing with PIP
 
-1. Set up and activate a development conda environment (Python 3.7 or higher, Python 3.7 required for MacOS >=10.15)
+1. Set up and activate a development conda environment (Python 3.7 or higher, Python 3.7 required for MacOS >=10.15  to use the "processes" work manager (See below).)
     ```
     conda create -n westpa-dev python=3.7
     conda activate westpa-dev
