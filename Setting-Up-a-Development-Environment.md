@@ -39,19 +39,33 @@ This page is a stub detailing instructions for setting up a WESTPA development e
 
     **NOTE:** If you installed WESTPA without MPI support, then this will throw an error when trying to collect the MPI tests, since `mpi4py` will not be installed. To run the tests anyways, add the `--continue-on-collection-errors` flag to the pytest invocation.
 
-## Installing with PIP
+## Installing with Conda
 
-1. Set up and activate a development conda environment (Python 3.7 or higher, Python 3.7 required for MacOS 10.15)
+1. Set up and activate a development conda environment (Python 3.7 or higher, Python 3.7 required for MacOS >=10.15)
     ```
     conda create -n westpa-dev python=3.7
     conda activate westpa-dev
     ```
 
-1. Install WESTPA v2.0b5 
+1. Install WESTPA v2.0dev1
 
-    `python -m pip install westpa==v2.0b5`
+    `conda install -c conda-forge/label/westpa_dev westpa`
 
-    **At time of writing, 2.0b5 contains changes up until 74104b8, but check to see if a newer beta is released!** 
+    **At time of writing, v2.0dev1 contains changes up until d738f18, but check to see if a newer beta is released!** 
+
+## Installing with PIP
+
+1. Set up and activate a development conda environment (Python 3.7 or higher, Python 3.7 required for MacOS >=10.15)
+    ```
+    conda create -n westpa-dev python=3.7
+    conda activate westpa-dev
+    ```
+
+1. Install WESTPA v2.0dev1
+
+    `python -m pip install westpa==v2.0dev1`
+
+    **At time of writing, v2.0dev1 contains changes up until d738f18, but check to see if a newer beta is released!** 
 
 ## TODO:
 - [x] Installing in 'editable mode' with `pip install -e .[dev]`
@@ -64,4 +78,4 @@ This page is a stub detailing instructions for setting up a WESTPA development e
 - [ ] Platform-specific dependencies?
     - What's supported on what platforms? Is MPI supported on all linux/windows/mac? ZMQ?
     - MPI+MacOS does not appear to work out of the box, so we should either provide instructions on getting it working or document that as expected behavior (**and we should confirm that's the case for other people, and not a local issue w/ my configuration**)    
-    - The tests currently appear to require Python3.7 on macOS 10.15 and many fail on 3.8/3.9 [(see this CI run)](https://github.com/jeremyleung521/westpa/runs/2178528315?check_suite_focus=true#step:6:280). This is partially documented in [Issue #114](https://github.com/westpa/westpa/issues/114).
+    - The tests currently appear to require Python3.7 on macOS >=10.15 and many fail on 3.8/3.9 [(see this CI run)](https://github.com/jeremyleung521/westpa/runs/2178528315?check_suite_focus=true#step:6:280). This is partially documented in [Issue #114](https://github.com/westpa/westpa/issues/114).
