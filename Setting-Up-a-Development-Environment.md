@@ -78,4 +78,4 @@ This page is a stub detailing instructions for setting up a WESTPA development e
 - [ ] Platform-specific dependencies?
     - What's supported on what platforms? Is MPI supported on all linux/windows/mac? ZMQ?
     - MPI+MacOS does not appear to work out of the box, so we should either provide instructions on getting it working or document that as expected behavior (**and we should confirm that's the case for other people, and not a local issue w/ my configuration**)    
-    - The tests currently appear to require Python3.7 on macOS >=10.15 and many fail on 3.8/3.9 [(see this CI run)](https://github.com/jeremyleung521/westpa/runs/2178528315?check_suite_focus=true#step:6:280). This is partially documented in [Issue #114](https://github.com/westpa/westpa/issues/114).
+    - The tests currently appear to require Python3.7 on macOS >=10.15 and many fail on 3.8/3.9 [(see this CI run)](https://github.com/jeremyleung521/westpa/runs/4412982432?check_suite_focus=true#step:6:280). This is partially documented in [Issue #114](https://github.com/westpa/westpa/issues/114).
