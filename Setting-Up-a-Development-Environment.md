@@ -1,4 +1,4 @@
-This page is a stub detailing instructions for setting up a WESTPA development environment. While it is recommended you clone our latest changes from GitHub, you can also install an older (frozen) version of the beta via PIP.
+This page is a stub detailing instructions for setting up a WESTPA development environment. While it is recommended you clone our latest changes from GitHub, you can also install an older (frozen) version of the beta via pip or Conda.
 
 ## Installing from GitHub (Recommended)
 
