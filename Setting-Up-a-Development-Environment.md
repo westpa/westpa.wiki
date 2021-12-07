@@ -24,6 +24,8 @@ This page is a stub detailing instructions for setting up a WESTPA development e
     python3 -m pip install -e ".[dev]"
     ```
 
+   Alternatively, you can run `python3 -m pip install -e ".[dev,mpi]"` to install the mpi version as well.
+
 1. This also enables installing the hook for pre-commit linting.
 
     ```
