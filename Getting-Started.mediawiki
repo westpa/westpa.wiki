@@ -23,7 +23,7 @@ Note that as of version 2020.05 a conda activation will not automatically set th
 This will set all of the required environment variables, meaning that they will not need to be re-set in your env.sh file. These variable definitions will persist, however, even after you have deactivated the conda enviromnent. To clear them, close and open a new shell. The upcoming WESTPA-2.0 release (Fall 2021) will make this process a lot smoother and remove the need for sourcing the westpa.sh file upon activation of a conda environment.
 
 
-==[[Installing WESTPA Py3|Other Installation Scenarios]]==
+==[[Installing WESTPA|Other Installation Scenarios]]==
 
 =Before starting a WESTPA simulation=
 ==Introduction to WE/WESTPA and tutorials==
