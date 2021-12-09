@@ -8,7 +8,7 @@ For most users, WESTPA can be installed by entering the following command:
 
 <code>conda create -n westpa-2020.05 -c conda-forge westpa</code>
 
-If you need other packages in your environment, such as [[OpenMM|http://openmm.org/]] or [[MDTraj|http://mdtraj.org/1.9.3/]], you can name those at the end of the command above to include them in your new environment.  [[AmberTools|https://anaconda.org/AmberMD/ambertools]] and [[GROMACS|https://anaconda.org/bioconda/gromacs]] can also be installed in this way.
+If you need other packages in your environment, such as [[OpenMM|http://openmm.org/]] or [[MDTraj|https://mdtraj.org/1.9.5/index.html]], you can name those at the end of the command above to include them in your new environment.  [[AmberTools|https://anaconda.org/AmberMD/ambertools]] and [[GROMACS|https://anaconda.org/bioconda/gromacs]] can also be installed in this way.
 
 To use WESTPA, activate your conda environment using:
 
@@ -16,3 +16,4 @@ To use WESTPA, activate your conda environment using:
 
 This will set up the required WESTPA environment variables, such as WEST_ROOT, WEST_BIN, and WEST_PYTHON.
 
+If you are having trouble installing WESTPA or want more detailed instructions, please take a look at the [[Installing WESTPA]] page.
