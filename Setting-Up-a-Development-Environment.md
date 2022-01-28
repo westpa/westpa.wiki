@@ -1,6 +1,8 @@
-This page is a stub detailing instructions for setting up a WESTPA development environment. While it is recommended you clone our latest changes from GitHub, you can also install an older (frozen) version of the beta via pip or Conda. It is assumed that you have a GCC Compiler installed if you decide to install from GitHub.
+This page is a stub detailing instructions for setting up a WESTPA development environment. While it is recommended you clone our latest changes from GitHub, you can also install an older (frozen) version of the beta via pip or Conda. 
 
 ## Installing from GitHub Source Files(Recommended)
+
+It is assumed that you have a GCC Compiler installed if you decide to install from GitHub. (For Ubuntu, run ```sudo apt install build-essential``` to install)
 
 1. Set up and activate a development conda environment (Python 3.7 or higher, Python 3.7 required for MacOS >=10.15 to complete all tests.)
     ```
