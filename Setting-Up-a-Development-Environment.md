@@ -53,7 +53,7 @@ It is assumed that you have a GCC Compiler installed if you decide to install fr
 
 1. Install WESTPA v2.0dev1
 
-    `conda install -c conda-forge/label/westpa_dev -c conda-forge westpa`
+    `conda install -c conda-forge/label/westpa_dev -c conda-forge westpa=2.0dev1`
 
     If you're having trouble installing, run `conda config --add channels conda-forge` to add `conda-forge` as one of the channels to look for dependencies.
 
