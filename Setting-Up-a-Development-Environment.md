@@ -70,7 +70,7 @@ It is assumed that you have a GCC Compiler installed if you decide to install fr
 
 1. Install WESTPA v2.0dev1
 
-    `python -m pip install westpa==v2.0dev1`
+    `python -m pip install westpa==2.0.dev1`
 
     **At time of writing, v2.0dev1 contains changes up until d738f18, but check to see if a newer beta is released!** 
 
