@@ -1,4 +1,4 @@
-This page is a stub detailing instructions for setting up a WESTPA development environment. While it is recommended you clone our latest changes from GitHub, you can also install an older (frozen) version of the beta via pip or Conda. 
+This page is a stub detailing instructions for setting up a WESTPA development environment. While it is recommended you clone our latest changes from GitHub, you can also install an older (frozen) version of the beta via pip or Conda. If you're not on unix-x86 (or unix-arm64 with emulation), see the [[alternate installation instructions|Setting Up a Development Environment#Alternate Installation Instructions]] section.
 
 ## Installing from GitHub Source Files(Recommended)
 
@@ -73,6 +73,9 @@ It is assumed that you have a GCC Compiler installed if you decide to install fr
     `python -m pip install westpa==2.0.dev1`
 
     **At time of writing, v2.0dev1 contains changes up until d738f18, but check to see if a newer beta is released!** 
+
+## Alternate Installation Instructions
+Instructions/Suggestions for installing on alternate hardware/software such as PPC64le. See the [[Alternate Installation Instructions]] Page.
 
 ## TODO:
 - [x] Installing in 'editable mode' with `pip install -e .[dev]`
