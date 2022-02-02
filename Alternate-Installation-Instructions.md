@@ -2,7 +2,7 @@
 
 
 ## PPC64le
-This is a MDTraj installation script tested on TACC Longhorn. The basic idea is to specify specific gcc/g++ flags for building MDTraj from source. This script also includes a line that modifies MDTraj's `setup.py` to compile without SSE2, which is an x86 instruct set absent on PPC architecture. After the test, you can return to the [[installation page| https://github.com/westpa/westpa/wiki/Installing-WESTPA]] and follow the steps to install WESTPA.
+This is a MDTraj installation script tested on TACC Longhorn. The basic idea is to specify specific gcc/g++ flags for building MDTraj from source. This script also includes a line that modifies MDTraj's `setup.py` to compile without SSE2, which is an x86 instruct set absent on PPC architecture. After all the steps, you can return to the [[installation page| https://github.com/westpa/westpa/wiki/Installing-WESTPA]] and follow the steps to install WESTPA.
 
 ```
 [INSTALL]
@@ -32,7 +32,7 @@ export LDFLAGS=“-shared $LDFLAGS”
 python3 setup.py install --prefix=${PKG_INSTALL_DIR}
 ```
 
-Test by running the following:
+Step 2: Test by running the following:
 ```
 [TEST]
 -----------------------------------------------------------------------------------------------------
@@ -49,3 +49,17 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>>
 ```
 
+It might also be worth installing all the dependencies separately by using either of these commands:
+```
+conda install pkgconfig pep517 setuptools numpy scipy wheel cython cpython matplotlib \
+  ipython pandas sympy nose pyyaml pyzmq pillow ipykernel tqdm pytables pytest pytest-cov \
+  astunparse h5py pyparsing pybind11 pythran numexpr
+```
+OR
+```
+$ ml reset
+$ ml python3
+$ python3 -m pip install pkgconfig pep517 setuptools numpy scipy wheel cython cpython matplotlib \
+  ipython pandas sympy nose pyyaml pyzmq pillow ipykernel tqdm tables pytest pytest-cov \
+  astunparse h5py pyparsing pybind11 pythran numexpr
+```
