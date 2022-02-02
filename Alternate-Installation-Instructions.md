@@ -1,0 +1,50 @@
+(STUB) This page details ways to install WESTPA 2.0 on hardware/software that are not officially supported on our pip or conda distributions. WESTPA 2.0 is a standard Python package, so it typically works without modification. The majority of the installation problems are caused by its dependencies (e.g., installing MDTraj). After installing MDTraj, WESTPA 2.0 should be available for installation using conda or pip. Return to the [[installation page| https://github.com/westpa/westpa/wiki/Installing-WESTPA]] for more information.
+
+
+## PPC64le
+This is an installation script tested on TACC Longhorn. The basic idea is to specify specific gcc/g++ flags for building MDTraj from source. This script also includes a line that modifies MDTraj's `setup.py` to compile without SSE2, which is an x86 feature absent on PPC architecture.
+
+```
+[INSTALL]
+-----------------------------------------------------------------------------------------------------
+ml reset # These module-loading commands are TACC Longhorn-specific and should be modified to equivalent modules on your super-computing cluster.
+ml gcc/9.1.0 
+ml spectrum_mpi/10.3.0
+ml python3
+ml
+
+PKG_INSTALL_DIR=`pwd`/mdtraj # Location where the MDTraj will be installed
+PKG_LINK=https://github.com/mdtraj/mdtraj
+
+mkdir -p mdtraj/lib/python3.7/site-packages/
+export PYTHONPATH=${PKG_INSTALL_DIR}/lib/python3.7/site-packages/:$PYTHONPATH
+
+git clone -b "1.9.6" --single-branch --recursive ${PKG_LINK} mdtraj-src
+
+cd mdtraj-src
+sed -i 's/^compiler.initialize()/compiler.initialize()\ncompiler.compiler_args_sse2=[]/g' setup.py
+
+export CC=gcc
+export XCC=g++
+export CFLAGS="-O3 -DNO_WARN_X86_INTRINSICS -D__SSE2__ -Wno-unused-but-set-variable -Wno-maybe-uninitialized -Wunused-variable"
+export LDFLAGS=“-shared $LDFLAGS”
+
+python3 setup.py install --prefix=${PKG_INSTALL_DIR}
+```
+
+Test by running the following:
+```
+[TEST]
+-----------------------------------------------------------------------------------------------------
+$ ml reset
+$ ml gcc/9.1.0
+$ ml spectrum_mpi/10.3.0
+$ ml python3
+$ export PYTHONPATH=${PKG_INSTALL_DIR}/lib/python3.7/site-packages/:$PYTHONPATH
+$ python3
+Python 3.7.7 (default, Mar 26 2020, 15:05:49)
+[GCC 7.3.0] :: Anaconda, Inc. on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import mdtraj as md
+>>>
+```
