@@ -75,7 +75,7 @@ It is assumed that you have a GCC Compiler installed if you decide to install fr
     **At time of writing, v2.0dev1 contains changes up until d738f18, but check to see if a newer beta is released!** 
 
 ## Alternate Installation Instructions
-Instructions/Suggestions for installing on alternate hardware/software such as PPC64le. See the [[Alternate Installation Instructions]] Page.
+Instructions/Suggestions for installing on alternate hardware/software such as PPC64le. See the [[Alternate Installation Instructions]] page.
 
 ## TODO:
 - [x] Installing in 'editable mode' with `pip install -e .[dev]`
