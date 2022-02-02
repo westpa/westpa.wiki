@@ -32,7 +32,8 @@ export LDFLAGS=“-shared $LDFLAGS”
 python3 setup.py install --prefix=${PKG_INSTALL_DIR}
 ```
 
-Step 2: Test by running the following:
+
+Test by running the following:
 ```
 [TEST]
 -----------------------------------------------------------------------------------------------------
