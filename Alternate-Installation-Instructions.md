@@ -2,7 +2,7 @@
 
 
 ## PPC64le
-This is a MDTraj installation script tested on TACC Longhorn. The basic idea is to specify specific gcc/g++ flags for building MDTraj from source. This script also includes a line that modifies MDTraj's `setup.py` to compile without SSE2, which is an x86 instruct set absent on PPC architecture. After all the steps, you can return to the [[installation page| https://github.com/westpa/westpa/wiki/Installing-WESTPA]] and follow the steps to install WESTPA.
+This is a MDTraj installation script tested on TACC Longhorn. The basic idea is to specify specific gcc/g++ flags for building MDTraj from source. This script also includes a line that modifies MDTraj's `setup.py` to compile without SSE2, which is an x86 instruction set absent on PPC architecture. After all the steps, you can return to the [[installation page| https://github.com/westpa/westpa/wiki/Installing-WESTPA]] and follow the steps to install WESTPA.
 
 ```
 [INSTALL]
