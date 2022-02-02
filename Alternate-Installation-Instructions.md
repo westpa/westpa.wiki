@@ -1,4 +1,4 @@
-(STUB) This page details ways to install WESTPA 2.0 on hardware/software that are not officially supported on our pip or conda distributions. WESTPA 2.0 is a standard Python package, so it typically works without modification. The majority of the installation problems are caused by its dependencies (e.g., installing MDTraj). After installing MDTraj, WESTPA 2.0 should be available for installation using conda or pip. Return to the [[installation page| https://github.com/westpa/westpa/wiki/Installing-WESTPA]] for more information.
+(STUB) This page details ways to install WESTPA 2.0 on hardware/software that are not officially supported on our pip or conda distributions. WESTPA 2.0 is a standard Python package, so it typically works without modification. The majority of the installation problems are caused by its dependencies (e.g., installing MDTraj). After installing MDTraj, WESTPA 2.0 should be available for installation using conda or pip, as specified in the [[installation page| https://github.com/westpa/westpa/wiki/Installing-WESTPA]].
 
 
 ## PPC64le
