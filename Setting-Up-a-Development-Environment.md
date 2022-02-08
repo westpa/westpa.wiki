@@ -11,18 +11,20 @@ It is assumed that you have a GCC Compiler installed if you decide to install fr
     ```
 1. Clone the latest development branch 
 
-    `git clone -b westpa-2.0-restruct git@github.com:westpa/westpa.git`
+    `git clone -b westpa-2.0-restruct https://github.com/westpa/westpa.git`
 
     **At time of writing, this is correct, but verify you're checking out the right branch!** 
 
 1. Create a new development branch
 
-    `git checkout -b dev_branch`
+    ```
+    cd westpa
+    git checkout -b dev_branch
+    ```
 
 1. Install, with support for tests.
 
     ```
-    cd westpa
     python3 -m pip install -e ".[dev]"
     ```
 
