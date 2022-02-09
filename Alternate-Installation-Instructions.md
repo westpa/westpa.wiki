@@ -2,8 +2,10 @@
 
 
 ## PPC64le
-This is a MDTraj installation script tested on TACC Longhorn. The basic idea is to specify gcc/g++ flags for building MDTraj from source. This script also includes a line that modifies MDTraj's `setup.py` to compile without SSE2, which is an x86 instruction set absent on PPC architecture. After all the steps, you can return to the [[installation page| https://github.com/westpa/westpa/wiki/Installing-WESTPA]] and follow the steps to install WESTPA.
+This section details steps on how to install MDTraj and other dependencies on PPC64le. After all the steps (subsections), you can return to the [[installation page| https://github.com/westpa/westpa/wiki/Installing-WESTPA]] and follow the steps to install WESTPA.
 
+### Installing MDTraj
+This is a MDTraj installation script tested on TACC Longhorn. The basic idea is to specify gcc/g++ flags for building MDTraj from source. This script also includes a line that modifies MDTraj's `setup.py` to compile without SSE2, which is an x86 instruction set absent on PPC architecture. 
 ```
 [INSTALL]
 -----------------------------------------------------------------------------------------------------
@@ -19,7 +21,7 @@ PKG_LINK=https://github.com/mdtraj/mdtraj
 mkdir -p mdtraj/lib/python3.7/site-packages/
 export PYTHONPATH=${PKG_INSTALL_DIR}/lib/python3.7/site-packages/:$PYTHONPATH
 
-git clone -b "1.9.6" --single-branch --recursive ${PKG_LINK} mdtraj-src
+git clone -b "1.9.6" --single-branch --recursive ${PKG_LINK} mdtraj-src #Pick a newer branch if needed.
 
 cd mdtraj-src
 sed -i 's/^compiler.initialize()/compiler.initialize()\ncompiler.compiler_args_sse2=[]/g' setup.py
@@ -27,11 +29,9 @@ sed -i 's/^compiler.initialize()/compiler.initialize()\ncompiler.compiler_args_s
 export CC=gcc
 export XCC=g++
 export CFLAGS="-O3 -DNO_WARN_X86_INTRINSICS -D__SSE2__ -Wno-unused-but-set-variable -Wno-maybe-uninitialized -Wunused-variable"
-export LDFLAGS=“-shared $LDFLAGS”
 
 python3 setup.py install --prefix=${PKG_INSTALL_DIR}
 ```
-
 
 Test by running the following:
 ```
@@ -50,6 +50,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>>
 ```
 
+### Installing Other Dependencies
 It might also be worth installing all the dependencies separately by using either of these commands:
 ```
 conda install pkgconfig pep517 setuptools numpy scipy wheel cython cpython matplotlib \
@@ -63,4 +64,11 @@ $ ml python3
 $ python3 -m pip install pkgconfig pep517 setuptools numpy scipy wheel cython cpython matplotlib \
   ipython pandas sympy nose pyyaml pyzmq pillow ipykernel tqdm tables pytest pytest-cov \
   astunparse h5py pyparsing pybind11 pythran numexpr
+```
+
+### Other Troubleshooting Tips for PPC64le
+
+In the odd case where you hit an error while installing WESTPA 2.0, add the following flag before rebuilding:
+```
+export LDFLAGS="-shared $LDFLAGS"
 ```
