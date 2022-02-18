@@ -141,15 +141,109 @@ where <code>p</code> is the progress coordinates of a single segment at one time
 
 <code>dfkwargs</code> is an optional dict of keyword arguments to pass into <code>dfunc</code>.
 
-===Autobinner===
-''Coming soon...''
-
 ==Where to Specify==
+Binning schemes can be defined in the <code>west.cfg</code> file as part of the system section. Below is an example of a 1-D rectilinear binning scheme:
+
+    system:
+    module_path: $WEST_SIM_ROOT
+    system_options:
+      pcoord_dtype: !!python/name:numpy.float32 ''
+      pcoord_len: 21
+      pcoord_ndim: 1
+      bin_target_counts: 10
+      bins:
+        type: RectilinearBinMapper
+        boundaries:
+          - [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 'inf']
+
+To define 2-D rectilinear bins, the following can be used:
+
+    system:
+    module_path: $WEST_SIM_ROOT
+    system_options:
+      pcoord_dtype: !!python/name:numpy.float32 ''
+      pcoord_len: 21
+      pcoord_ndim: 2
+      bin_target_counts: 10
+      bins:
+        type: RectilinearBinMapper
+        boundaries:
+          - [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 'inf']
+          - [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 'inf']
+
+In order to specify a rectilinear bin mapper, where two bin mappers are used, one "outer" and one "inner" (as described above), the following examples should serve as a good starting point.
+
+To place a rectilinear bin mapper inside of another rectilinear bin mapper:
+
+    system:
+    module_path: $WEST_SIM_ROOT
+    system_options:
+      pcoord_dtype: !!python/name:numpy.float32 ''
+      pcoord_len: 21
+      pcoord_ndim: 1
+      bin_target_counts: 10
+      bins:
+        type: RecursiveBinMapper
+        base:
+          type: RectilinearBinMapper
+          boundaries:
+            - [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 'inf']
+        mappers:
+          - type: RectilinearBinMapper
+            boundaries:
+              - [4, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9,
+                 5, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9,
+                 6]
+            at: [5]
+
+The <code>RecursiveBinMapper</code> mapper takes two mappers, a base mapper and then another mapper that is placed inside of the base. The base mapper should be, in most cases, rectilinear. The inner mapper, in this case, is rectilinear. Note the <code>at</code> parameter for the mappers option which tells the recursive bin mapper into which <code>base</code> bin to place the <code>mappers</code> mapper. In the above example, the inner mapper is placed in the bin where 5 falls which in the base mapper is the bin that spans from 4 to 6. Multiple inner mappers can be added under the <code>mappers</code> section.
 
 ==The Minimal Adaptive Binning Scheme==
-The Minimal, Adaptive Binning (MAB) scheme dynamically adjusts bin boundaries per iteration based on the positions of trailing and leading trajectories along a chosen progress coordinate. For more information, read [[the relevant paper|https://pubs.acs.org/doi/abs/10.1021/acs.jpca.0c10724]] by Torrillo, Bogetti, and Chong (2021). The implemented code is located [[here|https://github.com/westpa/user_submitted_scripts/tree/main/Adaptive_Binning]].
 
-Note: Please delete the <code>binbounds.txt</code> file from your directory when you attempt to restart a stopped simulation. We suggesting adding it to your job submission script so you don't forget!
+The minimal adaptive binning (MAB) scheme has its own mapper (<code>MABBinMapper</code>) which can be used as an inner mapper in any recursive scheme. Below is an example of how this would look with a 1-D setup:
+
+    system:
+    module_path: $WEST_SIM_ROOT
+    system_options:
+      pcoord_dtype: !!python/name:numpy.float32 ''
+      pcoord_len: 21
+      pcoord_ndim: 1
+      bin_target_counts: 10
+      bins:
+        type: RecursiveBinMapper
+        base:
+          type: RectilinearBinMapper
+          boundaries:
+            - [0, 2, 6, 8, 10, 'inf']
+        mappers:
+          - type: MABBinMapper
+            nbins: [10]
+            bottleneck: true
+            at: [5]
+
+This will keep MAB binning contained to the outer bin that spans 2 to 6 and will use 10 MAB bins between the extrema walkers in that region. Here is an example with a 2-D scheme:
+
+    system:
+    module_path: $WEST_SIM_ROOT
+    system_options:
+      pcoord_dtype: !!python/name:numpy.float32 ''
+      pcoord_len: 21
+      pcoord_ndim: 2
+      bin_target_counts: 10
+      bins:
+        type: RecursiveBinMapper
+        base:
+          type: RectilinearBinMapper
+          boundaries:
+            - [0, 2, 6, 8, 10, 'inf']
+            - [0, 2, 6, 8, 10, 'inf']
+        mappers:
+          - type: MABBinMapper
+            nbins: [10,10]
+            bottleneck: true
+            at: [5,5]
+
+When defining a target state in terms of your rectilinear-MAB scheme, make sure the target is defined in terms of a fixed outer bin. For example, in the 1-D MAB scheme above, a target state defined as the bin where the point 1.9 falls into would equate to the outer bin from 0 to 2. This will work well since MAB binning is restricted to the outer bin from 2 to 6.
 
 =="Binless" Schemes==
 WESTPA 2.0 (beta) introduces a new "binless" scheme, allowing for custom ways to group trajectories for splitting and merging. This is done by adding parameters into <code>west.cfg</code> and introducing a group.py file which contains instructions on the grouping. When specified, trajectories are passed into the group.py before splitting and merging occur. Current code that do not use the new binning scheme will continue to work and will default to the existing grouping scheme, where eligibility occurs at a per-bin basis and merging of low weight trajectories are prioritized.
