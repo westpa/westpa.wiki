@@ -29,26 +29,99 @@ data = pd.DataFrame(h5_data)
 
 === Working with data for a single continuous trajectory ===
 * After analyzing your west.h5 file in w_ipa, you may have a few trajectories that you're interested in further analyzing
-* Getting trace output
+* You can use the following script to extract a single, continuous, traced trajectory file from your WESTPA run, just change the variables in the beginning of the file. 
+** This output trajectory file can be analyzed just like a standard MD simulation file.
+** Note that the <code>concat_iter</code> function returns the traced trajectory as an MDAnalysis universe object, which you can then analyze using any of the available MDAnalysis tools.
 ``` Python
+import MDAnalysis as mda
 import numpy as np
+import h5py
+import os
+
+### set variables ###
+
+# WE directory: use this script one directory up from your WESTPA run
+WE = "2kod_we_1d_sim_v02"
+os.chdir(WE)
+
+PRMTOP = "common_files/m01_2kod_12A.prmtop"
+
+# Iteration
+IT = 133
+# Walker
+WLK = 67
+
+def get_parents(walker_tuple, h5_file):
+    it, wlk = walker_tuple
+    parent = h5_file["iterations/iter_{:08d}".format(it)]["seg_index"]["parent_id"][wlk]
+    return it-1, parent
 
 def trace_walker(walker_tuple, h5_file):
-    # unroll the tuple into iteration/walker 
+    """
+    Parameters
+    ----------
+    walker_tuple : tuple
+        A tuple of the desired iteration and walker to trace from.
+        e.g. (100,1) would trace from iteration 100, walker 1.
+    h5_file : str
+        Path to west.h5 file from WESTPA simulation. 
+
+    Returns
+    -------
+    trace : ndarray
+        Array of 2 element arrays (interation, walker) tracing up to
+        the target walker from iteration 1.
+
+    """
+    h5 = h5py.File(h5_file, "r")
+    # Unroll the tuple into iteration/walker 
     it, wlk = walker_tuple
-
-    # initialize our path
+    # Initialize our path
     path = [(it,wlk)]
-
-    # and trace it
+    # And trace it
     while it > 1: 
-        parent = h5_file["iterations/iter_{:08d}".format(it)]["seg_index"]["parent_id"][wlk]
-        path.append((it-1, parent))
+        it, wlk = get_parents((it, wlk), h5)
+        path.append((it,wlk))
+    trace = np.array(sorted(path, key=lambda x: x[0]))
+    return trace
 
-    return np.array(sorted(path, key=lambda x: x[0]))
+
+def concat_iter(trace, top, out_path=None):
+    """
+    Parameters
+    ----------
+    trace : ndarray
+        Array of 2 element arrays (iteration, walker) tracing up to 
+        the target walker from iteration 1.
+    top : str
+        Path string to topology/parameter file.
+    out_path : str
+        Optional path string for trajectory output.    
+        File extension must be MDA compatible (e.g. *.ncdf).
+
+    Returns
+    -------
+    trace_traj : MDA Universe object
+         Single continuous trajectory of traced iteration segments.
+    """
+    # paths to each iteration walker in the trace
+    paths = [f"traj_segs/{it:06d}/{wlk:06d}/seg.nc" for it, wlk in trace]    
+
+    # load all segment trajectories for trace into Universe object
+    trace_traj = mda.Universe(top, paths, in_memory=True, in_memory_step=10)
+
+    if out_path:
+        protein = trace_traj.select_atoms("protein")
+        with mda.Writer(out_path, protein.n_atoms) as W:
+            for ts in trace_traj.trajectory:
+                W.write(protein)
+
+    return trace_traj
+
+if __name__ == "__main__":
+    trace = trace_walker((IT,WLK), "west.h5")
+    concat_iter(trace, PRMTOP, out_path="{IT}_{WLK}_trace.ncdf")
 ```
-* Iterating west.h5 and extracting data from a single trajectory
-*
 
 === Accessing data from pdist.h5 ===
 *
@@ -59,51 +132,3 @@ def trace_walker(walker_tuple, h5_file):
 *
 *
 *
-
-=== Combining aggregate or single iteration trajectories ===
-* [https://www.mdanalysis.org/ MDAnalysis] is a useful library for manipulating and analyzing simulation files in Python.
-* If you want to analyze all of the walkers for one iteration:
-``` Python
-import MDAnalysis as mda
-import os
-
-def concat_iter(iter, top, out_path=None):
-    """
-    Parameters
-    ----------
-    iter : int
-        Desired iteration to concatenate.
-    top : str
-        Path string to topology/parameter file.
-    out_path : str
-        Optional path string for trajectory output.    
-        File extension must be MDA compatible (e.g. *.ncdf).
-
-    Returns
-    -------
-    iter_traj : MDA Universe object
-        Concatenated trajectory of all iteration segments.
-    """
-    iter_path = f"traj_segs/{iter:06d}"
-
-    # all path segs for target iteration 
-    paths = [f"{iter_path}/{i}/seg.nc" for i in os.listdir(iter_path)] 
-    
-    # load all segment trajectories for iteration into Universe object
-    iter_traj = mda.Universe(top, paths)
-
-    if out_path:
-        protein = iter_traj.select_atoms("protein")
-        with mda.Writer(out_path, protein.n_atoms) as W:
-            for ts in iter_traj.trajectory:
-                W.write(protein)
-
-    return iter_traj
-```
-* This function can be adapted to cover multiple iterations if you need to analyze aggregate simulation data
-** However, keep in mind that this function does not incorporate the weights of each segment
-*** These can be found in seg_index of the west.h5 file
-``` Python
-f = h5py.File("west.h5", mode="r")
-seg_weights = f[f"iterations/iter_{iteration:08d}/seg_index"]
-```
