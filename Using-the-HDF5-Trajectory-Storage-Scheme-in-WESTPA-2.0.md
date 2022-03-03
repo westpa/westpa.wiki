@@ -18,20 +18,20 @@ In order to use the new HDF5 trajectory storage framework that was added in WEST
 
 - In your `get_pcoord.sh` file, add the following to the end, changing the names of files to match what topology/coordinate files you are using in your system:
 ```
-cp $WEST_SIM_ROOT/common_files/bstate.pdb $WEST_TRAJECTORY_RETURN
-cp $WEST_STRUCT_DATA_REF/basis.xml $WEST_TRAJECTORY_RETURN
+cp $WEST_SIM_ROOT/common_files/bstate.pdb $WEST_TRAJECTORY_RETURN #The system topology
+cp $WEST_STRUCT_DATA_REF/basis.xml $WEST_TRAJECTORY_RETURN #The coordinates of your bstate
 
-cp $WEST_SIM_ROOT/common_files/bstate.pdb $WEST_RESTART_RETURN
-cp $WEST_STRUCT_DATA_REF/basis.xml $WEST_RESTART_RETURN/parent.xml
+cp $WEST_SIM_ROOT/common_files/bstate.pdb $WEST_RESTART_RETURN #The system topology
+cp $WEST_STRUCT_DATA_REF/basis.xml $WEST_RESTART_RETURN/parent.xml #The coordinates of your bstate
 ```
 
 - In your `runseg.sh`, add the following to the end, again, make sure to change file names as neccessary:
 ```
-cp bstate.pdb $WEST_TRAJECTORY_RETURN
-cp seg.dcd $WEST_TRAJECTORY_RETURN
+cp bstate.pdb $WEST_TRAJECTORY_RETURN #The system topology
+cp seg.dcd $WEST_TRAJECTORY_RETURN #The resulting segment trajectory file
 
-cp bstate.pdb $WEST_RESTART_RETURN
-cp seg.xml $WEST_RESTART_RETURN/parent.xml
+cp bstate.pdb $WEST_RESTART_RETURN #The system topology
+cp seg.xml $WEST_RESTART_RETURN/parent.xml #The resulting segment restart file
 
 cp seg.log $WEST_LOG_RETURN
 ```
@@ -41,3 +41,5 @@ cp seg.log $WEST_LOG_RETURN
 ITER=$(printf "%06d" $WEST_CURRENT_ITER)
 rm -rf traj_segs/$ITER
 ```
+
+**Very Important!** If you are running dynamics with Amber, make sure that _all_ of your restart files have the `.ncrst` file extension, as `mdtraj` will only recognize that one and not, for example `.rst`.
