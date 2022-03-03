@@ -17,6 +17,7 @@ This guide for WESTPA users is provided in wiki format to make it easy for every
 ==[[Configuration File]]==
 ==[[Environmental Variables]]==
 ==[[Setting Max Min Trajectory Weight Thresholds]]==
+==[[Using the HDF5 trajectory storage scheme in WESTPA 2.0]]==
 
 -------------
 =Running a WESTPA Simulation=
