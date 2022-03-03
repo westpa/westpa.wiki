@@ -1,8 +1,8 @@
 ## Using the HDF5 Trajectory Storage Scheme in WESTPA 2.0
 
-In order to use the new HDF5 trajectory storage framework that was added in WESTPA 2.0, you will need to change a few files from the normal WESTPA setup.
+In order to use the new HDF5 trajectory storage framework that was added in WESTPA 2.0, you will need to change a few files from the normal WESTPA setup. A working example is provided in the [WESTPA 2.0 basic Na+/Cl- association tutorials](https://github.com/westpa/westpa2_tutorials/tree/main/basic_nacl).
 
-- In the `data` section of your `west.cfg`, make sure that your `iteration` `data_ref` is pointing to an iteration h5 file. An example is shown below:
+- In the `data` section of your `west.cfg`, make sure that your `west.data.data_ref.iteration`  is pointing to an iteration h5 file. An example is shown below:
 ```
     data:
     west_data_file: west.h5
@@ -18,20 +18,20 @@ In order to use the new HDF5 trajectory storage framework that was added in WEST
 
 - In your `get_pcoord.sh` file, add the following to the end, changing the names of files to match what topology/coordinate files you are using in your system:
 ```
-cp $WEST_SIM_ROOT/common_files/bstate.pdb $WEST_TRAJECTORY_RETURN #The system topology
-cp $WEST_STRUCT_DATA_REF/basis.xml $WEST_TRAJECTORY_RETURN #The coordinates of your bstate
+cp $WEST_SIM_ROOT/common_files/bstate.pdb $WEST_TRAJECTORY_RETURN # The system topology
+cp $WEST_STRUCT_DATA_REF/basis.xml $WEST_TRAJECTORY_RETURN # The coordinates of your bstate
 
-cp $WEST_SIM_ROOT/common_files/bstate.pdb $WEST_RESTART_RETURN #The system topology
-cp $WEST_STRUCT_DATA_REF/basis.xml $WEST_RESTART_RETURN/parent.xml #The coordinates of your bstate
+cp $WEST_SIM_ROOT/common_files/bstate.pdb $WEST_RESTART_RETURN # The system topology
+cp $WEST_STRUCT_DATA_REF/basis.xml $WEST_RESTART_RETURN/parent.xml # The coordinates of your bstate
 ```
 
 - In your `runseg.sh`, add the following to the end, again, make sure to change file names as neccessary:
 ```
-cp bstate.pdb $WEST_TRAJECTORY_RETURN #The system topology
-cp seg.dcd $WEST_TRAJECTORY_RETURN #The resulting segment trajectory file
+cp bstate.pdb $WEST_TRAJECTORY_RETURN # The system topology
+cp seg.dcd $WEST_TRAJECTORY_RETURN # The resulting segment trajectory file
 
-cp bstate.pdb $WEST_RESTART_RETURN #The system topology
-cp seg.xml $WEST_RESTART_RETURN/parent.xml #The resulting segment restart file
+cp bstate.pdb $WEST_RESTART_RETURN # The system topology
+cp seg.xml $WEST_RESTART_RETURN/parent.xml # The resulting segment restart file
 
 cp seg.log $WEST_LOG_RETURN
 ```
