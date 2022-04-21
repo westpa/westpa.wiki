@@ -245,6 +245,30 @@ This will keep MAB binning contained to the outer bin that spans 2 to 6 and will
 
 When defining a target state in terms of your rectilinear-MAB scheme, make sure the target is defined in terms of a fixed outer bin. For example, in the 1-D MAB scheme above, a target state defined as the bin where the point 1.9 falls into would equate to the outer bin from 0 to 2. This will work well since MAB binning is restricted to the outer bin from 2 to 6.
 
+To use MAB binning in only one direction, add the <code>direction</code> keyword to your <code>MABBinMapper</code> block:
+
+    system:
+    module_path: $WEST_SIM_ROOT
+    system_options:
+      pcoord_dtype: !!python/name:numpy.float32 ''
+      pcoord_len: 21
+      pcoord_ndim: 1
+      bin_target_counts: 10
+      bins:
+        type: RecursiveBinMapper
+        base:
+          type: RectilinearBinMapper
+          boundaries:
+            - [0, 2, 6, 8, 10, 'inf']
+        mappers:
+          - type: MABBinMapper
+            nbins: [10]
+            direction: [-1]
+            bottleneck: true
+            at: [5]
+
+A direction of <code>[1]</code> directs MAB to drive binning to higher values along a progress coordinate and a direction of <code>[-1]</code> directs MAB to drive binning to lower values. If a two-dimensional progress coordinate is being used, a direction may be specified for both dimensions. For example, <code>[-1,-1]</code> will drive MAB binning to lower values in both dimensions simultaneously and <code>[0,1]</code> will drive MAB binning in both directions for the first dimensions and only to higher values in the second dimension. A direction of <code>[0]</code> indicates both dimensions and is the default if no direction is specified in <code>west.cfg</code>.
+
 =="Binless" Schemes==
 WESTPA 2.0 (beta) introduces a new "binless" scheme, allowing for custom ways to group trajectories for splitting and merging. This is done by adding parameters into <code>west.cfg</code> and introducing a group.py file which contains instructions on the grouping. When specified, trajectories are passed into the group.py before splitting and merging occur. Current code that do not use the new binning scheme will continue to work and will default to the existing grouping scheme, where eligibility occurs at a per-bin basis and merging of low weight trajectories are prioritized.
 
