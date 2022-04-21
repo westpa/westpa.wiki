@@ -245,6 +245,8 @@ This will keep MAB binning contained to the outer bin that spans 2 to 6 and will
 
 When defining a target state in terms of your rectilinear-MAB scheme, make sure the target is defined in terms of a fixed outer bin. For example, in the 1-D MAB scheme above, a target state defined as the bin where the point 1.9 falls into would equate to the outer bin from 0 to 2. This will work well since MAB binning is restricted to the outer bin from 2 to 6.
 
+===MAB Binning in One Direction===
+
 To use MAB binning in only one direction, add the <code>direction</code> keyword to your <code>MABBinMapper</code> block:
 
     system:
