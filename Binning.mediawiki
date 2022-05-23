@@ -145,7 +145,6 @@ where <code>p</code> is the progress coordinates of a single segment at one time
 Binning schemes can be defined in the <code>west.cfg</code> file as part of the system section. Below is an example of a 1-D rectilinear binning scheme:
 
   system:
-    module_path: $WEST_SIM_ROOT
     system_options:
       pcoord_dtype: !!python/name:numpy.float32 ''
       pcoord_len: 21
@@ -159,7 +158,6 @@ Binning schemes can be defined in the <code>west.cfg</code> file as part of the 
 To define 2-D rectilinear bins, the following can be used:
 
   system:
-    module_path: $WEST_SIM_ROOT
     system_options:
       pcoord_dtype: !!python/name:numpy.float32 ''
       pcoord_len: 21
@@ -176,7 +174,6 @@ In order to specify a rectilinear bin mapper, where two bin mappers are used, on
 To place a rectilinear bin mapper inside of another rectilinear bin mapper:
 
   system:
-    module_path: $WEST_SIM_ROOT
     system_options:
       pcoord_dtype: !!python/name:numpy.float32 ''
       pcoord_len: 21
@@ -203,7 +200,6 @@ The <code>RecursiveBinMapper</code> mapper takes two mappers, a base mapper and 
 The minimal adaptive binning (MAB) scheme has its own mapper (<code>MABBinMapper</code>) which can be used as an inner mapper in any recursive scheme. Below is an example of how this would look with a 1-D setup:
 
   system:
-    module_path: $WEST_SIM_ROOT
     system_options:
       pcoord_dtype: !!python/name:numpy.float32 ''
       pcoord_len: 21
@@ -224,7 +220,6 @@ The minimal adaptive binning (MAB) scheme has its own mapper (<code>MABBinMapper
 This will keep MAB binning contained to the outer bin that spans 2 to 6 and will use 10 MAB bins between the extrema walkers in that region. Here is an example with a 2-D scheme:
 
   system:
-    module_path: $WEST_SIM_ROOT
     system_options:
       pcoord_dtype: !!python/name:numpy.float32 ''
       pcoord_len: 21
@@ -250,7 +245,6 @@ When defining a target state in terms of your rectilinear-MAB scheme, make sure 
 To use MAB binning in only one direction, add the <code>direction</code> keyword to your <code>MABBinMapper</code> block:
 
   system:
-    module_path: $WEST_SIM_ROOT
     system_options:
       pcoord_dtype: !!python/name:numpy.float32 ''
       pcoord_len: 21
