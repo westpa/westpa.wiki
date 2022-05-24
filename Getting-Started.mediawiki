@@ -20,7 +20,7 @@ Note that as of version 2020.05 a conda activation will not automatically set th
 
 <code>source ${CONDA_PREFIX}/westpa-2020.05/westpa.sh</code>
 
-This will set all of the required environment variables, meaning that they will not need to be re-set in your env.sh file. These variable definitions will persist, however, even after you have deactivated the conda enviromnent. To clear them, close and open a new shell. The upcoming WESTPA-2.0 release (Fall 2021) will make this process a lot smoother and remove the need for sourcing the westpa.sh file upon activation of a conda environment.
+This will set all of the required environment variables, meaning that they will not need to be re-set in your env.sh file. The upcoming WESTPA 2.0 release (in 2022) will make this process a lot smoother and remove the need for environmental variables.
 
 
 ==[[Installing WESTPA|Other Installation Scenarios]]==
