@@ -1,6 +1,6 @@
 == Introductory Tutorials ==
 
-To become acquainted with the WE strategy and WESTPA, we recommend reading the [[introduction to the weighted ensemble strategy|https://westpa.github.io/westpa/overview.html]] and working through the suite of WESTPA tutorials in [[LiveCoMS|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]], which features the use of WESTPA with the AMBER and OpenMM dynamics engines; all files you will need are [[here|https://github.com/westpa/westpa_tutorials]]. For guidance on the use of WESTPA with NAMD and GROMACS, please check out our older tutorials, which will be updated in the near future for the latest versions of WESTPA and NAMD/GROMACS.
+To become acquainted with the WE/WESTPA, we recommend reading the [[introduction to the weighted ensemble strategy|https://westpa.github.io/westpa/overview.html]] and working through the suite of WESTPA tutorials in [[LiveCoMS|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]], which features the use of WESTPA with the AMBER and OpenMM dynamics engines; all files you will need are [[here|https://github.com/westpa/westpa_tutorials]]. For guidance on the use of WESTPA with NAMD and GROMACS, please check out our older tutorials, which will be updated in the near future for the latest versions of WESTPA and NAMD/GROMACS.
 
 For OpenMM users, you may also find the following WESTPA tutorial helpful:  
 * [[WCA Dimer with OpenMM 7.4]]
