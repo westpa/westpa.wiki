@@ -34,4 +34,6 @@ To familiarize yourself with the MediaWiki markup language, you can do so by loo
 
 
 
-
+== TODO/Wiki Improvement Wishlist ==
+* Change [[WESTPA Analysis Tools]] page to westpa.analysis module
+* Swap completely to WESTPA 2.0
