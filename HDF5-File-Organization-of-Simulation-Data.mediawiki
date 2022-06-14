@@ -26,6 +26,7 @@ The canonical file format reference for a given version of the WEST code is desc
                     bstate_pcoord
                     istate_index
                     istate_pcoord
+                trajectories
                 pcoord
                 seg_index
                 wtgraph
@@ -120,6 +121,10 @@ The HDF5 group for each iteration contains the following elements:
 |ibstates/
 |Group 
 |Initial and basis state data for the iteration
+|-
+|trajectories/
+|Group
+|A symbolic link to the per-iteration HDF5 file contents. (e.g. iter_XXXXXX.h5 in $WEST_SIM_ROOT/traj_segs/)
 |-
 |pcoord
 |Dataset (3-dimensional)
