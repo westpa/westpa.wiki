@@ -72,3 +72,12 @@ In the odd case where you hit an error while installing WESTPA 2.0, add the foll
 ```
 export LDFLAGS="-shared $LDFLAGS"
 ```
+
+## aarch64 (Apple Silicon)
+This section details steps on how to install MDTraj and other dependencies on aarch64 (Apple Silicon). After all the steps (subsections), you can return to the [[installation page| https://github.com/westpa/westpa/wiki/Installing-WESTPA]] and follow the steps to install WESTPA.
+
+### Installing MDTraj
+Since it is difficult to compile MDTraj from scratch on aarch64, we suggest first installing MDTraj through conda, then compile WESTPA and the rest of the dependencies using pip.
+
+1) Run ```conda install -c conda-forge mdtraj``` to installed a pre-compiled version of MDTraj for aarch64.
+2) Follow the steps [[here| https://github.com/westpa/westpa/wiki/Setting-Up-a-Development-Environment]] to install WESTPA and the other dependencies using pip (from GitHub or PyPI).
