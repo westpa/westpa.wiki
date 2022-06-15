@@ -265,6 +265,33 @@ To use MAB binning in only one direction, add the <code>direction</code> keyword
 
 A direction of <code>[1]</code> directs MAB to drive binning to higher values along a progress coordinate and a direction of <code>[-1]</code> directs MAB to drive binning to lower values. If a two-dimensional progress coordinate is being used, a direction may be specified for both dimensions. For example, <code>[-1,-1]</code> will drive MAB binning to lower values in both dimensions simultaneously and <code>[0,1]</code> will drive MAB binning in both directions for the first dimensions and only to higher values in the second dimension. A direction of <code>[0]</code> indicates both dimensions and is the default if no direction is specified in <code>west.cfg</code>.
 
+===How to "Skip" Splitting in a MAB Binning Dimension===
+
+In cases where a user would like to include a value as part of the progress coordinate but not bin along that dimension (which happens when a certain value is only needed for the target state definition), the optional parameter <code>skip</code> can be added to the <code>MABBinMapper</code> section.
+
+  system:
+    system_options:
+      pcoord_dtype: !!python/name:numpy.float32 ''
+      pcoord_len: 21
+      pcoord_ndim: 2
+      bin_target_counts: 10
+      bins:
+        type: RecursiveBinMapper
+        base:
+          type: RectilinearBinMapper
+          boundaries:
+            - [0, 2, 6, 8, 10, 'inf']
+            - ['-inf', 'inf']
+        mappers:
+          - type: MABBinMapper
+            nbins: [10, 1]
+            direction: [-1, 0]
+            skip: [0, 1]
+            bottleneck: true
+            at: [5, 1]
+
+The <code>skip</code> option is a list with each value corresponding to a dimension of the pcoord. A value of 0 means that normal MAB binning and splitting (including bottleneck splitting) is done while a value of 1 means this dimension will be "skipped". The number of bins and direction of a skipped dimension don't matter; they will not be reached in the core code when skipping is requested.
+
 =="Binless" Schemes==
 WESTPA 2.0 (beta) introduces a new "binless" scheme, allowing for custom ways to group trajectories for splitting and merging. This is done by adding parameters into <code>west.cfg</code> and introducing a group.py file which contains instructions on the grouping. When specified, trajectories are passed into the group.py before splitting and merging occur. Current code that do not use the new binning scheme will continue to work and will default to the existing grouping scheme, where eligibility occurs at a per-bin basis and merging of low weight trajectories are prioritized.
 
