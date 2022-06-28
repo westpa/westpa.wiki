@@ -2,7 +2,7 @@
 
 [[https://github.com/westpa/westpa/blob/gh-pages/images/WESTPA2.png|alt=octocat]]
 
-This is a repository for community development of the weighted ensemble (WE) path sampling strategy, and its implementation in the WESTPA software package. We have organized our documentation according to the four modes of the [[Diataxis framework|https://diataxis.fr/]]. 
+This is a repository for community development of the weighted ensemble (WE) path sampling strategy, and its implementation in the WESTPA software package. 
 
 [[WESTPA Quick Install]]
 
