@@ -318,7 +318,47 @@ If you would like to see, in real time, statistics related to your MAB binning (
             mab_log: true
             at: [5, 1]
 
-=="Binless" Schemes==
-WESTPA 2.0 (beta) introduces a new "binless" scheme, allowing for custom ways to group trajectories for splitting and merging. This is done by adding parameters into <code>west.cfg</code> and introducing a group.py file which contains instructions on the grouping. When specified, trajectories are passed into the group.py before splitting and merging occur. Current code that do not use the new binning scheme will continue to work and will default to the existing grouping scheme, where eligibility occurs at a per-bin basis and merging of low weight trajectories are prioritized.
+==Binless Schemes==
+WESTPA 2.0 introduces a new <code>BinlessMapper</code> which enables the use of custom "binless" grouping schemes for splitting and merging walkers. Below is an example of how this would look with a 1-D setup: 
 
-Current examples are all variations of the [[NaCl tutorial|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct/basic_nacl]], where trajectories are either [[grouped by color| https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct/additional_tutorials/basic_nacl_group_by_color]] or [[grouped by history| https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct/additional_tutorials/basic_nacl_group_by_history]]. A trajectory's color can be of any classification, such as the last state it last visited (e.g. initial state, target state). The history scheme only allows trajectories that shared parents n iterations ago to merge, where n is specified in <code>west.cfg</code>.
+  system:
+    system_options:
+      pcoord_dtype: !!python/name:numpy.float32 ''
+      pcoord_len: 21
+      pcoord_ndim: 1
+      bin_target_counts: 10
+      bins:
+        type: RecursiveBinMapper
+        base:
+          type: RectilinearBinMapper
+          boundaries:
+            - [0, 2, 6, 8, 10, 'inf']
+        mappers:
+          - type: BinlessMapper
+            ngroups: 5
+            ndims: 1
+            group_function: group.kmeans
+            at: [5]
+
+This will employ a binless scheme between the outer bin that spans from 2 to 6 and will group according to the <code>function</code> defined in <code>group.py</code>. An example grouping function is shown below.
+
+  import westpa
+  import logging
+  from sklearn import cluster
+  import numpy
+  
+  log = logging.getLogger(__name__)
+  log.debug('loading module %r' % __name__)
+  
+  def kmeans(coords, n_clusters, splitting, **kwargs):
+      X = numpy.array(coords)
+      if X.shape[0] == 1:
+          X = X.reshape(-1,1)
+      km = cluster.KMeans(n_clusters=n_clusters).fit(X)   
+      cluster_centers_indices = km.cluster_centers_
+      labels = km.labels_
+      if splitting:
+          print("cluster centers:", numpy.sort(cluster_centers_indices))
+      return labels  
+
+The example grouping function will group and split/merge walkers using a kmeans algorithm. The current <code>BinlessMapper</code> implementation will only group up to two dimensions, with expanded support coming sometime in the future.
