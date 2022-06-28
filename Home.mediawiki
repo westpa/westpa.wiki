@@ -4,7 +4,7 @@
 
 This is a repository for community development of the weighted ensemble (WE) path sampling strategy, and its implementation in the WESTPA software package. We have organized our documentation according to the four modes of the [[Diataxis framework|https://diataxis.fr/]]. 
 
-* [[How to Edit the Wiki]]
+[[WESTPA Quick Install]]
 
 Tutorials - Learning oriented
 * [[Getting Started]]
@@ -25,3 +25,6 @@ Discussions - Understanding oriented
 * [[Slides introducing the WE strategy|https://pitt.app.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]] and [[2021 HITS seminar on recent WE applications|https://youtu.be/ShtrAD-tT7c]] and by Lillian Chong
 * [[Background & Context]]
 * [[In-Depth Video Discussions]]
+
+Other
+* [[How to Edit the Wiki]]
