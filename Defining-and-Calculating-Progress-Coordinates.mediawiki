@@ -6,9 +6,103 @@ This page serves to instruct the user where to define progress coordinates and h
 
 ==How to Define Progress Coordinates==
 
-===The west.cfg/system.py file===
+
+===The bstates folder===
+
+This folder contains the initial value of the progress coordinate and trajectory, necessary to start the simulation. File '''bstates.txt''' is divided into three columns: the first and third column are the label of the basis state (starting from 01) and the second is the probability of pulling that basis state.
+
+*If the simulation contains only one basis state, '''bstates.txt''' should look like
+
+<pre>
+bstates.txt:
+01 1.00 01 </pre>
+
+*If the simulation has five basis states, all with the same probability, then '''bstates.txt''' should look like
+
+<pre>
+bstates.txt:
+01 0.20 01
+02 0.20 02
+03 0.20 03
+04 0.20 04
+05 0.20 05 </pre> 
+
+*If the simulation has five basis states, with the first state being the most probable, then '''bstates.txt''' should look like
+
+<pre>
+bstates.txt:
+01 0.50 01
+02 0.10 02
+03 0.10 03
+04 0.10 04
+05 0.10 05 </pre> 
+
+The probabilities don't need to sum up to 1, WESTPA will recalculate and adjust the values so the sum is 1 automatically.
+
+Inside the '''bstate''' folder, you need to have one folder for each basis state and each folder needs to contain the trajectory and the initial value of the progress coordinate. The trajectory has to be a one frame trajectory, containing coordinates and velocities, called '''bstate.ncrst'''. The initial value of the progress coordinate is a single value inside file '''pcoord.init'''. In the case of a simulation with one basis state, the folder will look like:
+
+
+<pre>
+bstates/
+        bstates.txt
+        01/
+           bstate.ncrst
+           pcoord.init</pre>
+
+<code>pcoord.init</code> needs to contain only the value of the progress coordinate. Let's say you defined that the progress coordinate is the RMSD of the equilibrated protein (composed by 200 residues) in respect to the crystal structure (file called <code>reference.pdb</code>). If we use a tool such as cpptraj, we will have a script that looks like
+<pre>parm top.prmtop
+trajin bstate.ncrst
+reference reference.pdb
+rms reference :1-200 out rmsd.txt
+go
+quit </pre>
+
+<code>rmsd.txt</code> will look like
+<pre>
+rmsd.txt:
+#Frame RMSD
+1      0.5</pre>
+
+<code>pcoord.init</code> needs to contain '''only''' the RMSD value:
+<pre>
+pcoord.init:
+0.5
+</pre>
+
+
+For a 2D WE simulation, the initial value of the two progress coordinates need to be separated with a blank line. For example, if we are using a 0.5 RMSD and a 3.0 distance metric as progress coordinate, the file should be:
+<pre>pcoord.init:
+0.5 3.0</pre>
+
+For three or more dimensions, the same logic is applied.
+
+In the case we have more basis states, the '''bstates''' folder should look like this:
+<pre>bstate/
+       bstates.txt
+       01/
+          bstate.ncrst
+          pcoord.init
+       02/
+          bstate.ncrst
+          pcoord.init
+       03/
+          bstate.ncrst
+          pcoord.init
+       04/
+          bstate.ncrst
+          pcoord.init
+       05/
+          bstate.ncrst
+          pcoord.init</pre>
+
+===The west.cfg file===
+
+This file contains the information about the dimensionality of the progress coordinate and the bins specification: selection of binning scheme, number of bins, placement of bins and direction. More information about the binning scheme can be found at [[Binning]].
+
 
 ===The runseg.sh file===
+
+
 
 ==How to Calculate Progress Coordinates==
 
