@@ -1,5 +1,5 @@
 If you are interested in developing a WESTPA plugin, please see the following examples:
-* [[haMSM restarting package|https://westpa.readthedocs.io/en/latest/documentation/ext/westpa.westext.hamsm_restarting.html]]
+* [[History-augmented Markov state model (haMSM) restarting package|https://westpa.readthedocs.io/en/latest/documentation/ext/westpa.westext.hamsm_restarting.html]]
 * [[WE-based string method|https://github.com/westpa/westpa/tree/master/src/westext/stringmethod]]. Instructions and examples for using this plug-in are provided [[here|https://stringmethodexamples.readthedocs.io/en/latest/]].
 * [[Adaptive Voronoi binning scheme|https://github.com/westpa/westpa/tree/master/src/westext/adaptvoronoi]]
 * [[WExplore method|https://github.com/ADicksonLab/WESTPA-WExplore]]
