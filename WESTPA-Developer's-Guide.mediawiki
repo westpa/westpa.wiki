@@ -55,7 +55,7 @@ All GitHub Actions continuous integration (CI) tests, including unit/functional 
 All documentation must build properly with Read the Docs. Please check code documentation before committing.
 
 ===3. Submit your contribution===
-Submit your contribution by making a PR using the [[PR template|https://github.com/westpa/westpa/blob/westpa-2.0-restruct/.github/pull_request_template.md]]. If your contribution introduces a new feature or changes functionality, please explain in a PR comment. 
+Submit your contribution by making a PR using the [[PR template|https://github.com/westpa/westpa/blob/westpa-2.0-restruct/.github/pull_request_template.md]]. If your contribution introduces a new feature or changes functionality, please explain in a PR comment. Make sure the PR is set to merge to the <code>develop</code> branch.
 
 ===4. Review process===
 Reviewers (other developers and interested community members) will comment inline on your PR to help you improve its implementation, documentation, and style. Every single developer working on the project has their code reviewed with the intention of a friendly conversation from which we all learn to improve the quality of the project. 
@@ -78,7 +78,7 @@ If the PR relates to any issues, you can add the text xref gh-xxxx where xxxx is
 
 ==[[Writing Plugins]]==
 
-==[[Publishing on PyPI]]==
+==[[Publishing the Software]]==
 
 
 
