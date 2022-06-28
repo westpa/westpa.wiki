@@ -292,6 +292,32 @@ In cases where a user would like to include a value as part of the progress coor
 
 The <code>skip</code> option is a list with each value corresponding to a dimension of the pcoord. A value of 0 means that normal MAB binning and splitting (including bottleneck splitting) is done while a value of 1 means this dimension will be "skipped". The number of bins and direction of a skipped dimension don't matter; they will not be reached in the core code when skipping is requested.
 
+===How to Print MAB Info in the west.log File===
+
+If you would like to see, in real time, statistics related to your MAB binning (such as the progress coordinate of extrema walkers, directions etc.) you can turn on MAB logging by enabling the <code>mab_log</code> parameter.  Below is an example of how to enable MAB logging.
+
+  system:
+    system_options:
+      pcoord_dtype: !!python/name:numpy.float32 ''
+      pcoord_len: 21
+      pcoord_ndim: 2
+      bin_target_counts: 10
+      bins:
+        type: RecursiveBinMapper
+        base:
+          type: RectilinearBinMapper
+          boundaries:
+            - [0, 2, 6, 8, 10, 'inf']
+            - ['-inf', 'inf']
+        mappers:
+          - type: MABBinMapper
+            nbins: [10, 1]
+            direction: [-1, 0]
+            skip: [0, 1]
+            bottleneck: true
+            mab_log: true
+            at: [5, 1]
+
 =="Binless" Schemes==
 WESTPA 2.0 (beta) introduces a new "binless" scheme, allowing for custom ways to group trajectories for splitting and merging. This is done by adding parameters into <code>west.cfg</code> and introducing a group.py file which contains instructions on the grouping. When specified, trajectories are passed into the group.py before splitting and merging occur. Current code that do not use the new binning scheme will continue to work and will default to the existing grouping scheme, where eligibility occurs at a per-bin basis and merging of low weight trajectories are prioritized.
 
