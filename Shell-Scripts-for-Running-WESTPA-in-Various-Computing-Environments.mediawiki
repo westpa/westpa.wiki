@@ -1,7 +1,26 @@
-==== [[Unfolding of Protein A using Amber16 on H2P cluster GPUs, with slurm|https://github.com/ajd98/proteinAUnfoldWE]] ====
+== [[Unfolding of Protein A using Amber16 on H2P cluster GPUs, with slurm|https://github.com/ajd98/proteinAUnfoldWE]] ==
 
 Author: Alex DeGrave
 
 Contact: [mailto:ajd98@pitt.edu ajd98@pitt.edu?Subject=ProteinAUnfoldingExample]
 
 Description: Unfold a variant of protein A using WESTPA along with the Amber16 software on GTX 1080 GPUs, on the University of Pittsburgh's H2P cluster. This demonstrates how to make sure each WESTPA worker process uses a separate GPU, as well as how to use WESTPA on multiple nodes.  
+
+== [[Barnase Barstar Binding Simulations|https://github.com/westpa/user_submitted_scripts/tree/main/BNBS_binding_simulations]] ==
+
+Author : Ali Sinan Saglam
+
+Contact: [mailto:als251@pitt.edu als251@pitt.edu?Subject=BnBsBindingExample]
+
+Description: These are the scripts used for the Barnase-Barstar all-atom WESTPA simulations.
+
+== [[Available on Our User Submitted Scripts Github Page|https://github.com/westpa/user_submitted_scripts]] ==
+
+See our user submitted scripts page for examples of how WESTPA can be used with the following:
+* LSF queueing system
+* GPUs on TACC LongHorn
+* GPUs on PSC Bridges-2
+
+Have you been able to set up WESTPA on a queueing system not yet available on our wiki? Please consider submitting a pull request to our [https://github.com/westpa/user_submitted_scripts user submitted scripts page] so others may benefit from your efforts!
+
+== [[See our tutorials page for other example WESTPA setup directories|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct]] ==
