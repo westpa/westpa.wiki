@@ -1,5 +1,7 @@
 = Can't find your question on here? =
-Many other questions have been answered on our [https://groups.google.com/g/westpa-users WESTPA users mailing list]! Try searching for some keywords related to your question and if you can't find any answers, please feel free to send an email to westpa-users@googlegroups.com and one of our certified WESTPA experts will get back to you as soon as possible!
+Many other questions have been answered on our [https://groups.google.com/g/westpa-users WESTPA users mailing list]! Try searching for some keywords related to your question and if you can't find any answers, please feel free to send an email to westpa-users@googlegroups.com and one of our certified WESTPA experts will get back to you as soon as possible! 
+
+We also have a page for [https://github.com/westpa/westpa/wiki/Error-messages common error messages], as well as some useful [https://github.com/westpa/westpa/wiki/Tips-and-Tricks tips and tricks].
 
 = Running a WESTPA Simulation =
 == How can I run WESTPA on multiple nodes of a SLURM-queuing supercomputer? ==
