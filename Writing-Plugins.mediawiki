@@ -1,3 +1,78 @@
+=Writing Plugins=
+==Introduction==
+The natural progress of a WESTPA simulation iteration flows through a series of functions, as defined in the <code>run</code> function of the <code>sim_manager.py</code> script. The sim manager handles the sequential execution of the following functions (there are more, but these are the core ones):
+
+* <code>prepare_iteration()</code>: this steps gets everything ready
+* <code>pre_propagation()</code> 
+* <code>propagate()</code>: this is the step in which dynamics are propagated
+* <code>post_propagation()</code> 
+* <code>pre_we()</code> 
+* <code>run_we()</code>: this is the step in which splitting and merging (as well as recycling) occur
+* <code>post_we()</code> 
+* <code>finalize_iteration()</code>: this step double checks that everything completed successfully
+
+Pre/post functions should be self-explanatory in that they (may) occur before or after the main <code>propagate()</code> or <code>run_we()</code> functions.
+
+You may develop a plugin to overwrite any of the above functions. Some of the functions are actually empty by default (such as the post/pre) and so a plugin targeting these steps would essentially be adding a new function either before or after propagation or we.
+
+The first step in developing a plugin is determining where you need to insert your code and which is the best entry point for that code. For example, if I want to develop a plugin to modify all segment pcoords before splitting/merging, one could conceivably develop a plugin to insert code at either the post_propagation or pre_we stage. Both would likely be equivalent in this scenario, but double check before you begin development to see what information about each walker is present at each stage. For instance, if you want to edit the pcoord values before splitting and merging, you want to make sure they are available at the stage you wish to replace (they should be for this example, but just as a check).
+
+==My First Plugin==
+Let's start by writing our first plugin, which simply inserts itself at the <code>pre_we()</code> stage and prints an encouraging message to the <code>west.log</code> file. To do this, create a directory called <code>almost_there</code>, which is where the plugin-related scripts will be placed. Eventually, this plugin directory will be placed in <code>src/westpa/westext</code>, which is where all WESTPA plugins are located. Enter the newly created directory and create an <code>__init__.py</code> that contains the following:
+
+  from .voting_driver import VotingDriver
+  __all__ = ['VotingDriver']
+
+Now, create the main plugin script, which we will call <code>almost_there_driver.py</code>. In this script, import any needed Python modules (including <code>westpa</code>) and then define your plugin's main class.
+
+  class AlmostThereDriver:
+      '''
+      This plugin prints an encouraging error message before splitting and merging.
+      '''
+  
+      def __init__(self, sim_manager, plugin_config):
+  
+          if not sim_manager.work_manager.is_master:
+              return
+  
+          self.sim_manager = sim_manager
+          self.data_manager = sim_manager.data_manager
+          self.system = sim_manager.system
+  
+This __init__ function is where user-defined parameters from the west.cfg are read in and translated to variables. Below is an example.
+
+          # Parameters from config file
+          # enable the plugin
+          self.encourage = plugin_config.get('encourage', False)
+          # which encouraging message to print
+          self.message_id = plugin_config.get('message_id', 1)
+          # the plugin priority
+          self.priority = plugin_config.get('priority', 0)
+
+          # Register callback
+          if self.encourage:
+              sim_manager.register_callback(sim_manager.pre_we, self.pre_we, self.priority)
+
+This reads in three variables from the <code>west.cfg</code> file, <code>encourage</code>, <code>message_id</code> and <code>priority</code>. The encourage parameter is really just an on/off switch for the plugin. The second, message_id, we will have to define later on in our function and the third is the priority of the plugin. I'm not sure what that is, so set it to 0 for now.
+
+Next, add a <code>pre_we()</code> function that will be used by the sim manager to run our custom code.
+
+      def pre_we(self):
+          messages = ["you got this!", "almost there!", "don't give up!"]
+          print(messages[self.message_id-1])
+
+This will print our message just before splitting and merging of trajectories and will print the message id that will be specified in our <code>west.cfg</code> file.
+
+Finally, to actually use your first plugin, add the following to the <code>west.cfg</code> file to enable the plugin and specify plugin-related parameters.
+
+    plugins:
+      - plugin: westpa.westext.almost_there.almost_there_driver.AlmostThereDriver
+        encourage: True
+        message_id: 3
+
+Now if you run your WESTPA simulation, you should see an encouraging message printed in your <code>west.log</code> file. You won't be able to tell, but it was printed right before splitting and merging occurred. And with that, you have successfully created your first plugin.  Way to go!
+
+==Some Examples of WESTPA Plugins==
 If you are interested in developing a WESTPA plugin, please see the following examples:
 * [[History-augmented Markov state model (haMSM) restarting package|https://westpa.readthedocs.io/en/latest/documentation/ext/westpa.westext.hamsm_restarting.html]]
 * [[WE-based string method|https://github.com/westpa/westpa/tree/master/src/westext/stringmethod]]. Instructions and examples for using this plug-in are provided [[here|https://stringmethodexamples.readthedocs.io/en/latest/]].
