@@ -80,5 +80,7 @@ Also available is a [[WExplore plugin|https://github.com/ADicksonLab/WESTPA-WExp
 
 == [[Writing-Plugins|Working with WESTPA plugins]] ==
 
+== [[User Submitted Plug Ins and Scripts]] ==
+
 
 
