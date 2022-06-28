@@ -1,6 +1,7 @@
 If you are interested in developing a WESTPA plugin, please see the following examples:
-* [[Adaptive Voronoi binning scheme|https://github.com/westpa/westpa/tree/master/src/westext/adaptvoronoi]]
+* [[haMSM restart/reweighting procedure|https://westpa.readthedocs.io/en/latest/documentation/ext/westpa.westext.hamsm_restarting.html]]
 * [[WE-based string method|https://github.com/westpa/westpa/tree/master/src/westext/stringmethod]]. Instructions and examples for using this plug-in are provided [[here|https://stringmethodexamples.readthedocs.io/en/latest/]].
+* [[Adaptive Voronoi binning scheme|https://github.com/westpa/westpa/tree/master/src/westext/adaptvoronoi]]
 * [[WExplore method|https://github.com/ADicksonLab/WESTPA-WExplore]]
 
 Consider using the [[MolSSI Python-centric cookiecutter template|https://github.com/MolSSI/cookiecutter-cms]].
