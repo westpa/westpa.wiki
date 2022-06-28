@@ -1,1 +1,3 @@
-=Introduction=
+Sometimes would be useful to have a tool that allows you to extract features from your simulation. W_crawl is a powerful function for post simulation analysis that makes possible to recover information that you might have forgot to store as an auxiliary dataset during your WE simulation e.g. xyz coordinates of the atoms of your system. 
+
+
