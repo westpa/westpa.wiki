@@ -1,5 +1,43 @@
+=Installing WESTPA 2.0 (v2022.XX)=
+We have streamlined the installation of WESTPA by leveraging conda-forge and PyPI for the package distribution.  Described below are several scenarios that may be pertinent to your compute environment.
 
-=Installing WESTPA 1.0 (v2020.XX)=
+===Installing with Conda (Recommended)===
+1. Install Anaconda or Miniconda. For instructions, see [https://docs.anaconda.com/anaconda/install/ here].
+
+2. Set up and activate a conda environment (Python 3.7 or higher.)
+<pre>
+    conda create -n westpa-2020.01 python=3.10
+    conda activate westpa-2020.01
+</pre>
+
+3. Install WESTPA v2022.01
+<pre>
+    conda install -c conda-forge westpa
+</pre>
+
+If you're having trouble installing, run `conda config --add channels conda-forge` to add `conda-forge` as one of the channels to look for dependencies.
+
+
+===Installing from PyPI===
+Even if you've chosen to install from PyPI, we still recommend installing Anaconda or Miniconda as a Python version control. For instructions, see [https://docs.anaconda.com/anaconda/install/ here].
+
+1. Set up and activate a development conda environment (Python 3.7 or higher)
+<pre>
+    conda create -n westpa-2022.01 python=3.10
+    conda activate westpa-2022.01
+</pre>
+
+2. Install WESTPA v2.0dev1
+
+<pre>
+    python -m pip install westpa
+</pre>
+
+===Installing from source (Not Recommended)===
+See the [[Setting Up a Development Environment]] page.
+
+
+=Installing WESTPA 1.0 (v2020.XX) - Legacy=
 
 We have streamlined the installation of WESTPA by leveraging conda-forge for the package distribution.  Described below are several scenarios that may be pertinent to your compute environment.
 
@@ -78,6 +116,3 @@ Where <code>westpa-openmm</code> is the name given to this unique environment.  
 [[AmberTools|https://anaconda.org/AmberMD/ambertools]] and [[GROMACS|https://anaconda.org/bioconda/gromacs]] can be installed in the same manner.
 
 Creating such an environment is necessary for completing the [[Basic NaCl tutorial|https://github.com/westpa/westpa_tutorials]] found in our suite of tutorials.
-
-=Installing WESTPA 2.0=
-See the [[Setting Up a Development Environment]] page.
