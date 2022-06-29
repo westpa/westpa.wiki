@@ -7,19 +7,17 @@ To install WESTPA, refer to the WESTPA installation [[page|https://github.com/we
 For a quick installation procedure that should be sufficient 
 for most users, try the following.
 
-1. Begin by installing the most recent Python 2.7.x version of either [[Anaconda|https://www.anaconda.com/download/#linux]] or [[Miniconda|https://conda.io/miniconda.html]].
+1. Begin by installing the most recent Python version >=3.7 of either [[Anaconda|https://www.anaconda.com/download/#linux]] or [[Miniconda|https://conda.io/miniconda.html]]. Create a new environment and activate it.
+<pre>
+conda create -n westpa2 python=3.10
+conda activate westpa2
+</pre>
 
 2. Open a command line terminal and type the following command.
 <pre>conda install -c conda-forge westpa</pre>
 
-3. Prior to running simulations or performing analysis, execute the following commands.
-<pre>export ENV_PREFIX="$(dirname $(dirname 'which python2.7'))"
-./ $ENV_PREFIX/westpa-2017.10/westpa.sh</pre>
-
-4. To use WESTPA after the installation, execute the following command in a terminal. This will "power on" the WESTPA environment.
-<pre>conda activate westpa-2017.10</pre>
-After performing your WESTPA simulations, you can execute the following command in a terminal to "power down" the WESTPA environment.
-<pre>conda deactivate</pre>
+3. To "power down" WESTPA, just deactivate the environment.
+<pre>conda deactivate </pre>
 
 == Running a WESTPA simulation ==
 
