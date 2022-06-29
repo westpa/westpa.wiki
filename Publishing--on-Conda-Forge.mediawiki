@@ -1,1 +1,37 @@
 =Publishing on Conda Forge=
+
+Instructions are adapted from [[here|https://conda-forge.org/docs/maintainer/updating_pkgs.html]]. The conda-forge packages are maintained on [[conda-forge/westpa-feedstock|https://github.com/conda-forge/westpa-feedstock]].
+
+1) Install <code>conda-build</code> and <code>conda-smithy</code>. Instructions are [[here|https://docs.conda.io/projects/conda-build/en/latest/install-conda-build.html]] for conda-build. Install Docker if you want to use a docker environment to generate the build.
+   conda install conda-build conda-smithy
+
+2) Fork the [[westpa-feedstock|https://github.com/conda-forge/westpa-feedstock]] and clone it locally.
+   git clone https://github.com:YOUR_USERNAME/westpa-feedstock
+
+3) Edit the YAML file with a new version SHA256 in <code>recipe/meta.yaml</code>. Reset the build number to 0 if it's a new version.
+
+4) Re-render the whole feedstock.
+   conda smithy rerender -c auto
+
+5a) Try and build the conda build locally. 
+    conda build .
+
+5b) Try and build the conda build with a docker environment.
+    python build-locally.py
+
+6) Test the installation files that were made by attempting to install the binary. You can try it on a new conda environment.
+    conda install /path/to/file/generated
+
+7) Upload it to your own channel and test it. Instructions [[here | https://docs.anaconda.com/anaconda-repository/user-guide/tasks/pkgs/upload-pkg/]].
+   anaconda login
+   anaconda upload /path/to/file/generated
+
+   conda create -n test_env python=3.10
+   conda activate test_env
+   conda install -c your_user_name -c conda-forge westpa
+
+8) Create a Pull request to the conda-forge/westpa-feedstock and merge it in after the CI is complete. If this is your first time, you need one of the code owners to approve it.
+
+
+Resources/Additional Reading/Author's Notes:
+* More information about [[MacOS-arm64 | https://conda-forge.org/blog/posts/2020-10-29-macos-arm64/]]
