@@ -1,4 +1,4 @@
-The Weighted Ensemble method enhances sampling by partitioning the space defined by the progress coordinates into non-overlapping bins. WESTPA provides a number of pre-defined types of bins that the user must parameterize within the system.py file, which are detailed below. WESTPA 2.0 (beta) includes custom ways ("binless" schemes) to group trajectories for splitting and merging.
+The Weighted Ensemble method enhances sampling by partitioning the space defined by the progress coordinates into non-overlapping bins. WESTPA provides a number of pre-defined types of bins that the user can specify within the west.cfg file, which are detailed below. WESTPA 2.0 includes custom ways (adaptive binning and "binless" schemes) to group trajectories for splitting and merging.
 
 ==Available Bin Mappers==
 
