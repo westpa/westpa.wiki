@@ -267,6 +267,8 @@ A direction of <code>[1]</code> directs MAB to drive binning to higher values al
 
 ===How to "Skip" Splitting in a MAB Binning Dimension===
 
+WARNING: This feature is currently broken in the most recent release (2022.01). Please do not use until I update back and remove this warning. -ATB (July 2nd, 2022) 
+
 In cases where a user would like to include a value as part of the progress coordinate but not bin along that dimension (which happens when a certain value is only needed for the target state definition), the optional parameter <code>skip</code> can be added to the <code>MABBinMapper</code> section.
 
   system:
