@@ -1,5 +1,5 @@
 =Introduction=
-This page details the whole process of creating and publishing a named release. This should be done by someone in the [https://github.com/orgs/westpa/teams/westpa-core-developers WESTPA Core Developer Team].
+This page details the process of creating and publishing a WESTPA release. This should be done by a member of the [https://github.com/orgs/westpa/teams/westpa-core-developers WESTPA Core Developer Team].
 
 
 =Steps=
