@@ -24,7 +24,7 @@ Other resources include our [[GitHub Issue Tracker|https://github.com/westpa/wes
 
 =2. Organization of WESTPA=
 
-The WESTPA software is designed to be highly scalable, interoperable with any dynamics engine (e.g. Amber, OpenMM, NAMD, etc.), and modular, where each component of WESTPA can be swapped out or customized as needed ('''Figure 1'''). '''Figure 2''' shows key steps of running a weighted ensemble simulation within the WESTPA framework. 
+WESTPA is designed to be highly scalable, interoperable with any dynamics engine (e.g. Amber, OpenMM, NAMD, etc.), and modular, where each component of WESTPA can be swapped out or customized as needed ('''Figure 1'''). '''Figure 2''' shows key steps of running a weighted ensemble simulation within the WESTPA framework. 
 
 [[https://raw.githubusercontent.com/westpa/westpa/gh-pages/images/westpa_dev_fig2.png|upright=0.75|alt=octocat]]
 
