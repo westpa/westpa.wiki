@@ -15,7 +15,7 @@ We have streamlined the installation of WESTPA by leveraging conda-forge and PyP
     conda install -c conda-forge westpa
 </pre>
 
-If you're having trouble installing, run `conda config --add channels conda-forge` to add `conda-forge` as one of the channels to look for dependencies.
+If you're having trouble installing, run <code>conda config --add channels conda-forge</code> to add <code>conda-forge</code> as one of the channels to look for dependencies.
 
 
 ===Installing from PyPI===
@@ -35,6 +35,8 @@ Even if you've chosen to install from PyPI, we still recommend installing Anacon
 
 ===Installing from source (Not Recommended)===
 See the [[Setting Up a Development Environment]] page.
+
+===[[Alternate Installation Instructions]]===
 
 
 =Installing WESTPA 1.0 (v2020.XX) - Legacy=
