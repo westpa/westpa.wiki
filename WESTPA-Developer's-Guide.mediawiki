@@ -2,12 +2,6 @@
 
 Thank you for your interest in contributing to the WESTPA software package! This guide is intended to facilitate your coding efforts by outlining the organization of the WESTPA code and the development process that should be followed. 
 
-For your coding efforts, we recommend working with the [[beta version of WESTPA 2.0|https://github.com/westpa/westpa/tree/westpa-2.0-restruct]] in which we have reorganized the software to be more inviting for developers with the following features:
-* A single package that is pip-installable (currently also on [[PyPI|https://pypi.org/project/westpa/2.0.dev1/]] and [[conda|https://anaconda.org/conda-forge/westpa]]).
-* A single 'setup.py' that defines all command-line interfaces as Python entry points.
-* Removes the need for many WESTPA-specific environment variables in version 1.0.
-* Automated code quality checks via GitHub Actions Continuous Integration (CI) tests. 
-
 Code contributions may involve either directly adding features to the WESTPA software (e.g. replacing an existing WESTPA module with a modified module) or [[writing plugins|Writing Plugins]]:
 * '''Replacing an existing module.''' For example, if you would like to modify the WE resampler (split/merge) scheme, we suggest replacing the resampler module with a modified resampler module.
 * '''Writing a plugin.''' If you would like to make use of data already outputted by WESTPA or apply any functions either before or after the resampler step, we suggest developing a WESTPA plugin (e.g., implementing a particular progress coordinate, as in the plugin for a [[WE-based string method|https://github.com/westpa/westpa/tree/master/src/westext/stringmethod]]). 
