@@ -11,7 +11,7 @@ We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Si
 
 We have developed a [[suite of advanced tutorials|https://github.com/westpa/westpa2_tutorials]] that make use of various major upgrades in WESTPA 2.0. A prerequisite for these tutorials is completion of the [[Basic and Intermediate WESTPA 2.0 Tutorials|https://github.com/westpa/westpa_tutorials/tree/32bbc7b5b22fb5c5f137511f813581adec3a48bd]].
 
-==WESTPA Video Tutorials==
+==Video Tutorials for using WESTPA 2.0 vs. 1.0==
 The following resources will walk you through how to perform certain tasks in WESTPA step-by-step.
 
 * [[How to upgrade from WESTPA 1.0 to WESTPA 2.0|https://www.youtube.com/watch?v=-STKsK0PzHA&list=PLLfi4uMcAMv4vttmGfRrZI_VVatYA5yDt&index=1]]
