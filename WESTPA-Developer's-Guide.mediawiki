@@ -31,7 +31,7 @@ WESTPA is designed to be highly scalable, interoperable with any dynamics engine
 =3. Contributing to WESTPA=
 
 ==Guidelines:==
-* All contributions are submitted by making Pull Requests, ''even from developers who have write permission on the WESTPA repository.'' 
+* All contributions are submitted by making Pull Requests (PRs), ''even from developers who have write permission on the WESTPA repository.'' 
 * All code should pass the GitHub Actions continuous integration (CI) tests.
 * All code should be documented (Section 5).
 * No changes are ever committed without review and approval by a core WESTPA developer. Every effort will be made to respond to a Pull Request (PR) within a week. 
