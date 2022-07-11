@@ -6,7 +6,7 @@ Note: This feature is still in beta, but will eventually be incorporated into th
 
     we:
       smallest_allowed_weight: 1E-20  #the minimum weight threshold
-      largest_allowed_weight:  1      #the maximum weight threshold
+      largest_allowed_weight:  0.1    #the maximum weight threshold
 
 These thresholds should be chosen carefully to ensure that you strike a good balance between efficiency and usability. For instance, specifying a minimum weight that is too low will prevent simulation progress because it will limit splitting event. At the same time, no minimum weight threshold may lead to weights that are too small to estimate rate constants.
 
