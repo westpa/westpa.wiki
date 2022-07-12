@@ -72,7 +72,7 @@ If the PR relates to any issues, you can add the text xref gh-xxxx where xxxx is
 
 ==[[Writing Plugins]]==
 
-==[[Publishing the Software]]==
+==[[Publishing a WESTPA release]]==
 
 
 
