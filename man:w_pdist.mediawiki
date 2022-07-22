@@ -5,22 +5,20 @@ The histograms are stored in <code>pdist.h5</code> and can be plotted with the [
 == Overview ==
 
 Usage:
- $WEST_ROOT/bin/w_pdist [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
-                        [-W WEST_H5FILE] [--first-iter N_ITER] [--last-iter N_ITER]
-                        [-b BINEXPR] [-o OUTPUT]
-                        [--construct-dataset CONSTRUCT_DATASET | --dsspecs DSSPEC [DSSPEC ...]]
-                        [--serial | --parallel | --work-manager WORK_MANAGER]
-                        [--n-workers N_WORKERS] [--zmq-mode MODE]
-                        [--zmq-info INFO_FILE] [--zmq-task-endpoint TASK_ENDPOINT]
-                        [--zmq-result-endpoint RESULT_ENDPOINT]
-                        [--zmq-announce-endpoint ANNOUNCE_ENDPOINT]
-                        [--zmq-listen-endpoint ANNOUNCE_ENDPOINT]
-                        [--zmq-heartbeat-interval INTERVAL]
-                        [--zmq-task-timeout TIMEOUT] [--zmq-client-comm-mode MODE]
+ w_pdist [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
+         [-W WEST_H5FILE] [--first-iter N_ITER] [--last-iter N_ITER]
+         [-b BINEXPR] [-o OUTPUT]
+         [--construct-dataset CONSTRUCT_DATASET | --dsspecs DSSPEC [DSSPEC ...]]
+         [--serial | --parallel | --work-manager WORK_MANAGER]
+         [--n-workers N_WORKERS] [--zmq-mode MODE]
+         [--zmq-info INFO_FILE] [--zmq-task-endpoint TASK_ENDPOINT]
+         [--zmq-result-endpoint RESULT_ENDPOINT]
+         [--zmq-announce-endpoint ANNOUNCE_ENDPOINT]
+         [--zmq-listen-endpoint ANNOUNCE_ENDPOINT]
+         [--zmq-heartbeat-interval INTERVAL]
+         [--zmq-task-timeout TIMEOUT] [--zmq-client-comm-mode MODE]
 
 Note:  This tool supports parallelization, which may be more efficient for especially large datasets.
-
-For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_pdist</code> with <code>w_pdist</code>.
 
 == Command-Line Options ==
 
@@ -69,13 +67,13 @@ Calculate a probability distribution histogram using all default options (output
 
 Same as above, except using the serial work manager (which may be more efficient for smaller datasets):
 
- $WEST_ROOT/bin/w_pdist --serial
+ w_pdist --serial
 
 
 == Analyzing Auxdata Datasets ==
 By default, <code>w_pdist</code> will analyze the first two dimensions of the pcoord dataset (if two dimensions exist, if not just one will be analyzed).  To specify which datasets should be used, one can use the following command line option.
 
-  $WEST_ROOT/bin/w_pdist --construct-dataset module.load_auxdata
+  w_pdist --construct-dataset module.load_auxdata
 
 And where, in the same directory this command is run from, a python script titled <code>module.py</code> contains the following.
 
@@ -89,3 +87,13 @@ And where, in the same directory this command is run from, a python script title
       return dataset
 
 Where <code>auxgroup1</code> and <code>auxgroup2</code> can be either pcoord or auxdata sets in any order.  As of right now, <code>w_pdist</code> cannot handle the analysis of more than 2 datasets at a time.
+
+If you would only want to only import one dataset, run the following:
+
+  
+  import numpy
+  
+  def load_auxdata(n_iter, iter_group):
+      auxgroup = iter_group['auxdata/dihedral']
+      dataset = numpy.expand_dims(auxgroup, axis=2)
+      return dataset
