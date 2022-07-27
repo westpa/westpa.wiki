@@ -2,7 +2,7 @@
 
 [[https://github.com/westpa/westpa/blob/gh-pages/images/WESTPA2.png|alt=octocat]]
 
-This repository is for community development of the weighted ensemble (WE) path sampling strategy, and its implementation in the WESTPA software package. 
+This repository is for community development of the open-source WESTPA software package for application of the weighted ensemble (WE) path sampling strategy. 
 
 [[WESTPA Quick Install]]
 
