@@ -2,8 +2,8 @@
 ==Introduction to WE/WESTPA and tutorials==
 * Read the [[introduction to the weighted ensemble strategy|https://westpa.github.io/westpa/overview.html]] and [[introduction to WESTPA|https://pitt.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]].
 * Work through the WESTPA tutorials in [[LiveCoMS|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]] (see files for [[WESTPA 2.0|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct]]). Each time you set up a WESTPA simulation, complete the [[Checklist for Setting Up a WESTPA Simulation|checklist]]. 
-* [[Data management, network, and disk usage]]
 * [[Defining and Calculating Progress Coordinates]]
+* [[Data management, network, and disk usage]]
 
 ==Hardware Considerations==
 * [[Work-Managers-and-Running-with-MPI|Which work manager should I use?]]
