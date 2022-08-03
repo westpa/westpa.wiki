@@ -2,13 +2,13 @@
 
 Before installing WESTPA, you must have either [[Anaconda|https://www.anaconda.com/distribution/]] or [[Miniconda|https://docs.conda.io/en/latest/miniconda.html]] installed and your shell initialized:
 
-<code>conda update conda</code><br>
-<code>conda update --all</code><br>
-<code>conda init $(basename $SHELL)</code><br>
+ conda update conda
+ conda update --all
+ conda init $(basename $SHELL)
 
 For most users, WESTPA can be installed by entering the following command: 
 
-<code>conda create -n westpa-2022.01 -c conda-forge westpa</code>
+<code>conda create -n westpa-2022.02 -c conda-forge westpa</code>
 
 If you need other packages in your environment, such as [[OpenMM|http://openmm.org/]] or [[MDTraj|http://mdtraj.org/1.9.3/]], you can name those at the end of the command above to include them in your new environment:  
 
@@ -18,9 +18,15 @@ where <code>westpa-openmm</code> is the name given to this unique environment.
 
 [[AmberTools|https://anaconda.org/AmberMD/ambertools]] and [[GROMACS|https://anaconda.org/bioconda/gromacs]] can be installed in the same manner.
 
+If you need to use the haMSM restarting plugin, [[msm_we|https://github.com/westpa/msm_we/]] will have to be installed. Run the following to clone and install `msm_we` and its dependencies into an existing environment (called `westpa-2022.02` in this example).
+
+ git clone https://github.com/westpa/msm_we
+ cd msm_we
+ conda env update -n westpa-2022.02 -f environment.yml
+
 To use WESTPA, activate your conda environment using:
 
-<code>conda activate westpa-2022.01</code><br>
+<code>conda activate westpa-2022.02</code><br>
 
 If using OpenMM and MDTraj within WESTPA:
 
