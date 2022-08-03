@@ -18,7 +18,7 @@ where <code>westpa-openmm</code> is the name given to this unique environment.
 
 [[AmberTools|https://anaconda.org/AmberMD/ambertools]] and [[GROMACS|https://anaconda.org/bioconda/gromacs]] can be installed in the same manner.
 
-If you need to use the haMSM restarting plugin, [[msm_we|https://github.com/westpa/msm_we/]] will have to be installed. Run the following to clone and install `msm_we` and its dependencies into an existing environment (called `westpa-2022.02` in this example).
+If you need to use the haMSM restarting plugin, [[msm_we|https://github.com/westpa/msm_we/]] will have to be installed. Run the following to clone and install <code>msm_we</code> and its dependencies into an existing environment (called <code>westpa-2022.02</code> in this example).
 
  git clone https://github.com/westpa/msm_we
  cd msm_we
