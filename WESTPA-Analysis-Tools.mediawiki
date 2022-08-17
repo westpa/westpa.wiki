@@ -9,13 +9,7 @@ This page focuses on outlining the general functionality of the command line too
 
 == Overview ==
 
-All tools are located in the <code>$WEST_ROOT/bin</code> directory, where the shell variable <code>WEST_ROOT</code> points to the path where the WESTPA package is located on your machine.
-
-You may wish to set this variable automatically by adding the following to your <code>~/.bashrc</code> or <code>~/.profile</code> file:
-
-  export WEST_ROOT="$HOME/westpa"
-
-where the path to the westpa suite is modified accordingly.
+All tools are located in the corresponding <code>bin</code> directory of your environment. For a WESTPA installation in an environment called <code>westpa-2022.02</code>, they would be located in <code>$CONDA_PREFIX/envs/westpa-2022.02/bin</code>, where the variable <code>CONDA_PREFIX</code> points to the path where conda is installed on your machine. Command line access to these tools should be set up automatically by conda when the environment is activated.
 
 === Tools for setting up and running a simulation ===
 
@@ -25,16 +19,16 @@ Use the following commands to initialize, configure, and run a weighted ensemble
 ! Command
 ! Function
 |-
-| [https://westpa.github.io/westpa/users_guide/command_line_tools/w_init.html#w-init; w_init]
+| [https://westpa.readthedocs.io/en/latest/documentation/cli/w_init.html w_init]
 | Initializes simulation configuration files and environment. Always run this command before starting a new simulation.
 |-
-| [https://westpa.github.io/westpa/users_guide/command_line_tools/w_bins.html#w-bins; w_bins]
+| [https://westpa.readthedocs.io/en/latest/documentation/cli/w_bins.html w_bins]
 | Set up binning, progress coordinate
 |-
-| [https://westpa.github.io/westpa/users_guide/command_line_tools/w_run.html#w-run; w_run]
+| [https://westpa.readthedocs.io/en/latest/documentation/cli/w_run.html w_run]
 | Launches a simulation. Command arguments/environmental variables can be included to specify the work managers and simulation parameters
 |-
-| [https://westpa.github.io/westpa/users_guide/command_line_tools/w_truncate.html#w-truncate; w_truncate]
+| [https://westpa.readthedocs.io/en/latest/documentation/cli/w_truncate.html w_truncate]
 | Truncates the weighted ensemble simulation from a given iteration.
 |}
 
@@ -48,20 +42,23 @@ With the exception of the plotting tool <code>plothist</code>, all analysis tool
 ! Command
 ! Function
 |-
-| [https://westpa.github.io/westpa/users_guide/command_line_tools/w_assign.html#w-assign; w_assign]
-| Assign walkers to bins and macrostates (using simulation output as input). Must be done before some other analysis tools (e.g. [https://westpa.github.io/westpa/users_guide/command_line_tools/w_kinetics.html#w-kinetics; w_kinetics], [https://westpa.github.io/westpa/users_guide/command_line_tools/w_kinavg.html#w-kinavg; w_kinavg])
+| [https://westpa.readthedocs.io/en/latest/documentation/cli/w_assign.html w_assign]
+| Assign walkers to bins and macrostates (using simulation output as input). Must be done before some other analysis tools (e.g. [https://westpa.readthedocs.io/en/latest/documentation/cli/w_direct.html w_direct])
 |-
-| [https://westpa.github.io/westpa/users_guide/command_line_tools/w_trace.html#w-trace; w_trace]
+| [https://westpa.readthedocs.io/en/latest/documentation/cli/w_trace.html w_trace]
 | Trace the path of a given walker segment over a user-specified number of simulation iterations.
 |-
-| [https://westpa.github.io/westpa/users_guide/command_line_tools/w_fluxanl.html#w-fluxanl; w_fluxanl]
+| [https://westpa.readthedocs.io/en/latest/documentation/cli/w_fluxanl.html w_fluxanl]
 | Calculate average probability flux into user-defined ‘target’ state with relevant statistics.
 |-
-| [https://westpa.github.io/westpa/users_guide/command_line_tools/w_pdist.html#w-pdist; w_pdist]
-| Construct a probability distribution of results (e.g. progress coordinate membership) for subsequent plotting with [https://westpa.github.io/westpa/users_guide/command_line_tools/plothist.html#plothist; plothist].
+| [https://westpa.readthedocs.io/en/latest/documentation/cli/w_pdist.html w_pdist]
+| Construct a probability distribution of results (e.g. progress coordinate membership) for subsequent plotting with [https://westpa.readthedocs.io/en/latest/documentation/cli/plothist.html plothist].
 |-
-| [https://westpa.github.io/westpa/users_guide/command_line_tools/plothist.html#plothist; plothist]
+| [https://westpa.readthedocs.io/en/latest/documentation/cli/plothist.html plothist]
 | Tool to plot output from other analysis tools (e.g [https://westpa.github.io/westpa/users_guide/command_line_tools/w_pdist.html#w-pdist; w_pdist]).
+|-
+| [https://westpa.readthedocs.io/en/latest/documentation/analysis/index.html westpa.analysis]
+| Python API to facilitate the analysis of WESTPA simulation data. Users can easily access trajectory data and related metadata in an interactive python session).
 |}
 
 == General Command Line Options ==
