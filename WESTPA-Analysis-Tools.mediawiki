@@ -5,7 +5,7 @@ Command function can be user defined and modified. The particular parameters of 
 * User defined environmental variables
 * Package defaults
 
-This page focuses on outlining the general functionality of the command line tools and providing an overview of command line arguments that are shared by multiple tools. See the [https://westpa.github.io/westpa/users_guide/command_line_tools.html#command-line-tool-index; index of command-line tools] for a more comprehensive overview of each tool.
+This page focuses on outlining the general functionality of the command line tools and providing an overview of command line arguments that are shared by multiple tools. See the [https://westpa.readthedocs.io/en/latest/documentation/cli.html index of command-line tools] for a more comprehensive overview of each tool.
 
 == Overview ==
 
@@ -86,12 +86,12 @@ You can override this to use the ''configuration file'' by either:
 == Work Manager Options ==
 Note: See [https://westpa.github.io/westpa/users_guide/wwmgr.html#wwmgr; wwmgr overview] for a more detailed explanation of the work manager framework.
 
-Work managers a used by a number of command-line tools to process more complex tasks, especially in setting up and running simulations (i.e. [https://westpa.github.io/westpa/users_guide/command_line_tools/w_init.html#w-init; w_init] and [https://westpa.github.io/westpa/users_guide/command_line_tools/w_run.html#w-run; w_run]) - in general, work managers are involved in tasks that require multiprocessing and/or tasks distributed over multiple nodes in a cluster.
+Work managers a used by a number of command-line tools to process more complex tasks, especially in setting up and running simulations (i.e. [https://westpa.readthedocs.io/en/latest/documentation/cli/w_init.html w_init] and [https://westpa.readthedocs.io/en/latest/documentation/cli/w_run.html w_run]) - in general, work managers are involved in tasks that require multiprocessing and/or tasks distributed over multiple nodes in a cluster.
 
 === Overview ===
 The following command-line tools make use of work managers:
-* [https://westpa.github.io/westpa/users_guide/command_line_tools/w_init.html#w-init; w_init]
-* [https://westpa.github.io/westpa/users_guide/command_line_tools/w_run.html#w-run; w_run]
+* [https://westpa.readthedocs.io/en/latest/documentation/cli/w_init.html w_init]
+* [https://westpa.readthedocs.io/en/latest/documentation/cli/w_run.html w_run]
 
 === General Work Manager Options ===
 The following are general options used for specifying the type of work manager and number of cores:
