@@ -9,7 +9,7 @@ This page focuses on outlining the general functionality of the command line too
 
 == Overview ==
 
-All tools are located in the corresponding <code>bin</code> directory of your environment. For a WESTPA installation in an environment called <code>westpa-2022.02</code>, they would be located in <code>$CONDA_PREFIX/envs/westpa-2022.02/bin</code>, where the variable <code>CONDA_PREFIX</code> points to the path where conda is installed on your machine. Command line access to these tools should be set up automatically by conda when the environment is activated.
+All tools are located in the corresponding <code>bin</code> directory of your environment. For a WESTPA installation in a conda environment, they would be located in <code>$CONDA_PREFIX/bin</code>, where the variable <code>CONDA_PREFIX</code> points to the path of the conda environment on your machine. Command line access to these tools should be set up automatically by conda when the environment is activated.
 
 === Tools for setting up and running a simulation ===
 
