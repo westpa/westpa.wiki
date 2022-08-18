@@ -40,7 +40,8 @@ See the [[WESTPA-Tools#general-command-line-options|general command-line tool re
   the given states are appended in the order they appear on the command line.
 
   --tstate-file TSTATE_FILE,--tstates-from TSTATE_FILE
-  : Read target state names and representative progress coordinates from TSTATE_FILE.
+  : Read target state names and representative progress coordinates from TSTATE_FILE. WESTPA uses the representative progress 
+  coordinate of a target state and converts the entire bin containing that progress coordinate into a recycling sink.
 
   --segs-per-state N
   : Initialize N segments from each basis state (default: 1).
