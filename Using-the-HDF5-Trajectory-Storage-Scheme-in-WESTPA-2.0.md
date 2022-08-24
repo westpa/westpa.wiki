@@ -1,6 +1,6 @@
 ## Using the HDF5 Trajectory Storage Scheme in WESTPA 2.0
 
-In order to use the new HDF5 trajectory storage framework that was added in WESTPA 2.0, you will need to change a few files from the normal WESTPA setup. A working example is provided in the [WESTPA 2.0 basic Na+/Cl- association tutorials](https://github.com/westpa/westpa2_tutorials/tree/main/basic_nacl).
+In order to use the new HDF5 trajectory storage framework that was added in WESTPA 2.0, you will need to change a few files from the normal WESTPA setup. A working example is provided in the [WESTPA 2.0 basic Na+/Cl- association tutorials](https://github.com/westpa/westpa2_tutorials/tree/main/tutorial-3.1).
 
 - In your `west.cfg`, make sure that your `west.data.data_ref.iteration`  is pointing to an iteration h5 file. An example is shown below:
 ```
