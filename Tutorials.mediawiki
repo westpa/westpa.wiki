@@ -9,7 +9,7 @@ We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Si
 
 == Advanced Tutorials ==
 
-We have developed a [[suite of advanced tutorials|https://github.com/westpa/westpa2_tutorials]] that make use of various major upgrades in WESTPA 2.0. A prerequisite for these tutorials is completion of the [[Basic and Intermediate WESTPA 2.0 Tutorials|https://github.com/westpa/westpa_tutorials/tree/32bbc7b5b22fb5c5f137511f813581adec3a48bd]].
+We have developed a [[suite of advanced WESTPA 2.0 tutorials|https://github.com/westpa/westpa2_tutorials]]. A prerequisite for these tutorials is completion of the [[Basic and Intermediate WESTPA 2.0 Tutorials|https://github.com/westpa/westpa_tutorials/tree/32bbc7b5b22fb5c5f137511f813581adec3a48bd]].
 
 ==Transitioning from WESTPA 1.0 to 2.0==
 If you have started out with WESTPA 1.0 and would like to transition to using WESTPA 2.0, please check out the following videos/documentation:
