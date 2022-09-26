@@ -6,11 +6,11 @@ We have streamlined the installation of WESTPA by leveraging conda-forge and PyP
 
 2. Set up and activate a conda environment (Python 3.7 or higher.)
 <pre>
-    conda create -n westpa-2020.01 python=3.10
-    conda activate westpa-2020.01
+    conda create -n westpa-2022.02 python=3.10
+    conda activate westpa-2022.02
 </pre>
 
-3. Install WESTPA v2022.01
+3. Install WESTPA v2022.02
 <pre>
     conda install -c conda-forge westpa
 </pre>
@@ -23,11 +23,11 @@ Even if you've chosen to install from PyPI, we still recommend installing Anacon
 
 1. Set up and activate a development conda environment (Python 3.7 or higher)
 <pre>
-    conda create -n westpa-2022.01 python=3.10
-    conda activate westpa-2022.01
+    conda create -n westpa-2022.02 python=3.10
+    conda activate westpa-2022.02
 </pre>
 
-2. Install WESTPA v2.0dev1
+2. Install WESTPA v2022.02
 
 <pre>
     python -m pip install westpa
@@ -64,7 +64,7 @@ The workflow for using WESTPA will consist of the following steps
 <code>{Perform WESTPA simulations}</code><br>
 <code>conda deactivate</code><br>
 
-where <code>{Perform WESTPA simulations}</code> is where you perform your molecular dynamics sampling, for example, and the <code>conda activate westpa-2020.02</code> and <code>conda deactivate</code> are the standard commands for ''powering up'' and for ''powering down'' your virtual environment, respectively.
+where <code>{Perform WESTPA simulations}</code> is where you perform your molecular dynamics sampling, for example, and the <code>conda activate westpa-2020.05</code> and <code>conda deactivate</code> are the standard commands for ''powering up'' and for ''powering down'' your virtual environment, respectively.
 
 ====As a package within Miniconda or Anaconda====
 
