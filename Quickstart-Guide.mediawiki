@@ -1,4 +1,4 @@
-This tutorial is intended to get you started quickly in running a WESTPA 1.0 simulation (v2020.XX).
+This tutorial is intended to get you started quickly in running a WESTPA 1.0 simulation (v2020.XX). This page is archived and no longer maintained.
 
 == Installing WESTPA ==
 
