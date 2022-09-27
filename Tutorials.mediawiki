@@ -1,6 +1,6 @@
 == Basic and Intermediate Tutorials ==
 
-To become acquainted with the WE/WESTPA, we recommend reading the [[introduction to the weighted ensemble strategy|https://westpa.github.io/westpa/overview.html]] and working through the suite of WESTPA tutorials in [[LiveCoMS|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]], which features the use of WESTPA with the AMBER and OpenMM dynamics engines; all files you will need for WESTPA 2.0 are [[here|https://github.com/westpa/westpa_tutorials/tree/westpa-2.0-restruct]]. For guidance on the use of WESTPA with the NAMD or GROMACS dynamics engines, check out our [[older tutorials|https://github.com/westpa/westpa_tutorials/tree/main/other_tutorials]], which we are updating for WESTPA 2.0 and the latest versions of NAMD/GROMACS.
+To become acquainted with the WE/WESTPA, we recommend reading the [[introduction to the weighted ensemble strategy|https://westpa.github.io/westpa/overview.html]] and working through the suite of WESTPA tutorials in [[LiveCoMS|https://www.livecomsjournal.org/article/10607-a-suite-of-tutorials-for-the-westpa-rare-events-sampling-software-article-v1-0]], which features the use of WESTPA with the [[AMBER|https://github.com/westpa/westpa_tutorials/tree/main/additional_tutorials/basic_nacl_amber]] and [[OpenMM|https://github.com/westpa/westpa_tutorials/tree/main/basic_nacl]] dynamics engines; all files you will need for WESTPA 2.0 are [[here|https://github.com/westpa/westpa_tutorials]]. Additional tutorials for WESTPA with the [[NAMD| https://github.com/westpa/westpa_tutorials/tree/main/additional_tutorials/basic_nacl_namd]] dynamics engine is also available. For guidance on the use of WESTPA with the GROMACS dynamics engines, check out our [[older tutorials|https://github.com/westpa/westpa_tutorials/tree/main/other_tutorials]], which we are updating for WESTPA 2.0 and the latest versions of GROMACS.
 
 For OpenMM users, you may also find the following WESTPA tutorial helpful:  
 * [[WCA Dimer with OpenMM 7.4]]
@@ -22,7 +22,7 @@ If you have started out with WESTPA 1.0 and would like to transition to using WE
 
 Variations of the basic_nacl tutorial can be found in the westpa_tutorials repository.  These include variations for using Amber with WESTPA, running WESTPA on GPUs (with GPU optimized MD code) and an example of using the ZMQ work manager with WESTPA, which is useful for running on multiple nodes at once.
 
-The following tutorials are archived and no longer maintained.  However, they can be useful if one is interested in certain special cases of using WESTPA and/or further details about the setup of simulations after completing the LiveCoMS tutorials.
+The following tutorials are '''archived and no longer maintained''' and designed for WESTPA 1.0 (v2020.XX).  However, they can be useful if one is interested in certain special cases of using WESTPA and/or further details about the setup of simulations after completing the LiveCoMS tutorials.
 
 * [[Na+/Cl- Association with AMBER 16]]
 * [[Na+/Cl- Association with GROMACS 2018.2]] 
@@ -32,3 +32,4 @@ The following tutorials are archived and no longer maintained.  However, they ca
 * [[Protein Folding (Chignolin) with AMBER 16]]
 * [[Protein Folding (Chignolin) with NAMD]]
 * Old [[Quickstart Guide]]
+* Old [[LiveCoMS tutorial files for WESTPA 1.0|https://github.com/westpa/westpa_tutorials/tree/westpa1]] 
