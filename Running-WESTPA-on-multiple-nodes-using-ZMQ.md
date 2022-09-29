@@ -39,7 +39,7 @@ The following example starts w_run with a ZMQ server, waits for the JSON file to
 ```# create an environment variable for the JSON server file
 SERVER_INFO=$WEST_SIM_ROOT/west_zmq_info-$SLURM_JOBID.json
 # start server
-$WEST_ROOT/bin/w_run --work-manager=zmq --n-workers=0 --zmq-mode=master --zmq-write-host-info=$SERVER_INFO --zmq-comm-mode=tcp &> west-$SLURM_JOBID.log &
+w_run --work-manager=zmq --n-workers=0 --zmq-mode=master --zmq-write-host-info=$SERVER_INFO --zmq-comm-mode=tcp &> west-$SLURM_JOBID.log &
 ```
 Note that we fork w_run, as otherwise we cannot move forward and start the clients.  We also start 0 workers on the server process.
 
@@ -71,7 +71,7 @@ srun is a SLURM-given binary which launches the given command on all of the node
 
 node.sh contains the following:
 
-```$WEST_ROOT/bin/w_run "$@"```
+```w_run "$@"```
 
 which simply starts w_run with the arguments passed into the node.sh
 
