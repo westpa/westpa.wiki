@@ -11,6 +11,7 @@ This page details the process of creating and publishing a WESTPA release. This 
 ## This needs to be done on the [https://github.com/conda-forge/westpa-feedstock WESTPA feedstock]. Follow the instructions here: [[Publishing  on conda forge]]
 ## The entire process is described in in the conda-forge documentation [https://conda-forge.org/docs/maintainer/updating_pkgs.html here].
 # Publish on PyPI. 
-## Follow the instructions here: [[Publishing on PyPI]]
+## As of 2022-10-14, the whole uploading process is automated in GitHub Action when a tagged version is published in GitHub.
+## To do all this manually, follow the instructions here: [[Publishing on PyPI]]
 # Announce the Release.
 ## Post on the user mailing list and slack channels.
