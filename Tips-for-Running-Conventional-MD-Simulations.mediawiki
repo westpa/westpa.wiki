@@ -1,0 +1,28 @@
+= MD Simulation Tips = 
+General tips and information for running and analyzing conventional MD simulations.
+
+== Imaging for multiple molecules ==
+
+text
+
+== SASA calculations in cpptraj and mdtraj ==
+
+We ran some tests of various SASA implementations and confirmed that the LCPO method of CPPTRAJ can lead to inaccuracies and negative SASA values, especially for decomposed surfaces. MDTraj and freeSASA both obtain similar results, likely since they both use the Shrake and Rupley algorithm. VMD was between the CPPTRAJ LCPO and MDTraj/freeSASA values. Overall MDTraj, freeSASA, and VMD are all likely to provide reasonable decomposed SASA values which will be much more accurate than those from CPPTRAJ. For calculations of the entire protein, the CPPTRAJ LCPO and MOLSURF functions should both work just fine.
+
+See this link for more info: [[Decomposed SASA Calculations]]
+
+== Native contact byresidue calculations in cpptraj ==
+
+I just want to share this mailing list article about calculating native contacts on cpptraj and a warning about using "byresidue" option. 
+
+While using "nativecontacts byresidue" might be useful in simplifying the contact map matrix, because of how it counts contacts by % fractional, you might severely under-count native contacts because you are artificially "grouping" the contacts.
+
+To quote the mailing list article about what might happen:
+"if one atom pair is in contact in all frames and another 10 atom pairs are in contact in 
+maybe 10% of frames then total fraction will be small although the two 
+residues are really in contact the whole time."
+[[http://archive.ambermd.org/201812/0034.html]]
+
+== Collision frequency with Langevin thermostat ==
+
+When I had tested the protein systems, I had found that using a τ of 10 ps controlled the temperature sufficiently. However, when I tested the smaller arginine/aspartate dipeptide association system, I found that the variance of the temperature was much larger than expected. If you look at figure 6 of the Shirts paper, NVE, Langevin, and Velocity Rescaling all yield temperature distributions consistent with that calculated from the Maxwell-Boltzmann distribution. The Berendsen thermostat yields a smaller distribution, unless it is applied only to the solvent. What I found with the Langevin thermostat and a τ of 10 ps for the dipeptide system was that this distribution was wider; presumably, the temperature was drifting too far from its set average before being corrected. However, this was not the case for the larger protein systems, and it may be worth testing how long the τ may be set for weighted ensemble simulations on a case-by-case basis.
