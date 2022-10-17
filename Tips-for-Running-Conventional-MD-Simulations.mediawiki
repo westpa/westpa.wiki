@@ -3,13 +3,24 @@ General tips and information for running and analyzing conventional MD simulatio
 
 == Imaging for multiple molecules ==
 
-text
+During standard or WESTPA simulations, imaging to account for periodic boundary conditions can be a tricky task when there is more than one molecule present in your simulation system (e.g. protein-protein or protein-ligand interactions). 
+
+I found that for a protein homodimer which was dissociating, I had to change the anchor to a central residue at the dimer interface.
+The issue and resolution is summarized nicely on the autoimage amberhub page [[https://amberhub.chpc.utah.edu/autoimage/]]:
+
+:: ''The autoimage command works for the majority of systems; however, for very densely packed systems the default anchor (entire first molecule) may not be appropriate. In these cases, it is recommended to choose as the anchor a small region which should lie near the center of your system. For example, in a protein dimer system one could choose a single residue that is near the center of the interface between the two monomers.''
+
+For another case, I attempted to simulate two copies of the same protein with a distance restraint to keep them from interacting or drifting too far away. This was with the purpose of generating a starting ensemble for a protein-protein binding WESTPA simulation. I ran into the same issue of bad imaging and now I could't just take a central residue since both proteins were freely rotating. The conclusion is that I had to first use the unwrap command to make the trajectory continuous, then I set the center as the COM of both proteins, then I imaged based on this origin.
+
+See this mailing list post and the unwrap command for more information.
+[[http://archive.ambermd.org/202010/0099.html]]
+[[https://amberhub.chpc.utah.edu/unwrap/]]
 
 == SASA calculations in cpptraj and mdtraj ==
 
 We ran some tests of various SASA implementations and confirmed that the LCPO method of CPPTRAJ can lead to inaccuracies and negative SASA values, especially for decomposed surfaces. MDTraj and freeSASA both obtain similar results, likely since they both use the Shrake and Rupley algorithm. VMD was between the CPPTRAJ LCPO and MDTraj/freeSASA values. Overall MDTraj, freeSASA, and VMD are all likely to provide reasonable decomposed SASA values which will be much more accurate than those from CPPTRAJ. For calculations of the entire protein, the CPPTRAJ LCPO and MOLSURF functions should both work just fine.
 
-See this link for more info: [[Decomposed SASA Calculations]]
+See this link for more info: [[https://darianyang.github.io/resources/Decomposed_SASA_Notes.pdf]]
 
 == Native contact byresidue calculations in cpptraj ==
 
