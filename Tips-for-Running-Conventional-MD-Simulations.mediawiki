@@ -26,13 +26,12 @@ See this link for more info: [[https://darianyang.github.io/resources/Decomposed
 
 I just want to share this mailing list article about calculating native contacts on cpptraj and a warning about using "byresidue" option. 
 
+* [[http://archive.ambermd.org/201812/0034.html]]
+
 While using "nativecontacts byresidue" might be useful in simplifying the contact map matrix, because of how it counts contacts by % fractional, you might severely under-count native contacts because you are artificially "grouping" the contacts.
 
 To quote the mailing list article about what might happen:
-"if one atom pair is in contact in all frames and another 10 atom pairs are in contact in 
-maybe 10% of frames then total fraction will be small although the two 
-residues are really in contact the whole time."
-[[http://archive.ambermd.org/201812/0034.html]]
+:: ''if one atom pair is in contact in all frames and another 10 atom pairs are in contact in maybe 10% of frames then total fraction will be small although the two residues are really in contact the whole time.''
 
 == Collision frequency with Langevin thermostat ==
 
