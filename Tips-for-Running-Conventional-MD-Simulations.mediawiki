@@ -13,8 +13,8 @@ The issue and resolution is summarized nicely on the autoimage amberhub page [[h
 For another case, I attempted to simulate two copies of the same protein with a distance restraint to keep them from interacting or drifting too far away. This was with the purpose of generating a starting ensemble for a protein-protein binding WESTPA simulation. I ran into the same issue of bad imaging and now I could't just take a central residue since both proteins were freely rotating. The conclusion is that I had to first use the unwrap command to make the trajectory continuous, then I set the center as the COM of both proteins, then I imaged based on this origin.
 
 See this mailing list post and the unwrap command for more information.
-[[http://archive.ambermd.org/202010/0099.html]]
-[[https://amberhub.chpc.utah.edu/unwrap/]]
+* [[http://archive.ambermd.org/202010/0099.html]]
+* [[https://amberhub.chpc.utah.edu/unwrap/]]
 
 == SASA calculations in cpptraj and mdtraj ==
 
