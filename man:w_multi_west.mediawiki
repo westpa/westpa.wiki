@@ -6,7 +6,7 @@ This tool is available as part of WESTPA 1.0 since [[WESTPA v2020.04|https://git
 
 Usage:
  w_multi_west [-h] [-m master] [-n sims] [--quiet | --verbose | --debug] [--version] 
-              [-W WEST_H5FILE] [-a aux] [--auxall]
+              [-W WEST_H5FILE] [-a aux] [--auxall] [--ibstates]
               [--serial | --parallel | --work-manager WORK_MANAGER] [--n-workers N_WORKERS]
               [--zmq-mode MODE] [--zmq-comm-mode COMM_MODE] [--zmq-write-host-info INFO_FILE]
               [--zmq-read-host-info INFO_FILE] [--zmq-upstream-rr-endpoint ENDPOINT]
@@ -40,6 +40,9 @@ Both input and output files are *hdf5* format:
                         (Default: None)
   -aa, --auxall         Combine all auxiliary datsets as labeled in ``west.h5`` in folder 01. (Default: False)
   -nr, --no-reweight    Do not perform reweighting. (Default: False)
+  -ib, --ibstates       Attempt to combine ``ibstates`` dataset if the basis states are identical across 
+                        all simulations. Needed when tracing with ``westpa.analysis``. (Default: False)
+
 
 ==Example== 
 If you have five simulations, set up your directory such that you have five directories are named numerically with leading zeroes, where each directory contains a <code>west.h5</code> file. If you run <code>ls</code>, you will see the following output:
@@ -53,8 +56,6 @@ To run the <code>w_multi_west</code> tool, do the following:
   $WEST_ROOT/bin/w_multi_west -m . -n 5
 
 where <code>-m</code> is the path to your five directories and <code>-n</code> specifies the number of simulations. Additional auxiliary datasets can be specified using the <code>--aux=NAME_OF_DATASET</code> option. If you wish to combine all auxiliary datasets, just run the <code>--auxall</code> flag. It will generate a list based on datasets names in <code>01/west.h5</code>.
-
-For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_multi_west</code> with <code>w_multi_west</code>.
 
 To proceed in analyzing the aggregated simulation data as a single simulation, rename the output file <code>multi.h5</code> to <code>west.h5</code>.
 
