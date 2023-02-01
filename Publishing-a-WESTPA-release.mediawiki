@@ -6,7 +6,7 @@ This page details the process of creating and publishing a WESTPA release. This 
 #Update versioneer.py to the latest version.
 ## This can up done by updating your local versioneer version, then re-install. (See documentation in versioneer.py)
 ### <code>python -m pip install -U versioneer</code>
-### <code>versioneer install</code>
+### <code>versioneer install</code> in the source westpa directory.
 ### Commit any changes to those files.
 #Create a tag for the commit and make a release. 
 ## This can be done on the [https://github.com/westpa/westpa/releases releases page] on GitHub. More information on how to do it on GitHub [https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository here].
