@@ -7,14 +7,14 @@ To install WESTPA, refer to the WESTPA installation [[page|https://github.com/we
 For a quick installation procedure that should be sufficient 
 for most users, try the following.
 
-1. Begin by installing the most recent Python version >=3.7 of either [[Anaconda|https://www.anaconda.com/download/#linux]] or [[Miniconda|https://conda.io/miniconda.html]]. Create a new environment and activate it.
+1. Begin by installing the most recent Python version >=3.8 of either [[Anaconda|https://www.anaconda.com/download/#linux]] or [[Miniconda|https://conda.io/miniconda.html]]. Create a new environment and activate it.
 <pre>
-conda create -n westpa-2020.05 python=3.10
-conda activate westpa-2020.05
+conda create -n westpa-2020.06 python=3.9
+conda activate westpa-2020.06
 </pre>
 
 2. Open a command line terminal and type the following command.
-<pre>conda install -c conda-forge westpa=2020.05</pre>
+<pre>conda install -c conda-forge westpa=2020.06</pre>
 
 3. To "power down" WESTPA, just deactivate the environment.
 <pre>conda deactivate </pre>
