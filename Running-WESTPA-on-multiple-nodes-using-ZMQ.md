@@ -75,3 +75,43 @@ node.sh contains the following:
 
 which simply starts w_run with the arguments passed into the node.sh
 
+
+## Common ZMQ Errors
+The following error routinely happenswhen running large-scale simulations on our local cluster with ZMQ:
+  
+      Thu Feb 11 13:48:15 2021
+      Iteration 689 (1500 requested)
+      0 segments remain in iteration 689 (225 total)
+      45 of 173 (26.011561%) active bins are populated
+      per-bin minimum non-zero probability:       1.31043e-07
+      per-bin maximum probability:                0.660496
+      per-bin probability dynamic range (kT):     15.433
+      per-segment minimum non-zero probability:   2.62087e-08
+      per-segment maximum non-zero probability:   0.147805
+      per-segment probability dynamic range (kT): 15.5453
+      norm = 1, error in norm = 0 (0*epsilon)
+      -- ERROR    [westpa.work_managers.zeromq.core.ZMQWorkManager.44cf5bca-d8ef-4687-911a-5b5631e44d8d] -- startup phase elapsed with no contact from workers; shutting down
+      exception caught; shutting down
+      -- ERROR    [w_run] -- Traceback (most recent call last):
+      File "/ihome/lchong/atb43/apps/anaconda3/westpa/src/westpa/cli/core/w_run.py", line 56, in entry_point
+        sim_manager.run()
+      File "/ihome/lchong/atb43/apps/anaconda3/westpa/src/westpa/core/sim_manager.py", line 653, in run
+        self.prepare_iteration()
+      File "/ihome/lchong/atb43/apps/anaconda3/westpa/src/westpa/core/sim_manager.py", line 420, in prepare_iteration
+        self.work_manager.submit(wm_ops.prep_iter, args=(self.n_iter, segments)).get_result()
+      File "/ihome/lchong/atb43/apps/anaconda3/westpa/src/westpa/work_managers/core.py", line 343, in get_result
+        raise self._exception.with_traceback(self._traceback)
+      westpa.work_managers.zeromq.core.ZMQWorkerMissing: no workers available
+
+It's not entirely clear what causes this, but often happen when multiple WE simulations are being run simultaneously.  These are some settings you can try:
+
+    w_run --zmq-startup-timeout 3600 \
+        --zmq-shutdown-timeout 360 \
+        --zmq-timeout-factor 240 \
+        --zmq-master-heartbeat 3 \
+        --zmq-worker-heartbeat 120 \
+        --work-manager=zmq \
+        --n-workers=0 \
+        --zmq-mode=master \
+        --zmq-write-host-info=$SERVER_INFO \
+        --zmq-comm-mode=ipc > west.log
