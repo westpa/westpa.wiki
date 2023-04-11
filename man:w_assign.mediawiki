@@ -7,22 +7,22 @@ By Nick Rego
 == Overview ==
 
 Usage:
- $WEST_ROOT/bin/w_assign [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
-                         [-W WEST_H5FILE] [-o OUTPUT]
-                         [--bins-from-system | --bins-from-expr BINS_FROM_EXPR | --bins-from-function BINS_FROM_FUNCTION]
-                         [-p MODULE.FUNCTION]
-                         [--states STATEDEF [STATEDEF ...] | --states-from-file STATEFILE | --states-from-function STATEFUNC]
-                         [--wm-work-manager WORK_MANAGER] [--wm-n-workers N_WORKERS]
-                         [--wm-zmq-mode MODE] [--wm-zmq-info INFO_FILE]
-                         [--wm-zmq-task-endpoint TASK_ENDPOINT]
-                         [--wm-zmq-result-endpoint RESULT_ENDPOINT]
-                         [--wm-zmq-announce-endpoint ANNOUNCE_ENDPOINT]
-                         [--wm-zmq-listen-endpoint ANNOUNCE_ENDPOINT]
-                         [--wm-zmq-heartbeat-interval INTERVAL]
-                         [--wm-zmq-task-timeout TIMEOUT]
-                         [--wm-zmq-client-comm-mode MODE]
+ w_assign [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
+               [-W WEST_H5FILE] [-o OUTPUT]
+               [--bins-from-system | --bins-from-expr BINS_FROM_EXPR | --bins-from-function BINS_FROM_FUNCTION]
+               [-p MODULE.FUNCTION]
+               [--states STATEDEF [STATEDEF ...] | --states-from-file STATEFILE | --states-from-function STATEFUNC]
+               [--wm-work-manager WORK_MANAGER] [--wm-n-workers N_WORKERS]
+               [--wm-zmq-mode MODE] [--wm-zmq-info INFO_FILE]
+               [--wm-zmq-task-endpoint TASK_ENDPOINT]
+               [--wm-zmq-result-endpoint RESULT_ENDPOINT]
+               [--wm-zmq-announce-endpoint ANNOUNCE_ENDPOINT]
+               [--wm-zmq-listen-endpoint ANNOUNCE_ENDPOINT]
+               [--wm-zmq-heartbeat-interval INTERVAL]
+               [--wm-zmq-task-timeout TIMEOUT]
+               [--wm-zmq-client-comm-mode MODE]
 
-For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_assign</code> with <code>w_assign</code>.
+For WESTPA 1.0, run with <code>$WEST_ROOT/bin/w_assign</code> with <code>w_assign</code>.
 
 == Command-Line Options ==
 
