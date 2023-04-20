@@ -174,3 +174,18 @@ export WM_ZMQ_WORKER_HEARTBEAT=100
 
 The default heartbeat which is set by WESTPA is 20 (seconds) which might be too short on large clusters, so 100 is a good place to start. If you see improvements but still have random client abandonment, try increasing it to 300 or maybe even higher if needed. There is no danger of making this too high but you might just be waiting around longer to observe failures (so at worst just wasting time).
 
+Here are some other settings you can try, including changing the communication protocol from <code>tcp</code> to <code>ipc</code>.
+
+
+```
+w_run --zmq-startup-timeout 3600 \
+    --zmq-shutdown-timeout 360 \
+    --zmq-timeout-factor 240 \
+    --zmq-master-heartbeat 3 \
+    --zmq-worker-heartbeat 120 \
+    --work-manager=zmq \
+    --n-workers=0 \
+    --zmq-mode=master \
+    --zmq-write-host-info=$SERVER_INFO \
+    --zmq-comm-mode=ipc > west.log
+```
