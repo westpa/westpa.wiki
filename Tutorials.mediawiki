@@ -9,8 +9,6 @@ We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Si
 ==Transitioning from WESTPA 1.0 to 2.0==
 If you have started out with WESTPA 1.0 (v2020.XX or older) and would like to transition to using WESTPA 2.0 (v2022.XX), please check out the following videos/documentation:
 
-* [[How to upgrade from WESTPA 1.0 to WESTPA 2.0|https://www.youtube.com/watch?v=-STKsK0PzHA&list=PLLfi4uMcAMv4vttmGfRrZI_VVatYA5yDt&index=1]]
-* [[How to use the MAB scheme with WESTPA 2.0|https://www.youtube.com/watch?v=L1nStFcG6H8&list=PLLfi4uMcAMv4vttmGfRrZI_VVatYA5yDt&index=2]]
 * [[Decoupling WESTPA 1.0 and 2.0]]
 
 == Additional Tutorials ==
