@@ -1,6 +1,6 @@
 =Before starting a WESTPA simulation=
 ==Introduction to WE/WESTPA and tutorials==
-* Read the [[introduction to the weighted ensemble strategy|https://westpa.github.io/westpa/overview.html]] and [[introduction to WESTPA|https://pitt.box.com/s/metui7tsfwh3bcv1xgbbj4g6fe0uokag]].
+* Read the [[introduction to the weighted ensemble strategy|https://westpa.github.io/westpa/overview.html]] and [[introduction to WESTPA|https://docs.google.com/presentation/d/1PKsklN5aYLlLSTDOLdNGti6pcGs4Rgxm/edit#slide=id.p1]].
 * Work through the WESTPA tutorials in [[LiveCoMS|https://doi.org/10.33011/livecoms.5.1.1655 ]] (see related files [[here|https://github.com/westpa/tutorials]]). Each time you set up a WESTPA simulation, complete the [[Checklist for Setting Up a WESTPA Simulation|checklist]]. 
 * [[Defining and Calculating Progress Coordinates]]
 * [[Data management, network, and disk usage]]
