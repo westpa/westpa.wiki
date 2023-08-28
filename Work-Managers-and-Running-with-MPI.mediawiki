@@ -132,3 +132,5 @@ for host in $(cat $TMPDIR/machines | sort | uniq); do
    qrsh -inherit -V $host $PWD/node-ltc1.sh &
 done
 </pre>
+
+For more detailed guidance, see [[Running-WESTPA-on-multiple-nodes-using-ZMQ|this page]].
