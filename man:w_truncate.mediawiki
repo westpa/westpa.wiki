@@ -1,12 +1,10 @@
-By Ali Sinan Saglam
-
 <tt>w_truncate</tt> removes all iterations after a certain point in a west.h5 file.
 
 == Overview ==
 
 Usage:
  w_truncate [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
-                  [-n N_ITER]
+                 [-n N_ITER] [-W WEST_H5FILE]
 
 For WESTPA 1.0 (v2020.XX), replace <code>w_truncate</code> with <code>$WEST_ROOT/bin/w_truncate</code>.
 
@@ -15,8 +13,22 @@ For WESTPA 1.0 (v2020.XX), replace <code>w_truncate</code> with <code>$WEST_ROOT
 See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
 
 === Iteration Options ===            
-  '''-n ''N_ITER,''''' '''--iter ''N_ITER''''' 
-: Truncate this iteration and those following.
+
+  -n N_ITER, --iter N_ITER
+    Truncate this iteration and those following.
+  -W WEST_H5FILE, --west-data WEST_H5FILE
+    PATH of H5 file to truncate. By default, it will read from the RCFILE (e.g., west.cfg).
+    This option will have override whatever's provided in the RCFILE.
+
+Examples
+--------
+
+
 
 == Examples ==
-(TODO: Write up an example)
+
+Running the following will remove iteration 50 and all iterations after 50 from <code>multi.h5</code>. 
+
+::
+
+    w_truncate -n 50 -W multi.h5
