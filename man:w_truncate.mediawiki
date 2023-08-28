@@ -5,10 +5,10 @@ By Ali Sinan Saglam
 == Overview ==
 
 Usage:
- $WEST_ROOT/bin/w_truncate [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
+ w_truncate [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
                   [-n N_ITER]
 
-For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_truncate</code> with <code>w_truncate</code>.
+For WESTPA 1.0 (v2020.XX), replace <code>w_truncate</code> with <code>$WEST_ROOT/bin/w_truncate</code>.
 
 == Command-Line Options ==
 
