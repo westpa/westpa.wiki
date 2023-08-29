@@ -62,12 +62,13 @@ west:
         west_data_file: REQUIRED
         aux_compression_threshold: 1048576
         iter_prec: 8
+        load_auxdata: False
         datasets:
             -name: REQUIRED
              h5path: 
              store: True
              load: False
-             dtype: 
+             dtype:
              scaleoffset: None 
              compression: None
              chunks: None
@@ -80,10 +81,58 @@ west:
 * <code>west_data_file</code>: The name of the main HDF5 data storage file for the WESTPA simulation.
 * <code>aux_compression_threshold</code>: The threshold in bytes for compressing the auxiliary data in a dataset on an iteration-by-iteration basis.  
 * <code>iter_prec</code>: The length of the iteration index with zero-padding. For the default value, iteration 1 would be specified as iter_00000001.
+* <code>load_audata</code>: All datasets without an explicit <code>load:</code> specification are loaded.
 
 * <code>datasets</code>:
-
-* <code>data_refs</code>:
+** <code>load_audata</code>: All datasets without an explicit <code>load:</code> option are automatically loaded to the segment.
+** <code>data_refs</code>:
+*** <code>h5path</code>: Custom path to dataset within the H5 file.
+*** <code>store</code>: Store auxdata into H5 File.
+*** <code>dtype</code>: Data type of auxdata to be saved.
+*** <code>scaleoffset</code>: HDF5 dataset scale offset filter. Defaults to None.
+*** <code>compression</code>: HDF5 dataset compression. Defaults to None.
+*** <code>chunks</code>: HDF5 dataset chunk size. Defaults to None.
 
 * plugins
+
+<pre class='prettyprint'>
+---
+west:
+    ...
+    executable:
+      environ:
+        PROPAGATION_DEBUG: 1
+      datasets:
+        - name:    coord
+          loader:  npy_loader
+          enabled: true
+        - name:    omega1
+          enabled: true
+        - name:    omega2
+          enabled: true
+      propagator:
+        executable: $WEST_SIM_ROOT/westpa_scripts/runseg.sh
+        stdout:     $WEST_SIM_ROOT/seg_logs/{segment.n_iter:06d}-{segment.seg_id:06d}.log
+        stderr:     stdout
+        stdin:      null
+        cwd:        null 
+        environ:
+          SEG_DEBUG: 1
+      get_pcoord:
+        executable: $WEST_SIM_ROOT/westpa_scripts/get_pcoord.sh
+        stdout:     /dev/null 
+        stderr:     stdout
+      gen_istate:
+        executable: $WEST_SIM_ROOT/westpa_scripts/gen_istate.sh
+        stdout:     /dev/null 
+        stderr:     stdout
+      post_iteration:
+        enabled:    true
+        executable: $WEST_SIM_ROOT/westpa_scripts/post_iter.sh
+        stderr:     stdout
+      pre_iteration:
+        enabled:    false
+        executable: $WEST_SIM_ROOT/westpa_scripts/pre_iter.sh
+        stderr:     stdout
+</pre>
 * executable
