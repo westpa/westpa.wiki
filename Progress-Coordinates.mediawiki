@@ -1,11 +1,11 @@
 ==Overview==
+The progress coordinate is the most impactful parameter in a WE simulation. When a WE simulation begins, an MD engine propagates many trajectory “walkers”–replicates of the system–forward in time. After dynamics propagation, the WE algorithm makes an informed decision about which walkers to split and which to merge before the next round of dynamics. The progress coordinate measures how close each walker is to reaching the simulation’s desired goal. Progress coordinates can either focus sampling towards a target (such as increasing the RMSD of a certain region of a protein from the starting structure to simulate a conformational change) or can explore phase space with no target (such as increasing the RMSD of the entire protein to simulate a protein’s conformational ensemble). A progress coordinate can be multi-dimensional–with secondary and tertiary dimensions providing orthogonal system degrees of freedom that could be helpful in enhancing the simulation of a process of interest. The progress coordinate is intended to describe the slowest relevant motion of the process one wishes to sample by fully capturing the transition of interest from start to finish. It is helpful for the progress coordinate to be continuous (non-discrete) to encourage sampling at intermediate values. 
 
-==How to Choose==
-
-==Progress Coordinates in WESTPA==
+A progress coordinate can be chosen based on physical intuition and need not be perfect, as WE is able to enhance sampling even with an inefficient coordinate. Determining an effective progress coordinate for a system is a common challenge for not only weighted ensemble, but a wide variety of path sampling and other enhanced sampling approaches including umbrella sampling and metadynamics. The main caveat of the WE strategy is that, due to the choice of progress coordinate, orthogonal motions in a system may be under-sampled. However, in the worst case, those motions will be sampled in a “brute-force” manner with the same efficiency as cMD.
 
 ===Where to Define===
 *Within the runseg.sh
 *[[Calculating the Progress Coordinate within Python]]
 
 ===Using Multiple Progress Coordinates===
+Each progress coordinate dimension can be defined in the west.cfg file and each additional dimension of data is an additional progress coordinate.
