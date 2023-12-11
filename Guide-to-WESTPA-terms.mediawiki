@@ -25,7 +25,7 @@ If you answered yes to these questions then you're in the right place!
 | These are the conditions specified for recycling back to the basis state(s). See the user guide of our wiki for [https://github.com/westpa/westpa/wiki/Target-States more info].
 |-
 | '''Auxiliary Data (aux data)'''
-| These are the extra/optional data sets saved during a WESTPA simulation that are not typically used to determine the binning configuration. They are calculated during the WE simualtion and stored in the west.h5 file for ease of access.
+| These are the extra/optional data sets saved during a WESTPA simulation that are not typically used to determine the binning configuration. They are calculated during the WE simulation and stored in the west.h5 file for ease of access.
 |}
 
 Still confused about a term here or one that is missing? Send us an email on our [https://groups.google.com/g/westpa-users westpa users mailing list] and we can potentially update this list.
