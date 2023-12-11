@@ -1,1 +1,31 @@
-TEST
+===Simpler explanations for common WESTPA terms===
+* Are you a new WESTPA or weighted ensemble (WE) user?
+* Have you ran into some confusion from jargon or terms that are WESTPA specific?
+* Wish there was a place outside of journal articles that would break down the terms in a more readable format?
+
+If you answered yes to these questions then you're in the right place!
+{| class="wikitable"
+|-
+! '''WESTPA Term'''
+! '''Explanation'''
+|-
+| '''Progress Coordinate (pcoord)'''
+| The main variable(s) calculated during the WE simulation that the resampling procedure depends on. Each dimension of this dataset is a different variable, such as a distance, angle, root-mean-square deviation, or etc. Other methods and literature may refer to this an a collective variable (CV) or a set of order parameters (OPs). In the context of WESTPA and for simplicity, these terms are the same as a progress coordinate (although note there are important nuances). See the user guide in our wiki for [https://github.com/westpa/westpa/wiki/Progress-Coordinates more info].
+|-
+| '''Bins'''
+| During a WE simulation the progress coordinate is divided into many different slices. For example, if you are using the distance between two atoms, you could place bins at every Ångstrom, so your bins might look like this from 0-10Å+: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 'inf']. Essentially we partition the progress coordinate space into proportions that allow the WE resampling procedures to more efficiently use the configurational space specified. See the user guide in our wiki for [https://github.com/westpa/westpa/wiki/Binning more info].
+|-
+| '''Walkers or Segments'''
+| Both of these terms refer to the same thing, replicates of the simulation system that propagate forward in time. In the context of molecular dynamics (MD), these are each of the MD trajectories that are simulated during each iteration of WE.
+|-
+| '''Basis States (bstates)'''
+| These are the structures that you begin your WE simulation from. If you also define a target state, then recycling upon reaching the target state will use the basis states. See the user guide of our wiki for [https://github.com/westpa/westpa/wiki/Basis-Initial-States more info].
+|-
+| '''Target States (tstates)'''
+| These are the conditions specified for recycling back to the basis state(s). See the user guide of our wiki for [https://github.com/westpa/westpa/wiki/Target-States more info].
+|-
+| '''Auxiliary Data (aux data)'''
+| These are the extra/optional data sets saved during a WESTPA simulation that are not typically used to determine the binning configuration. They are calculated during the WE simualtion and stored in the west.h5 file for ease of access.
+|}
+
+Still confused about a term here or one that is missing? Send us an email on our [https://groups.google.com/g/westpa-users westpa users mailing list] and we can potentially update this list.
