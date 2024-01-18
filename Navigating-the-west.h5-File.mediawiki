@@ -14,4 +14,4 @@ HDFView can be installed for Linux systems using sudo command such as <code>sudo
  5). Allow other users to run HDFView under the folder /opt/hdfview/bin. 
 
 === Explore h5 file using h5py module ===
-For more experienced users, h5 files can be loaded into Python using the [[h5py|https://pypi.org/project/h5py/]] module. Please reference the [[quick start|https://docs.h5py.org/en/stable/quick.html]] and [[documentation page|https://docs.h5py.org/en/stable/]] for more details.  
+For more experienced users, h5 files can be loaded into Python using the [[h5py|https://pypi.org/project/h5py/]] module. To use h5py in python, one should open import a python package called "h5py" first. Please reference the [[quick start|https://docs.h5py.org/en/stable/quick.html]] and [[documentation page|https://docs.h5py.org/en/stable/]] for more details.  
