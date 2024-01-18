@@ -36,7 +36,7 @@ cp seg.xml $WEST_RESTART_RETURN/parent.xml # The resulting segment restart file
 cp seg.log $WEST_LOG_RETURN
 ```
 
-- If you don't want to keep the individual trajectory files (which are saved in addition to the h5 trajectories), you can add the following to your `post_iter.sh` file to clean up after every iteration. Make sure that the iteration h5 files are being saved off properly before doing this!
+- If you don't want to keep the individual trajectory files (which are saved in addition to the h5 trajectories), you can add the following to your `post_iter.sh` file to clean up after every iteration. For example, there could be multiple repeated trajectories saved for different post-analysis purposes. Make sure that the iteration h5 files are being saved off properly before doing this!
 ```
 ITER=$(printf "%06d" $WEST_CURRENT_ITER)
 rm -rf traj_segs/$ITER
