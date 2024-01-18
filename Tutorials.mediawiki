@@ -7,8 +7,10 @@ Also included in the LiveCOMS article are six other Advanced Tutorials (7.5-7.10
 We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Simulation|checklist]] each time you set up a WESTPA simulation. Also listed below are WESTPA protocols for selected showcase applications, additional tutorials, and videos of relevant presentations from previous WESTPA workshops are provided below. 
 
 ==Selected Showcase WESTPA Applications==
-* Protein-peptide binding involving coupled folding and binding of a peptide. [[[pdf|https://pubs.acs.org/doi/10.1021/acs.jpclett.6b01502]]]
-* Protein-protein binding pathways and rates. [[[pdf|https://pubs.rsc.org/en/content/articlelanding/2019/sc/c8sc04811h]]] [[[scripts|https://github.com/westpa/user_submitted_scripts/tree/main/BNBS_binding_simulations]]]
+* Protein-peptide binding in implicit solvent (coupled folding and binding of a disordered peptide). [[[pdf|https://pubs.acs.org/doi/10.1021/acs.jpclett.6b01502]]]
+* Protein-protein binding in explicit solvent. [[[pdf|https://pubs.rsc.org/en/content/articlelanding/2019/sc/c8sc04811h]]] [[[scripts|https://github.com/westpa/user_submitted_scripts/tree/main/BNBS_binding_simulations]]]
+* Millisecond to seconds timescale protein folding in implicit solvent. [[pdf|https://pubs.acs.org/doi/full/10.1021/jacs.8b10735]]]
+* Microsecond protein folding in explicit solvent. [[[pdf|https://pubs.rsc.org/en/content/articlelanding/2024/sc/d3sc03976e]]]
 
 == Additional Tutorials ==
 
