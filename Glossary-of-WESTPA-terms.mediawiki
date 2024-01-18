@@ -10,10 +10,10 @@ If you answered yes to these questions then you're in the right place!
 ! '''Explanation'''
 |-
 | '''Progress Coordinate (pcoord)'''
-| The main variable(s) calculated during the WE simulation that the resampling procedure depends on. Each dimension of this dataset is a different variable, such as a distance, angle, root-mean-square deviation, or etc. Other methods and literature may refer to this an a collective variable (CV) or a set of order parameters (OPs). In the context of WESTPA and for simplicity, these terms are the same as a progress coordinate (although note there are important nuances). See the user guide in our wiki for [https://github.com/westpa/westpa/wiki/Progress-Coordinates more info].
+| The main variable(s) calculated during the WE simulation that the resampling procedure depends on. Each dimension of this dataset is a different variable, such as a distance, angle, root-mean-square deviation, etc. Other methods and literature may refer to this as a collective variable (CV) or a set of order parameters (OPs). In the context of WESTPA and for simplicity, these terms are the same as a progress coordinate (although note that there are important nuances). See the user guide in our wiki for [https://github.com/westpa/westpa/wiki/Progress-Coordinates more info].
 |-
 | '''Bins'''
-| During a WE simulation the progress coordinate is divided into many different slices. For example, if you are using the distance between two atoms, you could place bins at every Ångstrom. Essentially we partition the progress coordinate space into proportions that allow the WE resampling procedures to more efficiently use the configurational space specified. See the user guide in our wiki for [https://github.com/westpa/westpa/wiki/Binning more info].
+| During a WE simulation the progress coordinate is divided into many different slices. For example, if you are using the distance between two atoms, you could place bins at every angstrom (Å). Essentially, we partition the progress coordinate space into proportions that allow the WE resampling procedures to more efficiently use the configurational space specified. See the user guide in our wiki for [https://github.com/westpa/westpa/wiki/Binning more info].
 |-
 | '''Walkers or Segments'''
 | Both of these terms refer to the same thing, replicates of the simulation system that propagate forward in time. In the context of molecular dynamics (MD), these are each of the MD trajectories that are simulated during each iteration of WE.
