@@ -39,7 +39,7 @@ WESTPA is designed to be highly scalable, interoperable with any dynamics engine
 ==Development process:==
 
 ===1. Post your coding plans===
-To post your coding plans, please open an issue or comment on a relevant issue on [[GitHub|https://github.com/westpa/westpa/issues]]. To avoid any duplication of efforts, @ltchong may contact you to set up a videoconferencing call with other developers to discuss your plans. 
+To post your coding plans, please open an issue or comment on a relevant issue on [[GitHub|https://github.com/westpa/westpa/issues]], using the appropriate [https://github.com/westpa/westpa/labels labels]. To avoid any duplication of efforts, @ltchong may contact you to set up a videoconferencing call with other developers to discuss your plans.
 
 ===2. Develop your contribution===
 If @ltchong or @mczwier confirms that your coding plans are not duplicating existing efforts, create your own copy of the WESTPA repository by clicking on the Fork button on [[GitHub|https://github.com/westpa/westpa]] and develop your contribution in this separate fork. To adhere to the [[Stylistic Guidelines]], make sure you have [[pre-commit|https://pre-commit.com/]] configured and test your contribution locally using [[pytest|https://docs.pytest.org/en/stable]].
