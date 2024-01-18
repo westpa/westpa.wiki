@@ -16,7 +16,7 @@ There are also two stubs that that, if overridden, provide a mechanism for modif
 
 
 Several examples of custom propagators are available:
-* [https://github.com/westpa/westpa/tree/master/lib/examples/odld 1D Over-damped Langevin dynamics]
-* [https://bitbucket.org/joshua.adelman/stringmethodexamples/src/tip/examples/DicksonRingPotential/we_base/system.py 2D Langevin dynamics]
-* [https://bitbucket.org/joshua.adelman/stringmethodexamples/src/tip/examples/ElasticNetworkModel/we_base/system.py Langevin dynamics - CA atom Elastic Network Model]
+* [https://github.com/jeremyleung521/odld/tree/8f0b1cd9cce89ae8b6baa2a822d64189768a60d9 1D Over-damped Langevin dynamics]
+* [https://github.com/synapticarbors/stringmethodexamples/tree/westpa-2.0/examples/DicksonRingPotential 2D Langevin dynamics]
+* [https://github.com/synapticarbors/stringmethodexamples/tree/westpa-2.0/examples/ElasticNetworkModel Langevin dynamics - CA atom Elastic Network Model]
 
