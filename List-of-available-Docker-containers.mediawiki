@@ -1,0 +1,12 @@
+= Introduction to Containers =
+Docker containers (or containers in general) are portable files used to virtualize a computing environment across different computing hardware. This allows users to start running software without having to install anything because everything, including the operating system and files, is already pre-compiled for the "virtual machine". [https://www.docker.com/resources/what-container/ Docker containers] are the de facto standard format and are supported by many other visualization software. 
+
+Virtualization software is needed to launch containers. [https://docs.docker.com/engine/ Docker Engine], while very well supported, requires <code>sudo</code> or super-user access, making it difficult to use on high-performance computing (HPC) clusters/platforms. As such, many modern clusters point users to [https://apptainer.org/ Apptainer (previously Singularity)] to launch their docker containers instead instead. For specific usage, reference the specific software pages.
+
+
+== Current List of Docker Containers ==
+* WESTPA ZMQ Docker with OpenMM (compiled by [https://github.com/jdrusso/ @jdrusso])
+** https://github.com/jdrusso/westpa-zmq-docker
+
+* WESTPA with BioNetGen for Weighted Ensemble BioNetGen rule-based simulations(compiled by [https://github.com/ASinanSaglam @ASinanSaglam])
+** https://github.com/ASinanSaglam/webng/pkgs/container/webng
