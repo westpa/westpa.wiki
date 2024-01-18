@@ -8,11 +8,6 @@ We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Si
 
 ==Selected showcase WESTPA applications==
 
-==Transitioning from WESTPA 1.0 to 2.0==
-If you have started out with WESTPA 1.0 (v2020.XX or older) and would like to transition to using WESTPA 2.0 (v2022.XX), please check out the following videos/documentation:
-
-* [[Decoupling WESTPA 1.0 and 2.0]]
-
 == Additional Tutorials ==
 
 Variations of the basic_nacl tutorial can be found in the [[westpa_tutorials| https://github.com/westpa/westpa_tutorials/tree/main/additional_tutorials]] repository.  These include variations for using Amber with WESTPA, running WESTPA on GPUs (with GPU optimized MD code) and an example of using the ZMQ work manager with WESTPA, which is useful for running on multiple nodes at once. Tutorials for using WESTPA with NAMD is also included in the same <code>additional_tutorials</code> folder.
