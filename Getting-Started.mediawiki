@@ -19,6 +19,7 @@
 * If you want to run steady-state WE, make sure your <code>init.sh</code> has the target state options defined and that you define that target state, either in <code>init.sh</code> or in <code>tstate.file</code>.
 * Edit <code>run.slurm</code> to conform with your specific hardware requirements.
 * Go into <code>westpa_scripts</code> and edit <code>get_pcoord.sh</code> and <code>runseg.sh</code> to have the correct names for your topology and bstate files, run dynamics using your specified resource and calculate a progress coordinate.
+* If your files are all ready to go, it's also possible to set up the WE simulation entirely with Python, as demonstrated by this [[Jupyter Notebook|https://github.com/westpa/westpa2_tutorials/blob/main/tutorial7.5-hdf5/NaCl_Tut.ipynb]].
 
 =Troubleshooting=
 * [[WESTPA Tools]]
