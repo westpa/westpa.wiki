@@ -2,6 +2,8 @@
 
 by Alex DeGrave, Karl Debiec, and Daniel Hatfield
 
+(Work in progress by n-frazee)
+
 == Overview ==
 
 Requirements: ~36 hr wallclock time on a 4-core, 3.0 GHz Intel Xeon node (one walker per core); ~25 GB disk space
@@ -9,11 +11,11 @@ Requirements: ~36 hr wallclock time on a 4-core, 3.0 GHz Intel Xeon node (one wa
 In this introductory tutorial we will use the weighted ensemble strategy to simulate Na<sup>+</sup>/Cl<sup>-</sup> association in mTIP3P explicit solvent. The system consists of single Na<sup>+</sup> and Cl<sup>-</sup> ions modeled with the CHARMM36 force field, using the distance between the two ions as the progress coordinate. [http://www.ks.uiuc.edu/Research/namd/ NAMD] will be used to run the molecular dynamics, and familiarity with it is a prerequisite (see [http://www.ks.uiuc.edu/Training/Tutorials/namd-index.html tutorials]). Basic knowledge of python and bash scripting is also necessary.
 
 == Prerequisites ==
-In addition to WESTPA, you will need NAMD, [http://www.ks.uiuc.edu/Research/vmd/ VMD] (including the psfgen package), and [http://www.mdanalysis.org/ MDAnalysis]. MDAnalysis is a Python package that will be used for calculation of progess coordinates and trajectories. If you are using Anaconda Python, you can install MDAnalysis by running <code>pip install MDAnalysis</code> at the command line.
+In addition to WESTPA, you will need NAMD, [http://www.ks.uiuc.edu/Research/vmd/ VMD] (including the psfgen package), and [http://www.mdanalysis.org/ MDAnalysis]. MDAnalysis is a Python package that will be used for calculation of progess coordinates and trajectories. If you are using [https://anaconda.org/ conda], you can install MDAnalysis by running <code>pip install MDAnalysis</code> on the command line.
 
-Finally you will need a copy of the [http://mackerell.umaryland.edu/charmm_ff.shtml CHARMM36 force field]. This tutorial was prepared using the July 2016 update; download the file <code>toppar_c36_jul16.tgz</code>.
+Finally, you will need a copy of the [http://mackerell.umaryland.edu/charmm_ff.shtml CHARMM36 force field]. This tutorial was prepared using the July 2022 update; download the file <code>toppar_c36_jul22.tgz</code>.
 
-In your WESTPA installation directory, referred to from hereon as <code>$WEST_ROOT</code>, find the directory <code>nacl_namd</code> in <code>lib/examples</code>.  This directory contains all the files needed for this tutorial. Make a copy of <code>nacl_namd</code> somewhere outside of your WESTPA installation, in order to keep the installation clean.  Copy <code>toppar_c36_jul16.tgz</code> into the <code>namd_config</code> subdirectory of <code>nacl_namd</code>, and untar it; you should now have a <code>toppar</code> directory in <code>namd_config</code>.
+To access the tutorial files for WESTPA, clone the [https://github.com/westpa/westpa_tutorials/tree/main WESTPA Tutorials repository] <code>$ git clone https://github.com/westpa/westpa_tutorials.git</code> . The files for this tutorial are located in the <code>westpa_tutorials/additional_tutorials/basic_nacl_namd/</code> directory. This directory contains all the files needed for this tutorial and will be referred to as <code>$WEST_SIM_ROOT</code> in the tutorial. Copy <code>toppar_c36_jul22.tgz</code> into the <code>common_files</code> subdirectory of <code>$WEST_SIM_ROOT</code>, and untar it; you should now have a <code>toppar</code> directory in <code>common_files</code>.
 
 
 == Choosing Weighted Ensemble Parameters ==
