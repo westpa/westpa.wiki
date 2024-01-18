@@ -4,7 +4,9 @@ To become acquainted with the WE/WESTPA, we recommend reading the [[introduction
 
 Also included in the LiveCOMS article are six other Advanced Tutorials (7.5-7.10) which highlight new features and methods we've added to WESTPA 2.0. A prerequisite for these tutorials is completion of the Basic and Intermediate Tutorials (7.1-7.4). All files can be found in the [[Tutorials repository|https://github.com/westpa/tutorials]].
 
-We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Simulation|checklist]] each time you set up a WESTPA simulation. Additional tutorials as well as videos of relevant presentations from previous WESTPA workshops are provided below. 
+We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Simulation|checklist]] each time you set up a WESTPA simulation. Also listed below are WESTPA protocols for selected showcase applications, additional tutorials, and videos of relevant presentations from previous WESTPA workshops are provided below. 
+
+==Selected showcase WESTPA applications==
 
 ==Transitioning from WESTPA 1.0 to 2.0==
 If you have started out with WESTPA 1.0 (v2020.XX or older) and would like to transition to using WESTPA 2.0 (v2022.XX), please check out the following videos/documentation:
