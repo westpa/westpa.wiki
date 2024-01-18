@@ -180,7 +180,7 @@ Bin topologies used during a WE simulation are stored as a unique hash identifie
 
 ------------------
 
-=Overall structure of assign.h5 (STUB)=
+=Overall structure of assign.h5=
     /
         nbins
         nstates
@@ -245,7 +245,7 @@ trailing "/" denotes a group). Datasets that are present will depend on which mo
 |}
 
 ------------------
-=Overall structure of direct.h5 (STUB)=
+=Overall structure of direct.h5=
     /
         conditional_fluxes
         conditional_arrival
@@ -317,7 +317,7 @@ trailing "/" denotes a group). Datasets that are present will depend on which mo
 |}
 ------------------
 
-=Overall structure of pdist.h5 (STUB)=
+=Overall structure of pdist.h5=
     /
         histogram
         binbounds_*
