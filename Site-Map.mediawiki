@@ -95,8 +95,6 @@
 ** [[Writing Plugins]]
 ** [[Writing pytests for WESTPA]]
 
-== References ==
-
 == Discussions ==
 * [[Background & Context]]
 * [[In Depth Video Discussions]]
