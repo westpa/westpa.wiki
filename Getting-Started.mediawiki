@@ -26,6 +26,11 @@
 * [[Tips and Tricks]]
 * [https://github.com/westpa/westpa/wiki/Guide-to-WESTPA-terms Confused about any WESTPA terms? Click here!]
 
+==Transitioning from WESTPA 1.0 to 2.0==
+If you have started out with WESTPA 1.0 (v2020.XX or older) and would like to transition to using WESTPA 2.0 (v2022.XX), please check out the following videos/documentation:
+
+* [[Decoupling WESTPA 1.0 and 2.0]]
+
 =User-Submitted Scripts=
 * [[Shell Scripts for Running WESTPA in Various Computing Environments]]
 * [[User-Submitted Plug-Ins and Scripts]]
