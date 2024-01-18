@@ -10,7 +10,7 @@ We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Si
 WESTPA protocols for showcase applications not covered in our LiveCoMS tutorials can be found in the publications below. When available, links to scripts are also provided.
 * Protein-peptide binding in implicit solvent (coupled folding and binding of a disordered peptide). [[[pdf|https://pubs.acs.org/doi/10.1021/acs.jpclett.6b01502]]]
 * Protein-protein binding in explicit solvent. [[[pdf|https://pubs.rsc.org/en/content/articlelanding/2019/sc/c8sc04811h]]] [[[scripts|https://github.com/westpa/user_submitted_scripts/tree/main/BNBS_binding_simulations]]]
-* Millisecond to seconds timescale protein folding in implicit solvent. [[pdf|https://pubs.acs.org/doi/full/10.1021/jacs.8b10735]]]
+* Millisecond to seconds timescale protein folding in implicit solvent. [[[pdf|https://pubs.acs.org/doi/full/10.1021/jacs.8b10735]]]
 * Microsecond protein folding in explicit solvent. [[[pdf|https://pubs.rsc.org/en/content/articlelanding/2024/sc/d3sc03976e]]]
 
 == Additional Tutorials ==
