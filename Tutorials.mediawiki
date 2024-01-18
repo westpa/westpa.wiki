@@ -6,7 +6,8 @@ Also included in the LiveCOMS article are six other Advanced Tutorials (7.5-7.10
 
 We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Simulation|checklist]] each time you set up a WESTPA simulation. Also listed below are WESTPA protocols for selected showcase applications, additional tutorials, and videos of relevant presentations from previous WESTPA workshops are provided below. 
 
-==Selected showcase WESTPA applications==
+==Selected Showcase WESTPA Applications==
+[[Protein-protein binding pathways and rates|https://pubs.rsc.org/en/content/articlelanding/2019/sc/c8sc04811h]] 
 
 == Additional Tutorials ==
 
