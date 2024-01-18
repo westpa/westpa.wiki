@@ -24,7 +24,7 @@
 * [[WESTPA Tools]]
 * [[Frequently Asked Questions]]
 * [[Tips and Tricks]]
-* [https://github.com/westpa/westpa/wiki/Guide-to-WESTPA-terms Confused about any WESTPA terms? Click here!]
+* [https://github.com/westpa/westpa/wiki/Glossary-of-WESTPA-terms Confused about any WESTPA terms? Click here!]
 
 =User-Submitted Scripts=
 * [[Shell Scripts for Running WESTPA in Various Computing Environments]]
