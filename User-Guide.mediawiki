@@ -4,6 +4,7 @@ This guide for WESTPA users is provided in wiki format to make it easy for every
 
 ==[[Overview of Weighted Ensemble Simulation: Path sampling, Steady States, Equilibrium|https://westpa.github.io/westpa/overview.html]]==
 ==[[Overview of WESTPA]]==
+==[[Installing WESTPA]]==
 
 -------------
 =Setting Up a WESTPA Simulation=
