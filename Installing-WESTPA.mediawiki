@@ -68,7 +68,7 @@ Installing packages within a conda environment is considered the best practice a
 
 WESTPA can be installed into a conda environment named <code>westpa-2020.06</code> by executing the following commands on a terminal
 
-<code>conda create --yes -n westpa-2020.06 -c conda-forge westpa</code><br>
+<code>conda create --yes -n westpa-2020.06 -c conda-forge westpa=2020.06</code><br>
 
 The workflow for using WESTPA will consist of the following steps
 
@@ -109,7 +109,7 @@ Next, change the script to be executable and run it using
 
 where <code><INSTALLATION_PREFIX></code> is the directory path where you want to install Miniconda and where you have write permission.  For example, this can be <code>$HOME/my_packages/Miniconda3</code>.  Following installation of Miniconda, the script will automatically install WESTPA into a virtual environment named <code>westpa-2020.06</code> using
 
-<code>conda create --yes -n westpa-2020.06 -c conda-forge  westpa</code><br>
+<code>conda create --yes -n westpa-2020.06 -c conda-forge  westpa=2020.06</code><br>
 
 Note that you don't need to execute the above command.  This is all taken care of inside the provided script and mirrors exactly the commands shown in the above section '''Inside a virtual environment'''. Assuming conda is configured correctly, 
 
