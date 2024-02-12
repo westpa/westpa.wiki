@@ -4,7 +4,7 @@
 
 This repository is for community development of the open-source WESTPA software package for application of the weighted ensemble (WE) path sampling strategy. 
 
-[[WESTPA Quick Install]]
+[[Installing WESTPA]]
 
 Tutorials - Learning oriented
 * [[Getting Started]]
