@@ -40,9 +40,9 @@ See the [[Setting Up a Development Environment]] page.
 
 =Using external Python packages with WESTPA=
 
-If a user wishes to utilize a Python package such as [[OpenMM|http://openmm.org/]] or [[MDTraj|http://mdtraj.org/1.9.3/]] while running WESTPA, a separate conda environment can be created with WESTPA and the desired packages.  An example of how this can be done is shown below.
+If a user wishes to utilize a Python package such as [[OpenMM|http://openmm.org/]] or [[MDTraj|http://mdtraj.org/]] while running WESTPA, a separate conda environment can be created with WESTPA and the desired packages.  An example of how this can be done is shown below.
 
-<code>conda create -n westpa-openmm -c conda-forge -c omnia westpa=2020.06 openmm mdtraj</code><br>
+<code>conda create -n westpa-openmm -c conda-forge -c omnia westpa openmm mdtraj</code><br>
 
 Where <code>westpa-openmm</code> is the name given to this unique environment.  The user will now be able to use OpenMM and MDTraj within WESTPA by activating that environment with <code>conda activate westpa-openmm</code>.  Similarly, the environment can be deactivated with <code>conda deactivate</code>.
 
