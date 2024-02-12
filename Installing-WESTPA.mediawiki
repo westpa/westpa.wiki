@@ -6,11 +6,11 @@ We have streamlined the installation of WESTPA by leveraging conda-forge and PyP
 
 2. Set up and activate a conda environment (Python 3.8 or higher.)
 <pre>
-    conda create -n westpa-2022.04 python=3.10
-    conda activate westpa-2022.04
+    conda create -n westpa2 python=3.10
+    conda activate westpa2
 </pre>
 
-3. Install WESTPA v2022.04
+3. Install the latest WESTPA version (v2022.XX)
 <pre>
     conda install -c conda-forge westpa
 </pre>
@@ -21,13 +21,13 @@ If you're having trouble installing, run <code>conda config --add channels conda
 ===Installing from PyPI===
 Even if you've chosen to install from PyPI, we still recommend installing Anaconda or Miniconda as a Python version control. For instructions, see [https://docs.anaconda.com/anaconda/install/ here].
 
-1. Set up and activate a development conda environment (Python 3.7 or higher)
+1. Set up and activate a development conda environment (Python 3.8 or higher)
 <pre>
-    conda create -n westpa-2022.04 python=3.10
-    conda activate westpa-2022.04
+    conda create -n westpa2 python=3.10
+    conda activate westpa2
 </pre>
 
-2. Install WESTPA v2022.04
+2. Install the latest WESTPA version (v2022.XX)
 
 <pre>
     python -m pip install westpa
@@ -37,6 +37,18 @@ Even if you've chosen to install from PyPI, we still recommend installing Anacon
 See the [[Setting Up a Development Environment]] page.
 
 ===[[Alternate Installation Instructions]]===
+
+=Using external Python packages with WESTPA=
+
+If a user wishes to utilize a Python package such as [[OpenMM|http://openmm.org/]] or [[MDTraj|http://mdtraj.org/1.9.3/]] while running WESTPA, a separate conda environment can be created with WESTPA and the desired packages.  An example of how this can be done is shown below.
+
+<code>conda create -n westpa-openmm -c conda-forge -c omnia westpa=2020.06 openmm mdtraj</code><br>
+
+Where <code>westpa-openmm</code> is the name given to this unique environment.  The user will now be able to use OpenMM and MDTraj within WESTPA by activating that environment with <code>conda activate westpa-openmm</code>.  Similarly, the environment can be deactivated with <code>conda deactivate</code>.
+
+[[AmberTools|https://anaconda.org/AmberMD/ambertools]] and [[GROMACS|https://anaconda.org/bioconda/gromacs]] can be installed in the same manner.
+
+Creating such an environment is necessary for completing the [[Basic NaCl tutorial|https://github.com/westpa/tutorials]] found in our suite of tutorials.
 
 
 =Installing WESTPA 1.0 (v2020.XX) - Legacy=
@@ -106,15 +118,3 @@ Note that you don't need to execute the above command.  This is all taken care o
 will make the WESTPA tools available on the command line.  To exit the WESTPA environment after completing WESTPA simulations, you execute the standard <code>conda deactivate</code>.  
 
 The provided installation script is well documented internally with step-wise comments.  It is a good starting point if you are interested in understanding the installation workflow or in a Bash scripting example. 
-
-==Using external Python packages with WESTPA==
-
-If a user wishes to utilize a Python package such as [[OpenMM|http://openmm.org/]] or [[MDTraj|http://mdtraj.org/1.9.3/]] while running WESTPA, a separate conda environment can be created with WESTPA and the desired packages.  An example of how this can be done is shown below.
-
-<code>conda create -n westpa-openmm -c conda-forge -c omnia westpa=2020.06 openmm mdtraj</code><br>
-
-Where <code>westpa-openmm</code> is the name given to this unique environment.  The user will now be able to use OpenMM and MDTraj within WESTPA by activating that environment with <code>conda activate westpa-openmm</code>.  Similarly, the environment can be deactivated with <code>conda deactivate</code>.
-
-[[AmberTools|https://anaconda.org/AmberMD/ambertools]] and [[GROMACS|https://anaconda.org/bioconda/gromacs]] can be installed in the same manner.
-
-Creating such an environment is necessary for completing the [[Basic NaCl tutorial|https://github.com/westpa/westpa_tutorials]] found in our suite of tutorials.
