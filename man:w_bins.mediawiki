@@ -12,8 +12,6 @@ Usage:
 Display information and statistics about binning in a WEST simulation, or
 modify the binning for the current iteration of a WEST simulation.   
 
-For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_bins</code> with <code>w_bins</code>.
-
 == Command-Line Options ==
 
 See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
@@ -57,7 +55,7 @@ Binning options for 'info';
 === Options Under 'rebin' === 
 
 Usage: 
- $WEST_ROOT/bin/w_bins rebin [-h] [--confirm] [--detail]
+ w_bins rebin [-h] [--confirm] [--detail]
                     [--bins-from-system | --bins-from-expr BINS_FROM_EXPR | --bins-from-function BINS_FROM_FUNCTION]
                     [--target-counts TARGET_COUNTS | --target-counts-from FILENAME]
 
