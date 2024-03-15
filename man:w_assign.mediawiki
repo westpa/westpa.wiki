@@ -198,7 +198,7 @@ import numpy
 
 def load_distances(n_iter, iter_group):
     auxgroup1 = iter_group['auxdata/distance3']
-    auxgroup2 = iter_group['auxdata/distance3']
+    auxgroup2 = iter_group['auxdata/distance4']
     dataset = numpy.dstack((auxgroup1, auxgroup2))
     return dataset
 ```
@@ -206,4 +206,15 @@ def load_distances(n_iter, iter_group):
 Then run w_assign.
 ``` Bash
 w_assign -W west.h5 --config-from-file --scheme AB --construct-dataset module.load_distances --serial
+```
+
+In the case where you only want to consider a single dataset, the `numpy.expand_dims()` function can be used to ensure the dataset is with the correct dimensions.
+
+```
+import numpy
+  
+def load_distances(n_iter, iter_group):
+    auxgroup = iter_group['auxdata/distance3']
+    dataset = numpy.expand_dims(auxgroup, axis=2)
+    return dataset
 ```
