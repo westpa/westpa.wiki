@@ -210,7 +210,7 @@ w_assign -W west.h5 --config-from-file --scheme AB --construct-dataset module.lo
 
 In the case where you only want to consider a single dataset, the `numpy.expand_dims()` function can be used to ensure the dataset is with the correct dimensions.
 
-```
+``` Python
 import numpy
   
 def load_distances(n_iter, iter_group):
