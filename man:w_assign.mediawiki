@@ -215,6 +215,6 @@ import numpy
   
 def load_distances(n_iter, iter_group):
     auxgroup = iter_group['auxdata/distance3']
-    dataset = numpy.expand_dims(auxgroup, axis=2)
+    dataset = numpy.atleast_2d(auxgroup)
     return dataset
 ```
