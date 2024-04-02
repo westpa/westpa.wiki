@@ -13,7 +13,7 @@ This page details the process of creating and publishing a WESTPA release. This 
 ## Follow the template of previous releases. You will have to download the published tar files and calculate the SHA256 AFTER you publish the release. GitHub does some funky things with the tar files and the shasum might change over time.
 ## As of July, 2022, version numbers are listed as <code>v20XX.YY</code>, where <code>XX</code> is the major release year, and <code>YY</code> is the subversion starting from <code>01</code>. So the next minor version after <code>v2022.01</code> is <code>v2022.02</code>, and the next major version is <code>v2024.01</code>, assuming it's coming out on year 2024.
 # Publish on conda-forge. 
-## This needs to be done on the [https://github.com/conda-forge/westpa-feedstock WESTPA feedstock]. Follow the instructions here: [[Publishing  on conda forge]]
+## This needs to be done on the [https://github.com/conda-forge/westpa-feedstock WESTPA feedstock]. Follow the instructions here: [[Publishing on conda forge]]
 ## The entire process is described in in the conda-forge documentation [https://conda-forge.org/docs/maintainer/updating_pkgs.html here].
 # Publish on PyPI. 
 ## As of 2022-10-14, the whole uploading process is automated in GitHub Action when a tagged version is published in GitHub.
