@@ -102,8 +102,94 @@ This file contains the information about the dimensionality of the progress coor
 
 ===The runseg.sh file===
 
+The runseg.sh file runs the WE iteration and calculates the progress coordinate. Thus, the file is called every WE iteration. This script accomplishes three goals. First, the runseg ensures that you have all the necessary files in the right location. Next, the runseg simulates your segments using your md engine and the files you called.  Lastly, the runseg calculates your progress coordinates for your segments from the current iteration and the last frame of your parent segments from the previous iteration and saves it to your h5 trajectory file. 
+An example of the runseg setting up and running the md (using amber 2020) might look like this
 
+#LOAD IN NECESSARY FILES FOR MD RUN
+
+# change to home directory
+cd $WEST_SIM_ROOT
+
+# make new folder                 
+mkdir -pv $WEST_CURRENT_SEG_DATA_REF
+
+# go into new folder
+cd $WEST_CURRENT_SEG_DATA_REF 
+
+#create a symbolic link of topology file to the folder you are in
+ln -sv $WEST_SIM_ROOT/common_files/topology.prmtop . 
+ 
+#if the segment is from the previous iteration, load  in a random seed for your md input so your segment can keep running in a new iteration.
+if [ "$WEST_CURRENT_SEG_INITPOINT_TYPE" = "SEG_INITPOINT_CONTINUES" ]; then sed "s/RAND/$WEST_RAND16/g" $WEST_SIM_ROOT/common_files/md.in > md.in
+
+ #rename the segment of the last frame of the previous iteration parent.ncrst by creating a symbolic link. We are doing this because all trajectories from the previous iteration that are being continued in this iteration are now parents for the iteration
+ln -sv $WEST_PARENT_DATA_REF/seg.ncrst ./parent.ncrst elif [ "$WEST_CURRENT_SEG_INITPOINT_TYPE" = "SEG_INITPOINT_NEWTRAJ" ]; then
+sed "s/RAND/$WEST_RAND16/g" $WEST_SIM_ROOT/common_files/md.in > md.in
+
+#if the segment had been recycled or is in its first iteration, load in a random seed for your md input so your segment can start running in its first iteration. 
+ln -sv $WEST_PARENT_DATA_REF/bstate.ncrst ./parent.ncrst 
+
+#running iteration with amber 2020
+$PMEMD -O -i md.in   -p topology.prmtop  -c parent.ncrst 
+      	-r seg.ncrst -x seg.nc  	-o seg.log	-inf seg.nfo
+
+-i specifies input file 
+-p specifies the topology file
+-c specifies the coordinates to start the run with
+-r saves the restart file during the md run 
+-x  saves the coordinates during the interaction
+-o and --inf outputs the information about the we iteration to a log and info file
+For more information on these flags, consult the amber 2020 manual
 
 ==How to Calculate Progress Coordinates==
+As stated previously, progress Coordinates are calculated in the runseg.sh file, located in the westpa_scripts directory. If you wanted to calculate a 2 progress coordinates using CPPTRAJ, your runseg script might look something like this:
 
-===The runseg.sh file===
+**in this example, our first progress coordinate is the distance between a nitrogen atom on methlyammonium (1@N1) and the acetic carbon on acetate (2@C2) and our second progress coordinate is the  distance between the two methyl groups (1@C1 and 2@C1) on methylammonium and acetate. 
+
+Progress Coordinates are calculated in the runseg.sh file, located in the westpa_scripts directory. If you wanted to calculate a 2 progress coordinates (one the distance between a nitrogen and carbon and one between 2 carbons) using CPPTRAJ, your runseg script might look something like this:
+##Calculating progress coordinates (pcoord)
+#make a temporary file CDIST for the first pcoord 
+CDIST=$(mktemp) 
+#make a temporary file HDIST for the pcoord 
+HDIST=$(mktemp)
+ #inputting the topology file 
+COMMAND="parm $WEST_SIM_ROOT/common_files/topology.prmtop \n"
+#loading coordinates of the last frame of the parent segments from the previous iteration
+COMMAND="${COMMAND} trajin $WEST_CURRENT_SEG_DATA_REF/parent.ncrst \n" 
+#loading the coordinates for the segments of the the current iteration
+COMMAND="${COMMAND} trajin $WEST_CURRENT_SEG_DATA_REF/seg.nc \n"
+ #center the image with periodic boundaries
+COMMAND="${COMMAND} autoimage \n"
+#calculating the first pcoord value and saving to the temporary CDIST file
+COMMAND="${COMMAND} distance charge :1@N1 :2@C2 out $CDIST \n" 
+#calculating the second pcoord value and saving to the temporary HDIST file
+COMMAND="${COMMAND} distance hydrophobic :1@C1 :2@C1 out $HDIST \n" 
+COMMAND="${COMMAND} go"
+
+#pasting pccord values to your h5 file
+
+#grab the first pcoord value (which are in the second column of the CDIST file) for every frame of the iteration to west_pcoord_return
+ #grab the second pcoord value (which are in the second column of the HDIST file) for every frame of the iteration to west_pcoord_return
+echo -e "${COMMAND}" | $CPPTRAJ
+paste <(cat $CDIST | tail -n +2 | awk '{print $2}') <(cat $HDIST | tail -n +2 | awk '{print $2}') > $WEST_PCOORD_RETURN
+
+==Calculating Progress Coordinate With Python
+If you prefer to use a python script to calculate your progress coordinate you can create a python file and call it in the runseg.sh file. An example of a python script calculating the distance between Na and Cl using MD analysis would be:
+
+import mdtraj
+import numpy
+#loading topology and the coordinates of the last frame of the parent segment from the previous iteration
+parent = mdtraj.load('parent.xml', top='bstate.pdb') 
+traj = mdtraj.load('seg.dcd', top='bstate.pdb') 
+#calculating a pcoord value for the last frame of the parent segment for the the previous iteration
+dist_parent = mdtraj.compute_distances(parent, [[0,1]], periodic=True) 
+#calculating a pcoord value for all frames for all segments of the current iteration
+dist_traj = mdtraj.compute_distances(traj, [[0,1]], periodic=True) 
+#combining parent and current segment pcoord values to 1 list
+dist = numpy.concatenate(dist_parent,dist_traj, axis=1) 
+#convert data to array
+d_arr = numpy.asarray(dist) 
+#since mdtraj comoutes distances in nanometers, you need to muliplt the data by 10 to get your pcoord in angstroms
+d_arr = d_arr*10
+#saving pcoord values to file “dist.dat”
+numpy.savetxt("dist.dat", d_arr) 
