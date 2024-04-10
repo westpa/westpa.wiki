@@ -185,7 +185,7 @@ paste <(cat $CDIST | tail -n +2 | awk '{print $2}') <(cat $HDIST | tail -n +2 | 
 </pre>
 
 ==Calculating Progress Coordinate With Python==
-If you prefer to use a python script to calculate your progress coordinate you can create a python file and call it in the runseg.sh file. An example of a python script calculating the distance between Na and Cl using MD analysis would be:
+If you prefer to use a python script to calculate your progress coordinate, you can create a python file in your common_files folder and call it in the runseg.sh file with the command <pre>python $WEST_SIM_ROOT/common_files/get_distance.py</pre> An example of a python script calculating the distance between Na and Cl using MD Analysis would be:
 <pre>
 import mdtraj
 import numpy
@@ -204,4 +204,9 @@ d_arr = numpy.asarray(dist)
 d_arr = d_arr*10
 #saving pcoord values to file “dist.dat”
 numpy.savetxt("dist.dat", d_arr) 
+</pre>
+
+After calling this script in the runseg.sh, you can append the pcoord values from the iteration to west.h5 with this line: 
+<pre>
+cat dist.dat > $WEST_PCOORD_RETURN
 </pre>
