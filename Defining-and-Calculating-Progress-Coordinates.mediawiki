@@ -174,7 +174,7 @@ COMMAND="${COMMAND} distance hydrophobic :1@C1 :2@C1 out $HDIST \n"
 COMMAND="${COMMAND} go"
 </pre>
 
-After calculating the progress coordiantes, you want to save these values to your west.h5, which is the trajecotry file WESTPA builds onto after each iteration
+After calculating the progress coordinates, you want to save these values to your west.h5, which is the trajecotry file WESTPA builds onto after each iteration
 <pre>
 #pasting pccord values to your h5 file
 
@@ -200,7 +200,7 @@ dist_traj = mdtraj.compute_distances(traj, [[0,1]], periodic=True)
 dist = numpy.concatenate(dist_parent,dist_traj, axis=1) 
 #convert data to array
 d_arr = numpy.asarray(dist) 
-#since mdtraj comoutes distances in nanometers, you need to muliplt the data by 10 to get your pcoord in angstroms
+#since mdtraj computes distances in nanometers, you need to multiply the data by 10 to get your pcoord in angstroms
 d_arr = d_arr*10
 #saving pcoord values to file “dist.dat”
 numpy.savetxt("dist.dat", d_arr) 
