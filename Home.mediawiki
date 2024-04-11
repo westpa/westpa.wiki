@@ -9,7 +9,7 @@ This repository is for community development of the open-source WESTPA software 
 Tutorials - Learning oriented
 * [[Getting Started]]
 * [[Tutorials]] 
-* [[Glossary of WESTPA terms]]
+* [[Glossary of WESTPA Terminology]]
 
 How-to Guide - Problem oriented
 * [[User Guide]] 
