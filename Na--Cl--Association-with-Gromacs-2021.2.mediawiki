@@ -37,7 +37,7 @@ Inside <code>nacl_gmx</code>, you will find a subdirectory named <code>bound_sta
 
 *<code>2_solvate</code>: Next we build a box and solvate the system. Change directories to <code>2_solvate</code> and call <code>run.sh</code> to build a box and solvate the system.  The topology in <code>../1_pdb2gmx</code> will also be updated.
 
-*<code>3_min</code>: Now we minimize the system. Change directories to <code>3_min</code> and run <code>run.sh</code> to perform an energy minimization. To find the distance between the two ions, call <code>analyze.sh</code>. You will be prompted to select the parts of the system you want to measure the distance between, so enter 1 (index for ions) in the terminal. <code>gmx distance</code> will then  calculate the distance (in nm) between the center of mass of each ion, and print it to the terminal. Take note of this value, as you will need it when preparing the weighted ensemble configuration.
+*<code>3_min</code>: Now we minimize the system. Change directories to <code>3_min</code> and run <code>run.sh</code> to perform an energy minimization. To find the distance between the two ions, call <code>analyze.sh</code>. You will be prompted to select the parts of the system you want to measure the distance between, so enter 1 (index for ions) in the terminal. <code>gmx distance</code> will then  calculate the distance (in nm) between the center of mass of each ion and print it to the terminal. Take note of this value, as you will need it when preparing the weighted ensemble configuration.
 
 == Preparing the WESTPA Configuration ==
 
