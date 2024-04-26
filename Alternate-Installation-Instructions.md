@@ -83,3 +83,6 @@ Since it is difficult to compile MDTraj from scratch on aarch64, we suggest firs
 2) Run ```conda install -c conda-forge westpa``` to install a pre-compiled version of WESTPA for aarch64.
 
 Instead of step 2, you can follow the steps [[here| https://github.com/westpa/westpa/wiki/Setting-Up-a-Development-Environment]] to install WESTPA and the other dependencies using pip (from GitHub or PyPI).
+
+
+NOTE: You might have to manually install ``hdf5`` for the installation to run properly. One of our upstream dependencies (PyTables) requires building from source on Apple Silicon. You may install it with [https://brew.sh/ homebrew] ``brew install hdf5`` or in conda ``conda install hdf5`` before installing ``westpa``.
