@@ -6,7 +6,7 @@ We have streamlined the installation of WESTPA by leveraging conda-forge and PyP
 
 2. Set up and activate a conda environment (Python 3.8 or higher.)
 <pre>
-    conda create -n westpa2 python=3.10
+    conda create -n westpa2 python=3.11
     conda activate westpa2
 </pre>
 
@@ -23,7 +23,7 @@ Even if you've chosen to install from PyPI, we still recommend installing Anacon
 
 1. Set up and activate a development conda environment (Python 3.8 or higher)
 <pre>
-    conda create -n westpa2 python=3.10
+    conda create -n westpa2 python=3.11
     conda activate westpa2
 </pre>
 
@@ -32,6 +32,8 @@ Even if you've chosen to install from PyPI, we still recommend installing Anacon
 <pre>
     python -m pip install westpa
 </pre>
+
+NOTE: If you're on Apple Silicon (M1 Macs or later), you might have to manually install ``hdf5`` for the installation to run properly. One of our upstream dependencies (PyTables) requires building from source on Apple Silicon. You may install it with [https://brew.sh/ homebrew] ``brew install hdf5`` or in conda ``conda install hdf5`` before installing ``westpa`` from PyPI using the command in Step 2.
 
 ===Installing from source (Not Recommended)===
 See the [[Setting Up a Development Environment]] page.
