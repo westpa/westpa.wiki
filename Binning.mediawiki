@@ -329,6 +329,8 @@ If you would like to see, in real time, statistics related to your MAB binning (
 
 If you would like to export the bin boundaries of each MAB for later use, you can turn on MAB logging by enabling the <code>bin_log</code> parameter.  Below is an example of how to enable MAB logging. This is a function that only exists in v2022.06 or later.
 
+In v2022.09 or later, you can specify the file name using <code>bin_log_path</code>.
+
   system:
     system_options:
       pcoord_dtype: !!python/name:numpy.float32 ''
@@ -347,19 +349,24 @@ If you would like to export the bin boundaries of each MAB for later use, you ca
             nbins: [5]
             direction: [0]
             bin_log: true
+            bin_log_path: $WEST_SIM_ROOT/binbounds.log
             at: [5]
 
 
 The following is an example output. The comments are for clarity and are not part of the output.
+<pre>
+    iteration: 1
+    bin boundaries: [ 6.64947462  9.30917244 11.96887026 14.62856808 17.2882659  19.94796371] 
+    min/max pcoord: [6.6494746] [19.947964]  
+    bottleneck bins: 0
+    bottleneck pcoord: [None] [None]
 
-    1
-    [ 6.64947462  9.30917244 11.96887026 14.62856808 17.2882659  19.94796371] 
-    [6.6494746] [19.947964]  
-    [None] [None]  
-    2  # Iteration Number
-    [ 6.73101187  9.44333153 12.15565119 14.86797085 17.58029051 20.29261017]  # Bin boundaries. Additional lists are printed depending on the shape of your pcoord (e.g., 2D progress coordinate).
-    [6.731012] [20.29261]  # First list contains the minimum progress coordinate(s), the second list contains the max progress coordinate(s).
-    [6.833282] [19.568398]  # Each list shows the bottleneck walker for either direction. None implies no bottleneck walker was chosen for that specific (direction, dimension) combination.
+    iteration: 2  # Iteration Number
+    bin boundaries: [ 6.73101187  9.44333153 12.15565119 14.86797085 17.58029051 20.29261017]  # Bin boundaries. Additional lists are printed depending on the shape of your pcoord (e.g., 2D progress coordinate).
+    min/max pcoord: [6.731012] [20.29261]  # First list contains the minimum progress coordinate(s), the second list contains the max progress coordinate(s).
+    bottleneck bins: 2  # Number of bottleneck bins filled.
+    bottleneck pcoord: [6.833282] [19.568398]  # Each list shows the bottleneck walker for either direction. None implies no bottleneck walker was chosen for that specific (direction, dimension) combination.
+</pre>
 
 
 
