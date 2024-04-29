@@ -19,7 +19,6 @@ In the following section, the specifications for each section of the file can be
 <pre class='prettyprint'>
 ---
 west:
-    ...
     system:
         driver: REQUIRED 
         module_path: []  
@@ -31,14 +30,19 @@ The <code>driver</code> parameter must be set to a subclass of <code>WESTSystem<
 <pre class='prettyprint'>
 ---
 west:
-    ...
     we:
-        adjust_counts: True
-        weight_split_threshold: 2.0
-        weight_merge_cutoff: 1.0
+      adjust_counts: True
+      weight_split_threshold: 2.0
+      weight_merge_cutoff: 1.0
+      threshold: True
+      largest_allowed_weight: 1
+      smallest_allowed_weight: 1e-310
 </pre>        
 
-The <code>we</code> section section specifies parameters related to the Huber and Kim resampling algorithm. WESTPA implements a variation of the method, in which setting <code>adust_counts</code> to <code>True</code> strictly enforces that the number of replicas per bin is exactly <code>system.bin_target_counts</code>. Otherwise, the number of replicas per is allowed to fluctuate as in the original implementation of the algorithm. Adjusting the counts can improve load balancing for parallel simulations. Replicas with weights greater than <code>weight_split_threshold</code> times the ideal weight per bin are tagged as candidates for splitting. Replicas with weights less than <code>weight_merge_cutoff</code> times the ideal weight per bin are candidates for merging.
+The <code>we</code> section section specifies parameters related to the Huber and Kim resampling algorithm. WESTPA implements a variation of the method, in which setting <code>adjust_counts</code> to <code>True</code> strictly enforces that the number of replicas per bin is exactly <code>system.bin_target_counts</code>. Otherwise, the number of replicas per is allowed to fluctuate as in the original implementation of the algorithm. Adjusting the counts can improve load balancing for parallel simulations. Replicas with weights greater than <code>weight_split_threshold</code> times the ideal weight per bin are tagged as candidates for splitting. Replicas with weights less than <code>weight_merge_cutoff</code> times the ideal weight per bin are candidates for merging. 
+
+After the process of <code>adjust_counts</code>, If threshold is set to True (default), each replica with weights greater than <code>largest_allowed_weights</code> will be split until they fall within the desired range. All replicas with weights less than <code>smallest_allowed_weight</code> will be merged together until one is left. This process respects the bins and subgroups 
+
 
 ==WESTPA General Settings==
 <pre class='prettyprint'>
@@ -101,21 +105,25 @@ west:
 
 ==Plugins==
 
+
+==Propagator Executable==
 <pre class='prettyprint'>
 ---
 west:
-    ...
     executable:
       environ:
         PROPAGATION_DEBUG: 1
       datasets:
-        - name:    coord
-          loader:  npy_loader
-          enabled: true
-        - name:    omega1
-          enabled: true
-        - name:    omega2
-          enabled: true
+        - name:     coord
+          loader:   npy_loader
+          enabled:  true
+          filename: $WEST_SIM_ROOT/coord.npy
+          dir:      true
+        - name:     omega1
+          loader:   aux_data_loader
+          enabled:  true
+        - name:     omega2
+          enabled:  true
       propagator:
         executable: $WEST_SIM_ROOT/westpa_scripts/runseg.sh
         stdout:     $WEST_SIM_ROOT/seg_logs/{segment.n_iter:06d}-{segment.seg_id:06d}.log
@@ -142,4 +150,48 @@ west:
         stderr:     stdout
 </pre>
 
-==Propagator Executable==
+* <code>datasets</code>:
+** <code>enabled</code>: All datasets without an explicit <code>load:</code> option are automatically loaded to the segment.
+** <code>data_refs</code>:
+*** <code>enabled</code>: Dataset will be saved from the propagator. Corresponding environmental variables like $WEST_**NAME**_RETURN will be created. This is defaulted to `True` and the `pcoord` dataset will always be created. The HDF5 related datasets will also be created if HDF5 Framework is enabled.
+*** <code>loader</code>: The type of loader used to process the return file. The following are available by default.
+**** `auxdata_loader`: Default which uses <code>numpy.loadtxt()</code> to load the file.  Useful for datasets with 2 or less dimensions in ASCII.
+**** `npy_data_loader`: Uses <code>numpy.load(allow_pickle=True)</code> to load the file. The file must be a binary object.
+**** `pickle_data_loader`: Uses <code>pickle.load()</code> to load the file. The file must be a binary object.
+*** <code>filename</code>: Custom path/filename to dataset file. The variable $WEST_**NAME**_RETURN will point to this file. The filename should be specified similar to the format in <code>west.data.data_refs</code>.
+*** <code>dir</code>: Whether to make the aux dataset return a directory. Defaults to False.
+
+
+==Analysis==
+<pre class='prettyprint'>
+west:
+  analysis:
+       directory: ANALYSIS
+       kinetics:
+         step_iter: 1
+         evolution: cumulative 
+         extra: [ 'disable-correl' ]
+       red:
+         scheme: OVERALL2
+         istate_label: unbound
+         fstate_label: bound
+         nstiter: 21
+         nstrep: 1
+       analysis_schemes:                  
+         OVERALL:
+           enabled: True
+           bins:
+             - type: RectilinearBinMapper
+               boundaries:
+                 - [0.0, 3.5, inf]
+                 - [0.0, 3.0, 15.0, inf]
+
+           states:
+             - label: unbound
+               coords:
+                 - [0.5, 50.0]
+                 - [50.0, 50.0]
+             - label: bound
+               coords: 
+                 - [0.5, 0.5] 
+</pre>
