@@ -1,4 +1,6 @@
+==Introduction==
 The configuration of a WESTPA simulation is specified using a plain text file written in [http://en.wikipedia.org/wiki/YAML YAML]. This file specifies, among many other things, the length of the simulation, which modules should be loaded for specifying the system, how external data should be organized on the file system, and which plugins should used. YAML is a hierarchical format and WESTPA organizes the configuration settings into blocks for each component. While below, the configuration file will be referred to as '''west.cfg''', the user is free to name the configuration file something else. Most of the scripts and tools that WESTPA provides, however, require that the name of the configuration file be specified if the default name is not used.
+
 
 The top most heading in ''west.cfg'' should be specified as:
 
@@ -13,6 +15,7 @@ https://chong.chem.pitt.edu/redmine/projects/westpa/repository/entry/lib/example
 
 In the following section, the specifications for each section of the file can be found, along with default parameters and descriptions. Required parameters are indicated as REQUIRED. 
 
+==WE System Paths==
 <pre class='prettyprint'>
 ---
 west:
@@ -24,6 +27,7 @@ west:
 
 The <code>driver</code> parameter must be set to a subclass of <code>WESTSystem</code>, and given in the form ''module.class''. The <code>module_path</code> parameter is appended to the system path and indicates where the class is defined.
 
+==Weighted Ensemble Resampler Options==
 <pre class='prettyprint'>
 ---
 west:
@@ -36,6 +40,7 @@ west:
 
 The <code>we</code> section section specifies parameters related to the Huber and Kim resampling algorithm. WESTPA implements a variation of the method, in which setting <code>adust_counts</code> to <code>True</code> strictly enforces that the number of replicas per bin is exactly <code>system.bin_target_counts</code>. Otherwise, the number of replicas per is allowed to fluctuate as in the original implementation of the algorithm. Adjusting the counts can improve load balancing for parallel simulations. Replicas with weights greater than <code>weight_split_threshold</code> times the ideal weight per bin are tagged as candidates for splitting. Replicas with weights less than <code>weight_merge_cutoff</code> times the ideal weight per bin are candidates for merging.
 
+==WESTPA General Settings==
 <pre class='prettyprint'>
 ---
 west:
@@ -54,6 +59,7 @@ west:
 *<code>max_run_wallclock</code>: A time in dd:hh:mm:ss or hh:mm:ss specifying the maximum wallclock time of a particular WESTPA run. If running on a batch queuing system, this time should be set to less than the job allocation time to ensure that WESTPA shuts down cleanly.  
 *<code>max_total_iterations</code>: An integer value specifying the number of iterations to run. This parameter is checked against the last completed iteration stored in the HDF5 file, not the number of iterations completed for a specific run. The default value of <code>None</code> only stops upon external termination of the code.
 
+==Data Manager==
 <pre class='prettyprint'>
 ---
 west:
@@ -81,10 +87,10 @@ west:
 * <code>west_data_file</code>: The name of the main HDF5 data storage file for the WESTPA simulation.
 * <code>aux_compression_threshold</code>: The threshold in bytes for compressing the auxiliary data in a dataset on an iteration-by-iteration basis.  
 * <code>iter_prec</code>: The length of the iteration index with zero-padding. For the default value, iteration 1 would be specified as iter_00000001.
-* <code>load_audata</code>: All datasets without an explicit <code>load:</code> specification are loaded.
+* <code>load_auxdata</code>: All datasets without an explicit <code>load:</code> specification are loaded.
 
 * <code>datasets</code>:
-** <code>load_audata</code>: All datasets without an explicit <code>load:</code> option are automatically loaded to the segment.
+** <code>load_auxdata</code>: All datasets without an explicit <code>load:</code> option are automatically loaded to the segment.
 ** <code>data_refs</code>:
 *** <code>h5path</code>: Custom path to dataset within the H5 file.
 *** <code>store</code>: Store auxdata into H5 File.
@@ -93,7 +99,7 @@ west:
 *** <code>compression</code>: HDF5 dataset compression. Defaults to None.
 *** <code>chunks</code>: HDF5 dataset chunk size. Defaults to None.
 
-* plugins
+==Plugins==
 
 <pre class='prettyprint'>
 ---
@@ -135,4 +141,5 @@ west:
         executable: $WEST_SIM_ROOT/westpa_scripts/pre_iter.sh
         stderr:     stdout
 </pre>
-* executable
+
+==Propagator Executable==
