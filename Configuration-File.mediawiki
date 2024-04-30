@@ -31,12 +31,12 @@ The <code>driver</code> parameter must be set to a subclass of <code>WESTSystem<
 ---
 west:
     we:
-      adjust_counts: True
-      weight_split_threshold: 2.0
-      weight_merge_cutoff: 1.0
-      threshold: True
-      largest_allowed_weight: 1
-      smallest_allowed_weight: 1e-310
+        adjust_counts: True
+        weight_split_threshold: 2.0
+        weight_merge_cutoff: 1.0
+        threshold: True
+        largest_allowed_weight: 1
+        smallest_allowed_weight: 1e-310
 </pre>        
 
 The <code>we</code> section section specifies parameters related to the Huber and Kim resampling algorithm. WESTPA implements a variation of the method, in which setting <code>adjust_counts</code> to <code>True</code> strictly enforces that the number of replicas per bin is exactly <code>system.bin_target_counts</code>. Otherwise, the number of replicas per is allowed to fluctuate as in the original implementation of the algorithm. Adjusting the counts can improve load balancing for parallel simulations. Replicas with weights greater than <code>weight_split_threshold</code> times the ideal weight per bin are tagged as candidates for splitting. Replicas with weights less than <code>weight_merge_cutoff</code> times the ideal weight per bin are candidates for merging. 
@@ -48,7 +48,6 @@ After the process of <code>adjust_counts</code>, If <code>threshold</code> is se
 <pre class='prettyprint'>
 ---
 west:
-    ...
     propagation:
         gen_istates: False
         block_size: 1
@@ -67,21 +66,20 @@ west:
 <pre class='prettyprint'>
 ---
 west:
-    ...
     data:
-        west_data_file: REQUIRED
+        west_data_file:   REQUIRED
         aux_compression_threshold: 1048576
-        iter_prec: 8
-        load_auxdata: False
+        iter_prec:        8
+        load_auxdata:     False
         datasets:
-            -name: REQUIRED
-             h5path: 
-             store: True
-             load: False
-             dtype:
-             scaleoffset: None 
-             compression: None
-             chunks: None
+            - name:        REQUIRED
+              h5path:      None
+              store:       True
+              load:        False
+              dtype:       float32
+              scaleoffset: None 
+              compression: None
+              chunks:      None
         data_refs:
             segment: 
             basis_state:
@@ -111,43 +109,43 @@ west:
 ---
 west:
     executable:
-      environ:
-        PROPAGATION_DEBUG: 1
-      datasets:
-        - name:     coord
-          loader:   npy_loader
-          enabled:  true
-          filename: $WEST_SIM_ROOT/coord.npy
-          dir:      true
-        - name:     omega1
-          loader:   aux_data_loader
-          enabled:  true
-        - name:     omega2
-          enabled:  true
-      propagator:
-        executable: $WEST_SIM_ROOT/westpa_scripts/runseg.sh
-        stdout:     $WEST_SIM_ROOT/seg_logs/{segment.n_iter:06d}-{segment.seg_id:06d}.log
-        stderr:     stdout
-        stdin:      null
-        cwd:        null 
         environ:
-          SEG_DEBUG: 1
-      get_pcoord:
-        executable: $WEST_SIM_ROOT/westpa_scripts/get_pcoord.sh
-        stdout:     /dev/null 
-        stderr:     stdout
-      gen_istate:
-        executable: $WEST_SIM_ROOT/westpa_scripts/gen_istate.sh
-        stdout:     /dev/null 
-        stderr:     stdout
-      post_iteration:
-        enabled:    true
-        executable: $WEST_SIM_ROOT/westpa_scripts/post_iter.sh
-        stderr:     stdout
-      pre_iteration:
-        enabled:    false
-        executable: $WEST_SIM_ROOT/westpa_scripts/pre_iter.sh
-        stderr:     stdout
+            PROPAGATION_DEBUG: 1
+        datasets:
+            - name:     coord
+              loader:   npy_loader
+              enabled:  true
+              filename: $WEST_SIM_ROOT/coord.npy
+              dir:      true
+            - name:     omega1
+              loader:   aux_data_loader
+              enabled:  true
+            - name:     omega2
+              enabled:  false
+        propagator:
+          executable: $WEST_SIM_ROOT/westpa_scripts/runseg.sh
+          stdout:     $WEST_SIM_ROOT/seg_logs/{segment.n_iter:06d}-{segment.seg_id:06d}.log
+          stderr:     stdout
+          stdin:      null
+          cwd:        null 
+          environ:
+              SEG_DEBUG: 1
+        get_pcoord:
+            executable: $WEST_SIM_ROOT/westpa_scripts/get_pcoord.sh
+            stdout:     /dev/null 
+            stderr:     stdout
+        gen_istate:
+            executable: $WEST_SIM_ROOT/westpa_scripts/gen_istate.sh
+            stdout:     /dev/null 
+            stderr:     stdout
+        post_iteration:
+            enabled:    true
+            executable: $WEST_SIM_ROOT/westpa_scripts/post_iter.sh
+            stderr:     stdout
+        pre_iteration:
+            enabled:    false
+            executable: $WEST_SIM_ROOT/westpa_scripts/pre_iter.sh
+            stderr:     stdout
 </pre>
 
 * <code>datasets</code>:
@@ -165,33 +163,33 @@ west:
 ==Analysis==
 <pre class='prettyprint'>
 west:
-  analysis:
-       directory: ANALYSIS
-       kinetics:
-         step_iter: 1
-         evolution: cumulative 
-         extra: [ 'disable-correl' ]
-       red:
-         scheme: OVERALL2
-         istate_label: unbound
-         fstate_label: bound
-         nstiter: 21
-         nstrep: 1
-       analysis_schemes:                  
-         OVERALL:
-           enabled: True
-           bins:
-             - type: RectilinearBinMapper
-               boundaries:
-                 - [0.0, 3.5, inf]
-                 - [0.0, 3.0, 15.0, inf]
+    analysis:
+         directory: ANALYSIS
+         kinetics:
+             step_iter: 1
+             evolution: cumulative 
+             extra: [ 'disable-correl' ]
+         red:
+             scheme: OVERALL2
+             istate_label: unbound
+             fstate_label: bound
+             nstiter: 21
+             nstrep: 1
+         analysis_schemes:                  
+             OVERALL:
+               enabled: True
+               bins:
+                   - type: RectilinearBinMapper
+                     boundaries:
+                         - [0.0, 3.5, inf]
+                         - [0.0, 3.0, 15.0, inf]
 
-           states:
-             - label: unbound
-               coords:
-                 - [0.5, 50.0]
-                 - [50.0, 50.0]
-             - label: bound
-               coords: 
-                 - [0.5, 0.5] 
+               states:
+                   - label: unbound
+                     coords:
+                         - [0.5, 50.0]
+                         - [50.0, 50.0]
+                   - label: bound
+                     coords: 
+                         - [0.5, 0.5] 
 </pre>
