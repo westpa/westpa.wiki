@@ -41,7 +41,7 @@ west:
 
 The <code>we</code> section section specifies parameters related to the Huber and Kim resampling algorithm. WESTPA implements a variation of the method, in which setting <code>adjust_counts</code> to <code>True</code> strictly enforces that the number of replicas per bin is exactly <code>system.bin_target_counts</code>. Otherwise, the number of replicas per is allowed to fluctuate as in the original implementation of the algorithm. Adjusting the counts can improve load balancing for parallel simulations. Replicas with weights greater than <code>weight_split_threshold</code> times the ideal weight per bin are tagged as candidates for splitting. Replicas with weights less than <code>weight_merge_cutoff</code> times the ideal weight per bin are candidates for merging. 
 
-After the process of <code>adjust_counts</code>, If threshold is set to True (default), each replica with weights greater than <code>largest_allowed_weights</code> will be split until they fall within the desired range. All replicas with weights less than <code>smallest_allowed_weight</code> will be merged together until one is left. This process respects the bins and subgroups 
+After the process of <code>adjust_counts</code>, If <code>threshold</code> is set to True (default), each replica with weights greater than <code>largest_allowed_weights</code> will be split until they fall within the desired range. All replicas with weights less than <code>smallest_allowed_weight</code> will be merged together until one is left. This process respects the bins and subgroups used. This might lead to a situation where the number of segments in this iteration does not equal the target number of segments specified.
 
 
 ==WESTPA General Settings==
