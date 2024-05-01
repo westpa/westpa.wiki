@@ -81,9 +81,9 @@ west:
               compression: None
               chunks:      None
         data_refs:
-            segment: 
-            basis_state:
-            initial_state:
+            segment:       $WEST_SIM_ROOT/traj_segs/{segment.n_iter:06d}/{segment.seg_id:06d}
+            basis_state:   $WEST_SIM_ROOT/bstates/{basis_state.auxref}
+            initial_state: $WEST_SIM_ROOT/istates/{initial_state.iter_created}/{initial_state.state_id}.xml
 </pre>
 
 * <code>west_data_file</code>: The name of the main HDF5 data storage file for the WESTPA simulation.
@@ -93,13 +93,15 @@ west:
 
 * <code>datasets</code>:
 ** <code>load_auxdata</code>: All datasets without an explicit <code>load:</code> option are automatically loaded to the segment.
-** <code>data_refs</code>:
+** <code>datasets</code>:
 *** <code>h5path</code>: Custom path to dataset within the H5 file.
 *** <code>store</code>: Store auxdata into H5 File.
 *** <code>dtype</code>: Data type of auxdata to be saved.
 *** <code>scaleoffset</code>: HDF5 dataset scale offset filter. Defaults to None.
 *** <code>compression</code>: HDF5 dataset compression. Defaults to None.
 *** <code>chunks</code>: HDF5 dataset chunk size. Defaults to None.
+** <code>data_refs</code>: Path template to files.
+
 
 ==Plugins==
 
