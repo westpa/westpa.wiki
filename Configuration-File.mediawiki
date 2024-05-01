@@ -117,7 +117,7 @@ west:
             - name:     coord
               loader:   npy_loader
               enabled:  true
-              filename: $WEST_SIM_ROOT/coord.npy
+              filename: $WEST_SIM_ROOT/traj_segs/{segment.n_iter:06d}/{segment.seg_id:06d}/coord.npy
               dir:      true
             - name:     omega1
               loader:   aux_data_loader
