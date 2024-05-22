@@ -6,6 +6,15 @@ Also included in the LiveCOMS article are six other Advanced Tutorials (7.5-7.10
 
 We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Simulation|checklist]] each time you set up a WESTPA simulation. Also listed below are WESTPA protocols for selected showcase applications, additional tutorials, and videos of relevant presentations from previous WESTPA workshops are provided below. 
 
+==Quick Links==
+[[Introduction to Weighted Ensemble|https://westpa.github.io/westpa/overview.html]]
+
+[[WESTPA Tutorials Repository|https://github.com/westpa/tutorials]]
+
+[[WESTPA Tutorials LiveCOMS Paper|https://doi.org/10.33011/livecoms.5.1.1655]]
+
+
+
 ==Selected Showcase WESTPA Applications==
 WESTPA protocols for showcase applications not covered in our LiveCoMS tutorials can be found in the publications below. When available, links to scripts are also provided.
 * Protein-peptide binding in implicit solvent (coupled folding and binding of a disordered peptide). [[[pdf|https://pubs.acs.org/doi/10.1021/acs.jpclett.6b01502]]]
@@ -20,7 +29,7 @@ Variations of the basic_nacl tutorial can be found in the [[westpa_tutorials| ht
 The following tutorials are '''archived and no longer maintained''' and designed for WESTPA 1.0 (v2020.XX).  However, they can be useful if one is interested in certain special cases of using WESTPA and/or further details about the setup of simulations after completing the LiveCoMS tutorials.
 
 * [[Na+/Cl- Association with AMBER 16]]
-* [[Na+/Cl- Association with GROMACS 2018.2]] 
+* [[Na+/Cl- Association with GROMACS 2021.2]] 
 * [[Na+/Cl- Association with NAMD 2.12]] 
 * [[Na+/Cl- Association with OpenMM 5.1]]
 * [[WCA Dimer with OpenMM 7.4]]
