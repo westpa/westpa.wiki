@@ -101,6 +101,8 @@ As a contrived example, the following function would assign all segments to bin 
   ....
   self.bin_mapper = FuncBinMapper(func, 2, args=(1.5,))
 
+A full example of the functional bin mapper can be referenced from the original MAB scheme code: https://github.com/westpa/user_submitted_scripts/tree/main/Adaptive_Binning/adaptive_2.0
+
 ===VectorizingFuncBinMapper===
 
 Like the <code>FuncBinMapper</code>, the <code>VectorizingFuncBinMapper</code> uses a user-defined method to calculate bin assignments. They differ, however, in that while the user-defined method passed to an instance of the <code>FuncBinMapper</code> is responsible for iterating over all coordinate sets passed to it, the function associated with the <code>VectorizingFuncBinMapper</code> is evaluated once for each unmasked coordinate tuple provided. It is not responsible explicitly for iterating over multiple progress coordinate sets.
