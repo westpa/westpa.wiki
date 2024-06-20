@@ -35,3 +35,4 @@ Other
 Companion software tools:
 * [https://lpath.readthedocs.io/en/latest/ LPATH] : Linguistics Pathway Analysis of Trajectories with Hierarchical clustering
 * [https://darianyang.github.io/wedap WEDAP] : For Weighted Ensemble Data Analysis and Plotting
+* [https://msm-we.readthedocs.io/en/latest/ msm_we] : For building haMSMs of your WE simulation data
