@@ -31,3 +31,7 @@ Other
 * [[How to Edit the Wiki]]
 * [[Tips for Running Conventional MD Simulations]]
 * [[Site Map]]
+
+Companion software tools:
+* [https://darianyang.github.io/wedap WEDAP] : For Weighted Ensemble Data Analysis and Plotting
+* [https://lpath.readthedocs.io/en/latest/ LPATH] : Linguistics Pathway Analysis of Trajectories with Hierarchical clustering
