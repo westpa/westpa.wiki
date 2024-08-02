@@ -15,7 +15,8 @@ See the [[WESTPA-Tools#general-command-line-options|general command-line tool re
 === Iteration Options ===            
 
   -n N_ITER, --iter N_ITER
-    Truncate this iteration and those following.
+    Truncate this iteration and those following. In v2022.11+, if this option is not provided, it will delete the last iteration. 
+    An error will be thrown when value given is strictly greater than the current iteration.
   -W WEST_H5FILE, --west-data WEST_H5FILE
     PATH of H5 file to truncate. By default, it will read from the RCFILE (e.g., west.cfg).
     This option will have override whatever's provided in the RCFILE.
