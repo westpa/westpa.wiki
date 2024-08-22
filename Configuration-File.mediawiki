@@ -154,9 +154,9 @@ west:
 ** <code>data_refs</code>:
 *** <code>enabled</code>: Dataset will be saved from the propagator. Corresponding environmental variables like <code>$WEST_**NAME**_RETURN</code> will be created. This is defaulted to <code>True</code> and the <code>pcoord</code> dataset will always be created. The HDF5 related datasets will also be created if HDF5 Framework is enabled.
 *** <code>loader</code>: The type of loader used to process the return file. The following are available by default.
-**** `auxdata_loader`: Default which uses <code>numpy.loadtxt()</code> to load the file.  Useful for datasets with 2 or less dimensions in ASCII.
-**** `npy_data_loader`: Uses <code>numpy.load(allow_pickle=True)</code> to load the file. The file must be a binary object.
-**** `pickle_data_loader`: Uses <code>pickle.load()</code> to load the file. The file must be a binary object.
+**** <code>auxdata_loader</code>: Default which uses <code>numpy.loadtxt()</code> to load the file.  Useful for datasets with 2 or less dimensions in ASCII.
+**** <code>npy_data_loader</code>: Uses <code>numpy.load(allow_pickle=True)</code> to load the file. The file must be a binary object.
+**** <code>pickle_data_loader</code>: Uses <code>pickle.load()</code> to load the file. The file must be a binary object.
 *** <code>filename</code>: Custom path/filename to dataset file. The variable <code>$WEST_**NAME**_RETURN</code> will point to this file. The filename should be specified similar to the format in <code>west.data.data_refs</code>.
 *** <code>dir</code>: Whether to make the aux dataset return a directory. Defaults to False.
 
