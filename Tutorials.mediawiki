@@ -13,7 +13,7 @@ We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Si
 
 [[WESTPA Tutorials LiveCOMS Paper|https://doi.org/10.33011/livecoms.5.1.1655]]
 
-
+== Tutorials from 2024 WESTPA Workshop - Celebration of our 10th anniversary! ==
 
 ==Selected Showcase WESTPA Applications==
 WESTPA protocols for showcase applications not covered in our LiveCoMS tutorials can be found in the publications below. When available, links to scripts are also provided.
