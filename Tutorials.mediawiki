@@ -15,6 +15,8 @@ We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Si
 
 ==Summer 2024 WESTPA Workshop Tutorials==
 
+In June 2024, we celebrated the 10th anniversary of the WESTPA software by hosting a hands-on workshop at the University of Pittsburgh. In addition to offering a series of tutorials (see [[video|https://www.youtube.com/watch?v=8HfQ2FWGIZw]], our workshop featured invited talks by experts in the field, including Gary Huber (UCSD), the original developer of the weighted ensemble path sampling method. 
+
 ==Selected Showcase WESTPA Applications==
 WESTPA protocols for showcase applications not covered in our LiveCoMS tutorials can be found in the publications below. When available, links to scripts are also provided.
 * Protein-peptide binding in implicit solvent (coupled folding and binding of a disordered peptide). [[[pdf|https://pubs.acs.org/doi/10.1021/acs.jpclett.6b01502]]]
