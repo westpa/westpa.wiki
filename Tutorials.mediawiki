@@ -15,7 +15,7 @@ We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Si
 
 ==Summer 2024 WESTPA Workshop Tutorials==
 
-We celebrated the 10th anniversary of the WESTPA software by hosting a two-day workshop at the University of Pittsburgh. In addition to offering a series of tutorials, our workshop featured invited talks by experts in the field, including Gary Huber (UCSD), the original developer of the weighted ensemble path sampling method. 
+To celebrate the 10th anniversary of the WESTPA software, we hosted a two-day workshop at the University of Pittsburgh. In addition to offering a series of tutorials, our workshop featured invited talks by experts in the field, including Gary Huber (UCSD), the original developer of the weighted ensemble path sampling method. 
 
 [[https://github.com/westpa/westpa/blob/gh-pages/images/2024WESTPAWorkshop.PNG|alt=octocat]]
 
