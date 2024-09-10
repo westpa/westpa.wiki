@@ -19,7 +19,7 @@ We celebrated the 10th anniversary of the WESTPA software by hosting a two-day w
 
 [[https://github.com/westpa/westpa/blob/gh-pages/images/2024WESTPAWorkshop.PNG|alt=octocat]]
 
-The tutorials:
+Tutorials offered at the Workshop:
 * Tutorial 1: Troubleshooting WESTPA simulation errors - Jeremy Leung, Darian Yang (U Pittsburgh) & Kevin Braza (UCSD)
 * Tutorial 2a: westpa.analysis tools - Jeff Thompson (OE Scientific/Cadence)
 * Tutorial 2b: LPATH clustering of pathways - Jeremy Leung (U Pittsburgh)
