@@ -17,6 +17,19 @@ We strongly suggest that you complete the [[Checklist for Setting Up a WESTPA Si
 
 We celebrated the 10th anniversary of the WESTPA software by hosting a two-day workshop at the University of Pittsburgh. In addition to offering a series of tutorials (see [[video|https://www.youtube.com/watch?v=8HfQ2FWGIZw]], our workshop featured invited talks by experts in the field, including Gary Huber (UCSD), the original developer of the weighted ensemble path sampling method. 
 
+
+The following links lead to tutorial files and recordings made to showcase recent WESTPA features during the WESTPA Workshop 2024.
+* Tutorial 1: Troubleshooting WESTPA simulation errors - Jeremy Leung, Darian Yang (U Pittsburgh) & Kevin Braza (UCSD)
+* Tutorial 2a: westpa.analysis tools - Jeff Thompson (OE Scientific/Cadence)
+* Tutorial 2b: LPATH clustering of pathways - Jeremy Leung (U Pittsburgh)
+* Tutorial 3: Trajectory analysis method for rate-constant estimation - Sagar Kania (OHSU)
+* Tutorial 4: Creating a custom WE resampler - Anthony Bogetti (Stonybrook U)
+
+
+[[GitHub Repository for WESTPA Workshop 2024 Tutorial Files|https://github.com/westpa/westpa-workshop2024-tutorials]]
+
+[[Youtube Recording of the Tutorials| https://youtu.be/8HfQ2FWGIZw]] 
+
 ==Selected Showcase WESTPA Applications==
 WESTPA protocols for showcase applications not covered in our LiveCoMS tutorials can be found in the publications below. When available, links to scripts are also provided.
 * Protein-peptide binding in implicit solvent (coupled folding and binding of a disordered peptide). [[[pdf|https://pubs.acs.org/doi/10.1021/acs.jpclett.6b01502]]]
