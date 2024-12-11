@@ -30,6 +30,39 @@ Instructions are adapted from [[here|https://packaging.python.org/guides/distrib
 9) Test out the package to see it works from the official channel.
   pip install westpa
 
+==Building Wheels from Docker Containers==
+This is the template for building wheels by hand.
+
+<pre>
+## Using 2014 here since it's the oldest right now, but check https://github.com/pypa/manylinux
+docker pull quay.io/pypa/manylinux2014_x86_64:latest
+docker run --rm -it quay.io/pypa/manylinux2014_x86_64:latest /bin/bash
+
+# Make a folder to hold everything
+mkdir wheels
+
+# Looping through python 3.10 - 3.12 to build the wheels, assuming the source is already on PyPI
+for i in {10..12}; do
+    /opt/python/cp3${i}-cp3${i}/bin/python3 -m  pip wheel -w wheels --no-deps westpa
+done
+
+# Wheels will just say "linux", so we need to modify them (with auditwheel) to indicate they'll work on all linux systems.
+# The first just shows the configs, the second actually modifies them
+# Check here: https://github.com/pypa/auditwheel
+for i in wheels/*; do
+    auditwheel show ${i}
+    auditwheel repair ${i}
+done
+
+# The new wheels are now in wheels/wheelhouse, check to see if they have the correct many_linux2014 tags
+# you can then copy the files out through a bash session outside the docker
+docker container cp <NAME_OF_CONTAINER>:/wheels/wheelhouse <LOCAL_PATH>
+
+# Then you can twine upload the wheels. Make sure you test them first via `pip install <PATH_TO_WHEEL>`
+twine upload <LOCAL_PATH>/wheelhouse/*
+</pre>
+
+
 Resources/Additional Reading/Author's Notes:
 
 * [[Installing cython/scipy/numpy dependencies before setup.|https://luminousmen.com/post/resolve-cython-and-numpy-dependencies]]
