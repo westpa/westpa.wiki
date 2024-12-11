@@ -46,10 +46,12 @@ for i in {10..12}; do
     /opt/python/cp3${i}-cp3${i}/bin/python3 -m  pip wheel -w wheels --no-deps westpa
 done
 
+cd wheels
+
 # Wheels will just say "linux", so we need to modify them (with auditwheel) to indicate they'll work on all linux systems.
 # The first just shows the configs, the second actually modifies them
 # Check here: https://github.com/pypa/auditwheel
-for i in wheels/*; do
+for i in ./*; do
     auditwheel show ${i}
     auditwheel repair ${i}
 done
