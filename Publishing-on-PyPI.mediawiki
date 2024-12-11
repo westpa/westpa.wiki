@@ -30,7 +30,7 @@ Instructions are adapted from [[here|https://packaging.python.org/guides/distrib
 9) Test out the package to see it works from the official channel.
   pip install westpa
 
-==Building Wheels from Docker Containers==
+=Building Wheels from Docker Containers=
 This is the template for building wheels by hand.
 
 <pre>
@@ -63,7 +63,7 @@ twine upload <LOCAL_PATH>/wheelhouse/*
 </pre>
 
 
-Resources/Additional Reading/Author's Notes:
+=Other Resources/Additional Reading/Author's Notes=
 
 * [[Installing cython/scipy/numpy dependencies before setup.|https://luminousmen.com/post/resolve-cython-and-numpy-dependencies]]
 * Pypi is very particular with the documentation. You may get an error when uploading. Use the following to check to see if README.rst is correctly formatted: [[https://pypi.org/project/restructuredtext-lint/]]
