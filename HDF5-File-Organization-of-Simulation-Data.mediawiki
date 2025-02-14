@@ -257,6 +257,7 @@ trailing "/" denotes a group). Datasets that are present will depend on which mo
             fstate
             duration
             weight
+        *_evolution
 
 ------------------
 
@@ -271,7 +272,7 @@ trailing "/" denotes a group). Datasets that are present will depend on which mo
 |-
 |conditional_fluxes
 |Dataset (1-dimensional, compound)
-|Macrostate-to-macrostate fluxes (Not normalized to population of initial macrostate) [iteration][state][state]
+|Macrostate-to-macrostate fluxes (Not normalized to population of initial macrostate) [iteration][source][target]. Instantaneous flux at every iteration.
 |-
 |conditional_arrivals
 |Dataset (1-dimensional, compound)
@@ -292,6 +293,10 @@ trailing "/" denotes a group). Datasets that are present will depend on which mo
 |summary
 |Group
 |Event durations for transition events ending during a given iteration. [iteration][event duration]
+|-
+| <nowiki>*</nowiki>_evolution
+| Dataset (1-dimensional, compound) 
+| Evolution of the corresponding dataset. These datasets depend on the evolution and step-iter values provided. 
 |}
 
 ===The duration summary table (/duration)===
