@@ -16,7 +16,7 @@ usage:
                 [--zmq-startup-timeout STARTUP_TIMEOUT] [--zmq-shutdown-timeout SHUTDOWN_TIMEOUT]
                 {help,init,average,kinetics,probs,all} ...
 
-For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_direct</code> with <code>w_direct</code>.
+For WESTPA 1.0, run with <code>$WEST_ROOT/bin/w_direct</code> instead of <code>w_direct</code>.
 
 == Command-Line Options for any Scheme ==
 
