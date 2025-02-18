@@ -153,10 +153,10 @@ Note that <code>pcoord_len = num of frames + 1</code> with the first <code>pcoor
 |Index of parent (negative indices refer to those from ['ibstates']['istate_index'])
 |-
 |wtg_n_parents
-|
+|Number of parents this segment has in the weight transfer graph
 |-
 |wtg_offset
-|
+|Offset into the weight transfer graph dataset
 |-
 |cputime
 |Total cpu time required to run the segment
@@ -165,10 +165,12 @@ Note that <code>pcoord_len = num of frames + 1</code> with the first <code>pcoor
 |Total walltime required to run the segment
 |-
 |endpoint_type
-|
+|endpoint_type_names = {0: 'SEG_ENDPOINT_UNSET', 1: 'SEG_ENDPOINT_CONTINUES', 2:
+'SEG_ENDPOINT_MERGED', 3: 'SEG_ENDPOINT_RECYCLED'}
 |-
 |status
-|
+|status_names = {0: 'SEG_STATUS_UNSET', 1: 'SEG_STATUS_PREPARED', 2:
+'SEG_STATUS_COMPLETE', 3: 'SEG_STATUS_FAILED'}
 |}
 ------------------
 
