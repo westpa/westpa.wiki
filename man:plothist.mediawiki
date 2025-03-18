@@ -12,44 +12,44 @@ The <tt>plothist</tt> tool operates in one of three (mutually exclusive) plottin
 The basic usage, independent of plotting mode, is as follows:
 
 usage:
- $WEST_ROOT/bin/plothist [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
+ plothist [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
                          {instant,average,evolution} input ...
 
 Note that the user must specify a plotting mode (i.e. '<tt>instant</tt>', '<tt>average</tt>', or '<tt>evolution</tt>') and an input file, <tt>input</tt>.
 
 Therefore, this tool is always called as:
 
- $WEST_ROOT/bin/plothist mode input_file [''other options'']
+ plothist mode input_file [''other options'']
 
-For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/plothist</code> with <code>plothist</code>.
+For WESTPA 1.0 (v2020.XX), replace <code>plothist</code> with <code>$WEST_ROOT/bin/plothist</code>.
 
 === '<tt>instant</tt>' mode ===
 
 usage:
- $WEST_ROOT/bin/plothist instant [-h] input [-o PLOT_OUTPUT]
-                                 [--hdf5-output HDF5_OUTPUT] [--text-output TEXT_OUTPUT]
-                                 [--title TITLE] [--range RANGE] [--linear | --energy | --log10]
-                                 [--iter N_ITER] 
-                                 [DIMENSION] [ADDTLDIM]
+ plothist instant [-h] input [-o PLOT_OUTPUT]
+                  [--hdf5-output HDF5_OUTPUT] [--text-output TEXT_OUTPUT]
+                  [--title TITLE] [--range RANGE] [--linear | --energy | --log10]
+                  [--iter N_ITER] 
+                  [DIMENSION] [ADDTLDIM]
 
 === '<tt>average</tt>' mode ===
 
 usage:
- $WEST_ROOT/bin/plothist average [-h] input [-o PLOT_OUTPUT]
-                                 [--hdf5-output HDF5_OUTPUT] [--text-output TEXT_OUTPUT]
-                                 [--title TITLE] [--range RANGE] [--linear | --energy | --log10]
-                                 [--first-iter N_ITER] [--last-iter N_ITER]                           
-                                 [DIMENSION] [ADDTLDIM]
+ plothist average [-h] input [-o PLOT_OUTPUT]
+                  [--hdf5-output HDF5_OUTPUT] [--text-output TEXT_OUTPUT]
+                  [--title TITLE] [--range RANGE] [--linear | --energy | --log10]
+                  [--first-iter N_ITER] [--last-iter N_ITER]                           
+                  [DIMENSION] [ADDTLDIM]
 
 === '<tt>evolution</tt>' mode ===
 
 usage:
- $WEST_ROOT/bin/plothist evolution [-h] input [-o PLOT_OUTPUT]
-                                   [--hdf5-output HDF5_OUTPUT]
-                                   [--title TITLE] [--range RANGE] [--linear | --energy | --log10]
-                                   [--first-iter N_ITER] [--last-iter N_ITER]
-                                   [--step-iter STEP]                                   
-                                   [DIMENSION]
+ plothist evolution [-h] input [-o PLOT_OUTPUT]
+                    [--hdf5-output HDF5_OUTPUT]
+                    [--title TITLE] [--range RANGE] [--linear | --energy | --log10]
+                    [--first-iter N_ITER] [--last-iter N_ITER]
+                    [--step-iter STEP]                                   
+                    [DIMENSION]
 
 == Command-Line Options ==
 
@@ -148,28 +148,30 @@ These examples assume the input file is created using w_pcpdist and is named 'pc
 
 Plot the energy ( -ln(P(x)) ) for the last iteration
 
- $WEST_ROOT/bin/plothist instant pcpdist.h5
+ plothist instant pcpdist.h5
 
 Plot the evolution of the log10 of the probability distribution over all iterations
 
- $WEST_ROOT/bin/plothist evolution pcpdist.h5 --log10 
+ plothist evolution pcpdist.h5 --log10 
 
 Plot the average linear probability distribution over all iterations
 
- $WEST_ROOT/bin/plothist average pcpdist.h5 --linear
+ plothist average pcpdist.h5 --linear
 
 === Specifying progress coordinate ===
 
 Plot the average probability distribution as the energy, label the x-axis 'pcoord', over the entire range of the progress coordinate
 
- $WEST_ROOT/bin/plothist average pcpdist.h5 0::pcoord
+ plothist average pcpdist.h5 0::pcoord
 
 Same as above, but only plot the energies for with progress coordinate between 0 and 10
 
- $WEST_ROOT/bin/plothist average pcpdist.h5 '0:0,10:pcoord'
+ plothist average pcpdist.h5 '0:0,10:pcoord'
 
 (Note: the quotes are needed if specifying a range that includes a negative bound)
 
 (For a simulation that uses at least 2 progress coordinates) plot the probability distribution for the 5th iteration, representing the first two progress coordinates as a heatmap
 
- $WEST_ROOT/bin/plothist instant pcpdist.h5 0 1 --iter 5 --linear
+```
+plothist instant pcpdist.h5 0 1 --iter 5 --linear
+```
