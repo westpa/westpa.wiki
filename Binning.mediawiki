@@ -345,7 +345,6 @@ In v2022.09 or later, you can specify the file name using <code>bin_log_path</co
           type: RectilinearBinMapper
           boundaries:
             - [0, 2, 6, 8, 10, 'inf']
-            - ['-inf', 'inf']
         mappers:
           - type: MABBinMapper
             nbins: [5]
