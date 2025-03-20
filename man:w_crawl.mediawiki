@@ -8,7 +8,7 @@ no guarantees are made about evaluation order.
 
 === Usage ===
 ``` 
-  $WEST_ROOT/bin/w_crawl [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
+  w_crawl [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
                          [--max-queue-length MAX_QUEUE_LENGTH] [-W WEST_H5FILE] [--first-iter N_ITER]
                          [--last-iter N_ITER] [-c CRAWLER_INSTANCE]
                          [--serial | --parallel | --work-manager WORK_MANAGER] [--n-workers N_WORKERS]
@@ -20,7 +20,7 @@ no guarantees are made about evaluation order.
                          [--zmq-startup-timeout STARTUP_TIMEOUT] [--zmq-shutdown-timeout SHUTDOWN_TIMEOUT]
                          task_callable
 ```
-For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_crawl</code> with <code>w_crawl</code>.
+For WESTPA 1.0 (v2020.XX), replace <code>w_crawl</code> with <code>$WEST_ROOT/bin/w_crawl</code>.
 
 === Command-Line Options ===
 
@@ -102,7 +102,7 @@ class IterationProcessor(object):
         print(iteration_data_array.shape)
 
         # Iterate over each segment
-        for iseg in xrange(nsegs):
+        for iseg in range(nsegs):
             
             # Generate a path to the traj file
             trajpath = os.path.join(os.environ['WEST_SIM_ROOT'], self.traj_pattern.format(n_iter=n_iter,seg_id=iseg) )
@@ -237,5 +237,5 @@ for iter in range(1, crawl_h5.attrs["iter_stop"]):
                   west_h5[f"iterations/iter_{iter:08d}/auxdata"]
                   )
 ```
-* After this step, you will have the main west.h5 file with your WESTPA run information and data, updated with the additional w_crawl data that was calculated.
+* After this step, you will have the main <code>west.h5</code> file with your WESTPA run information and data, updated with the additional w_crawl data that was calculated.
 * All done!
