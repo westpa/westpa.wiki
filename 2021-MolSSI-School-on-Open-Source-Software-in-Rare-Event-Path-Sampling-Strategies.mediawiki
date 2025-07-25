@@ -13,11 +13,11 @@ Below are video lectures/tutorials that have been prepared for your interests. P
 <u>''Day 1 (June 8)''</u>
 
 * Lillian Chong (University of Pittsburgh) 
-** ''[[WESTPA: Advances in weighted ensemble software and recent applications| https://youtu.be/AhApaEmycLA]]''
+** ''[[WESTPA: Advances in weighted ensemble software and recent applications| https://youtu.be/KqENxm7y4ZE]]''
 * Alan Grossfield (University of Rochester)
-** ''[[Analyzing molecular dynamics simulations with LOOS| https://youtu.be/b_DP8WSEzTM]]''
+** ''[[Analyzing molecular dynamics simulations with LOOS| https://youtu.be/ZEG76styMlE]]''
 * Greg Bowman (Washington University in St. Louis)
-** ''[[Goal-oriented adaptive sampling and potential synergies with weighted ensembles| https://youtu.be/m-NqYlBuay4]]''
+** ''[[Goal-oriented adaptive sampling and potential synergies with weighted ensembles| https://youtu.be/UBn2tIp2uEM]]''
 * Rebecca Wade (Heidelberg Institute for Theoretical Studies)
 ** Session was not recorded due to the interactive nature.
 ** ''[[Computing ligand-protein residence times using tauRAMD| https://youtu.be/kCUyQtoo4cE]]'' (Recording of a previous talk)
@@ -25,10 +25,10 @@ Below are video lectures/tutorials that have been prepared for your interests. P
 
 <u>''Day 2 (June 15)''</u>
 * Peter Bolhuis (University of Amsterdam)
-** ''[[Efficient Generation and Analysis of Rare-Event Trajectory Ensembles with OpenPathSampling| https://youtu.be/r_PLqfFIDzI]]''
+** ''[[Efficient Generation and Analysis of Rare-Event Trajectory Ensembles with OpenPathSampling| https://youtu.be/uOi5isK94YE]]''
 * Alex Dickson (Michigan State University)
-** ''[[High-dimensional weighted ensemble algorithms: Rates, free energies, and mechanisms for extremely rare events| https://youtu.be/46PBNZ4EzF8]]''
+** ''[[High-dimensional weighted ensemble algorithms: Rates, free energies, and mechanisms for extremely rare events| https://youtu.be/Zp9LWm5STxc]]''
 * Sapna Sarupia (Clemson University)
-** ''[[Forward Flux methods: the good, the bad, the ugly| https://youtu.be/iMAhuENA7aE]]''
+** ''[[Forward Flux methods: the good, the bad, the ugly| https://youtu.be/MEDByfGkxQs]]''
 * Daniel Zuckerman (Oregon Health & Science University)
-** ''[[Learning from history to get rates and mechanism from trajectories| https://youtu.be/yqTV2igPcak]]''
+** ''[[Learning from history to get rates and mechanism from trajectories| https://youtu.be/k1BSfLwBPOE]]''
