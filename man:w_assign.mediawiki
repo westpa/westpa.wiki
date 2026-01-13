@@ -45,7 +45,7 @@ Specify how binning is to be assigned to the dataset.
 
 ;<code>'''--bins-from-expr ''bin_expr'''''</code> 
 : Use binning scheme specified in ''<tt>bin_expr</tt>'', which takes the form a Python list of lists, where each inner list corresponds to the binning a given dimension. 
-: (for example, <nowiki>"[[0,1,2,4,inf],[-inf,0,inf]]"</nowiki> specifies bin boundaries for two dimensional progress coordinate.  Note that this option accepts the special symbol 'inf' for floating point infinity
+: (for example, <code>"[[0,1,2,4,inf],[-inf,0,inf]]"</code> specifies bin boundaries for two dimensional progress coordinate.  Note that this option accepts the special symbol 'inf' for floating point infinity
 
 ;<code>'''--bins-from-function ''bin_func'''''</code>
 : Bins specified by calling an external function ''<tt>bin_func</tt>''.  ''<tt>bin_func</tt>'' should be formatted as '[PATH:]module.function', where the function 'function' in module 'module' will be used
