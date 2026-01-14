@@ -102,6 +102,8 @@ west:
 *** <code>chunks</code>: HDF5 dataset chunk size. Defaults to None.
 ** <code>data_refs</code>: Path template to files.
 
+As of WESTPA 2022.09 and later, items under <code>west.executable.datasets</code> (listed below) can be provided under <code>west.data.datasets</code> instead. In that case, remove the <code>west.executable.datasets</code> or the settings in that section will take precedence.
+
 
 ==Plugins==
 
@@ -156,9 +158,53 @@ west:
 *** <code>loader</code>: The type of loader used to process the return file. The following are available by default.
 **** <code>auxdata_loader</code>: Default which uses <code>numpy.loadtxt()</code> to load the file.  Useful for datasets with 2 or less dimensions in ASCII.
 **** <code>npy_data_loader</code>: Uses <code>numpy.load(allow_pickle=True)</code> to load the file. The file must be a binary object.
-**** <code>pickle_data_loader</code>: Uses <code>pickle.load()</code> to load the file. The file must be a binary object.
+**** <code>pickle_data_loader</code>: Uses <code>numpy.load(allow_pickle=True)</code> to load the file. The file must be a binary object. This is equivalent to <code>pickle.load()</code>
 *** <code>filename</code>: Custom path/filename to dataset file. The variable <code>$WEST_**NAME**_RETURN</code> will point to this file. The filename should be specified similar to the format in <code>west.data.data_refs</code>.
 *** <code>dir</code>: Whether to make the aux dataset return a directory. Defaults to False.
+
+As of WESTPA 2022.09 and later, items under <code>west.executable.datasets</code> (listed below) can be provided under <code>west.data.datasets</code> instead. In that case, remove the <code>west.executable.datasets</code> block or the settings in that section will take precedence.
+
+
+===HDF5 Framework Trajectory Loaders===
+As of WESTPA 2022.13 or later, users can specify specific loaders for the HDF5 Framework Trajectory return as well. 
+
+The following loaders are provided:
+* mdanalysis_trajectory_loader: use MDAnalysis
+* mdtraj_trajectory_loader: use MDTraj  # default, same as previous behavior
+* netcdf_trajectory_loader: use NetCDF4 to load trajectories. # for Amber .nc trajectories only
+* numpy_data_reader: extract coordinates manually.  # Pass a .npy file to $WEST_TRAJECTORY_RETURN instead.
+
+
+If you decide to extract the trajectory yourself (most efficient), here are some example scripts:
+* <code>get_coords.py</code>, script for extracting coordinates
+<pre class='prettyprint'>
+from netCDF4 import Dataset
+import numpy
+rootgrp = Dataset('parent.ncrst', 'r', format="NETCDF3")
+rootgrp2 = Dataset('seg.nc', 'r', format="NETCDF3")
+
+coords = numpy.concatenate(([rootgrp.variables['coordinates'][:]], rootgrp2.variables['coordinates'][:]))
+
+numpy.save('coords.npy', coords)
+</pre>
+
+* In <code>runseg.sh</code>, extract and pass coordinates (in a npy pickle file) to <code>$WEST_TRAJECTORY_RETURN</code>
+
+<pre class='prettyprint'>
+ln -sv $WEST_SIM_ROOT/common_files/get_coords.py
+# Scrape coords and output into npy file.
+python get_coords.py
+cat coords.npy > $WEST_TRAJECTORY_RETURN
+</pre>
+
+* Set trajectory to use `numpy_data_loader`
+<pre class='prettyprint'>
+west:
+  executable:
+    dataset:
+      - name:    trajectory
+        loader:   numpy_data_loader
+</pre>
 
 
 ==Analysis==
