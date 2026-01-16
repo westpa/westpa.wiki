@@ -6,7 +6,7 @@ In the Python API, core simulation routines (propagation, resampling, etc.) are 
 ```sh
 echo $WEST_CURRENT_ITERATION
 ```
-data is accessed via `Segment` instance attributes:
+data is accessed via `Segment` attributes:
 ```python
 print(segment.n_iter)
 ```
