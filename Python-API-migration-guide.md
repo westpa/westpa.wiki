@@ -2,11 +2,11 @@ This document describes how to set up and run a simulation using the Python API 
 
 ## Key concepts
 
-In the Python API, core simulation routines (propagation, resampling, etc.) are represented by operations on `Segment` objects. Rather than retrieving and returning per-segment data via environment variables, e.g.:
+In the Python API, propagation and other "per-segment" simulation routines are represented by operations on `Segment` objects. Rather than retrieving per-segment data from environment variables, e.g.:
 ```sh
 echo $WEST_CURRENT_ITERATION
 ```
-data is accessed via attribute lookup on a `Segment` object:
+data is accessed via attribute lookup:
 ```python
 print(segment.n_iter)
 ```
