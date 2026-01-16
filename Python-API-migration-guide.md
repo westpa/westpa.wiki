@@ -1,4 +1,4 @@
-This document describes how to set up and run a simulation using the new Python API. It assumes familiarity with the corresponding parts of WESTPA's command-line interface (`w_init`, `w_run`, etc.).
+This document describes how to set up and run a simulation using the Python API introduced in v2026. It assumes familiarity with the corresponding parts of WESTPA's command-line interface (`w_init`, `w_run`, etc.).
 
 ## Key concepts
 
