@@ -8,7 +8,7 @@ Instructions are adapted from [[here|https://conda-forge.org/docs/maintainer/upd
 2) Fork the [[westpa-feedstock|https://github.com/conda-forge/westpa-feedstock]] and clone it locally.
    git clone https://github.com:YOUR_USERNAME/westpa-feedstock
 
-3) Edit the YAML file with a new version SHA256 in <code>recipe/meta.yaml</code>. Reset the build number to 0 if it's a new version.
+3) Edit the YAML file with a new version SHA256 in <code>recipe/meta.yaml</code>. Reset the build number to 0 if it's a new version. Then commit the changes.
 
 4) Re-render the whole feedstock.
    conda smithy rerender -c auto
