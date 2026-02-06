@@ -45,9 +45,10 @@ rm -rf traj_segs/$ITER
 **Very Important!** If you are running dynamics with Amber, make sure that _all_ of your restart files have the `.ncrst` file extension, as `mdtraj` will only recognize that one and not, for example `.rst`.
 
 
+
 ## Distributing HDF5 Framework coordinate extraction to workers
 
-When using the default `mdtraj_trajectory_loader`, the main process serially loads in each topology and trajectory pair from each segment and save it into the per-iter H5 file. When the system is especially large (~1M+ atoms), this can create a significant bottleneck in the WE simulation. To speed this up, users (with WESTPA v.2022.13+, not released as of 2025-09-15) can use the HDF5 Framework in a way that coordinate extraction is offloaded to the workers or be done by MDAnalysis. Topology loading/writing in every iteration could also be bypassed by copying a template file with only the topology to speed up trajectory saving into the per-iter H5 File. (Except for the first time needed to create that template, either in `w_init` or `w_run`). The latter option is automated.
+When using the default `mdtraj_trajectory_loader`, the main process serially loads in each topology and trajectory pair from each segment and save it into the per-iter H5 file. When the system is especially large (~1M+ atoms), this can create a significant bottleneck in the WE simulation. To speed this up, users (with WESTPA v.2022.13 or later) can use the HDF5 Framework in a way that coordinate extraction is offloaded to the workers or be done by MDAnalysis. Topology loading/writing in every iteration could also be bypassed by copying a template file with only the topology to speed up trajectory saving into the per-iter H5 File. (Except for the first time needed to create that template, either in `w_init` or `w_run`). The latter option is automated.
 
 Previous behavior (mdtraj) is retained as a fallback. Users may use `mdtraj` or `mdanalysis` or netcdf4 (for AMBER .nc files) for the coordinate extraction step, which could also be done manually in `runseg.sh`. Please follow the example in the following repo:
 https://github.com/jeremyleung521/westpa-test-systems/tree/hdf5-amber-test/test-hdf5-amber
