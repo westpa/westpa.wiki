@@ -1,4 +1,4 @@
-This document aims to help users familiar with the command-line interface (`w_init`, `w_run`, etc.) transition to the Python API introduced in WESTPA 2026.
+This document aims to help users familiar with the command-line tools (`w_init`, `w_run`, etc.) transition to the Python API introduced in WESTPA 2026.
 
 ## Configuring a simulation
 
