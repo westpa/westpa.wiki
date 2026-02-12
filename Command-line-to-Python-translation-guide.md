@@ -2,7 +2,7 @@ This document aims to help users familiar with the command-line interface (`w_in
 
 ## Configuring a simulation
 
-When using the CLI, the propagator, bin mapper, and other simulation parameters are specified in the [`west.cfg`](https://github.com/westpa/westpa/wiki/Configuration-File) file. For example:
+When using the CLI, the core simulation parameters are specified in the [`west.cfg`](https://github.com/westpa/westpa/wiki/Configuration-File) file. For example:
 ```yaml
 west:
   system:
