@@ -2,7 +2,7 @@ This document aims to help users familiar with the command-line interface (`w_in
 
 ## Configuring a simulation
 
-In the CLI, the propagator, bin mapper, and other configuration options are specified in a [`west.cfg`](https://github.com/westpa/westpa/wiki/Configuration-File) file (as it is often named). A minimal `west.cfg` file might look something like this:
+When running a simulation via the CLI, the propagator, bin mapper, and simulation parameters are specified in a [`west.cfg`](https://github.com/westpa/westpa/wiki/Configuration-File) file. If using the `executable` propagator type, a minimal `west.cfg` file might look something like this:
 ```yaml
 west:
   system:
@@ -15,8 +15,8 @@ west:
         nbins: [10]
       bin_target_counts: 5
   propagation:
-    max_total_iterations: 100
     propagator: executable
+    max_total_iterations: 100
   data:
     west_data_file: west.h5
     data_refs:
@@ -29,12 +29,8 @@ west:
     get_pcoord:
       executable: $WEST_SIM_ROOT/westpa_scripts/get_pcoord.sh
 ```
+Here, `system` specifies the binning options; `propagation` specifies the propagator type and stopping condition;
+`data` specifies paths for simulation output; and `executable` specifies commands for propagating a single segment
+(`runseg.sh`) and for retrieving the progress coordinate of a basis state (`get_pcoord.sh`).
 
-```python
-simulation = westpa.Simulation(
-    propagator=westpa.ExecutablePropagator('/path/to/runseg.sh')
-    bin_mapper=westpa.MABBinMapper(nbins=[10]),
-    bin_target_counts=5,
-)
-```
-
+...
