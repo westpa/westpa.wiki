@@ -1,6 +1,17 @@
-This guide aims to help readers familiar with WESTPA's command-line interface (`w_init`, `w_run`, etc.) to migrate
+## Configuring a simulation
 
-## Key concepts
+`west.cfg`
+```yaml
+west:
+  system:
+    system_options:
+      bins:
+        type: MABBinMapper
+        nbins: [10]
+      bin_target_counts: 5
+
+```
+
 
 In the Python API, propagation and other "per-segment" simulation routines are represented by operations on `Segment` objects. Rather than retrieving per-segment data from environment variables, e.g.:
 ```sh
