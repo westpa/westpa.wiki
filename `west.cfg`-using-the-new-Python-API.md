@@ -1,4 +1,4 @@
-This document describes how to set up and run a simulation using the new Python API included in WESTPA 2026 ("3.0"). It assumes familiarity with the corresponding parts of the command-line interface (`w_init`, `w_run`, etc.) and the `executable` propagator.
+This guide aims to help readers familiar with WESTPA's command-line interface (`w_init`, `w_run`, etc.) to migrate
 
 ## Key concepts
 
