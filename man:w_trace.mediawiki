@@ -1,3 +1,4 @@
+==Overview==
 usage:
 
     w_trace [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version] [-W WEST_H5FILE]
@@ -50,16 +51,12 @@ The following options for datasets are supported:
         Retrieve only the given slice from the dataset. This can be
         used to pick a subset of interest to minimize I/O.
 
--------------------------------------------------------------------------------
-
-positional arguments
---------------------
+==positional arguments==
 
 
   N_ITER:SEG_ID         Trace trajectory ending (or at least alive at) N_ITER:SEG_ID.
 
-optional arguments
-------------------
+==optional arguments==
 
 
   -h, --help            show this help message and exit
@@ -71,8 +68,7 @@ optional arguments
                         n_iter,seg_id INDEX instead of a seg_id indexed dataset in the group for
                         n_iter.
 
-general options
----------------
+==general options==
 
 
   -r RCFILE, --rcfile RCFILE
@@ -82,16 +78,14 @@ general options
   --debug               enable extra checks and emit copious information
   --version             show program's version number and exit
 
-WEST input data options
------------------------
+==WEST input data options==
 
 
   -W WEST_H5FILE, --west-data WEST_H5FILE
                         Take WEST data from WEST_H5FILE (default: read from the HDF5 file specified in
                         west.cfg).
 
-output options
---------------
+==output options==
 
 
   --output-pattern OUTPUT_PATTERN
