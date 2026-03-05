@@ -1,15 +1,19 @@
-There are a number of environmental variables that can be set by the user in order to configure a WESTPA simulation:
+There are a number of environmental variables that can be set by the user in order to configure a WESTPA 2.0 simulation (v2022.XX):
 
-* WEST_ROOT: path to the base directory containing the WESTPA install
 * WEST_SIM_ROOT: path to the base directory of the WESTPA simulation
-* WEST_PYTHON: path to python executable to run the WESTPA simulation
-* WEST_PYTHONPATH: path to any additional modules that WESTPA will require to run the simulation
-* WEST_KERNPROF: path to <tt>kernprof.py</tt> script to perform line-by-line profiling of a WESTPA simulation (see [http://pythonhosted.org/line_profiler python line_profiler]). This is only required for users who need to profile specific methods in a running WESTPA simulation. 
 
 Work manager related environmental variables:
 
 * WM_WORK_MANAGER
 * WM_N_WORKERS
+
+
+In WESTPA 1.0 (v2020.XX), these following environment variables are also used:
+
+* WEST_ROOT: path to the base directory containing the WESTPA install
+* WEST_PYTHON: path to python executable to run the WESTPA simulation
+* WEST_PYTHONPATH: path to any additional modules that WESTPA will require to run the simulation
+* WEST_KERNPROF: path to <tt>kernprof.py</tt> script to perform line-by-line profiling of a WESTPA simulation (see [http://pythonhosted.org/line_profiler python line_profiler]). This is only required for users who need to profile specific methods in a running WESTPA simulation. 
 
 
 WESTPA makes available to any script executed by it (e.g. '''runseg.sh'''), a number of environmental variables that are set dynamically by the executable propagator from the running simulation.
@@ -55,7 +59,8 @@ The following environment variables are passed to programs executed on a per-seg
 |-
 |WEST_RAND128 || Integer || 128-bit random integer
 |-
-|WEST_RANDFLOAT || Floating-point || Random number in [0,1).
+|WEST_RANDFLOAT || Floating-point || Random number in &#91;0,1)
+|-
 |}
 
 Additionally for any additional datasets specified in the configuration file, WESTPA automatically provides <code>WEST_X_RETURN</code>, where <code>X</code> is the uppercase name of the dataset. For example if the configuration file contains the following:
