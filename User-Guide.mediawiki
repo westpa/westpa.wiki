@@ -50,7 +50,7 @@ Tools for setting up and running a simulation:
 * [[man:w_bins|w_bins]]
 * [[man:w_run|w_run]]
 * [[man:w_truncate|w_truncate]]
-
+* [[man:w_fork|w_fork]]
 Tools for analyzing a simulation:
 * [[man:w_assign|w_assign]]
 * [[man:w_direct|w_direct]]
