@@ -1,4 +1,3 @@
-=Overview=
 usage:
 
     w_trace [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version] [-W WEST_H5FILE]
@@ -53,17 +52,15 @@ The following options for datasets are supported:
 
 -------------------------------------------------------------------------------
 
-=positional arguments=
+positional arguments
 --------------------
 
-::
 
   N_ITER:SEG_ID         Trace trajectory ending (or at least alive at) N_ITER:SEG_ID.
 
-=optional arguments=
+optional arguments
 ------------------
 
-::
 
   -h, --help            show this help message and exit
   -d DSNAME, --dataset DSNAME
@@ -74,10 +71,9 @@ The following options for datasets are supported:
                         n_iter,seg_id INDEX instead of a seg_id indexed dataset in the group for
                         n_iter.
 
-=general options=
+general options
 ---------------
 
-::
 
   -r RCFILE, --rcfile RCFILE
                         use RCFILE as the WEST run-time configuration file (default: west.cfg)
@@ -86,7 +82,7 @@ The following options for datasets are supported:
   --debug               enable extra checks and emit copious information
   --version             show program's version number and exit
 
-=WEST input data options=
+WEST input data options
 -----------------------
 
 ::
@@ -95,10 +91,9 @@ The following options for datasets are supported:
                         Take WEST data from WEST_H5FILE (default: read from the HDF5 file specified in
                         west.cfg).
 
-=output options=
+output options
 --------------
 
-::
 
   --output-pattern OUTPUT_PATTERN
                         Write per-trajectory data to output files/HDF5 groups whose names begin with
