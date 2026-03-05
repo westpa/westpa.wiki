@@ -17,8 +17,8 @@ more information on generating this dataset).
 == Histogram binning ==
 
 By default, histograms are constructed with 100 bins in each dimension. This
-can be overridden by specifying -b/--bins, which accepts a number of different
-kinds of arguments::
+can be overridden by specifying <code>-b/--bins</code>, which accepts a number of different
+kinds of arguments:
 
   a single integer N
     N uniformly spaced bins will be used in each dimension.
