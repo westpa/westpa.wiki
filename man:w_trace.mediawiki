@@ -1,55 +1,109 @@
-<tt>w_trace</tt> traces an individual segment's trajectory/history over past iterations.  User specifies the segment ID and the last iteration at which to begin tracing its history backwards.
+=Overview=
+usage:
 
-== Overview ==
+    w_trace [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version] [-W WEST_H5FILE]
+               [-d DSNAME] [--output-pattern OUTPUT_PATTERN] [-o OUTPUT]
+               N_ITER:SEG_ID [N_ITER:SEG_ID ...]
 
-Usage:
- $WEST_ROOT/bin/w_trace [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version]
-                        [-W WEST_H5FILE] [--output-pattern OUTPUT_PATTERN] [-o HDF5FILE] 
-                        N_ITER:SEG_ID [N_ITER:SEG_ID ...]
-                        [-d DSNAME]
+Trace individual WEST trajectories and emit (or calculate) quantities along the
+trajectory.
 
+Trajectories are specified as N_ITER:SEG_ID pairs. Each segment is traced back
+to its initial point, and then various quantities (notably n_iter and seg_id)
+are printed in order from initial point up until the given segment in the given
+iteration.
 
-Note:  You must specify (at least one) segment ID and the final iteration to trace with ''n_iter:seg_id''
+Output is stored in several files, all named according to the pattern given by
+the -o/--output-pattern parameter. The default output pattern is "traj_%d_%d",
+where the printf-style format codes are replaced by the iteration number and
+segment ID of the terminal segment of the trajectory being traced.
 
-For WESTPA 2.0 (beta), replace <code>$WEST_ROOT/bin/w_trace</code> with <code>w_trace</code>.
+Individual datasets can be selected for writing using the <code>-d/--dataset</code> option
+(which may be specified more than once). The simplest form is <code>-d dsname</code>,
+which causes data from dataset <code>dsname</code> along the trace to be stored to
+HDF5.  The dataset is assumed to be stored on a per-iteration basis, with
+the first dimension corresponding to seg_id and the second dimension
+corresponding to time within the segment.  Further options are specified
+as comma-separated key=value pairs after the data set name, as in::
 
-== Command-Line Options ==
+    -d dsname,alias=newname,index=idsname,file=otherfile.h5,slice=[100,...]
 
-See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
+The following options for datasets are supported:
 
-=== Input/output options ===
+    alias=newname
+        When writing this data to HDF5 or text files, use ``newname``
+        instead of ``dsname`` to identify the dataset. This is mostly of
+        use in conjunction with the ``slice`` option in order, e.g., to
+        retrieve two different slices of a dataset and store then with
+        different names for future use.
 
-These arguments allow the user to specify where to read input simulation result data and where to output calculated progress coordinate probability distribution data.
+    index=idsname
+        The dataset is not stored on a per-iteration basis for all
+        segments, but instead is stored as a single dataset whose
+        first dimension indexes n_iter/seg_id pairs. The index to
+        these n_iter/seg_id pairs is ``idsname``.
 
-;<code>'''-W, --west-data ''file''''' </code>
-: Read simulation result data from file ''file''.  ('''Default:''' The ''hdf5'' file specified in the configuration file)
+    file=otherfile.h5
+        Instead of reading data from the main WEST HDF5 file (usually
+        ``west.h5``), read data from ``otherfile.h5``.
 
-;<code>'''--output-patern ''output_pattern''''' </code>
-: Write a segment's trajectory summary information to a text file named according to the specified ''output_pattern''.  ''output_pattern'' must be a ''printf'' style string with two flags that are replaced with the iteration number and the segment ID of the terminal segment being traced, respectively ('''Default:''' 'traj_%d_%d'). Trace information is also stored in the hdf5 output file with group names created according to the output pattern.
+    slice=[100,...]
+        Retrieve only the given slice from the dataset. This can be
+        used to pick a subset of interest to minimize I/O.
 
-;<code>'''-o ''hdf5outfile''''' </code>
-: Store/append trajectory trace information to specified ''hdf5'' file <nowiki>'</nowiki>''hdf5outfile''<nowiki/>' ('''Default:''' 'trajs.h5')
+-------------------------------------------------------------------------------
 
-=== Segment/iteration selection options ===
+=positional arguments=
+--------------------
 
-;<code>'''''n_iter:seg_id''''' </code>
-: Specify the terminal segment id, ''seg_id'' at iteration ''n_iter'' to trace.  Can specify multiple ''n_iter:seg_id'' pairs - will output a text file (with user specified or default format) for each pair (Note: At least one pair must be specified)
+::
 
-=== Specifying other datasets ===
+  N_ITER:SEG_ID         Trace trajectory ending (or at least alive at) N_ITER:SEG_ID.
 
-(TODO: complete this section)
+=optional arguments=
+------------------
 
-== Examples ==
+::
 
-Trace trajectory of segment id 10 ending in iteration 20:
- $WEST_ROOT/bin/w_trace 20:10
+  -h, --help            show this help message and exit
+  -d DSNAME, --dataset DSNAME
+                        Include the dataset named DSNAME in trace output. An extended form like
+                        DSNAME[,alias=ALIAS][,index=INDEX][,file=FILE][,slice=SLICE] will obtain the
+                        dataset from the given FILE instead of the main WEST HDF5 file, slice it by
+                        SLICE, call it ALIAS in output, and/or access per-segment data by a
+                        n_iter,seg_id INDEX instead of a seg_id indexed dataset in the group for
+                        n_iter.
 
-Append the following traces to the 'trajs.h5' output file (and generate new text files for each): segment 5 ending in iteration 17, and segment 6 ending in iteration 10
- $WEST_ROOT/bin/w_trace 17:5 10:6
+=general options=
+---------------
 
-Note that for the previous two examples, the default 'output pattern' is used; that is, text files of the form 'traj_[iteration]_[seg id]_trace.txt' are written, and hdf5 groups in the output file are formatted as 'traj_[iteration]_[seg_id]'.
+::
 
-To change the output pattern to '[iteration]_[seg_id]' (and '[iteration]_[seg_id]_trace.txt') for the previous traces:
- $WEST_ROOT/bin/w_trace 20:10 17:5 10:6 --output-pattern %d_%d
+  -r RCFILE, --rcfile RCFILE
+                        use RCFILE as the WEST run-time configuration file (default: west.cfg)
+  --quiet               emit only essential information
+  --verbose             emit extra information
+  --debug               enable extra checks and emit copious information
+  --version             show program's version number and exit
 
-This update the output hdf5 file and create three text files: '20_10_trace.txt', '17_5_trace.txt', and '10_16_trace.txt'
+=WEST input data options=
+-----------------------
+
+::
+
+  -W WEST_H5FILE, --west-data WEST_H5FILE
+                        Take WEST data from WEST_H5FILE (default: read from the HDF5 file specified in
+                        west.cfg).
+
+=output options=
+--------------
+
+::
+
+  --output-pattern OUTPUT_PATTERN
+                        Write per-trajectory data to output files/HDF5 groups whose names begin with
+                        OUTPUT_PATTERN, which must contain two printf-style format flags which will be
+                        replaced with the iteration number and segment ID of the terminal segment of
+                        the trajectory being traced. (Default: traj_%d_%d.)
+  -o OUTPUT, --output OUTPUT
+                        Store intermediate data and analysis results to OUTPUT (default: trajs.h5).
