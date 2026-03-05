@@ -77,10 +77,10 @@ Articles in this documentation should follow the guidelines on this page. Howeve
 <li><p>Never begin a sentence with a specially formatted character. This includes abbreviations, variable names, and anything else this guide instructs to use with special tags. Sentences may begin with ''WESTPA''.</p>
 <p>Correct: The program <code>ls</code> allows the user to see the contents of a directory.</p>
 <p>Avoid: <code>ls</code> allows the user to see the contents of a directory.</p></li>
-<li>Use the word ''and'' rather than an <code>&amp;</code> ampersand .</li>
+<li>Use the word ''and'' rather than an <code>&</code> ampersand .</li>
 <li><p>When a special character has a unique meaning to a program, first use the character surrounded by `` tags and then spell it out.</p>
-<p>Correct: Append an <code>&amp;</code> ampersand to a command to let it run in the background.</p>
-<p>Avoid: Append an &quot;&amp;&quot; to a command... Append an <code>&amp;</code> to a command... Append an ampersand to a command...</p></li>
+<p>Correct: Append an <code>&</code> ampersand to a command to let it run in the background.</p>
+<p>Avoid: Append an &quot;&amp;&quot; to a command... Append an <code>&</code> to a command... Append an ampersand to a command...</p></li>
 <li>There are many names for the <code>#</code> hash mark, including hash tag, number sign, pound sign, and octothorpe. Refer to this symbol as a &quot;hash mark&quot;.</li></ul>
 
 === Subject ===
@@ -95,7 +95,7 @@ Articles in this documentation should follow the guidelines on this page. Howeve
 
 <ul>
 <li><p>Use ''should'' to specify proper usage.</p>
-<p>Correct: The user should run <code>w_truncate -n &lt;var&gt;iter&lt;/var&gt;</code> to remove iterations after and including iter from the HDF5 file specified in the WESTPA configuration file.</p></li>
+<p>Correct: The user should run <code>w_truncate -n <var>iter</var></code> to remove iterations after and including iter from the HDF5 file specified in the WESTPA configuration file.</p></li>
 <li><p>Use ''will'' to specify expected results and output.</p>
 <p>Correct: WESTPA will create a HDF5 file when the user runs <code>w_init</code>.</p></li></ul>
 
@@ -128,33 +128,45 @@ Articles in this documentation should follow the guidelines on this page. Howeve
 === Classes, modules, and libraries ===
 
 <ul>
-<li>Display class names in fixed-width font using the <code></code><code>tag.  Correct:</code>WESTPropagator<code>Correct: The</code>numpy`` library provides access to various low-level mathematical and scientific calculation routines.</li>
+<li>Display class names in fixed-width font using the <code>''</code> tag.  
+<br><br>Correct:<code>WESTPropagator</code>
+<br><br>Correct: The<code>numpy</code> library provides access to various low-level mathematical and scientific calculation routines.</li>
 <li><p>Generic class names should be relevant to the properties of the class; do not use ''foo'' or ''bar''</p>
-<blockquote><p><code>class UserDefinedBinMapper(RectilinearBinMapper)</code></p></blockquote></li></ul>
+<blockquote><code>class UserDefinedBinMapper(RectilinearBinMapper)</code></blockquote></li></ul>
 
 === Methods and commands ===
 
 <ul>
-<li>Refer to a method by its name without parentheses, and without prepending the name of its class. Display methods in fixed-width font using the <code></code><code>tag.  Correct: the</code>arange<code>method of the</code>numpy<code>library  Avoid: the</code>arange()<code>method of the</code>numpy<code>library  Avoid: the</code>numpy.arange`` method</li>
+<li>Refer to a method by its name without parentheses, and without prepending the name of its class. Display methods in fixed-width font using the <code>''</code>tag.
+<p>Correct: the <code>arange</code> method of the <code>numpy</code>library</p>
+<p>Avoid: the <code>arange()</code>method of the<code>numpy</code>library</p>
+<p>Avoid: the <code>numpy.arange</code> method</p></li>
 <li><p>When referring to the arguments that a method expects, mention the method without arguments first, and then use the method's name followed by parenthesis and arguments.</p>
-<p>Correct: WESTPA calls the <code>assign</code> method as assign(coords, mask=None, output=None)</p></li>
+<p>Correct: WESTPA calls the <code>assign</code> method as <code>assign(coords, mask=None, output=None)</code></p></li>
 <li><p>Never use a method or command as a verb.</p>
 <p>Correct: Run <code>cd</code> to change the current working directory.</p>
 <p>Avoid: <code>cd</code> into the main simulation directory.</p></li></ul>
 
 === Programming languages ===
 
-* Some programming languages are both a language and a command. When referring to the language, capitalize the word and use standard font. When referring to the command, preserve capitalization as it would appear in a terminal and use the <code></code><code>tag.  Using WESTPA requires some knowledge of Python.  Run</code>python<code>to launch an interactive session.  The Bash shell provides some handy capabilities, such as wildcard matching.  Use</code>bash<code>to run</code>example.sh``.
+<ul>
+<li><p>Some programming languages are both a language and a command. When referring to the language, capitalize the word and use standard font. When referring to the command, preserve capitalization as it would appear in a terminal and use the <code>''</code> tag.</p>
+<p>Using WESTPA requires some knowledge of Python.</p>
+<p>Run <code>python</code> to launch an interactive session.</p>
+<p>The Bash shell provides some handy capabilities, such as wildcard matching.</p>
+<p>Use <code>bash</code> to run <code>example.sh</code>.</p></li></ul>
 
 === Scripts ===
 
-* Use the <code>.. code-block::</code> directive for short scripts. Options are available for some languages, such as <code>.. code-block:: bash</code> and <code>.. code-block:: python</code>.
+<ul>
+<li>Use the <code>.. code-block::</code> directive for short scripts. Options are available for some languages, such as <code>.. code-block:: bash</code> and <code>.. code-block:: python</code>.</li></ul>
 
 <source lang="bash">#!/bin/bash
 # This is a generic Bash script. 
 
 BASHVAR="Hello, world!"
 echo $BASHVAR</source>
+
 <source lang="python">#!/usr/bin/env python
 # This is a generic Python script. 
 
@@ -164,6 +176,7 @@ def main():
     return
 if __name__ == "__main__":
     main()</source>
+
 * Begin a code snippet with a <code>#!</code> ''shebang'' (yes, this is the real term), followed by the usual path to a program. The line after the shebang should be an ellipsis, followed by lines of code. Use <code>#!/bin/bash</code> for Bash scripts, <code>#!/bin/sh</code> for generic shell scripts, and <code>#!/usr/bin/env python</code> for Python scripts. For Python code snippets that are not a stand-alone script, place any import commands between the shebang line and ellipsis.
 
 <source lang="python">#!/usr/bin/env python
@@ -171,24 +184,24 @@ import numpy
 ...
 def some_function(generic_vals):
     return 1 + numpy.mean(generic_vals)</source>
+
 * Follow the [http://www.python.org/dev/peps/pep-0008/#class-names PEP 0008 Python Style Guide] for Python scripts.
 ** Indents are four spaces.
 ** For comments, use the <code>#</code> hash mark followed by a single space, and then the comment's text.
 ** Break lines after 80 characters.
-* For Bash scripts, consider following [https://google-styleguide.googlecode.com/svn/trunk/shell.xml Google's Shell Style Guide]
 
-<blockquote>* Indents are two spaces.
-* Use blank lines to improve readability
-* Use <code>; do</code> and <code>; then</code> on the same line as <code>while</code>, <code>for</code>, and <code>if</code>.
-* Break lines after 80 characters.
-</blockquote>
+* For Bash scripts, consider following [https://google-styleguide.googlecode.com/svn/trunk/shell.xml Google's Shell Style Guide]
+** Indents are two spaces.
+** Use blank lines to improve readability
+** Use <code>; do</code> and <code>; then</code> on the same line as <code>while</code>, <code>for</code>, and <code>if</code>.
+** Break lines after 80 characters.
+
 * For other languages, consider following a logical style guide. At minimum, be consistent.
 
 === Variables ===
 
 <ul>
-<li>Use the fixed-width <code></code><code>tag when referring to a variable.  the</code>ndim`` attribute</li>
+<li>Use the fixed-width <code>''</code>tag when referring to a variable. [ERROR PLEASE CORRECT] the</code>ndim`` attribute</li>
 <li>When explicitly referring to an attribute as well as its class, refer to an attribute as: the <code>attr</code> attribute of <code>GenericClass</code>, rather than <code>GenericClass.attr</code></li>
 <li><p>Use the <code>$</code> dollar sign before Bash variables.</p>
 <p>WESTPA makes the variable <code>$WEST_BSTATE_DATA_REF</code> available to new trajectories.</p></li></ul>
-
