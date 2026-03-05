@@ -62,6 +62,7 @@ Tools for analyzing a simulation:
 * [[w_ipa:-Interactive-Analysis-of-WESTPA-Simulations|w_ipa]]
 * [[man:w_crawl|w_crawl]]
 * [[man:ploterr|ploterr]]
+* [[man:w_eddist|w_eddist]]
 -------------
 =[[Work Managers and Running with MPI|Work Managers]]=
 
