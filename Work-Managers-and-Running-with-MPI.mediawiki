@@ -16,28 +16,34 @@ The WESTPA work manager WWMGR is the parallel task distribution framework origin
 |Testing, minimizing overhead when dynamics is inexpensive
 |-
 |threads
-|Python "threading" module
+|Python [https://docs.python.org/3/library/threading.html "threading"] module
 |X
 |No
 |Dynamics propagated by external executables, large amounts of data transferred per segment
 |-
 |processes
-|Python "multiprocessing" module
+|Python [https://docs.python.org/3/library/multiprocessing.html "multiprocessing"] module
 |X
 |No
 |Dynamics propagated by Python routines, modest amounts of data transferred per segment
 |-
 |mpi
-|[http://mpi4py.scipy.org/ mpi4py] compiled and linked against system MPI
+|[https://mpi4py.scipy.org/ mpi4py] compiled and linked against system MPI
 |X
 |X
 |Distributing calculations across multiple nodes. Start with this on your cluster of choice.
 |-
 |zmq
-|[[http://www.zeromq.org/ ZeroMQ]] and [[http://zeromq.github.com/pyzmq/ PyZMQ]]
+|[https://www.zeromq.org/ ZeroMQ] and [https://zeromq.github.com/pyzmq/ PyZMQ]
 |X
 |X
 |Distributing calculations across multiple nodes. Use this if MPI does not work properly on your cluster (particularly for spawning child processes).
+|-
+|dask
+|[https://dask.org Dask] and [https://distributed.dask.org/en/stable/ Dask Distributed]
+|X
+|X
+|Distributing calculations within a node or across multiple nodes. Has options for fault tolerance. Available in WESTPA 2022.16+.
 |}
 
 
@@ -134,3 +140,6 @@ done
 </pre>
 
 For more detailed guidance, see [[Running-WESTPA-on-multiple-nodes-using-ZMQ|this page]].
+
+= Example Setups =
+Click [https://github.com/westpa/westpa_tutorials/tree/main/additional_tutorials here] for examples setups for each work manager (variations of the Basic Na+/Cl- tutorial) is located <code>additional_tutorials</code> folder of our <code>westpa_tutorials</code> repo.
