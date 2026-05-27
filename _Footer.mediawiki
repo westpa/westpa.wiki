@@ -1,1 +1,1 @@
-If you run into any issues while using WESTPA, please post your question to our mailing list [[here|https://groups.google.com/forum/#!forum/westpa-users]]. If you are a developer, please post to [[this|https://groups.google.com/group/westpa-devel]] group. We will do our best to respond in a timely manner.
+If you run into any issues while using WESTPA, please post your question to our mailing list [[here|https://groups.google.com/forum/#!forum/westpa-users]]. We will do our best to respond in a timely manner.
