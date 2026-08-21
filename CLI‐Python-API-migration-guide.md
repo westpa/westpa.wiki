@@ -1,4 +1,4 @@
-This guide provides a mapping between WESTPA's existing command-line interface (CLI) and the new Python API. For a detailed description of the both, see the [reference guide](https://westpa.readthedocs.io/en/python-api).
+This guide provides a mapping between WESTPA's existing command-line interface (CLI) and the new Python API. For a detailed description of both, see the [reference guide](https://westpa.readthedocs.io/en/python-api).
 
 **Installation:** The API is currently under development in the [`python-api`](https://github.com/westpa/westpa/tree/python-api) branch. To install a version for testing:
 ```
