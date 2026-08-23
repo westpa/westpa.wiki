@@ -1,4 +1,53 @@
-<tt>w_mdacrawl</tt>  is a ...
+== Overview ==
 
+<tt>w_mdacrawl</tt> allows you to create an MDAnalysis Universe directly from a west.h5 file, run standard or custom analysis, and save your analysis results back into your west.h5 files all in one command.
 
-Work in Progress
+== Usage ==
+```
+w_mdacrawl [-h] [-r RCFILE] [--quiet | --verbose | --debug] [--version] 
+                [--column COLUMN] [--save DATASET_NAME] [--select SELECTION] 
+                [-j N] [--overwrite] west_h5 analysis
+```
+
+== Input/Output options ==
+  -h, --help            show this help message and exit
+  --column COLUMN       Extract a specific column index from 2D results (e.g., 2 for RMSD values)
+  --save DATASET_NAME   Save the results back into west.h5 under iterations/iter_XXXXXXXX/auxdata/DATASET_NAME
+  --select SELECTION    MDAnalysis atom selection string (e.g., "name CA", "protein")
+  -j N, --n-workers N   Number of parallel workers for multiprocessing backend (default: 1 -> serial)
+  --overwrite           Overwrite the dataset if it already exists in the auxdata dataset
+
+See the [[WESTPA-Tools#general-command-line-options|general command-line tool reference]] for more information on the general options.
+
+== Examples ==
+
+* Run an RMSD calculation on alpha carbons and save the extracted values back into the HDF5 file:
+```
+w_mdacrawl west.h5 MDAnalysis.analysis.rms.RMSD --save rmsd --select "name CA" --column 2
+```
+
+* Run an RMSF analysis on the protein in parallel using 4 workers, overwriting existing data:
+```
+w_mdacrawl west.h5 MDAnalysis.analysis.rms.RMSF --save rmsf --select "protein" -j 4 --overwrite
+```
+
+== Scripting ==
+Under the hood, <tt>w_mdacrawl</tt> utilizes ''WESTPAParser'' and ''WESTPAReader'' from <tt>src/westpa/core/mdanalysis_core.py</tt>. The CLI can be entirely bypassed and use the underlying code directly by importing the tool and using format '''WESTPA''' while creating the MDAnalysis Universe.
+
+=== Example ===
+```python
+import MDAnalysis as mda
+from MDAnalysis.analysis import rms
+from westpa.core import mdanalysis_core # Import the custom parser and reader
+from westpa.core.mdanalysis_core import save_to_west_h5 # Import the saving function
+
+u = mda.Universe("west.h5", format="WESTPA") # Load the WESTPA universe
+
+R = rms.RMSD(u, u, select="all", ref_frame=0) # Run your MDAnalysis calculations
+R.run()
+
+flat_results = R.results.rmsd[:, 2, None] # Extract the flat results (column 2 contains the actual RMSD values)
+
+save_to_west_h5(u, flat_results, "custom_rmsd", overwrite=True) # Save directly back to the WESTPA file
+# Note: This function automatically manages HDF5 read/write locks.
+```
