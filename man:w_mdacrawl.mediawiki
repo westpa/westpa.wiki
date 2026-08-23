@@ -32,7 +32,7 @@ w_mdacrawl west.h5 MDAnalysis.analysis.rms.RMSF --save rmsf --select "protein" -
 ```
 
 == Scripting ==
-Under the hood, <tt>w_mdacrawl</tt> utilizes ''WESTPAParser'' and ''WESTPAReader'' from <tt>src/westpa/core/mdanalysis_core.py</tt>. The CLI can be entirely bypassed and use the underlying code directly by importing the tool and using format '''WESTPA''' while creating the MDAnalysis Universe.
+Under the hood, <tt>w_mdacrawl</tt> utilizes ''WESTPAParser'' and ''WESTPAReader'' from <tt>src/westpa/core/mdanalysis_core.py</tt>. The CLI can be entirely bypassed and the underlying code can be used directly by importing the tool and using format '''WESTPA''' while creating the MDAnalysis Universe.
 
 === Example ===
 ```python
