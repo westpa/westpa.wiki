@@ -27,7 +27,7 @@ west:
     propagator: executable
   executable:
     propagator:
-      executable: $WEST_SIM_ROOT/westpa_scripts/runseg.sh  # propagates a single segment 
+      executable: $WEST_SIM_ROOT/westpa_scripts/runseg.sh  # runs a single segment 
     get_pcoord:
       executable: $WEST_SIM_ROOT/westpa_scripts/get_pcoord.sh
 ```
