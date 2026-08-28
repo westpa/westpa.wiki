@@ -27,11 +27,11 @@ west:
     propagator: executable
   executable:
     propagator:
-      executable: $WEST_SIM_ROOT/westpa_scripts/runseg.sh
+      executable: $WEST_SIM_ROOT/westpa_scripts/runseg.sh  # serial (per-segment) implementation 
     get_pcoord:
       executable: $WEST_SIM_ROOT/westpa_scripts/get_pcoord.sh
 ```
-The `executable.propagator` script (`runseg.sh`) provides a per-segment implementation of the *propagator* routine. Each script has a "signature" enforced by the requirement that it read and write certain files specified by environment variables; schematically:
+Each script has a "signature" enforced by the requirement that it read and write certain files specified by environment variables; schematically:
 ```
 propagator : (WEST_CURRENT_SEG_DATA_REF, WEST_PARENT_DATA_REF) -> WEST_PCOORD_RETURN
 get_pcoord : (WEST_STRUCT_DATA_REF,) -> WEST_PCOORD_RETURN
