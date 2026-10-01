@@ -23,17 +23,17 @@ If you want to copy a WESTPA simulation directory, you may want to exclude the <
 
 The MD packages AmberTools, GROMACS and OpenMM can be installed through Conda alongside WESTPA for ease of use.  To do so, you can create separate environments for each of the following if you so desire.
 
-  conda create -n westpa-amber -c conda-forge -c ambermd ambertools
+  conda create -n westpa-amber -c conda-forge ambertools
 
 This gives you a working version of Amber's <code>sander</code> MD engine and it's trajectory analysis suite <code>cpptraj</code>, as well as a host of other programs free of charge.  This is great way to use Amber with WESTPA, as the required environment variables are sorted automatically by conda when installed.
 
-  conda create -n westpa-gromacs -c conda-forge -c bioconda gromacs
+  conda create -n westpa-gromacs -c conda-forge gromacs
 
 This appears to be a complete working version of GROMACS' <code>gmx</code> MD engine.  I have not tested this yet or seen the extent of the analysis tools included herein, but this should at least be a place to start.
 
-  conda create -n westpa-gromacs -c conda-forge -c omnia openmm
+  conda create -n westpa-openmm -c conda-forge openmm cuda-version=12
 
-This gives you OpenMM's MD engine in full.  Those wishing for a completely integrated WESTPA-python ecosystem, OpenMM may be the most convenient option, as no environment variables are required to be defined and sorted out.
+This gives you OpenMM's MD engine in full, with Nvidia GPU support.  Those wishing for a completely integrated WESTPA-python ecosystem, OpenMM may be the most convenient option, as no environment variables are required to be defined and sorted out. If you do not need GPU-acceleration, feel free to remove <code>cuda-version=12</code> to speed up the installation.
 
 To install LOOS alongside WESTPA, first do the WESTPA install using conda as usual. Then, clone LOOS from https://github.com/GrossfieldLab/loos, cd into the resulting directory, and run 
   conda deactivate # only do this if you're currently in the WESTPA conda env
