@@ -2,11 +2,11 @@
 We have streamlined the installation of WESTPA by leveraging conda-forge and PyPI for the package distribution.  Described below are several scenarios that may be pertinent to your compute environment.
 
 ===Installing with Conda (Recommended)===
-1. Install Anaconda or Miniconda. For instructions, see [https://docs.anaconda.com/anaconda/install/ here].
+1. Install [https://www.anaconda.com/download Anaconda], [https://www.anaconda.com/download/success?reg=skipped-miniconda Miniconda], or [https://github.com/conda-forge/miniforge Miniforge] (recommended). For instructions, see [https://docs.anaconda.com/anaconda/install/ here].
 
-2. Set up and activate a conda environment (Python 3.8 or higher.)
+2. Set up and activate a conda environment (Python 3.11 or higher.)
 <pre>
-    conda create -n westpa2 python=3.11
+    conda create -n westpa2 python=3.13
     conda activate westpa2
 </pre>
 
@@ -21,9 +21,9 @@ If you're having trouble installing, run <code>conda config --add channels conda
 ===Installing from PyPI===
 Even if you've chosen to install from PyPI, we still recommend installing Anaconda or Miniconda as a Python version control. For instructions, see [https://docs.anaconda.com/anaconda/install/ here].
 
-1. Set up and activate a development conda environment (Python 3.8 or higher)
+1. Set up and activate a development conda environment (Python 3.11 or higher)
 <pre>
-    conda create -n westpa2 python=3.11
+    conda create -n westpa2 python=3.13
     conda activate westpa2
 </pre>
 
@@ -33,7 +33,7 @@ Even if you've chosen to install from PyPI, we still recommend installing Anacon
     python -m pip install westpa
 </pre>
 
-NOTE: If you're on Apple Silicon (M1 Macs or later), you might have to manually install ``hdf5`` for the installation to run properly. One of our upstream dependencies (PyTables) requires building from source on Apple Silicon. You may install it with [https://brew.sh/ homebrew] ``brew install hdf5`` or in conda ``conda install hdf5`` before installing ``westpa`` from PyPI using the command in Step 2.
+NOTE: If you're on Apple Silicon (M1 Macs or later), you might have to manually install <code>hdf5</code> for the installation to run properly. One of our upstream dependencies (PyTables) requires building from source on Apple Silicon. You may install it with [https://brew.sh/ homebrew] <code>brew install hdf5</code> or in conda <code>conda install hdf5</code> before installing <code>westpa</code> from PyPI using the command in Step 2.
 
 ===Installing from source (Not Recommended)===
 See the [[Setting Up a Development Environment]] page.
@@ -44,7 +44,7 @@ See the [[Setting Up a Development Environment]] page.
 
 If a user wishes to utilize a Python package such as [[OpenMM|http://openmm.org/]] or [[MDTraj|http://mdtraj.org/]] while running WESTPA, a separate conda environment can be created with WESTPA and the desired packages.  An example of how this can be done is shown below.
 
-<code>conda create -n westpa-openmm -c conda-forge -c omnia westpa openmm mdtraj</code><br>
+<code>conda create -n westpa-openmm -c conda-forge westpa openmm mdtraj</code><br>
 
 Where <code>westpa-openmm</code> is the name given to this unique environment.  The user will now be able to use OpenMM and MDTraj within WESTPA by activating that environment with <code>conda activate westpa-openmm</code>.  Similarly, the environment can be deactivated with <code>conda deactivate</code>.
 
@@ -68,17 +68,17 @@ Installing packages within a conda environment is considered the best practice a
 <code>conda update conda</code><br>
 <code>conda update --all</code><br>
 
-WESTPA can be installed into a conda environment named <code>westpa-2020.06</code> by executing the following commands on a terminal
+WESTPA can be installed into a conda environment named <code>westpa-2020.07</code> by executing the following commands on a terminal
 
-<code>conda create --yes -n westpa-2020.06 -c conda-forge westpa=2020.06</code><br>
+<code>conda create --yes -n westpa-2020.07 -c conda-forge westpa=2020.07</code><br>
 
 The workflow for using WESTPA will consist of the following steps
 
-<code>conda activate westpa-2020.06</code><br>
+<code>conda activate westpa-2020.07</code><br>
 <code>{Perform WESTPA simulations}</code><br>
 <code>conda deactivate</code><br>
 
-where <code>{Perform WESTPA simulations}</code> is where you perform your molecular dynamics sampling, for example, and the <code>conda activate westpa-2020.06</code> and <code>conda deactivate</code> are the standard commands for ''powering up'' and for ''powering down'' your virtual environment, respectively.
+where <code>{Perform WESTPA simulations}</code> is where you perform your molecular dynamics sampling, for example, and the <code>conda activate westpa-2020.07</code> and <code>conda deactivate</code> are the standard commands for ''powering up'' and for ''powering down'' your virtual environment, respectively.
 
 ====As a package within Miniconda or Anaconda====
 
@@ -94,7 +94,7 @@ WESTPA installation uses the standard <code>conda install <package></code> synta
 To initialize the WESTPA environment prior to performing simulations, you need to execute the following commands
 
 <code>export ENV_PREFIX="$(dirname $(dirname `which python3`))"</code><br>
-<code>. $ENV_PREFIX/westpa-2020.06/westpa.sh</code><br>
+<code>. $ENV_PREFIX/westpa-2020.07/westpa.sh</code><br>
 
 These commands can be placed inside your <code>~/.bashrc</code> file.  The WESTPA environment will then automatically initialize every time you log in, and the tools become available for use.
 
@@ -109,13 +109,13 @@ Next, change the script to be executable and run it using
 <code>chmod +x miniconda_install_westpa.sh</code><br>
 <code>./miniconda_install_westpa.sh <INSTALLATION_PREFIX></code><br>
 
-where <code><INSTALLATION_PREFIX></code> is the directory path where you want to install Miniconda and where you have write permission.  For example, this can be <code>$HOME/my_packages/Miniconda3</code>.  Following installation of Miniconda, the script will automatically install WESTPA into a virtual environment named <code>westpa-2020.06</code> using
+where <code><INSTALLATION_PREFIX></code> is the directory path where you want to install Miniconda and where you have write permission.  For example, this can be <code>$HOME/my_packages/Miniconda3</code>.  Following installation of Miniconda, the script will automatically install WESTPA into a virtual environment named <code>westpa-2020.07</code> using
 
-<code>conda create --yes -n westpa-2020.06 -c conda-forge  westpa=2020.06</code><br>
+<code>conda create --yes -n westpa-2020.07 -c conda-forge  westpa=2020.07</code><br>
 
 Note that you don't need to execute the above command.  This is all taken care of inside the provided script and mirrors exactly the commands shown in the above section '''Inside a virtual environment'''. Assuming conda is configured correctly, 
 
-<code>conda activate westpa-2020.06</code><br>
+<code>conda activate westpa-2020.07</code><br>
 
 will make the WESTPA tools available on the command line.  To exit the WESTPA environment after completing WESTPA simulations, you execute the standard <code>conda deactivate</code>.  
 
